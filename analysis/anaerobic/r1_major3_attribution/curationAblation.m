@@ -8,7 +8,7 @@ function curationAblation(outName, mode, only)
 %   mode 'sections' (default) also gives the cumulative models; 'fine' splits
 %   sections 7 and 9 and leaves out one at a time; 'categories' adds the leave-out
 %   and add-in of groups of sections (the categories of the reviewer comment) and
-%   the changes of 9.1.2 after 9.1.0 (thiamine, fumarate reductases, TYR1 and the acetate transport and ribonucleotide reductase reactions of #389), which
+%   the changes of 9.1.2 after 9.1.0 (thiamine, fumarate reductases and the acetate transport and ribonucleotide reductase reactions of #389), which
 %   are applied from the checkout model on top of the replay.
 %   mode 'pairs' leaves out every two sections (190 models) and every two categories (10 models).
 %   only: indices of the models to compute (for parallel jobs); the file is then
@@ -58,12 +58,16 @@ for i = 1:size(S,1)
     code{i} = strjoin(c, newline);
 end
 assert(contains(L{389},'%% ====') && contains(L{16},'%% ===='), 'v9_1_0.m line layout changed');
+% Section 2 of v9_1_0.m made all proton symporters import-only. In the final model only the
+% pyrophosphate symporter r_4460 is import-only; the other symporters keep their 9.0.2 directions.
+code{2} = "model.lb(strcmp(model.rxns,'r_4460')) = 0;";
+S{2,1} = 'pyrophosphate transport r_4460 import-only';
 
 base902 = loadTaggedModel(paths.yeast,'9.0.2');
 ref910  = loadTaggedModel(paths.yeast,'9.1.0');
 n = size(S,1);
 final = [];
-GROUPS = struct('thiamine', {{'r_1603','r_4788'}}, 'fumarate', {{'r_0454','r_0455','r_1000','r_4264'}}, 'tyr1', {{'r_0939'}}, ...
+GROUPS = struct('thiamine', {{'r_1603','r_4788'}}, 'fumarate', {{'r_0454','r_0455','r_1000','r_4264'}}, ...
     'acetate_rnr', {{'r_4785','r_4786','r_4787'}});   % last: mitochondrial acetate transport and ribonucleotide reductase (#389)
 allGroups = fieldnames(GROUPS)';
 cats = {'charge and element balance', [3 12]

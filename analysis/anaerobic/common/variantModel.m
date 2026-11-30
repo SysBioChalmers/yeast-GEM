@@ -1,6 +1,6 @@
 function [modelAn, base, anaerobicFn, post] = variantModel(paths, variant)
 % variantModel  Model for a variant name '<release>_<constraints>'.
-%   release      v902, vdev, ... (yeast-GEM tag), or vdev (the checkout: yeast-GEM 9.1.2, develop with #423 and #426 merged)
+%   release      v902, vdev, ... (yeast-GEM tag), or vdev (the checkout: yeast-GEM 9.1.2, develop with #423 and the proton symporters as in 9.0.2 except r_4460)
 %   constraints  'new' (applyEnvironment(model,'anaerobic')) or 'old' (the
 %                constraints before 9.1.0, anaerobicModel of this checkout)
 %   Returns the anaerobic model, the aerobic base model, the anaerobic function and the step applied after it; the

@@ -53,7 +53,7 @@ for cat in list(COLOUR)[:4]:
             rows.append((c, lab, r, None))
     rows.append((cat, "ALL " + cat.upper(), cur["all but category: " + cat], cur["only category: " + cat]))
 GROUP = {"thiamine": "thiamine (HMP-P synthase, #423)", "fumarate": "fumarate reductases (#423)",
-         "tyr1": "TYR1 cofactor (#426)", "acetate_rnr": "acetate transport, ribonucleotide reductase (#389)"}
+         "acetate_rnr": "acetate transport, ribonucleotide reductase (#389)"}
 for g in GROUP:
     rows.append(("changes of 9.1.2 after 9.1.0", GROUP[g], cur["all but 9.1.2 change: " + g], None))
 
@@ -86,10 +86,7 @@ for ax, (metric, title) in zip(axes, METRICS):
     for j, (cat, lab, v) in enumerate(const_rows):
         ax.plot(float(v[metric]) - const_ref[metric], y[len(rows) + j], "o", color=COLOUR[cat], ms=6)
     if metric == "growth_R2":
-        ax.set_xlim(-0.3, 0.03)
-        ax.annotate("glycine export: -0.84", xy=(-0.3, y[next(i for i, r in enumerate(rows) if "glycine" in r[1])]),
-                    xytext=(-0.29, y[next(i for i, r in enumerate(rows) if "glycine" in r[1])] - 1.3), fontsize=7,
-                    arrowprops=dict(arrowstyle="->", lw=0.8))
+        ax.set_xlim(-0.14, 0.02)
     ax.set_xlabel("change when left out: " + title, fontsize=8)
     ax.tick_params(labelsize=8)
     for s in ("top", "right"):
