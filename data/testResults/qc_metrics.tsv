@@ -5,10 +5,10 @@ deprecation_completeness	0
 duplicate_keys	0
 duplicate_reactions	0
 empty_reactions	0
-growth	0.08110025381639169
-macaw_dead_end_metabolites	943
+growth	0.08110025694638374
+macaw_dead_end_metabolites	884
 macaw_duplicates	18
-macaw_single_direction	570
+macaw_single_direction	632
 malformed_xrefs	34
 mass_imbalanced	8
 missing_charge	0
