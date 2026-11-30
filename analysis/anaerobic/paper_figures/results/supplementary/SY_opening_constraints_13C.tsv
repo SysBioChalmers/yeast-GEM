@@ -23,7 +23,7 @@ Jouhten2008	r_0466	glucose 6-phosphate dehydrogenase	5.00	8.73	10.78	4.42	0.00
 Jouhten2008	r_1049	transketolase 1	1.00	2.91	3.59	1.47	0.00
 Jouhten2008	r_1048	transaldolase	2.00	2.91	3.59	1.47	0.00
 Jouhten2008	r_0959	pyruvate decarboxylase	148.50	158.10	159.89	166.87	175.96
-Jouhten2008	r_2115	alcohol dehydrogenase, (acetaldehyde to ethanol)	147.00	156.97	157.08	165.68	175.34
+Jouhten2008	r_2115	alcohol dehydrogenase, (acetaldehyde to ethanol)	147.00	156.97	161.44	165.68	171.40
 Jouhten2008	r_1761	ethanol exchange	147.00	156.97	161.44	165.68	175.34
 Jouhten2008	r_0173		2.00	1.12	1.13	1.19	0.62
 Jouhten2008	r_1634	acetate exchange	0.00	0.00	0.00	0.00	0.00
@@ -32,7 +32,7 @@ Jouhten2008	r_4783	oxaloacetate/sulphate antiport, mitochondrial	3.00	2.95	2.62	
 Jouhten2008	r_0300	citrate synthase	3.00	1.79	1.81	1.90	2.02
 Jouhten2008	r_0113	acetyl-CoA synthetase	4.00	0.00	0.00	0.00	0.00
 Jouhten2008	r_2034	pyruvate transport	8.00	3.33	3.71	3.53	4.55
-Jouhten2008	r_0658	isocitrate dehydrogenase (NAD+)	3.00	1.26	0.00	1.33	1.25
+Jouhten2008	r_0658	isocitrate dehydrogenase (NAD+)	3.00	0.00	0.00	0.00	0.00
 Jouhten2008	r_2111	growth	1.55	1.58	1.60	1.68	1.78
 Nissen01	r_2111	growth	1.70	1.57	1.59	1.67	1.77
 Nissen01	r_1714	D-glucose exchange	100.00	100.00	100.00	100.00	100.00
@@ -66,7 +66,7 @@ Wasylenko2014	r_0886	phosphofructokinase	93.55	92.62	91.88	93.84	95.07
 Wasylenko2014	r_0984	ribulose 5-phosphate 3-epimerase	2.82	5.44	6.84	2.45	0.62
 Wasylenko2014	r_0982	ribose-5-phosphate isomerase	2.22	3.55	4.25	2.10	0.62
 Wasylenko2014	r_0450	fructose-bisphosphate aldolase	93.55	92.62	91.88	93.84	95.07
-Wasylenko2014	r_0491	glycerol-3-phosphate dehydrogenase (NAD)	22.16	15.81	10.31	6.82	21.85
+Wasylenko2014	r_0491	glycerol-3-phosphate dehydrogenase (NAD)	22.16	15.81	10.31	6.82	17.79
 Wasylenko2014	r_0489	glycerol-3-phosphatase	22.09	18.72	14.68	9.90	21.72
 Wasylenko2014	r_0486	glyceraldehyde-3-phosphate dehydrogenase	166.20	168.91	172.18	178.66	189.46
 Wasylenko2014	r_0917	phosphoserine phosphatase (L-serine)	0.52	1.43	0.00	1.52	1.61
@@ -77,14 +77,14 @@ Wasylenko2014	r_0962	pyruvate kinase	164.79	166.39	171.07	175.99	186.62
 Wasylenko2014	r_0959	pyruvate decarboxylase	157.45	156.89	158.74	165.92	175.27
 Wasylenko2014	r_0958	pyruvate carboxylase	5.71	5.56	8.01	5.90	6.09
 Wasylenko2014	r_2034	pyruvate transport	1.48	3.43	3.82	3.63	4.69
-Wasylenko2014	r_2115	alcohol dehydrogenase, (acetaldehyde to ethanol)	153.00	155.74	160.33	164.70	170.58
+Wasylenko2014	r_2115	alcohol dehydrogenase, (acetaldehyde to ethanol)	153.00	155.74	160.33	164.70	174.63
 Wasylenko2014	r_0173		5.49	1.16	1.17	1.22	0.64
 Wasylenko2014	r_0113	acetyl-CoA synthetase	3.19	0.00	0.00	0.00	0.00
 Wasylenko2014	r_1634	acetate exchange	2.30	0.00	0.00	0.00	0.00
 Wasylenko2014	r_4783	oxaloacetate/sulphate antiport, mitochondrial	2.37	3.03	2.70	3.22	3.25
-Wasylenko2014	r_0718	malic enzyme (NAD)	1.33	1.29	0.94	1.37	0.00
+Wasylenko2014	r_0718	malic enzyme (NAD)	1.33	1.29	0.94	0.00	1.29
 Wasylenko2014	r_0713	malate dehydrogenase	0.67	1.19	0.84	1.26	1.17
 Wasylenko2014	r_0451	fumarase	0.74	0.00	0.00	0.00	0.00
-Wasylenko2014	r_0658	isocitrate dehydrogenase (NAD+)	1.70	0.00	0.00	0.00	1.29
+Wasylenko2014	r_0658	isocitrate dehydrogenase (NAD+)	1.70	0.00	0.00	1.37	0.00
 Wasylenko2014	r_0300	citrate synthase	1.70	1.85	1.86	1.96	2.08
 Wasylenko2014	r_0252	carnitine O-acetyltransferase	2.22	0.00	0.00	0.00	0.00

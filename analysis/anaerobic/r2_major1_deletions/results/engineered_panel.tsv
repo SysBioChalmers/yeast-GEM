@@ -1,58 +1,58 @@
 variant	source	strain	quantity	predicted
-vdev_new	de Kok 2011	hydrolytic (IMZ199)	Y_biomass (g/g glucose eq)	0.0623786252291153
-vdev_new	de Kok 2011	phosphorolytic (IMZ226)	Y_biomass (g/g glucose eq)	0.0831715003060992
-vdev_new	de Kok 2011	glucose reference	Y_biomass (g/g glucose eq)	0.0831715003063275
-vdev_new	Basso 2011	SUC2 (CEN.PK113-7D)	Y_biomass (g/mol sucrose)	31.6270239402548
-vdev_new	Basso 2011	iSUC2 (IMI056)	Y_biomass (g/mol sucrose)	23.7202679551886
-vdev_new	Kozak 2014	CEN.PK113-7D	Y_biomass (g/g glucose)	0.087774822214129
+vdev_new	de Kok 2011	hydrolytic (IMZ199)	Y_biomass (g/g glucose eq)	0.0623786252294692
+vdev_new	de Kok 2011	phosphorolytic (IMZ226)	Y_biomass (g/g glucose eq)	0.0831715003063939
+vdev_new	de Kok 2011	glucose reference	Y_biomass (g/g glucose eq)	0.0831715003056673
+vdev_new	Basso 2011	SUC2 (CEN.PK113-7D)	Y_biomass (g/mol sucrose)	31.6270239403117
+vdev_new	Basso 2011	iSUC2 (IMI056)	Y_biomass (g/mol sucrose)	23.7202679551431
+vdev_new	Kozak 2014	CEN.PK113-7D	Y_biomass (g/g glucose)	0.0877748222136477
 vdev_new	Kozak 2014	CEN.PK113-7D	q_formate	0
-vdev_new	Kozak 2014	acs1 acs2 + PFL (IMZ383)	Y_biomass (g/g glucose)	0.0907480176088355
+vdev_new	Kozak 2014	acs1 acs2 + PFL (IMZ383)	Y_biomass (g/g glucose)	0.0907480176090447
 vdev_new	Kozak 2014	acs1 acs2 + PFL (IMZ383)	q_formate	0
-vdev_new	Nissen 2000 ME	TN1 wild type	mu (glucose 20)	0.328941552543212
+vdev_new	Nissen 2000 ME	TN1 wild type	mu (glucose 20)	0.328941552543211
 vdev_new	Nissen 2000 ME	TN1 wild type	Y_biomass (Cmol/Cmol)	0.111430065224665
-vdev_new	Nissen 2000 ME	TN1 wild type	Y_ethanol (Cmol/Cmol)	0.51784086950869
-vdev_new	Nissen 2000 ME	TN1 wild type	Y_glycerol (Cmol/Cmol)	0.0944048470672187
+vdev_new	Nissen 2000 ME	TN1 wild type	Y_ethanol (Cmol/Cmol)	0.517840869508673
+vdev_new	Nissen 2000 ME	TN1 wild type	Y_glycerol (Cmol/Cmol)	0.0944048470672423
 vdev_new	Nissen 2000 ME	TN9 gdh1	mu (glucose 20)	0
 vdev_new	Nissen 2000 ME	TN9 gdh1	Y_biomass (Cmol/Cmol)	0
-vdev_new	Nissen 2000 ME	TN9 gdh1	Y_ethanol (Cmol/Cmol)	0
-vdev_new	Nissen 2000 ME	TN9 gdh1	Y_glycerol (Cmol/Cmol)	0.254375
-vdev_new	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	mu (glucose 20)	0.348517172448052
-vdev_new	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_biomass (Cmol/Cmol)	0.118061372780505
-vdev_new	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_ethanol (Cmol/Cmol)	0.547963829989948
-vdev_new	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_glycerol (Cmol/Cmol)	0.0499061811361012
-vdev_new	Bro 2006	reference	Y_biomass (g/g)	0.0912935324227925
-vdev_new	Bro 2006	reference	Y_glycerol (g/g)	0.096513492377941
-vdev_new	Bro 2006	reference	Y_ethanol (g/g)	0.397271179282378
-vdev_new	Bro 2006	gapN (CPB1001)	Y_biomass (g/g)	0.102698091496911
+vdev_new	Nissen 2000 ME	TN9 gdh1	Y_ethanol (Cmol/Cmol)	0.273666666666667
+vdev_new	Nissen 2000 ME	TN9 gdh1	Y_glycerol (Cmol/Cmol)	0
+vdev_new	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	mu (glucose 20)	0.348517172448001
+vdev_new	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_biomass (Cmol/Cmol)	0.118061372780488
+vdev_new	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_ethanol (Cmol/Cmol)	0.547963829989782
+vdev_new	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_glycerol (Cmol/Cmol)	0.0499061811363317
+vdev_new	Bro 2006	reference	Y_biomass (g/g)	0.0912935324227922
+vdev_new	Bro 2006	reference	Y_glycerol (g/g)	0.0965134923779652
+vdev_new	Bro 2006	reference	Y_ethanol (g/g)	0.397271179282365
+vdev_new	Bro 2006	gapN (CPB1001)	Y_biomass (g/g)	0.102698091496917
 vdev_new	Bro 2006	gapN (CPB1001)	Y_glycerol (g/g)	0
-vdev_new	Bro 2006	gapN (CPB1001)	Y_ethanol (g/g)	0.446013281766903
-vdev_old	de Kok 2011	hydrolytic (IMZ199)	Y_biomass (g/g glucose eq)	0.0851627760981301
-vdev_old	de Kok 2011	phosphorolytic (IMZ226)	Y_biomass (g/g glucose eq)	0.113550368130489
-vdev_old	de Kok 2011	glucose reference	Y_biomass (g/g glucose eq)	0.113550368130293
-vdev_old	Basso 2011	SUC2 (CEN.PK113-7D)	Y_biomass (g/mol sucrose)	40.9144686446617
-vdev_old	Basso 2011	iSUC2 (IMI056)	Y_biomass (g/mol sucrose)	30.6858514833796
-vdev_old	Kozak 2014	CEN.PK113-7D	Y_biomass (g/g glucose)	0.113550368130385
+vdev_new	Bro 2006	gapN (CPB1001)	Y_ethanol (g/g)	0.446013281766901
+vdev_old	de Kok 2011	hydrolytic (IMZ199)	Y_biomass (g/g glucose eq)	0.0851627760979697
+vdev_old	de Kok 2011	phosphorolytic (IMZ226)	Y_biomass (g/g glucose eq)	0.113550368130035
+vdev_old	de Kok 2011	glucose reference	Y_biomass (g/g glucose eq)	0.113550368130679
+vdev_old	Basso 2011	SUC2 (CEN.PK113-7D)	Y_biomass (g/mol sucrose)	40.9144686446902
+vdev_old	Basso 2011	iSUC2 (IMI056)	Y_biomass (g/mol sucrose)	30.6858514836172
+vdev_old	Kozak 2014	CEN.PK113-7D	Y_biomass (g/g glucose)	0.113550368130346
 vdev_old	Kozak 2014	CEN.PK113-7D	q_formate	0
-vdev_old	Kozak 2014	acs1 acs2 + PFL (IMZ383)	Y_biomass (g/g glucose)	0.118521599653317
+vdev_old	Kozak 2014	acs1 acs2 + PFL (IMZ383)	Y_biomass (g/g glucose)	0.118521599653245
 vdev_old	Kozak 2014	acs1 acs2 + PFL (IMZ383)	q_formate	0
-vdev_old	Nissen 2000 ME	TN1 wild type	mu (glucose 20)	0.409144686446542
-vdev_old	Nissen 2000 ME	TN1 wild type	Y_biomass (Cmol/Cmol)	0.138599148525251
-vdev_old	Nissen 2000 ME	TN1 wild type	Y_ethanol (Cmol/Cmol)	0.484318483144298
-vdev_old	Nissen 2000 ME	TN1 wild type	Y_glycerol (Cmol/Cmol)	0.114932393931099
+vdev_old	Nissen 2000 ME	TN1 wild type	mu (glucose 20)	0.409144686446545
+vdev_old	Nissen 2000 ME	TN1 wild type	Y_biomass (Cmol/Cmol)	0.138599148525252
+vdev_old	Nissen 2000 ME	TN1 wild type	Y_ethanol (Cmol/Cmol)	0.484318483144328
+vdev_old	Nissen 2000 ME	TN1 wild type	Y_glycerol (Cmol/Cmol)	0.11493239393106
 vdev_old	Nissen 2000 ME	TN9 gdh1	mu (glucose 20)	0
 vdev_old	Nissen 2000 ME	TN9 gdh1	Y_biomass (Cmol/Cmol)	0
-vdev_old	Nissen 2000 ME	TN9 gdh1	Y_ethanol (Cmol/Cmol)	0
-vdev_old	Nissen 2000 ME	TN9 gdh1	Y_glycerol (Cmol/Cmol)	0.25
-vdev_old	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	mu (glucose 20)	0.442837761496963
-vdev_old	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_biomass (Cmol/Cmol)	0.150012791835015
-vdev_old	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_ethanol (Cmol/Cmol)	0.524205281143868
-vdev_old	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_glycerol (Cmol/Cmol)	0.0538074925813512
+vdev_old	Nissen 2000 ME	TN9 gdh1	Y_ethanol (Cmol/Cmol)	0.266666666666667
+vdev_old	Nissen 2000 ME	TN9 gdh1	Y_glycerol (Cmol/Cmol)	0
+vdev_old	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	mu (glucose 20)	0.442837761496966
+vdev_old	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_biomass (Cmol/Cmol)	0.150012791835016
+vdev_old	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_ethanol (Cmol/Cmol)	0.524205281143872
+vdev_old	Nissen 2000 ME	TN19 gdh1 +GLT1 +GLN1	Y_glycerol (Cmol/Cmol)	0.0538074925813461
 vdev_old	Bro 2006	reference	Y_biomass (g/g)	0.113552889286658
-vdev_old	Bro 2006	reference	Y_glycerol (g/g)	0.117499546583127
-vdev_old	Bro 2006	reference	Y_ethanol (g/g)	0.371553861960598
-vdev_old	Bro 2006	gapN (CPB1001)	Y_biomass (g/g)	0.132132363136986
-vdev_old	Bro 2006	gapN (CPB1001)	Y_glycerol (g/g)	8.31265738355477e-07
-vdev_old	Bro 2006	gapN (CPB1001)	Y_ethanol (g/g)	0.428045470879108
+vdev_old	Bro 2006	reference	Y_glycerol (g/g)	0.117499546583087
+vdev_old	Bro 2006	reference	Y_ethanol (g/g)	0.371553861960621
+vdev_old	Bro 2006	gapN (CPB1001)	Y_biomass (g/g)	0.13213236313699
+vdev_old	Bro 2006	gapN (CPB1001)	Y_glycerol (g/g)	8.31265691545874e-07
+vdev_old	Bro 2006	gapN (CPB1001)	Y_ethanol (g/g)	0.428045470879128
 v902_new	de Kok 2011	hydrolytic (IMZ199)	Y_biomass (g/g glucose eq)	0.073341617064456
 v902_new	de Kok 2011	phosphorolytic (IMZ226)	Y_biomass (g/g glucose eq)	0.0977888227526334
 v902_new	de Kok 2011	glucose reference	Y_biomass (g/g glucose eq)	0.0964629522071999
