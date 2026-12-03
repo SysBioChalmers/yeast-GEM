@@ -1085,8 +1085,6 @@ _None._
 | s_0011 | (2S)-2-isopropyl-3-oxosuccinate | m | after other dead ends | 2 | r_0030 (2-oxo-4-methyl-3-carboxypentanoate decar); r_1595 (3-carboxy-4-methyl-2-oxopentanoate trans) |
 | s_0013 | (5S,6S)-di-HETE | c | after other dead ends | 1 | r_0703 (leukotriene A4 hydrolase) |
 | s_0014 | (5S,6S)-di-HETE | n | after other dead ends | 1 | r_0704 (leukotriene A4 hydrolase) |
-| s_0026 | (R)-lactate | e | never produced | 2 | r_1136 (D-lactate transport); r_1546 ((R)-lactate exchange) |
-| s_0032 | (R)-pantothenate | e | never produced | 2 | r_1241 (pantothenate transport); r_1548 ((R)-pantothenate exchange) |
 | s_0034 | (R)-S-lactoylglutathione | m | never produced | 1 | r_0554 (hydroxyacylglutathione hydrolase) |
 | s_0064 | (S)-lactate | e | never produced | 2 | r_1207 (L-lactate transport); r_1551 ((S)-lactate exchange) |
 | s_0065 | (S)-lactate | m | after other dead ends | 1 | r_1206 (L-lactate transport) |
@@ -1140,7 +1138,7 @@ _None._
 | s_0341 | 7,8-diaminononanoate | c | after other dead ends | 3 | r_0146 (adenosylmethionine-8-amino-7-oxononanoat); r_0335 (dethiobiotin synthase); r_1628 (7,8-diaminononanoate transport) |
 | s_0342 | 7,8-diaminononanoate | e | after other dead ends | 2 | r_1627 (7,8-diaminononanoate exchange); r_1628 (7,8-diaminononanoate transport) |
 | s_0352 | 8-amino-7-oxononanoate | c | after other dead ends | 3 | r_0094 (8-amino-7-oxononanoate synthase); r_0146 (adenosylmethionine-8-amino-7-oxononanoat); r_1104 (8-Amino-7-oxononanoate transport) |
-| s_0354 | 8-amino-7-oxononanoate | e | never produced | 2 | r_1104 (8-Amino-7-oxononanoate transport); r_1629 (8-amino-7-oxononanoate exchange) |
+| s_0354 | 8-amino-7-oxononanoate | e | after other dead ends | 2 | r_1104 (8-Amino-7-oxononanoate transport); r_1629 (8-amino-7-oxononanoate exchange) |
 | s_0363 | acetate | er | after other dead ends | 2 | r_0518 (GPI-anchor assembly, step 2); r_4602 (acetate transport) |
 | s_0372 | acetyl-ACP | m | after other dead ends | 2 | r_0099 (acetyl-CoA ACP transacylase); r_2142 (B-ketoacyl-ACP synthase (acetoacetyl-ACP) |
 | s_0384 | adenine | e | never produced | 2 | r_1108 (adenine transport); r_1639 (adenine exchange) |
@@ -1240,7 +1238,6 @@ _None._
 | s_0755 | glutathione disulfide | e | never produced | 2 | r_1806 (glutathione disulfide exchange); r_1990 (oxidized glutathione uniport) |
 | s_0756 | glutathione disulfide | m | after other dead ends | 2 | r_0482 (glutathione oxidoreductase); r_0484 (glutathione peroxidase, mitochondria) |
 | s_0771 | glycerone | c | after other dead ends | 3 | r_0354 (dihydroxyacetone kinase); r_0487 (glycerol dehydrogenase (NADP-dependent)); r_4470 (Dihydroxyacetone transport via facilitat) |
-| s_0788 | guanine | e | never produced | 2 | r_1176 (guanine transport); r_1818 (guanine exchange) |
 | s_0789 | guanine | m | after other dead ends | 2 | r_0950 (guanosine phosphorylase); r_1819 (guanine transport) |
 | s_0791 | guanosine | e | never produced | 2 | r_1820 (guanosine exchange); r_1823 (guanosine transport) |
 | s_0792 | guanosine | m | after other dead ends | 2 | r_0950 (guanosine phosphorylase); r_1822 (guanosine transport) |
@@ -1306,49 +1303,30 @@ _None._
 | s_0946 | itaconate | m | after other dead ends | 1 | r_0668 (itaconate-CoA ligase (ADP-forming)) |
 | s_0949 | itaconyl-CoA | m | after other dead ends | 1 | r_0668 (itaconate-CoA ligase (ADP-forming)) |
 | s_0952 | L-2-amino-3-oxobutanoate | c | after other dead ends | 3 | r_0500 (glycine C-acetyltransferase); r_0676 (L-allo-threonine dehydrogenase); r_1872 (L-2-amino-3-oxobutanoate decarboxylation) |
-| s_0956 | L-alanine | e | never produced | 2 | r_1183 (L-alanine transport); r_1873 (L-alanine exchange) |
 | s_0958 | L-allothreonine | c | after other dead ends | 2 | r_0675 (L-allo-threonine aldolase); r_0676 (L-allo-threonine dehydrogenase) |
 | s_0960 | L-alpha-formylglycine | c | never consumed | 1 | r_0690 (L-serine dehydrogenase) |
 | s_0961 | L-arabinitol | c | after other dead ends | 3 | r_0205 (arabinose reductase); r_1876 (L-arabinitol transport); r_4489 (L-arabinitol:NAD+ 4-oxidoreductase (L-xy) |
 | s_0962 | L-arabinitol | e | after other dead ends | 2 | r_1875 (L-arabinitol exchange); r_1876 (L-arabinitol transport) |
 | s_0963 | L-arabinose | c | after other dead ends | 2 | r_0205 (arabinose reductase); r_1877 (L-arabinoase transport) |
 | s_0964 | L-arabinose | e | after other dead ends | 2 | r_1877 (L-arabinoase transport); r_1878 (L-arabinose exchange) |
-| s_0966 | L-arginine | e | never produced | 2 | r_1184 (L-arganine transport); r_1879 (L-arginine exchange) |
 | s_0967 | L-arginine | m | after other dead ends | 2 | r_0210 (arginyl-tRNA synthetase); r_1657 (arginine transport) |
-| s_0970 | L-asparagine | e | never produced | 3 | r_0680 (L-asparaginase); r_1186 (L-asparagine transport); r_1880 (L-asparagine exchange) |
 | s_0971 | L-asparagine | m | after other dead ends | 2 | r_0213 (asparaginyl-tRNA synthetase, miotchondri); r_1658 (asparagine transport) |
-| s_0974 | L-aspartate | e | after other dead ends | 3 | r_0680 (L-asparaginase); r_1190 (L-aspartate transport); r_1881 (L-aspartate exchange) |
 | s_0977 | L-aspartate | v | after other dead ends | 2 | r_1189 (L-aspartate transport); r_4386 (dipeptidase) |
-| s_0982 | L-cysteine | e | never produced | 2 | r_1192 (L-cystine transport); r_1883 (L-cysteine exchange) |
 | s_0984 | L-cystine | c | never consumed | 1 | r_1193 (L-cystine transport) |
 | s_0985 | L-cystine | v | never produced | 1 | r_1193 (L-cystine transport) |
 | s_0987 | L-gamma-glutamyl-L-alanine | c | never consumed | 1 | r_0457 (g-glutamyltransferase) |
 | s_0989 | L-glucitol | c | after other dead ends | 2 | r_0691 (L-sorbitol dehydrogenase (L-sorbose-prod); r_1908 (L-sorbitol transport) |
 | s_0990 | L-glucitol | e | after other dead ends | 2 | r_1886 (L-glucitol exchange); r_1908 (L-sorbitol transport) |
-| s_0992 | L-glutamate | e | never produced | 2 | r_1196 (L-glutamate transport); r_1889 (L-glutamate exchange) |
 | s_0996 | L-glutamate | v | after other dead ends | 3 | r_1195 (L-glutamate transport); r_4409 (L-alanyl-gamma-L-glutamate peptidase); r_4439 (cytosol nonspecific dipeptidase) |
-| s_1000 | L-glutamine | e | never produced | 2 | r_1199 (L-glutamine transport); r_1891 (L-glutamine exchange) |
-| s_1007 | L-histidine | e | never produced | 2 | r_1201 (L-histidine transport); r_1893 (L-histidine exchange) |
 | s_1008 | L-histidine | m | after other dead ends | 2 | r_0540 (histidyl-tRNA synthetase); r_1837 (L-histidine transport, mitochondrial) |
-| s_1017 | L-isoleucine | e | never produced | 2 | r_1205 (L-isoleucine transport); r_1897 (L-isoleucine exchange) |
-| s_1022 | L-leucine | e | never produced | 2 | r_1211 (L-leucine transport); r_1899 (L-leucine exchange) |
 | s_1023 | L-leucine | m | after other dead ends | 2 | r_0700 (leucine transaminase); r_0702 (leucyl-tRNA synthetase) |
-| s_1026 | L-lysine | e | never produced | 2 | r_1213 (L-lysine transport); r_1900 (L-lysine exchange) |
 | s_1027 | L-lysine | m | after other dead ends | 2 | r_0712 (lysyl-tRNA synthetase); r_1919 (lysine transport) |
-| s_1030 | L-methionine | e | never produced | 2 | r_1214 (L-methionine transport); r_1902 (L-methionine exchange) |
 | s_1031 | L-methionine | m | never produced | 2 | r_0730 (methionyl-tRNA synthetase); r_1935 (methionine transport) |
-| s_1033 | L-phenylalanine | e | never produced | 2 | r_1215 (L-phenylalanine transport); r_1903 (L-phenylalanine exchange) |
 | s_1034 | L-phenylalanine | m | after other dead ends | 2 | r_0853 (phenylalanyl-tRNA synthetase); r_2004 (phenylalanine transport) |
-| s_1036 | L-proline | e | never produced | 2 | r_1216 (L-proline transport); r_1904 (L-proline exchange) |
-| s_1041 | L-serine | e | never produced | 2 | r_1217 (L-serine transport); r_1906 (L-serine exchange) |
 | s_1043 | L-sorbose | c | after other dead ends | 3 | r_0691 (L-sorbitol dehydrogenase (L-sorbose-prod); r_1910 (L-sorbose transport); r_4221 (D-Iditol:NAD+ 2-oxidoreductase) |
 | s_1044 | L-sorbose | e | after other dead ends | 2 | r_1909 (L-sorbose exchange); r_1910 (L-sorbose transport) |
-| s_1046 | L-threonine | e | never produced | 2 | r_1218 (L-threonine transport); r_1911 (L-threonine exchange) |
-| s_1049 | L-tryptophan | e | never produced | 2 | r_1219 (L-tryptophan transport); r_1912 (L-tryptophan exchange) |
 | s_1050 | L-tryptophan | m | after other dead ends | 2 | r_1058 (tryptophanyl-tRNA synthetase); r_2082 (tryptophan transport) |
-| s_1052 | L-tyrosine | e | never produced | 2 | r_1223 (L-tyrosine transport); r_1913 (L-tyrosine exchange) |
 | s_1053 | L-tyrosine | m | after other dead ends | 2 | r_1067 (tyrosyl-tRNA synthetase); r_2086 (tyrosine transport) |
-| s_1057 | L-valine | e | never produced | 2 | r_1224 (L-valine transport); r_1914 (L-valine exchange) |
 | s_1078 | Leu-tRNA(Leu) | m | never consumed | 1 | r_0702 (leucyl-tRNA synthetase) |
 | s_1079 | leukotriene A4 | c | after other dead ends | 3 | r_0703 (leukotriene A4 hydrolase); r_0705 (leukotriene A4 hydrolase); r_0707 (leukotriene A4 hydrolase) |
 | s_1080 | leukotriene A4 | n | after other dead ends | 3 | r_0704 (leukotriene A4 hydrolase); r_0706 (leukotriene A4 hydrolase); r_0708 (leukotriene A4 hydrolase) |
@@ -1417,7 +1395,6 @@ _None._
 | s_1246 | octadecaprenyl diphosphate | lp | after other dead ends | 2 | r_0295 (cis-prenyltransferase step 15); r_0296 (cis-prenyltransferase step 16) |
 | s_1254 | octanoyl-ACP | m | never consumed | 1 | r_2153 (enoyl-ACP reductase (octanoyl-ACP)) |
 | s_1259 | octaprenyl diphosphate | lp | after other dead ends | 2 | r_0285 (cis-prenyltransferase step 05); r_0286 (cis-prenyltransferase step 06) |
-| s_1267 | ornithine | e | never produced | 2 | r_1238 (orntithine transport); r_1987 (ornithine exchange) |
 | s_1283 | P(1),P(4)-bis(5'-guanosyl) tetraphosphate | c | never consumed | 1 | r_0224 (ATP adenylyltransferase) |
 | s_1284 | P1-(5'-adenosyl),P4-(5'-guanosyl) tetraphosphate | c | never consumed | 1 | r_0223 (ATP adenylyltransferase) |
 | s_1309 | pectin | e | never produced | 2 | r_0365 (endopolygalacturonase); r_1999 (pectin exchange) |
@@ -1432,8 +1409,6 @@ _None._
 | s_1387 | PRPP | m | after other dead ends | 3 | r_0775 (NAPRtase); r_0787 (nicotinate-nucleotide diphosphorylase (c); r_2023 (PRPP transport) |
 | s_1388 | pseudouridine 5'-phosphate | c | after other dead ends | 1 | r_1095 (yUMP synthetase) |
 | s_1391 | putrescine | v | after other dead ends | 1 | r_1252 (putrescine transport) |
-| s_1397 | pyridoxine | e | never produced | 2 | r_1253 (pyridoxine symport); r_2028 (pyridoxine exchange) |
-| s_1400 | pyruvate | e | never produced | 2 | r_1254 (pyruvate transport); r_2033 (pyruvate exchange) |
 | s_1404 | quinolinate | m | after other dead ends | 2 | r_0787 (nicotinate-nucleotide diphosphorylase (c); r_2036 (quinolinate transport) |
 | s_1406 | riboflavin | e | after other dead ends | 3 | r_0116 (acid phosphatase (secreted)); r_2038 (riboflavin exchange); r_2040 (riboflavin transport) |
 | s_1412 | S-adenosyl-4-methylthio-2-oxobutanoate | c | after other dead ends | 1 | r_0146 (adenosylmethionine-8-amino-7-oxononanoat) |
@@ -1459,7 +1434,6 @@ _None._
 | s_1498 | TMP | e | never produced | 2 | r_1033 (thiamin phosphatase); r_2068 (thiamine(1+) monophosphate exchange) |
 | s_1503 | trans-aconitate | c | after other dead ends | 2 | r_1009 (spontaneous cis-aconitate(3-) to trans-a); r_1046 (trans-aconitate 3-methyltransferase) |
 | s_1504 | trans-aconitate | m | after other dead ends | 1 | r_1008 (spontaneous cis-aconitate(3-) to trans-a) |
-| s_1521 | trehalose | e | never produced | 2 | r_1650 (trehalose exchange); r_2079 (trehalose transporter) |
 | s_1523 | tridecaprenyl diphosphate | lp | after other dead ends | 2 | r_0290 (cis-prenyltransferase step 10); r_0291 (cis-prenyltransferase step 11) |
 | s_1526 | trimethylenediamine | c | never consumed | 1 | r_0331 (deoxyhypusine synthase, cytosolic/mitoch) |
 | s_1528 | Trp-tRNA(Trp) | m | never consumed | 1 | r_1058 (tryptophanyl-tRNA synthetase) |
@@ -1469,7 +1443,6 @@ _None._
 | s_1547 | UMP | m | never produced | 2 | r_1275 (UTP transport); r_1276 (UTP/UMP antiport) |
 | s_1549 | undecaprenyl diphosphate | lp | after other dead ends | 2 | r_0288 (cis-prenyltransferase step 08); r_0289 (cis-prenyltransferase step 09) |
 | s_1551 | uracil | e | never produced | 2 | r_1272 (uracil transport); r_2090 (uracil exchange) |
-| s_1553 | urea | e | never produced | 2 | r_1273 (urea transport); r_2091 (urea exchange) |
 | s_1555 | ureidoglycolic acid | c | after other dead ends | 3 | r_0189 (allantoate amidinohydrolase); r_1076 (ureidoglycolate hydrolase); r_4765 (ureidoglycolate hydrolase) |
 | s_1557 | uridine | e | never produced | 2 | r_1274 (uridine transport); r_2092 (uridine exchange) |
 | s_1560 | UTP | m | never consumed | 2 | r_1275 (UTP transport); r_1276 (UTP/UMP antiport) |
@@ -1628,9 +1601,6 @@ _None._
 | s_3754 | L-glutamyl-tRNA(Gln) | m | never produced | 1 | r_4155 (Glutamyl-tRNA(Gln) amidotransferase subu) |
 | s_3755 | L-glutamine | m | after other dead ends | 2 | r_4155 (Glutamyl-tRNA(Gln) amidotransferase subu); r_4615 (L-glutamine transport) |
 | s_3756 | Gln-tRNA(Gln) | m | never consumed | 1 | r_4155 (Glutamyl-tRNA(Gln) amidotransferase subu) |
-| s_3757 | Met-Ala | v | after other dead ends | 2 | r_4156 (Methionine aminopeptidase 2 (MAP 2) (Met); r_4449 (Met-Ala transport via proton symport (cy) |
-| s_3758 | L-methionine | v | after other dead ends | 3 | r_4156 (Methionine aminopeptidase 2 (MAP 2) (Met); r_4362 (dipeptidase); r_4440 (L-methionine transport, vacuoluar) |
-| s_3759 | L-alanine | v | after other dead ends | 9 | r_4156 (Methionine aminopeptidase 2 (MAP 2) (Met); r_4203 (Vacuolar aminopeptidase 1 (EC 3.4.11.22)); r_4204 (Vacuolar aminopeptidase 1 (EC 3.4.11.22)); r_4386 (dipeptidase); r_4409 (L-alanyl-gamma-L-glutamate peptidase); r_4414 (cytosol nonspecific dipeptidase); r_4415 (Cytosol non-specific dipeptidase); r_4416 (Cytosol non-specific dipeptidase); r_4482 (L-alanine transport in via proton sympor) |
 | s_3760 | ADP-D-ribose 1''-phosphate | c | after other dead ends | 1 | r_4157 (ADP-ribose 1''-phosphate phosphatase (EC) |
 | s_3761 | ADP-ribose | c | after other dead ends | 3 | r_4157 (ADP-ribose 1''-phosphate phosphatase (EC); r_4160 (ADP-ribose pyrophosphatase (EC 3.6.1.13)); r_4603 (ADP-ribose transport) |
 | s_3762 | quinone | c | after other dead ends | 1 | r_4158 (NADPH2:quinone oxidoreductase) |
@@ -1688,9 +1658,6 @@ _None._
 | s_3828 | (S)-benzoin | c | after other dead ends | 1 | r_4198 (Benzil reductase ((S)-benzoin forming) I) |
 | s_3829 | benzil | c | after other dead ends | 1 | r_4198 (Benzil reductase ((S)-benzoin forming) I) |
 | s_3831 | glutathione | er | after other dead ends | 1 | r_4618 (glutathione transport) |
-| s_3838 | Ala-Gly | v | after other dead ends | 2 | r_4203 (Vacuolar aminopeptidase 1 (EC 3.4.11.22)); r_4474 (L-alanylglycine transport via proton ant) |
-| s_3839 | L-glycine | v | after other dead ends | 6 | r_4203 (Vacuolar aminopeptidase 1 (EC 3.4.11.22)); r_4362 (dipeptidase); r_4417 (Cytosol non-specific dipeptidase); r_4418 (Cytosol non-specific dipeptidase); r_4439 (cytosol nonspecific dipeptidase); r_4483 (Glycine transport (vacuole)) |
-| s_3840 | Ala-Leu | v | after other dead ends | 2 | r_4204 (Vacuolar aminopeptidase 1 (EC 3.4.11.22)); r_4472 (Ala-Leu transport via proton symport (cy) |
 | s_3841 | Threo-3-hydroxy-L-aspartate | c | after other dead ends | 1 | r_4206 (threo-3-hydroxy-L-aspartate ammonia-lyas) |
 | s_3843 | glutathione | p | after other dead ends | 1 | r_4209 (Glutathione S-transferase omega-like 2 () |
 | s_3846 | dehydroascorbate | c | after other dead ends | 1 | r_4208 (glutathione:dehydroascorbate oxidoreduct) |
@@ -1822,13 +1789,13 @@ _None._
 | s_4026 | Zn(2+) | m | after other dead ends | 1 | r_4195 (Zinc transporter YKE4) |
 | s_4027 | Zn(2+) | v | after other dead ends | 1 | r_4195 (Zinc transporter YKE4) |
 | s_4031 | iron(3+) | v | after other dead ends | 1 | r_4276 (Fe(II):NADP+ oxidoreductase) |
-| s_4034 | Ala-Gln | e | never produced | 2 | r_4398 (Ala-Gln transport via proton symport); r_4508 (Ala-Gln exchange) |
+| s_4034 | Ala-Gln | e | after other dead ends | 2 | r_4398 (Ala-Gln transport via proton symport); r_4508 (Ala-Gln exchange) |
 | s_4035 | Ala-Gln | c | after other dead ends | 2 | r_4398 (Ala-Gln transport via proton symport); r_4426 (Ala-Gln transport via proton symport) |
 | s_4036 | Ala-Gln | v | after other dead ends | 2 | r_4414 (cytosol nonspecific dipeptidase); r_4426 (Ala-Gln transport via proton symport) |
-| s_4037 | Ala-Glu | e | never produced | 2 | r_4408 (L-alanyl-L-glutamate transport in via pr); r_4513 (Ala-Glu exchange) |
+| s_4037 | Ala-Glu | e | after other dead ends | 2 | r_4408 (L-alanyl-L-glutamate transport in via pr); r_4513 (Ala-Glu exchange) |
 | s_4038 | Ala-Glu | c | after other dead ends | 2 | r_4399 (L-alanyl-L-glutamate transport in via pr); r_4408 (L-alanyl-L-glutamate transport in via pr) |
 | s_4039 | Ala-Glu | v | after other dead ends | 2 | r_4399 (L-alanyl-L-glutamate transport in via pr); r_4409 (L-alanyl-gamma-L-glutamate peptidase) |
-| s_4040 | Ala-Thr | e | never produced | 2 | r_4402 (Ala-Thr transport via proton symport (ex); r_4517 (Ala-Thr exchange) |
+| s_4040 | Ala-Thr | e | after other dead ends | 2 | r_4402 (Ala-Thr transport via proton symport (ex); r_4517 (Ala-Thr exchange) |
 | s_4041 | Ala-Thr | c | after other dead ends | 2 | r_4401 (Ala-Thr transport via proton symport); r_4402 (Ala-Thr transport via proton symport (ex) |
 | s_4042 | Ala-Thr | v | after other dead ends | 2 | r_4401 (Ala-Thr transport via proton symport); r_4416 (Cytosol non-specific dipeptidase) |
 | s_4043 | L-threonine | v | after other dead ends | 2 | r_4416 (Cytosol non-specific dipeptidase); r_4441 (L-threonine transport, vacuoluar) |
@@ -1838,122 +1805,96 @@ _None._
 | s_4047 | thymidine 5'-monophosphate | e | after other dead ends | 2 | r_4434 (thymidine 5-monophosphate transport); r_4559 (thymidine 5'-monophosphate exchange) |
 | s_4048 | glycerol 1-phosphate | c | after other dead ends | 2 | r_4405 (glycerol 1-phosphate transport); r_4435 (glycerol-1-phosphate phosphohydrolase) |
 | s_4049 | glycerol 1-phosphate | e | after other dead ends | 2 | r_4405 (glycerol 1-phosphate transport); r_4522 (glycerol 1-phosphate exchange) |
-| s_4050 | Ala-His | e | never produced | 2 | r_4429 (Ala-His transport via proton symport); r_4511 (Ala-His exchange) |
+| s_4050 | Ala-His | e | after other dead ends | 2 | r_4429 (Ala-His transport via proton symport); r_4511 (Ala-His exchange) |
 | s_4051 | Ala-His | c | after other dead ends | 2 | r_4429 (Ala-His transport via proton symport); r_4430 (Ala-His transport via proton symport) |
 | s_4052 | Ala-His | v | after other dead ends | 2 | r_4415 (Cytosol non-specific dipeptidase); r_4430 (Ala-His transport via proton symport) |
-| s_4053 | Gly-Asn | e | never produced | 2 | r_4404 (Gly-Asn transport via proton symport (ex); r_4512 (Gly-Asn exchange) |
+| s_4053 | Gly-Asn | e | after other dead ends | 2 | r_4404 (Gly-Asn transport via proton symport (ex); r_4512 (Gly-Asn exchange) |
 | s_4054 | Gly-Asn | c | after other dead ends | 2 | r_4404 (Gly-Asn transport via proton symport (ex); r_4479 (Gly-Asn transport via proton symport) |
 | s_4055 | Gly-Asn | v | after other dead ends | 2 | r_4417 (Cytosol non-specific dipeptidase); r_4479 (Gly-Asn transport via proton symport) |
-| s_4056 | Gly-Gln | e | never produced | 2 | r_4424 (Gly-Gln transport via proton symport); r_4510 (Gly-Gln exchange) |
+| s_4056 | Gly-Gln | e | after other dead ends | 2 | r_4424 (Gly-Gln transport via proton symport); r_4510 (Gly-Gln exchange) |
 | s_4057 | Gly-Gln | c | after other dead ends | 2 | r_4424 (Gly-Gln transport via proton symport); r_4425 (Gly-Gln transport via proton symport) |
 | s_4058 | Gly-Gln | v | after other dead ends | 2 | r_4418 (Cytosol non-specific dipeptidase); r_4425 (Gly-Gln transport via proton symport) |
-| s_4059 | Gly-Glu | e | never produced | 2 | r_4437 (Gly-Glu transport via proton symport (ex); r_4516 (Gly-Glu exchange) |
+| s_4059 | Gly-Glu | e | after other dead ends | 2 | r_4437 (Gly-Glu transport via proton symport (ex); r_4516 (Gly-Glu exchange) |
 | s_4060 | Gly-Glu | c | after other dead ends | 2 | r_4437 (Gly-Glu transport via proton symport (ex); r_4438 (Gly-Glu transport via proton symport (cy) |
 | s_4061 | Gly-Glu | v | after other dead ends | 2 | r_4438 (Gly-Glu transport via proton symport (cy); r_4439 (cytosol nonspecific dipeptidase) |
 | s_4062 | glycerol 2-phosphate(2-) | c | after other dead ends | 2 | r_4341 (glycerol 2-phosphate(2-) transport); r_4342 (Glycerol-2-phosphate phosphohydrolase) |
 | s_4063 | glycerol 2-phosphate(2-) | e | after other dead ends | 2 | r_4341 (glycerol 2-phosphate(2-) transport); r_4535 (glycerol 2-phosphate(2-) exchange) |
 | s_4064 | O-phospho-L-threonine | c | after other dead ends | 2 | r_4343 (L-Threonine phosphate transport in via p); r_4344 (acid phosphatase / phosphotransferase) |
-| s_4065 | O-phospho-L-threonine | e | never produced | 2 | r_4343 (L-Threonine phosphate transport in via p); r_4542 (O-phospho-L-threonine exchange) |
+| s_4065 | O-phospho-L-threonine | e | after other dead ends | 2 | r_4343 (L-Threonine phosphate transport in via p); r_4542 (O-phospho-L-threonine exchange) |
 | s_4066 | guanosine 2'-monophosphate | c | after other dead ends | 3 | r_4345 (alkaline phosphatase); r_4346 (Guanosine transport via proton symport); r_4412 (cyclic phosphodiesterase) |
-| s_4067 | guanosine 2'-monophosphate | e | never produced | 2 | r_4346 (Guanosine transport via proton symport); r_4534 (guanosine 2'-monophosphate exchange) |
+| s_4067 | guanosine 2'-monophosphate | e | after other dead ends | 2 | r_4346 (Guanosine transport via proton symport); r_4534 (guanosine 2'-monophosphate exchange) |
 | s_4068 | 3'-GMP | c | after other dead ends | 2 | r_4347 (Guanosine 3'-phosphate phosphohydrolase); r_4348 (Guanosine transport via proton symport(f) |
-| s_4069 | 3'-GMP | e | never produced | 2 | r_4348 (Guanosine transport via proton symport(f); r_4536 (3'-GMP exchange) |
-| s_4070 | 2-phosphoglycolate | e | never produced | 2 | r_4349 (2-Phosphoglycolate transport in/out via ); r_4537 (2-phosphoglycolate exchange) |
+| s_4069 | 3'-GMP | e | after other dead ends | 2 | r_4348 (Guanosine transport via proton symport(f); r_4536 (3'-GMP exchange) |
+| s_4070 | 2-phosphoglycolate | e | after other dead ends | 2 | r_4349 (2-Phosphoglycolate transport in/out via ); r_4537 (2-phosphoglycolate exchange) |
 | s_4071 | 2-phosphoglycolate | c | after other dead ends | 2 | r_4349 (2-Phosphoglycolate transport in/out via ); r_4350 (2-phosphoglycolate phosphohydrolase) |
 | s_4072 | cysteamine S-phosphate | c | after other dead ends | 2 | r_4351 (alkaline phosphatase); r_4352 (cysteamine S-phosphate transport via pro) |
 | s_4073 | cysteamine | c | after other dead ends | 3 | r_4351 (alkaline phosphatase); r_4353 (Cysteamine:oxygen oxidoreductase); r_4480 (Cysteamine transport via proton antiport) |
-| s_4074 | cysteamine | e | never produced | 2 | r_4442 (cysteamine exchange); r_4480 (Cysteamine transport via proton antiport) |
+| s_4074 | cysteamine | e | after other dead ends | 2 | r_4442 (cysteamine exchange); r_4480 (Cysteamine transport via proton antiport) |
 | s_4075 | cysteamine S-phosphate | e | after other dead ends | 2 | r_4352 (cysteamine S-phosphate transport via pro); r_4533 (cysteamine S-phosphate exchange) |
 | s_4076 | hypotaurine | c | after other dead ends | 2 | r_4353 (Cysteamine:oxygen oxidoreductase); r_4354 (hypotaurine:NAD+ oxidoreductase) |
 | s_4077 | O-phosphonatooxy-D-serine(2-) | c | after other dead ends | 2 | r_4406 (D-O-Phosphoserine transport in/out via p); r_4407 (D-O-Phosphoserine phosphohydrolase) |
-| s_4078 | O-phosphonatooxy-D-serine(2-) | e | never produced | 2 | r_4406 (D-O-Phosphoserine transport in/out via p); r_4526 (O-phosphonatooxy-D-serine(2-) exchange) |
-| s_4079 | 2-aminobutanoate | c | after other dead ends | 2 | r_4355 (2-aminobutanoate:2-oxoglutarate aminotra); r_4356 (2-aminobutyrate transport) |
-| s_4080 | 2-aminobutanoate | e | never produced | 2 | r_4356 (2-aminobutyrate transport); r_4520 (2-aminobutanoate exchange) |
+| s_4078 | O-phosphonatooxy-D-serine(2-) | e | after other dead ends | 2 | r_4406 (D-O-Phosphoserine transport in/out via p); r_4526 (O-phosphonatooxy-D-serine(2-) exchange) |
 | s_4081 | uridine 2'-phosphate | c | after other dead ends | 3 | r_4357 (alkaline phosphatase); r_4358 (Uridine 2'-phosphate transport in via pr); r_4372 (cyclic phosphodiesterase) |
-| s_4082 | uridine 2'-phosphate | e | never produced | 2 | r_4358 (Uridine 2'-phosphate transport in via pr); r_4562 (uridine 2'-phosphate exchange) |
+| s_4082 | uridine 2'-phosphate | e | after other dead ends | 2 | r_4358 (Uridine 2'-phosphate transport in via pr); r_4562 (uridine 2'-phosphate exchange) |
 | s_4083 | 3'-UMP | c | after other dead ends | 2 | r_4359 (Uridine 3'-monophosphate phosphohydrolas); r_4360 (3'-UMP transport in via proton symport) |
-| s_4084 | 3'-UMP | e | never produced | 2 | r_4360 (3'-UMP transport in via proton symport); r_4563 (3'-UMP exchange) |
-| s_4085 | Gly-Met | e | never produced | 2 | r_4361 (Gly-Met transport via proton symport); r_4514 (Gly-Met exchange) |
+| s_4084 | 3'-UMP | e | after other dead ends | 2 | r_4360 (3'-UMP transport in via proton symport); r_4563 (3'-UMP exchange) |
+| s_4085 | Gly-Met | e | after other dead ends | 2 | r_4361 (Gly-Met transport via proton symport); r_4514 (Gly-Met exchange) |
 | s_4086 | Gly-Met | c | after other dead ends | 2 | r_4361 (Gly-Met transport via proton symport); r_4423 (Gly-Met transport via proton symport) |
 | s_4087 | Gly-Met | v | after other dead ends | 2 | r_4362 (dipeptidase); r_4423 (Gly-Met transport via proton symport) |
 | s_4088 | N-phosphocreatine | c | after other dead ends | 2 | r_4363 (R07420); r_4364 (N-phosphocreatine transport) |
-| s_4089 | creatinine | c | never consumed | 2 | r_4363 (R07420); r_4365 (creatinine transport) |
-| s_4090 | N-phosphocreatine | e | never produced | 1 | r_4364 (N-phosphocreatine transport) |
-| s_4091 | creatinine | e | never produced | 1 | r_4365 (creatinine transport) |
-| s_4092 | N(omega)-phospho-L-arginine | c | after other dead ends | 2 | r_4366 (ATP:L-arginine Nomega-phosphotransferase); r_4367 (L-arginine phosphate transport in/out vi) |
-| s_4093 | N(omega)-phospho-L-arginine | e | never produced | 2 | r_4367 (L-arginine phosphate transport in/out vi); r_4530 (N(omega)-phospho-L-arginine exchange) |
+| s_4089 | creatinine | c | after other dead ends | 2 | r_4363 (R07420); r_4365 (creatinine transport) |
+| s_4090 | N-phosphocreatine | e | after other dead ends | 1 | r_4364 (N-phosphocreatine transport) |
+| s_4091 | creatinine | e | after other dead ends | 1 | r_4365 (creatinine transport) |
 | s_4094 | 2',3'-cyclic GMP | c | after other dead ends | 2 | r_4412 (cyclic phosphodiesterase); r_4443 (23cGMP transport via diffusion (extracel) |
 | s_4095 | 2',3'-cyclic GMP | e | after other dead ends | 2 | r_4443 (23cGMP transport via diffusion (extracel); r_4540 (2',3'-cyclic GMP exchange) |
 | s_4096 | O(4)-phospho-L-tyrosine | c | after other dead ends | 2 | r_4368 (acid phosphatase / phosphotransferase); r_4428 (Phosphotyrosine transport via proton sym) |
-| s_4097 | O(4)-phospho-L-tyrosine | e | never produced | 2 | r_4428 (Phosphotyrosine transport via proton sym); r_4541 (O(4)-phospho-L-tyrosine exchange) |
+| s_4097 | O(4)-phospho-L-tyrosine | e | after other dead ends | 2 | r_4428 (Phosphotyrosine transport via proton sym); r_4541 (O(4)-phospho-L-tyrosine exchange) |
 | s_4098 | triphosphate | c | after other dead ends | 2 | r_4369 (Tripolyphosphate transport in via proton); r_4403 (Triphosphate phosphohydrolase) |
-| s_4099 | triphosphate | e | never produced | 2 | r_4369 (Tripolyphosphate transport in via proton); r_4528 (triphosphate exchange) |
+| s_4099 | triphosphate | e | after other dead ends | 2 | r_4369 (Tripolyphosphate transport in via proton); r_4528 (triphosphate exchange) |
 | s_4100 | cytidine 2'-phosphate | c | after other dead ends | 3 | r_4370 (alkaline phosphatase); r_4371 (Cytidine- 2'- Monophosphate transport in); r_4388 (cyclic phosphodiesterase) |
-| s_4101 | cytidine 2'-phosphate | e | never produced | 2 | r_4371 (Cytidine- 2'- Monophosphate transport in); r_4561 (cytidine 2'-phosphate exchange) |
+| s_4101 | cytidine 2'-phosphate | e | after other dead ends | 2 | r_4371 (Cytidine- 2'- Monophosphate transport in); r_4561 (cytidine 2'-phosphate exchange) |
 | s_4102 | 2',3'-cyclic UMP | c | after other dead ends | 2 | r_4372 (cyclic phosphodiesterase); r_4373 (2',3'-Cyclic UMP transport in via proton) |
-| s_4103 | 2',3'-cyclic UMP | e | never produced | 2 | r_4373 (2',3'-Cyclic UMP transport in via proton); r_4565 (2',3'-cyclic UMP exchange) |
+| s_4103 | 2',3'-cyclic UMP | e | after other dead ends | 2 | r_4373 (2',3'-Cyclic UMP transport in via proton); r_4565 (2',3'-cyclic UMP exchange) |
 | s_4104 | 3-sulfino-L-alanine | c | after other dead ends | 2 | r_4374 (3-Sulfino-L-alanine 4-carboxy-lyase); r_4375 (3-Sulfino-L-alanine transport via proton) |
-| s_4105 | 3-sulfino-L-alanine | e | never produced | 2 | r_4375 (3-Sulfino-L-alanine transport via proton); r_4551 (3-sulfino-L-alanine exchange) |
+| s_4105 | 3-sulfino-L-alanine | e | after other dead ends | 2 | r_4375 (3-Sulfino-L-alanine transport via proton); r_4551 (3-sulfino-L-alanine exchange) |
 | s_4106 | 3'-AMP | c | after other dead ends | 2 | r_4376 (adenosine 3'-phosphate phosphohydrolase); r_4377 (3AMP transport via diffusion (extracellu) |
 | s_4107 | 3'-AMP | e | after other dead ends | 2 | r_4377 (3AMP transport via diffusion (extracellu); r_4545 (3'-AMP exchange) |
 | s_4108 | 6-O-alpha-D-glucopyranosyl-D-fructofuranose | c | after other dead ends | 2 | r_4378 (alpha-glucosidase); r_4379 (Palatinose transport in via proton sympo) |
-| s_4109 | 6-O-alpha-D-glucopyranosyl-D-fructofuranose | e | never produced | 2 | r_4379 (Palatinose transport in via proton sympo); r_4498 (6-O-alpha-D-glucopyranosyl-D-fructofuran) |
-| s_4110 | N-acetyl-L-cysteine | c | after other dead ends | 2 | r_4380 (Amino-Acid N-Acetyltransferase); r_4381 (Acetylcysteine transport via proton symp) |
-| s_4111 | N-acetyl-L-cysteine | e | never produced | 2 | r_4381 (Acetylcysteine transport via proton symp); r_4552 (N-acetyl-L-cysteine exchange) |
+| s_4109 | 6-O-alpha-D-glucopyranosyl-D-fructofuranose | e | after other dead ends | 2 | r_4379 (Palatinose transport in via proton sympo); r_4498 (6-O-alpha-D-glucopyranosyl-D-fructofuran) |
 | s_4112 | tetrathionate | c | after other dead ends | 2 | r_4382 (thiosulfate:ferricytochrome-c oxidoreduc); r_4383 (etrathionate transport via diffusion) |
 | s_4113 | thiosulfate | c | after other dead ends | 4 | r_4382 (thiosulfate:ferricytochrome-c oxidoreduc); r_4462 (thiosulfate transport); r_4625 (thiosulfate transport); r_4707 (trithionate thiosulfohydrolase) |
 | s_4114 | tetrathionate | e | after other dead ends | 1 | r_4383 (etrathionate transport via diffusion) |
 | s_4115 | 2-hydroxyethane-1-sulfonate | c | after other dead ends | 2 | r_4421 (2-Hydroxyethanesulfonate transport via p); r_4432 (FMNH2-dependent alkanesulfonate monooxyg) |
-| s_4116 | 2-hydroxyethane-1-sulfonate | e | never produced | 2 | r_4421 (2-Hydroxyethanesulfonate transport via p); r_4554 (2-hydroxyethane-1-sulfonate exchange) |
+| s_4116 | 2-hydroxyethane-1-sulfonate | e | after other dead ends | 2 | r_4421 (2-Hydroxyethanesulfonate transport via p); r_4554 (2-hydroxyethane-1-sulfonate exchange) |
 | s_4117 | 5-dehydro-D-gluconate | c | after other dead ends | 2 | r_4384 (D-Gluconate:NADP+ 5-oxidoreductase); r_4385 (5-Dehydro-D-gluconate transport via prot) |
-| s_4118 | 5-dehydro-D-gluconate | e | never produced | 2 | r_4385 (5-Dehydro-D-gluconate transport via prot); r_4499 (5-dehydro-D-gluconate exchange) |
-| s_4119 | Ala-Asp | e | never produced | 2 | r_4387 (ala-L-asp-L transport via proton symport); r_4515 (Ala-Asp exchange) |
+| s_4118 | 5-dehydro-D-gluconate | e | after other dead ends | 2 | r_4385 (5-Dehydro-D-gluconate transport via prot); r_4499 (5-dehydro-D-gluconate exchange) |
+| s_4119 | Ala-Asp | e | after other dead ends | 2 | r_4387 (ala-L-asp-L transport via proton symport); r_4515 (Ala-Asp exchange) |
 | s_4120 | Ala-Asp | c | after other dead ends | 2 | r_4387 (ala-L-asp-L transport via proton symport); r_4431 (ala-L-asp-L transport via proton symport) |
 | s_4121 | Ala-Asp | v | after other dead ends | 2 | r_4386 (dipeptidase); r_4431 (ala-L-asp-L transport via proton symport) |
 | s_4122 | methyl alpha-D-glucopyranoside | c | after other dead ends | 2 | r_4390 (beta-glucosidase (methyl-alpha-D-glucosi); r_4392 (alpha-Methyl-D-glucoside transport via p) |
 | s_4123 | methanol | c | after other dead ends | 2 | r_4390 (beta-glucosidase (methyl-alpha-D-glucosi); r_4391 (Methanol diffusion) |
 | s_4124 | methanol | e | after other dead ends | 2 | r_4391 (Methanol diffusion); r_4494 (methanol exchange) |
-| s_4125 | methyl alpha-D-glucopyranoside | e | never produced | 2 | r_4392 (alpha-Methyl-D-glucoside transport via p); r_4505 (methyl alpha-D-glucopyranoside exchange) |
+| s_4125 | methyl alpha-D-glucopyranoside | e | after other dead ends | 2 | r_4392 (alpha-Methyl-D-glucoside transport via p); r_4505 (methyl alpha-D-glucopyranoside exchange) |
 | s_4126 | 2',3'-cyclic CMP | c | after other dead ends | 2 | r_4388 (cyclic phosphodiesterase); r_4389 (2',3'-Cyclic CMP transport in via proton) |
-| s_4127 | 2',3'-cyclic CMP | e | never produced | 2 | r_4389 (2',3'-Cyclic CMP transport in via proton); r_4564 (2',3'-cyclic CMP exchange) |
+| s_4127 | 2',3'-cyclic CMP | e | after other dead ends | 2 | r_4389 (2',3'-Cyclic CMP transport in via proton); r_4564 (2',3'-cyclic CMP exchange) |
 | s_4128 | D-tagatose | c | after other dead ends | 2 | r_4393 (ATP:D-tagatose 6-phosphotransferase); r_4395 (D-tagatose uptake via diffusion) |
 | s_4129 | D-tagatofuranose 6-phosphate | c | after other dead ends | 2 | r_4393 (ATP:D-tagatose 6-phosphotransferase); r_4394 (D-tagatose 6-phosphate 4-epimerase) |
 | s_4130 | D-tagatose | e | after other dead ends | 2 | r_4395 (D-tagatose uptake via diffusion); r_4500 (D-tagatose exchange) |
 | s_4131 | turanose | e | after other dead ends | 2 | r_4420 (alpha-glucosidase); r_4501 (turanose exchange) |
-| s_4134 | N(alpha)-acetyl-L-methionine | c | after other dead ends | 2 | r_4397 (N-Acyl-Aliphatic-L-Amino Acid Amidohydro); r_4427 (N-Acetylmethionine transport via proton ) |
-| s_4135 | N(alpha)-acetyl-L-methionine | e | never produced | 2 | r_4427 (N-Acetylmethionine transport via proton ); r_4549 (N(alpha)-acetyl-L-methionine exchange) |
-| s_4136 | 3-oxalomalate(3-) | c | after other dead ends | 2 | r_4410 (3-oxalomalate glyoxylate-lyase (oxaloace); r_4422 (3-Oxalomalate transport via proton sympo) |
-| s_4137 | 3-oxalomalate(3-) | e | never produced | 2 | r_4422 (3-Oxalomalate transport via proton sympo); r_4497 (3-oxalomalate(3-) exchange) |
 | s_4138 | L-cysteate | c | after other dead ends | 2 | r_4411 (L-cysteate bisulfite-lyase (deaminating)); r_4419 (L-Cysteate transport via proton symport) |
-| s_4139 | L-cysteate | e | never produced | 2 | r_4419 (L-Cysteate transport via proton symport); r_4553 (L-cysteate exchange) |
+| s_4139 | L-cysteate | e | after other dead ends | 2 | r_4419 (L-Cysteate transport via proton symport); r_4553 (L-cysteate exchange) |
 | s_4140 | alpha-maltotriose | e | never produced | 2 | r_4400 (Maltodextrin glucosidase (maltotriose)); r_4503 (alpha-maltotriose exchange) |
-| s_4141 | 2-phospho-D-glyceric acid | e | never produced | 2 | r_4444 (D-Glycerate 2-phosphate transport in/out); r_4523 (2-phospho-D-glyceric acid exchange) |
-| s_4142 | 3-phosphonato-D-glycerate(3-) | e | never produced | 2 | r_4445 (3-Phospho-D-glycerate transport in/out v); r_4543 (3-phosphonato-D-glycerate(3-) exchange) |
-| s_4143 | Met-Ala | e | never produced | 2 | r_4448 (Met-Ala transport via proton symport (ex); r_4518 (Met-Ala exchange) |
-| s_4144 | Met-Ala | c | after other dead ends | 2 | r_4448 (Met-Ala transport via proton symport (ex); r_4449 (Met-Ala transport via proton symport (cy) |
-| s_4147 | 3-phospho-serine | e | never produced | 2 | r_4450 (O-Phospho-L-serine transport in via prot); r_4525 (3-phospho-serine exchange) |
-| s_4148 | GMP | e | never produced | 2 | r_4451 (GMP transport via proton symport); r_4524 (GMP exchange) |
 | s_4149 | myo-inositol hexakisphosphate | e | after other dead ends | 1 | r_4452 (myo-inositol phosphate transport via dif) |
-| s_4152 | phosphoenolpyruvate | e | never produced | 2 | r_4455 (Phosphoenolpyruvate transport in via pro); r_4529 (phosphoenolpyruvate exchange) |
-| s_4154 | O-phosphoethanolamine | e | never produced | 2 | r_4457 (O-Phosphoryl-Ethanolamine transport in v); r_4532 (O-phosphoethanolamine exchange) |
-| s_4155 | 6-phospho-D-gluconate | e | never produced | 2 | r_4458 (6-Phospho-D-gluconate transport in/out v); r_4538 (6-phospho-D-gluconate exchange) |
-| s_4156 | D-mannose 1-phosphate | e | never produced | 2 | r_4459 (MAN1P transport in/out via proton sympor); r_4547 (D-mannose 1-phosphate exchange) |
+| s_4154 | O-phosphoethanolamine | e | after other dead ends | 2 | r_4457 (O-Phosphoryl-Ethanolamine transport in v); r_4532 (O-phosphoethanolamine exchange) |
 | s_4157 | diphosphate | e | never produced | 2 | r_4460 (Pyrophosphate transport in via proton sy); r_4527 (diphosphate exchange) |
 | s_4159 | thiosulfate | e | after other dead ends | 1 | r_4462 (thiosulfate transport) |
-| s_4160 | AMP | e | never produced | 2 | r_4463 (AMP transport in/out via proton symport); r_4548 (AMP exchange) |
 | s_4161 | 2',3'-cyclic AMP | e | after other dead ends | 2 | r_4464 (23cAMP transport via diffusion (extracel); r_4546 (2',3'-cyclic AMP exchange) |
-| s_4162 | adenosine 2'-phosphate | e | never produced | 2 | r_4465 (Adenosine- 2'-Monophosphate transport in); r_4544 (adenosine 2'-phosphate exchange) |
-| s_4163 | CMP | e | never produced | 2 | r_4466 (CMP transport in/out via proton symport); r_4558 (CMP exchange) |
+| s_4162 | adenosine 2'-phosphate | e | after other dead ends | 2 | r_4465 (Adenosine- 2'-Monophosphate transport in); r_4544 (adenosine 2'-phosphate exchange) |
 | s_4164 | D-Glucosamine | e | after other dead ends | 2 | r_4467 (D-glucosamine transport via diffusion (e); r_4506 (D-Glucosamine exchange) |
 | s_4165 | 2-deoxy-D-ribose | e | after other dead ends | 1 | r_4468 (2-deoxy-D-ribose transport) |
-| s_4166 | L-citrulline | e | never produced | 2 | r_4469 (L-Citrulline transport in via proton sym); r_4519 (L-citrulline exchange) |
 | s_4167 | glycerone | e | after other dead ends | 2 | r_4470 (Dihydroxyacetone transport via facilitat); r_4507 (glycerone exchange) |
-| s_4168 | Ala-Leu | e | never produced | 2 | r_4471 (Ala-Leu transport via proton symport (ex); r_4509 (Ala-Leu exchange) |
-| s_4169 | Ala-Leu | c | after other dead ends | 2 | r_4471 (Ala-Leu transport via proton symport (ex); r_4472 (Ala-Leu transport via proton symport (cy) |
-| s_4170 | Ala-Gly | e | never produced | 2 | r_4473 (L-alanylglycine transport via proton ant); r_4496 (Ala-Gly exchange) |
-| s_4171 | Ala-Gly | c | after other dead ends | 2 | r_4473 (L-alanylglycine transport via proton ant); r_4474 (L-alanylglycine transport via proton ant) |
-| s_4174 | lipoamide | e | never produced | 1 | r_4477 (Lipoamide transport via proton symport) |
-| s_4175 | lipoamide | c | never consumed | 1 | r_4477 (Lipoamide transport via proton symport) |
+| s_4174 | lipoamide | e | after other dead ends | 1 | r_4477 (Lipoamide transport via proton symport) |
+| s_4175 | lipoamide | c | after other dead ends | 1 | r_4477 (Lipoamide transport via proton symport) |
 | s_4180 | L-xylulose | c | after other dead ends | 2 | r_4489 (L-arabinitol:NAD+ 4-oxidoreductase (L-xy); r_4490 (Xylitol:NADP+ 4-oxidoreductase (L-xylulo) |
 | s_4181 | D-arabinitol | c | after other dead ends | 2 | r_4491 (arabinose reductase (D-arabinose)); r_4492 (D-arabinitol:NAT 4-oxidoreductase) |
 | s_4192 | stachyose | c | never produced | 2 | r_4585 (a-galactosidase (stachyose)); r_4586 (stachyose synthase) |
@@ -2047,8 +1988,6 @@ _None._
 | r_0150 | adenylate kinase (GTP) | only when going backwards |
 | r_0152 | adenylosuccinate lyase | only when going backwards |
 | r_0204 | Ap4A hydrolase | only when going backwards |
-| r_0207 | argininosuccinate lyase | only when going backwards |
-| r_0208 | argininosuccinate synthase | only when going backwards |
 | r_0349 | dihydroorotase | only when going forwards |
 | r_0447 | formate-tetrahydrofolate ligase | only when going forwards |
 | r_0455 | soluble fumarate reductase | only when going backwards |
@@ -2085,6 +2024,7 @@ _None._
 | r_1123 | ceramide-3 (Phytosphingosine:n-C24:0OH) transport | only when going backwards |
 | r_1124 | ceramide-3 (Phytosphingosine:n-C26:0OH) transport | only when going backwards |
 | r_1127 | citrate transport | only when going forwards |
+| r_1136 | D-lactate transport | only when going forwards |
 | r_1146 | episterol transport | only when going forwards |
 | r_1147 | ergosterol transport | only when going forwards |
 | r_1161 | fecosterol transport | only when going forwards |
@@ -2092,13 +2032,39 @@ _None._
 | r_1169 | glycero-3-phospho-1-inositol transport | only when going forwards |
 | r_1170 | glycero-3-phosphocholine transport | only when going forwards |
 | r_1173 | glycine transport | only when going forwards |
+| r_1176 | guanine transport | only when going forwards |
 | r_1182 | isopentenyl diphosphate transport | only when going backwards |
+| r_1183 | L-alanine transport | only when going forwards |
+| r_1184 | L-arganine transport | only when going forwards |
+| r_1186 | L-asparagine transport | only when going forwards |
 | r_1191 | L-carnitine transport | only when going forwards |
+| r_1192 | L-cystine transport | only when going forwards |
+| r_1196 | L-glutamate transport | only when going forwards |
+| r_1199 | L-glutamine transport | only when going forwards |
+| r_1201 | L-histidine transport | only when going forwards |
+| r_1205 | L-isoleucine transport | only when going forwards |
+| r_1211 | L-leucine transport | only when going forwards |
+| r_1213 | L-lysine transport | only when going forwards |
+| r_1214 | L-methionine transport | only when going forwards |
+| r_1215 | L-phenylalanine transport | only when going forwards |
+| r_1216 | L-proline transport | only when going forwards |
+| r_1217 | L-serine transport | only when going forwards |
+| r_1218 | L-threonine transport | only when going forwards |
+| r_1219 | L-tryptophan transport | only when going forwards |
+| r_1223 | L-tyrosine transport | only when going forwards |
+| r_1224 | L-valine transport | only when going forwards |
 | r_1225 | lanosterol transport | only when going forwards |
 | r_1235 | nicotinate transport | only when going forwards |
+| r_1238 | orntithine transport | only when going forwards |
+| r_1241 | pantothenate transport | only when going forwards |
 | r_1242 | pentaprenyl diphosphate transport | only when going backwards |
+| r_1249 | potassium transport | only when going backwards |
+| r_1253 | pyridoxine symport | only when going forwards |
+| r_1254 | pyruvate transport | only when going forwards |
 | r_1256 | S-adenosyl-L-methionine transport | only when going backwards |
 | r_1258 | sodium proton antiporter | only when going forwards |
+| r_1262 | spermine transport | only when going forwards |
+| r_1273 | urea transport | only when going forwards |
 | r_1278 | zymosterol transport | only when going forwards |
 | r_1562 | 1D-myo-inositol 1-phosphate transport | only when going backwards |
 | r_1567 | 2-dehydro-3-deoxy-D-arabino-heptonate7-phohsphate transport | only when going forwards |
@@ -2225,6 +2191,7 @@ _None._
 | r_2057 | succinate transport | only when going forwards |
 | r_2063 | tetracosanoyl-CoA transport | only when going backwards |
 | r_2075 | thymidine transport | only when going forwards |
+| r_2079 | trehalose transporter | only when going backwards |
 | r_2080 | trehalose vacuolar transport | only when going backwards |
 | r_2084 | tryptophol transport | only when going backwards |
 | r_2085 | tryptophol transport | only when going forwards |
@@ -2232,7 +2199,6 @@ _None._
 | r_2089 | UMP transport | only when going backwards |
 | r_2093 | valine transport | only when going forwards |
 | r_2095 | water diffusion | only when going backwards |
-| r_2099 | water diffusion | only when going backwards |
 | r_2101 | xanthine transport | only when going forwards |
 | r_2136 | 14-demethyllanosterol transport | only when going forwards |
 | r_2139 | ergosta-5,7,22,24(28)-tetraen-3beta-ol transport | only when going forwards |
@@ -2527,30 +2493,67 @@ _None._
 | r_4005 | phosphatidylethanolamine transport, ER membrane-cytoplasm | only when going backwards |
 | r_4038 | triglyceride transport, ER membrane-cytoplasm | only when going backwards |
 | r_4040 | heme a transport | only when going backwards |
+| r_4156 | Methionine aminopeptidase 2 (MAP 2) (MetAP 2) (EC 3.4.11.18) (Peptidase M) | only when going forwards |
 | r_4161 | Probable vacuolar amino acid transporter YPQ3 (PQ-loop repeat-containing protein 3) (Protein RTC2) (Restriction of telomere capping protein 2) | only when going backwards |
 | r_4162 | Probable vacuolar amino acid transporter YPQ3 (PQ-loop repeat-containing protein 3) (Protein RTC2) (Restriction of telomere capping protein 2) | only when going backwards |
 | r_4163 | Probable vacuolar amino acid transporter YPQ3 (PQ-loop repeat-containing protein 3) (Protein RTC2) (Restriction of telomere capping protein 2) | only when going backwards |
 | r_4196 | NADH:ferricytochrome-b5 oxidoreductase | only when going backwards |
 | r_4202 | L-methionine:oxidized-thioredoxin S-oxidoreductase | only when going backwards |
+| r_4203 | Vacuolar aminopeptidase 1 (EC 3.4.11.22) (Aminopeptidase yscI) (Leucine aminopeptidase IV) (LAPIV) (Lysosomal aminopeptidase III) (Polypeptidase) (Vacuolar aminopeptidase I) | only when going forwards |
+| r_4204 | Vacuolar aminopeptidase 1 (EC 3.4.11.22) (Aminopeptidase yscI) (Leucine aminopeptidase IV) (LAPIV) (Lysosomal aminopeptidase III) (Polypeptidase) (Vacuolar aminopeptidase I) | only when going forwards |
 | r_4214 | L-cysteinylglycine dipeptidase | only when going backwards |
 | r_4232 | ATP:D-Gluconate 6-phosphotransferase | only when going backwards |
 | r_4292 | 4-Aminobutyraldehyde:NAD+ oxidoreductase | only when going forwards |
 | r_4330 | Pyridoxine:NADP+ 4-oxidoreductase | only when going forwards |
 | r_4332 | Protein PNS1 (pH nine-sensitive protein 1) | only when going backwards |
+| r_4355 | 2-aminobutanoate:2-oxoglutarate aminotransferase | only when going backwards |
+| r_4356 | 2-aminobutyrate transport | only when going forwards |
+| r_4366 | ATP:L-arginine Nomega-phosphotransferase | only when going forwards |
+| r_4367 | L-arginine phosphate transport in/out via proton symport | only when going forwards |
+| r_4380 | Amino-Acid N-Acetyltransferase | only when going forwards |
+| r_4381 | Acetylcysteine transport via proton symport | only when going forwards |
+| r_4397 | N-Acyl-Aliphatic-L-Amino Acid Amidohydrolase | only when going forwards |
+| r_4410 | 3-oxalomalate glyoxylate-lyase (oxaloacetate-forming) | only when going forwards |
+| r_4422 | 3-Oxalomalate transport via proton symport | only when going forwards |
+| r_4427 | N-Acetylmethionine transport via proton symport | only when going forwards |
+| r_4440 | L-methionine transport, vacuoluar | only when going backwards |
+| r_4444 | D-Glycerate 2-phosphate transport in/out via proton symport | only when going forwards |
+| r_4445 | 3-Phospho-D-glycerate transport in/out via proton symport | only when going forwards |
 | r_4446 | D-glucose 1-phosphate transport via diffusion | only when going forwards |
 | r_4447 | carbamoyl phosphate nuclear transport via diffusion | only when going forwards |
+| r_4448 | Met-Ala transport via proton symport (extracellular to cytosol) | only when going forwards |
+| r_4449 | Met-Ala transport via proton symport (cytosol to vacuole) | only when going forwards |
+| r_4450 | O-Phospho-L-serine transport in via proton symport | only when going forwards |
+| r_4451 | GMP transport via proton symport | only when going forwards |
 | r_4453 | D-glucose 6-phosphate transport | only when going forwards |
 | r_4454 | UMP transport | only when going forwards |
+| r_4455 | Phosphoenolpyruvate transport in via proton symport | only when going forwards |
 | r_4456 | Mannose 6-phosphate transport via diffusion (extracellular to periplasm) | only when going forwards |
+| r_4458 | 6-Phospho-D-gluconate transport in/out via proton symport | only when going forwards |
+| r_4459 | MAN1P transport in/out via proton symport | only when going forwards |
 | r_4461 | Choline phosphate intracellular transport | only when going forwards |
+| r_4463 | AMP transport in/out via proton symport | only when going forwards |
+| r_4466 | CMP transport in/out via proton symport | only when going forwards |
+| r_4469 | L-Citrulline transport in via proton symport | only when going forwards |
+| r_4471 | Ala-Leu transport via proton symport (extracellular to cytosol) | only when going forwards |
+| r_4472 | Ala-Leu transport via proton symport (cytosol to vacuole) | only when going forwards |
+| r_4473 | L-alanylglycine transport via proton antiport | only when going forwards |
+| r_4474 | L-alanylglycine transport via proton antiport | only when going forwards |
 | r_4475 | N-acetyl-L-glutamate transport | only when going forwards |
 | r_4476 | N-acetyl-L-glutamate transport | only when going forwards |
 | r_4478 | L-methionine S-oxide transport via diffusion (extracellular) | only when going forwards |
+| r_4482 | L-alanine transport in via proton symport | only when going backwards |
+| r_4483 | Glycine transport (vacuole) | only when going backwards |
 | r_4484 | O4-succinyl-L-homoserine:hydrogen sulfide S-(3-amino-3-carboxypropyl)transferase; O-succinyl-L-homoserine succinate-lyase (adding hydrogen sulfide) | only when going forwards |
 | r_4493 | Acetoacetate transport via diffusion | only when going forwards |
 | r_4570 | phosphoglycerate dehydrogenase | only when going forwards |
 | r_4571 | seed:rxn00681 | only when going backwards |
+| r_4587 | Ca(2+) transport | only when going backwards |
 | r_4588 | chloride transport | only when going backwards |
+| r_4589 | Cu2(+) transport | only when going backwards |
+| r_4590 | Mn(2+) transport | only when going backwards |
+| r_4591 | Zn(2+) transport | only when going backwards |
+| r_4592 | Mg(2+) transport | only when going backwards |
 | r_4601 | 3-(4-hydroxyphenyl)pyruvate transport | only when going backwards |
 | r_4607 | phosphate transport | only when going forwards |
 | r_4609 | UDP transport | only when going backwards |
