@@ -38,7 +38,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_0173 | 2 | 1.123 | 1.780 |
 | r_0466 | 5 | 8.734 | 1.747 |
 | r_0300 | 3 | 1.795 | 1.671 |
-| r_0982 | 2.224 | 3.546 | 1.595 |
+| r_0982 | 2.224 | 3.546 | 1.594 |
 | r_2056 | 0.45 | 0.2948 | 1.526 |
 | r_2056 | 0.45 | 0.3038 | 1.481 |
 | r_0502 | 0.5189 | 0.7679 | 1.480 |
@@ -120,11 +120,11 @@ A single ratio of two fluxes; there is nothing behind it to list.
 
 ## Gene essentiality accuracy
 
-1107 genes compared. The per-gene calls are in [essentialGenes.tsv](essentialGenes.tsv).
+1110 genes compared. The per-gene calls are in [essentialGenes.tsv](essentialGenes.tsv).
 
 | Call | Count |
 |---|---:|
-| True non-essential | 933 |
+| True non-essential | 936 |
 | True essential | 65 |
 | False non-essential | 94 |
 | False essential | 15 |
