@@ -10,7 +10,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 
 ## Anaerobic flux median fold error
 
-90 measurements, of which 10 have no comparable ratio and are excluded from the median. Fluxes are scaled to 100 &middot; v/v_glucose.
+90 measurements, of which 11 have no comparable ratio and are excluded from the median. Fluxes are scaled to 100 &middot; v/v_glucose.
 
 | Reaction | Measured | Predicted | Fold error |
 |---|---:|---:|---:|
@@ -19,7 +19,8 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_0113 | 3.188 | 0 | no flux predicted |
 | r_0252 | 2.224 | 0 | no flux predicted |
 | r_0451 | 0.7413 | 0 | no flux predicted |
-| r_0718 | 1.334 | 0 | no flux predicted |
+| r_0658 | 3 | 0 | no flux predicted |
+| r_0658 | 1.705 | 0 | no flux predicted |
 | r_1040 | 1.038 | 0 | no flux predicted |
 | r_1634 | 0 | 0 | no flux predicted |
 | r_1634 | 2.1 | 0 | no flux predicted |
@@ -28,7 +29,6 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_1049 | 1 | 2.907 | 2.907 |
 | r_0917 | 0.5189 | 1.43 | 2.756 |
 | r_2034 | 8 | 3.333 | 2.400 |
-| r_0658 | 3 | 1.256 | 2.389 |
 | r_2034 | 1.483 | 3.429 | 2.313 |
 | r_0173 | 2.4 | 1.163 | 2.063 |
 | r_0984 | 2.817 | 5.436 | 1.930 |
@@ -38,7 +38,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_0173 | 2 | 1.123 | 1.780 |
 | r_0466 | 5 | 8.734 | 1.747 |
 | r_0300 | 3 | 1.795 | 1.671 |
-| r_0982 | 2.224 | 3.546 | 1.595 |
+| r_0982 | 2.224 | 3.546 | 1.594 |
 | r_2056 | 0.45 | 0.2948 | 1.526 |
 | r_2056 | 0.45 | 0.3038 | 1.481 |
 | r_0502 | 0.5189 | 0.7679 | 1.480 |
@@ -46,7 +46,6 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_0491 | 22.16 | 15.81 | 1.402 |
 | r_2111 | 2.247 | 1.641 | 1.369 |
 | r_0958 | 4.2 | 5.601 | 1.334 |
-| r_0658 | 1.705 | 1.292 | 1.320 |
 | r_4783 | 2.372 | 3.035 | 1.279 |
 | r_0466 | 11.4 | 9.043 | 1.261 |
 | r_0489 | 22.09 | 18.72 | 1.180 |
@@ -79,6 +78,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_1761 | 149.1 | 155.3 | 1.041 |
 | r_0366 | 163 | 168.4 | 1.033 |
 | r_0962 | 162 | 167.3 | 1.033 |
+| r_0718 | 1.334 | 1.292 | 1.033 |
 | r_1672 | 163.8 | 169.1 | 1.032 |
 | r_2056 | 0.3 | 0.3085 | 1.028 |
 | r_0958 | 5.708 | 5.565 | 1.026 |
@@ -120,11 +120,11 @@ A single ratio of two fluxes; there is nothing behind it to list.
 
 ## Gene essentiality accuracy
 
-1107 genes compared. The per-gene calls are in [essentialGenes.tsv](essentialGenes.tsv).
+1110 genes compared. The per-gene calls are in [essentialGenes.tsv](essentialGenes.tsv).
 
 | Call | Count |
 |---|---:|
-| True non-essential | 933 |
+| True non-essential | 936 |
 | True essential | 65 |
 | False non-essential | 94 |
 | False essential | 15 |
