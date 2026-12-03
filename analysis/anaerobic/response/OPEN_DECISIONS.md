@@ -11,6 +11,8 @@
 | 5 | gpd1 gpd2, gpd2, osm1 and ald6 ald4 ald5 | No curation is proposed: each route the model uses is a real reaction, and no solid evidence supports a reaction change. The letter reports them as limitations and states that the explanation (regulation, enzyme capacity) is not tested |
 | 6 | Release naming | The model of the analyses is called 9.1.2: develop with #423, and the proton symporters as in 9.0.2 except `r_4460`, which is import-only (#434, PR #435); #426 is not included. The model file reports its version as `yeastGEM_v9.1.1`. The letter and manuscript edits use the name 9.1.2 |
 | 7 | Glycolysis and proton load (R2 major 3) | The reviewer asks whether glycolysis acidifies the cell. The letter answers only through the ammonium proton and the undetermined ATPase flux, because the statement that glycolysis and fermentation are proton-neutral is not checked (below). Add a sentence once it is checked, or leave the question without a direct answer |
+| 8 | TYR1 cofactor (`r_0939`) | `v9_1_0.m` (l.209-213) states "TYR1 incorrectly annotated as using NAD, should be NADP" but sets the reaction to NAD; the model has NAD with the name "prephenate dehydrogenase (NADP)". #426 would change it and is not part of the paper model. Without the 9.1.0 change glycerol is 4.32 instead of 4.35. The draft text does not describe it; decide whether Table S1 lists it as NAD or the paper model takes the NADP form |
+| 9 | GAM and NGAM of the paper model | The analysis branch contains #433 (GAM 39 and NGAM 0.75 aerobic, 50 and 1.0 anaerobic, fitted to chemostats and retentostats). The manuscript, the letter (R1 major 4) and all analyses use GAM 55.3 and NGAM 0.7 for all conditions. Either leave #433 out of the paper model, or rerun the analyses and rewrite the maintenance passages |
 
 ## Statements that are not yet checked
 
@@ -29,4 +31,5 @@
 ## Not in the material
 
 - Supplementary Table S12 (CRPS by data set).
+- Supplementary Table S1 (summary of changes) was not available; it was not checked that it lists every change of `v9_1_0.m`, #389, #423 and #435. The new passages in `MANUSCRIPT_EDITS.md` (section "Curations not yet described in the text") refer to it.
 - The R1 minor and R2 minor corrections are listed in `MANUSCRIPT_EDITS.md` but not applied to a manuscript file.

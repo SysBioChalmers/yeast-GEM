@@ -72,6 +72,30 @@ Deletion and engineered strains. We compared the predictions with the anaerobic 
 
 ---
 
+## Curations not yet described in the text
+
+The model of the paper (Yeast9.1.2: the curation of `v9_1_0.m`, the anaerobic constraints, yeast-GEM #389, #423 and #435; not #426) contains changes that the manuscript does not describe. The passages below add them at the place where they belong. Effects are glycerol production at the Sjöberg conditions (4.35 mmol·gDW⁻¹·h⁻¹ with all changes) and the error against the 13C fluxes (0.30), with the change left out (Supplementary Table SZ3). Text in square brackets needs a reference or a decision.
+
+### After l.149 (anaerobic constraints, cofactors and thiamine)
+The cofactor pseudoreaction of the biomass contains heme a, whose synthesis requires molecular oxygen; it was removed from the pseudoreaction under anaerobic conditions. The original anaerobic constraints also removed NAD(H), NADP(H) and coenzyme A from this pseudoreaction. As nicotinate and pantothenate are supplied in the medium, these cofactors can be synthesised without oxygen, and the updated constraints keep them; this does not change the predicted glycerol production (4.35 with and without them). In Yeast9.1.2, the synthesis of the thiamine precursor 4-amino-5-hydroxymethyl-2-methylpyrimidine phosphate is represented as the reaction of the Thi5 family (Thi5, Thi11, Thi12 and Thi13), which uses a histidine residue and pyridoxal 5'-phosphate of the enzyme and requires oxygen [reference]. Without oxygen the model therefore cannot synthesise thiamine, and the updated anaerobic constraints allow its uptake, as thiamine is a component of defined synthetic medium.
+
+### After l.201 (FADH2 and fumarate reductases)
+The gene associations of the fumarate reductases were corrected: the soluble fumarate reductase reactions are catalysed by Frd1 or Osm1, and a succinate:NAD+ oxidoreductase reaction associated with Osm1 was removed. With these associations, the model predicts that the frd1 and osm1 single mutants grow anaerobically and that the double mutant does not, as observed (Arikawa et al. 1998; Camarasa et al. 2007).
+
+### After l.221 (proton symport over the plasma membrane)
+Proton symporters over the plasma membrane can also dissipate the proton gradient when they run in the export direction. The pyrophosphate transporter (r_4460), which imports pyrophosphate together with two protons, was made irreversible in the import direction. Without this constraint, the model exports pyrophosphate with protons, and the error against the 13C fluxes increases from 0.30 to 0.77. The other proton symporters and antiporters keep the directions of Yeast9.0.2; restricting all of them to the import direction, as tested during the curation, left 44 transported metabolites without a route for secretion, and none of them changes the error against the 13C fluxes by more than 0.01.
+
+### After l.252 (directions and cofactors)
+The reactions changed in this step are listed in Supplementary Table S1. The two cytosolic esterases that form diethyl succinate and monoethyl succinate from ethanol and succinate (r_4713, r_4714) were restricted to ester hydrolysis, as ester formation in water has a positive Gibbs free energy [value and reference]. This constraint has the largest effect among the changes of reaction direction other than Gcy1: without it, glycerol production decreases to 3.72 mmol·gDW⁻¹·h⁻¹ and the error against the 13C fluxes increases to 0.51. The vacuolar, mitochondrial and nuclear polyphosphate phosphohydrolases were made irreversible in the hydrolysis direction (glycerol 4.47 without this change). The cytosolic formate-tetrahydrofolate ligase was made reversible, like its mitochondrial isoenzyme, and the cytosolic and mitochondrial methylenetetrahydrofolate dehydrogenases (Ade3, Mis1) were written in the direction of NADPH consumption and made irreversible (glycerol 4.27 without these changes). A side reaction of phosphofructokinase without evidence in S. cerevisiae was removed; it does not affect the predictions.
+
+### After l.319 (other changes)
+In addition, reactions that were unbalanced, generic, unconnected to the network or outside the scope of a metabolic model were corrected or removed: for example generic glutathione S-transferase, sterol transport and sulfur reactions, reactions that act on protein pseudometabolites, and the histone deacetylase and mRNA decapping reactions (Supplementary Table S1). Yeast9.1.1 added a mitochondrial acetate exporter and ribonucleotide reduction of UDP. None of these changes affects the predicted growth, glycerol production or fluxes (Supplementary Table SZ3).
+
+### Gene essentiality paragraph, l.374-381
+[Table 2 gives the gene essentiality of Yeast9.1.0. #423 changes which genes are essential in the anaerobic environment (thiamine synthesis, fumarate reductases), so if the paper presents Yeast9.1.2, Table 2 and this paragraph need to be recomputed for it.]
+
+---
+
 ## Figures
 
 ### Figure 1 caption: R1 major 1, R1 minor 3, R2 minor 1
