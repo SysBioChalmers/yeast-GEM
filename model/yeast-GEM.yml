@@ -37253,7 +37253,7 @@
       - s_0354: -1.0
       - s_0794: 1.0
       - s_0796: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YNR056C
     - subsystem:
@@ -37734,7 +37734,7 @@
       - s_0026: -1.0
       - s_0794: 1.0
       - s_0796: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKL217W
     - subsystem:
@@ -38092,7 +38092,7 @@
       - s_0788: -1.0
       - s_0794: 1.0
       - s_0796: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YER056C or YER060W or YER060W-A
     - subsystem:
@@ -38196,7 +38196,7 @@
       - s_0796: -1.0
       - s_0955: 1.0
       - s_0956: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YKR039W or YOR348C or YPL265W
     - subsystem:
@@ -38215,7 +38215,7 @@
       - s_0796: -1.0
       - s_0965: 1.0
       - s_0966: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YEL063C or YKR039W or YNL270C
     - subsystem:
@@ -38248,7 +38248,7 @@
       - s_0796: -1.0
       - s_0969: 1.0
       - s_0970: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YDR508C or YKR039W or YPL265W
     - subsystem:
@@ -38316,7 +38316,7 @@
       - s_0796: -1.0
       - s_0973: 1.0
       - s_0974: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YFL055W or YKR039W or YPL265W
     - subsystem:
@@ -38346,7 +38346,7 @@
       - s_0796: -1.0
       - s_0981: 1.0
       - s_0982: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YDR508C or YKR039W or YOL020W
     - subsystem:
@@ -38412,7 +38412,7 @@
       - s_0796: -1.0
       - s_0991: 1.0
       - s_0992: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YFL055W or YKR039W or YPL265W
     - subsystem:
@@ -38462,7 +38462,7 @@
       - s_0796: -1.0
       - s_0999: 1.0
       - s_1000: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YDR508C or YKR039W or YPL265W
     - subsystem:
@@ -38495,7 +38495,7 @@
       - s_0796: -1.0
       - s_1006: 1.0
       - s_1007: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR069C or YGR191W or YKR039W
     - subsystem:
@@ -38560,7 +38560,7 @@
       - s_0796: -1.0
       - s_1016: 1.0
       - s_1017: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YKR039W
     - subsystem:
@@ -38657,7 +38657,7 @@
       - s_0796: -1.0
       - s_1021: 1.0
       - s_1022: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YDR508C or YKR039W
     - subsystem:
@@ -38690,7 +38690,7 @@
       - s_0796: -1.0
       - s_1025: 1.0
       - s_1026: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKR039W or YNL268W
     - subsystem:
@@ -38706,7 +38706,7 @@
       - s_0796: -1.0
       - s_1029: 1.0
       - s_1030: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YCL025C or YDR046C or YDR508C or YGR055W or YHL036W or YKR039W
     - subsystem:
@@ -38722,7 +38722,7 @@
       - s_0796: -1.0
       - s_1032: 1.0
       - s_1033: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YCL025C or YDR046C or YKR039W or YOL020W
     - subsystem:
@@ -38738,7 +38738,7 @@
       - s_0796: -1.0
       - s_1035: 1.0
       - s_1036: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKR039W or YOR348C
     - subsystem:
@@ -38754,7 +38754,7 @@
       - s_0796: -1.0
       - s_1039: 1.0
       - s_1041: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YDR508C or YFL055W or YKR039W or YPL265W or YDR105C
     - subsystem:
@@ -38770,7 +38770,7 @@
       - s_0796: -1.0
       - s_1045: 1.0
       - s_1046: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YDR508C or YKR039W
     - subsystem:
@@ -38787,7 +38787,7 @@
       - s_0796: -1.0
       - s_1048: 1.0
       - s_1049: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YDR046C or YKR039W or YOL020W
     - subsystem:
@@ -38853,7 +38853,7 @@
       - s_0796: -1.0
       - s_1051: 1.0
       - s_1052: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YKR039W or YOL020W
     - subsystem:
@@ -38869,7 +38869,7 @@
       - s_0796: -1.0
       - s_1056: 1.0
       - s_1057: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YKR039W
     - subsystem:
@@ -39063,7 +39063,7 @@
       - s_0796: -1.0
       - s_1266: 1.0
       - s_1267: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKR039W
     - subsystem:
@@ -39095,7 +39095,7 @@
       - s_0032: -1.0
       - s_0794: 1.0
       - s_0796: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCR028C
     - subsystem:
@@ -39139,7 +39139,7 @@
       - s_0796: -1.0
       - s_1322: 1.0
       - s_1324: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR296C or YCR037C or YJL198W or YML123C or YNR013C
     - subsystem:
@@ -39171,7 +39171,7 @@
       - s_0796: -1.0
       - s_1373: 1.0
       - s_1374: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YDR456W or YJL129C
     - subsystem:
@@ -39204,7 +39204,7 @@
       - s_1389: 1.0
       - s_1390: -1.0
     - lower_bound: -1000.0
-    - upper_bound: 0.0
+    - upper_bound: 1000.0
     - gene_reaction_rule: YLL028W or YOR273C
     - subsystem:
       - Transport [c, e]
@@ -39237,7 +39237,7 @@
       - s_0796: -1.0
       - s_1396: 1.0
       - s_1397: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YGL186C
     - subsystem:
@@ -39254,7 +39254,7 @@
       - s_0796: -1.0
       - s_1399: 1.0
       - s_1400: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKL217W
     - subsystem:
@@ -39349,7 +39349,7 @@
       - s_1439: 1.0
       - s_1440: -1.0
     - lower_bound: -1000.0
-    - upper_bound: 0.0
+    - upper_bound: 1000.0
     - gene_reaction_rule: YBR132C or YHL016C or YKR039W or YLL028W or YOR273C or YPL274W
     - subsystem:
       - Transport [c, e]
@@ -39385,7 +39385,7 @@
       - s_1442: 1.0
       - s_1443: -1.0
     - lower_bound: -1000.0
-    - upper_bound: 0.0
+    - upper_bound: 1000.0
     - gene_reaction_rule: YGR138C or YLL028W or YOR273C or YPR156C
     - subsystem:
       - Transport [c, e]
@@ -39557,7 +39557,7 @@
       - s_0796: -2.0
       - s_1552: 1.0
       - s_1553: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YHL016C
     - subsystem:
@@ -45807,7 +45807,7 @@
       - s_1520: -1.0
       - s_1521: 1.0
     - lower_bound: -1000.0
-    - upper_bound: 0.0
+    - upper_bound: 1000.0
     - gene_reaction_rule: YGR289C
     - subsystem:
       - Transport [c, e]
@@ -82582,7 +82582,7 @@
       - s_0796: -1.0
       - s_4064: 1.0
       - s_4065: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82630,7 +82630,7 @@
       - s_0796: -1.0
       - s_4066: 1.0
       - s_4067: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82662,7 +82662,7 @@
       - s_0796: -1.0
       - s_4068: 1.0
       - s_4069: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82678,7 +82678,7 @@
       - s_0796: -1.0
       - s_4070: -1.0
       - s_4071: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82790,7 +82790,7 @@
       - s_0796: -1.0
       - s_4079: 1.0
       - s_4080: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82822,7 +82822,7 @@
       - s_0796: -1.0
       - s_4081: 1.0
       - s_4082: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82854,7 +82854,7 @@
       - s_0796: -1.0
       - s_4083: 1.0
       - s_4084: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82870,7 +82870,7 @@
       - s_0796: -1.0
       - s_4085: -1.0
       - s_4086: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -82918,7 +82918,7 @@
       - s_0796: -1.0
       - s_4088: 1.0
       - s_4090: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82934,7 +82934,7 @@
       - s_0796: -1.0
       - s_4089: 1.0
       - s_4091: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82967,7 +82967,7 @@
       - s_0796: -1.0
       - s_4092: 1.0
       - s_4093: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82999,7 +82999,7 @@
       - s_0796: -1.0
       - s_4098: 1.0
       - s_4099: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83031,7 +83031,7 @@
       - s_0796: -1.0
       - s_4100: 1.0
       - s_4101: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83064,7 +83064,7 @@
       - s_0796: -1.0
       - s_4102: 1.0
       - s_4103: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83097,7 +83097,7 @@
       - s_0796: -1.0
       - s_4104: 1.0
       - s_4105: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83159,7 +83159,7 @@
       - s_0796: -1.0
       - s_4108: 1.0
       - s_4109: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83192,7 +83192,7 @@
       - s_0796: -1.0
       - s_4110: 1.0
       - s_4111: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83255,7 +83255,7 @@
       - s_0796: -1.0
       - s_4117: 1.0
       - s_4118: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83287,7 +83287,7 @@
       - s_0796: -1.0
       - s_4119: -1.0
       - s_4120: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83321,7 +83321,7 @@
       - s_0796: -1.0
       - s_4126: 1.0
       - s_4127: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83367,7 +83367,7 @@
       - s_0796: -1.0
       - s_4122: 1.0
       - s_4125: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83463,7 +83463,7 @@
       - s_0796: -1.0
       - s_4034: -1.0
       - s_4035: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83529,7 +83529,7 @@
       - s_0796: -1.0
       - s_4040: -1.0
       - s_4041: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83563,7 +83563,7 @@
       - s_0796: -1.0
       - s_4053: -1.0
       - s_4054: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83594,7 +83594,7 @@
       - s_0796: -1.0
       - s_4077: 1.0
       - s_4078: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83626,7 +83626,7 @@
       - s_0796: -1.0
       - s_4037: -1.0
       - s_4038: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83805,7 +83805,7 @@
       - s_0796: -1.0
       - s_4138: 1.0
       - s_4139: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83838,7 +83838,7 @@
       - s_0796: -1.0
       - s_4115: 1.0
       - s_4116: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83854,7 +83854,7 @@
       - s_0796: -1.0
       - s_4136: 1.0
       - s_4137: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83886,7 +83886,7 @@
       - s_0796: -1.0
       - s_4056: -1.0
       - s_4057: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83935,7 +83935,7 @@
       - s_0796: -1.0
       - s_4134: 1.0
       - s_4135: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83951,7 +83951,7 @@
       - s_0796: -1.0
       - s_4096: 1.0
       - s_4097: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83967,7 +83967,7 @@
       - s_0796: -1.0
       - s_4050: -1.0
       - s_4051: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84097,7 +84097,7 @@
       - s_0796: -1.0
       - s_4059: -1.0
       - s_4060: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84200,7 +84200,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4141: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84216,7 +84216,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4142: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84260,7 +84260,7 @@
       - s_0796: -1.0
       - s_4143: -1.0
       - s_4144: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84293,7 +84293,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4147: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84309,7 +84309,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4148: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84367,7 +84367,7 @@
       - s_0796: -1.0
       - s_1360: 1.0
       - s_4152: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84397,7 +84397,7 @@
       - s_0796: -1.0
       - s_1239: 1.0
       - s_4154: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YDR093W
     - subsystem:
@@ -84414,7 +84414,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4155: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84430,7 +84430,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4156: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84490,7 +84490,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4160: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84520,7 +84520,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4162: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84536,7 +84536,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4163: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84581,7 +84581,7 @@
       - s_0796: -1.0
       - s_0979: 1.0
       - s_4166: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKR039W
     - subsystem:
@@ -84612,7 +84612,7 @@
       - s_0796: -1.0
       - s_4168: -1.0
       - s_4169: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84645,7 +84645,7 @@
       - s_0796: -1.0
       - s_4170: -1.0
       - s_4171: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84706,7 +84706,7 @@
       - s_0796: -1.0
       - s_4174: -1.0
       - s_4175: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84752,7 +84752,7 @@
       - s_0796: -1.0
       - s_4073: 1.0
       - s_4074: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -86086,7 +86086,7 @@
       - s_0796: -1.0
       - s_3880: 1.0
       - s_4199: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YOL122C
     - subsystem:
@@ -86118,7 +86118,7 @@
       - s_0796: -1.0
       - s_4019: 1.0
       - s_4201: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YOL122C
     - subsystem:
@@ -86135,7 +86135,7 @@
       - s_0796: -1.0
       - s_3801: 1.0
       - s_4202: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YOL130W
     - subsystem:
@@ -86152,7 +86152,7 @@
       - s_0796: -1.0
       - s_3822: 1.0
       - s_4203: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YGL255W or YLR130C
     - subsystem:
@@ -86169,7 +86169,7 @@
       - s_0796: -1.0
       - s_4013: 1.0
       - s_4204: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YGR191W or YOL130W
     - subsystem:
