@@ -3,13 +3,8 @@ bounds	r_0659		0	0
 bounds	r_0714		0	0
 bounds	r_1992		0	1000
 bounds	r_2137		0	1000
-bounds	r_4046		1	1
-coef	s_0394	r_4041	50	
-coef	s_0434	r_4041	-50	
 coef	s_0687	r_4041	-0.08	
 coef	s_0689	r_4041	0.08	
-coef	s_0794	r_4041	46.84	
+coef	s_0794	r_4041	52.14	
 coef	s_0794	r_4598	-0.0173702001408	
-coef	s_0803	r_4041	-50	
-coef	s_1322	r_4041	50	
 coef	s_3714	r_4598	0	
