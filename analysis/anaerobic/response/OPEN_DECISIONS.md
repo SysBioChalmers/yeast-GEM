@@ -19,7 +19,6 @@
 
 | Statement | Where | Status |
 | --- | --- | --- |
-| Growth class correct for 12 of 22 observations | Letter R2 major 1; manuscript, deletion strains | Count of distinct statements from the handover note; `r2_major1_deletions/deletion_comparison.py`, the basis of Table S11 and `figDeletions`, reports 10 of 18 distinct strain, paper and class combinations |
 | Origin of NGAM 0.7 and release 8.3.1 for the GAM fit | Manuscript, l.103-116 | The model files have GAM 55.3 and NGAM 0.7 in every release from v8.5.0 to 9.1.1 (earlier ones not read); `fitGAM.m` fits GAM to the data of van Hoek 1998 and not NGAM. The letter does not name the release |
 | Anaerobic function of 9.0.2 | R1 major 4 | The override (GAM 30.49, NGAM 0, protein 0.461) was read in v8.7.1 and v9.0.0; 9.0.2 is assumed to be the same |
 | Origin of the original values GAM 30.49 and NGAM 0 | R1 major 4 | The code cites Nissen et al. 1997 and Jouhten et al. 2012; the papers were not read for this |

@@ -22,15 +22,14 @@ yeast-GEM 9.1.3 is develop with #423 (thiamine HMP-P synthase, anaerobic thiamin
 - The changes after 9.1.0 (thiamine, fumarate reductases, acetate transport, ribonucleotide reductase) change no prediction. Essential genes: 193 aerobic minimal, 157 anaerobic minimal, 79 aerobic complete, 67 anaerobic complete.
 - Of 190 pairs of curation sections, 4 interact by more than 0.5 in glycerol (largest GCV with Glt1, -1.37: leaving out both removes the glycerol).
 - Pyruvate: making `r_1254` reversible, or adding a pyruvate export, changes none of the benchmark metrics.
-- Deletion strains, growth: 12 of 22 distinct statements are predicted correctly (hand count); `deletion_comparison.py` reports 10 of 18 distinct strain, paper and class combinations. The failures are `gpd1 gpd2` (predicted impaired, measured no growth; the model uses propanol and glycine export as NADH sinks, closing both gives no growth), `osm1`, the `ald6 ald4 ald5` triple mutant and part of the `gpd2` statements. `frd1 osm1` is lethal because the biomass FADH2 term has one consumer, the soluble fumarate reductase.
+- Deletion strains, growth: 10 of 18 observations are predicted correctly (each strain counted once per study, as in `deletion_comparison.py` and Table S11). The failures are `gpd1 gpd2` (predicted impaired, measured no growth; the model uses propanol and glycine export as NADH sinks, closing both gives no growth), `osm1`, the `ald6 ald4 ald5` triple mutant and part of the `gpd2` statements. `frd1 osm1` is lethal because the biomass FADH2 term has one consumer, the soluble fumarate reductase.
 
 ## To do
 
 1. Rename Yeast9.1.2 to Yeast9.1.3 in the manuscript.
-2. Decide which count of deletion statements the text uses: 12 of 22 (hand count) or 10 of 18 (`r2_major1_deletions/deletion_comparison.py`, the basis of Supplementary Table S11 and `figDeletions`).
-3. Supplementary Table S12 (CRPS by data set) is not built.
-4. Unverified statements are listed in `OPEN_DECISIONS.md`.
-5. Decisions for the co-authors: FADH2 in the biomass 0.019 or 0.08, the biomass NADPH term, the Mdh1 restriction, naming 9.1.3, the `gpd`, `osm1` and `ald` disagreements as limitations.
+2. Supplementary Table S12 (CRPS by data set) is not built.
+3. Unverified statements are listed in `OPEN_DECISIONS.md`.
+4. Decisions for the co-authors: FADH2 in the biomass 0.019 or 0.08, the biomass NADPH term, the Mdh1 restriction, naming 9.1.3, the `gpd`, `osm1` and `ald` disagreements as limitations.
 
 ## Rules
 
