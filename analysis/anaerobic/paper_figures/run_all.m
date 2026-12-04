@@ -14,7 +14,7 @@ four = {'vdev_new','vdev_old','v902_new','v902_old'};
 
 % R1 major 3: 2x2, undone components, opened constraints, curation replay
 reproVariants(four, 'repro');
-undone = {'undoTetraenol','undoMdh2','undoIdp2','undoAA','oldGAM','oldCofactor','mdh1old','fadh2x0'};
+undone = {'undoTetraenol','undoMdh2','undoIdp2','oldGAM','oldCofactor','mdh1old','fadh2x0'};
 reproVariants([four, strcat('vdev_new+', undone)], 'function_ablation');
 reproVariants({'vdev_new','vdev_new+gcvopen','vdev_new+glt1open','vdev_new+gcy1rev'}, 'sectionB');
 curationAblation('curation_ablation', 'categories');

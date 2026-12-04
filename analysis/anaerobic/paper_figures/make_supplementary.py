@@ -65,7 +65,7 @@ SX = [
      "made anaerobically when nicotinate and pantothenate are supplied", "", "function"),
     ("GAM / NGAM / protein", "r_4041; r_4046", "30.49 / 0 / 0.461 (Nissen et al. 1997)", "55.3 / 0.7 / 0.46 (yeast-GEM)",
      "same maintenance for all conditions", "", "function"),
-    ("amino-acid ratio of protein", "r_4047", "aerobic", "anaerobic", "measured (Bjorkeroth et al. 2020)", "", "function"),
+    ("amino-acid ratio of protein", "r_4047", "aerobic", "aerobic", "the anaerobic composition differs by at most 4% per amino acid (Bjorkeroth et al. 2020)", "", "-"),
     ("FADH2 production in biomass", "r_4041", "none", "0.08 mmol/gDW", "Ero1 disulphide formation, FAD reoxidised by fumarate reductase",
      "10.1038/s41467-018-07285-9", "function"),
     ("Mdh1, mitochondrial malate dehydrogenase", "r_0713", "malate -> OAA only", "reversible", "no evidence found for the restriction", "", "-"),
@@ -102,7 +102,7 @@ def main() -> None:
         text = f"{glycerol:.2f}"
         return text + (f" (growth {growth:.2f})" if abs(growth - ref) > 0.02 else "")
     undone = {"r_2137": "vdev_new+undoTetraenol", "r_4598": "vdev_new+oldCofactor", "r_4041; r_4046": "vdev_new+oldGAM",
-              "r_4047": "vdev_new+undoAA", "r_4041": "vdev_new+fadh2x0", "r_0713": "vdev_new+mdh1old", "r_0714": "vdev_new+undoMdh2",
+              "r_4041": "vdev_new+fadh2x0", "r_0713": "vdev_new+mdh1old", "r_0714": "vdev_new+undoMdh2",
               "r_0659": "vdev_new+undoIdp2"}
     effect = {r: show(abl[v]["glycerol"], abl[v]["growth"]) for r, v in undone.items()}
     for r, v in {"r_0487": "vdev_new+gcy1rev", "r_0472": "vdev_new+glt1open", "r_0501; r_0507; r_0509": "vdev_new+gcvopen"}.items():
@@ -143,7 +143,7 @@ def main() -> None:
     # SZ2: anaerobic constraints undone one at a time
     label = {"vdev_new": "none (updated constraints)", "vdev_new+undoTetraenol": "tetraenol uptake allowed",
              "vdev_new+undoMdh2": "Mdh2 unblocked", "vdev_new+undoIdp2": "Idp2 unblocked",
-             "vdev_new+fadh2x0": "no FADH2 in biomass", "vdev_new+undoAA": "aerobic amino-acid ratio",
+             "vdev_new+fadh2x0": "no FADH2 in biomass",
              "vdev_new+oldGAM": "GAM 30.49, NGAM 0, protein 0.461 (original)",
              "vdev_new+oldCofactor": "NAD(P)(H), CoA removed from cofactors (original)",
              "vdev_new+mdh1old": "Mdh1 malate -> OAA only (original)"}

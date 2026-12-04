@@ -64,7 +64,7 @@ for sets in (read(R / "function_ablation" / "fig1_sjoberg.tsv"),):
 gr = {r["variant"]: r for r in read(R / "function_ablation" / "fig3ab_summary.tsv")}
 fx = {r["variant"]: r for r in read(R / "function_ablation" / "fig3cd_summary.tsv")}
 LAB = {"undoTetraenol": "tetraenol uptake allowed", "undoMdh2": "Mdh2 unblocked", "undoIdp2": "Idp2 unblocked",
-       "undoAA": "aerobic amino-acid ratio", "oldGAM": "original GAM, NGAM, protein", "oldCofactor": "original cofactors",
+       "oldGAM": "original GAM, NGAM, protein", "oldCofactor": "original cofactors",
        "mdh1old": "Mdh1 as originally", "fadh2x0": "no FADH2 in biomass"}
 base = "vdev_new"
 const_ref = {"glycerol": fa[base]["glycerol"], "flux_MRE": float(fx[base]["MRE"]), "growth_R2": float(gr[base]["R2_identity"])}

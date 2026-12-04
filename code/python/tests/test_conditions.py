@@ -20,7 +20,7 @@ def test_minimal_Y6_loads():
 def test_anaerobic_loads():
     cfg = conditions.load_condition("anaerobic")
     assert cfg["name"] == "anaerobic"
-    assert cfg["amino_acid_ratio"] == "anaerobic"
+    assert "amino_acid_ratio" not in cfg
     assert cfg["cofactor_pseudoreaction"]["rxn_id"] == "r_4598"
     assert cfg["biomass_stoichiometry_delta"]["rxn_id"] == "r_4041"
 

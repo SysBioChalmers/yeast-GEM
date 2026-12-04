@@ -19,11 +19,6 @@ cofactor_pseudoreaction:
     - { met: s_3714, comment: heme a }
   charge_balance_met: s_0794            # H+ rebalanced after the removal
 
-# Switch amino acid ratio in protein pseudoreaction to the anaerobic
-# column of data/physiology/aminoAcid_Bjorkeroth2020.tsv. Equivalent to
-# `changeAminoAcidRatio(model, false)` in MATLAB.
-amino_acid_ratio: anaerobic
-
 # Add to the biomass pseudoreaction (combine with existing coefficients).
 # FADH2 production constant 0.08 supports Ero1-mediated disulphide bond
 # formation under anaerobic growth (see references above).

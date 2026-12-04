@@ -55,8 +55,6 @@ switch name
         model.lb(strcmp(model.rxns,'r_0714')) = -1000; model.ub(strcmp(model.rxns,'r_0714')) = 1000;
     case 'undoIdp2'        % updated function blocks Idp2
         model.lb(strcmp(model.rxns,'r_0659')) = -1000; model.ub(strcmp(model.rxns,'r_0659')) = 1000;
-    case 'undoAA'          % aerobic instead of anaerobic amino-acid ratio
-        model = changeAminoAcidRatio(model,true);
     case 'oldGAM'          % original function: GAM 30.49, NGAM 0, protein 0.461 (Nissen 1997)
         model = changeGAM(model,30.49,0);
         model = scaleBioMass(model,'protein',0.461,'carbohydrate',false);
