@@ -53,8 +53,7 @@ for cat in list(COLOUR)[:4]:
             rows.append((c, lab, r, None))
     rows.append((cat, "ALL " + cat.upper(), cur["all but category: " + cat], cur["only category: " + cat]))
 GROUP = {"thiamine": "thiamine (HMP-P synthase, #423)", "fumarate": "fumarate reductases (#423)",
-         "acetate_rnr": "acetate transport, ribonucleotide reductase (#389)",
-         "maintenance": "GAM and NGAM (#433)"}
+         "acetate_rnr": "acetate transport, ribonucleotide reductase (#389)"}
 for g in GROUP:
     rows.append(("changes of 9.1.2 after 9.1.0", GROUP[g], cur["all but 9.1.2 change: " + g], None))
 
