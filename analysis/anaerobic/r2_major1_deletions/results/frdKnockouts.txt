@@ -4,7 +4,7 @@ In loadTaggedModel (line 8)
 In variantModel (line 16)
 In frdKnockouts (line 8)] 
 Loaded model version: 'yeastGEM_v9.1.1' (checkout)
-knockout                  growth 0.3792
-knockout YEL047C          growth 0.3792
-knockout YJR051W          growth 0.3792
+knockout                  growth 0.3790
+knockout YEL047C          growth 0.3790
+knockout YJR051W          growth 0.3790
 knockout YEL047C+YJR051W  growth 0.0000

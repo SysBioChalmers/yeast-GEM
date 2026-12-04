@@ -1,38 +1,38 @@
-curation of Yeast9.1.2, one part left out or added (replay of v9_1_0.m on Yeast9.0.2 plus the later changes; updated constraints)	growth	glycerol	ethanol	CO2	growth_R2	growth_MRE	MRE_Clim_anaerobic	MRE_Nlim_anaerobic	flux_R2	flux_MRE	change_in_glycerol	change_in_flux_MRE	change_in_growth_R2
-9.0.2 (no section)	0.448	0.000	39.946	40.506	0.849	0.124	0.149	0.398	0.965	0.530	-4.353	0.226	-0.053
-all sections	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.304	0.000	0.000	0.000
-all but 1 (Oac1 malate/sulphate transport)	0.364	4.766	35.429	38.668	0.907	0.107	0.081	0.344	0.997	0.336	0.414	0.032	0.005
-all but 2 (pyrophosphate transport r_4460 import-only)	0.404	4.099	35.020	37.748	0.879	0.105	0.060	0.379	0.997	0.772	-0.253	0.468	-0.023
-all but 3 (mass and charge balance)	0.381	4.322	35.754	38.804	0.903	0.103	0.054	0.353	0.997	0.303	-0.031	-0.001	0.001
-all but 4 (Gcy1 reversed and irreversible)	0.427	0.000	40.101	41.201	0.880	0.114	0.093	0.367	0.967	0.429	-4.353	0.125	-0.021
-all but 5 (mitochondrial ATP synthase reversible)	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.305	-0.000	0.000	-0.000
-all but 6 (C1/folate directions)	0.381	4.266	35.781	38.809	0.901	0.104	0.054	0.355	0.997	0.300	-0.087	-0.004	-0.001
-all but 7 (r_0227 renamed)	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.304	0.000	0.000	0.000
-all but 8 (PFK1 side reaction r_0887 removed)	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.316	0.000	0.011	0.000
-all but 9 (TYR1 cofactor (r_0939))	0.380	4.315	35.740	38.790	0.901	0.105	0.056	0.353	0.997	0.307	-0.038	0.002	-0.001
-all but 10 (esterification irreversible)	0.387	3.724	33.483	37.681	0.896	0.104	0.049	0.360	0.997	0.510	-0.628	0.205	-0.006
-all but 11 (polyphosphate irreversible)	0.389	4.469	35.432	38.581	0.890	0.105	0.048	0.366	0.997	0.311	0.116	0.006	-0.011
-all but 12 (balancing and removals)	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.307	-0.000	0.002	-0.000
-all but 13 (GCV blocked)	0.382	3.413	36.775	39.395	0.902	0.104	0.052	0.353	0.993	0.373	-0.940	0.069	0.000
-all but 14 (Glt1 blocked)	0.402	2.301	37.790	39.885	0.901	0.105	0.057	0.353	0.987	0.321	-2.052	0.017	-0.001
-all but 15 (carnitine acetyltransferase blocked)	0.380	3.807	36.333	39.129	0.902	0.105	0.056	0.353	0.995	0.280	-0.545	-0.025	-0.000
-all but 16 (amino-acid ratio (Bjorkeroth 2020))	0.379	4.353	35.707	38.774	0.903	0.103	0.057	0.353	0.997	0.304	-0.000	-0.000	0.001
-all but 17 (protein rescaled to 1 g/gDW)	0.381	4.330	35.742	38.797	0.903	0.103	0.055	0.353	0.997	0.301	-0.023	-0.003	0.001
-all but 18 (biomass pseudoreaction H+ balance)	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.304	0.000	0.000	0.000
-all but 19 (biomass NADPH (degree of reduction))	0.381	4.371	35.854	38.363	0.901	0.102	0.055	0.355	0.997	0.275	0.018	-0.030	-0.000
-all but 20 (glycine export allowed)	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.304	0.000	0.000	0.000
-all but category: charge and element balance	0.381	4.322	35.754	38.804	0.903	0.103	0.054	0.353	0.997	0.301	-0.031	-0.004	0.001
-only category: charge and element balance	0.449	0.000	39.937	40.499	0.851	0.121	0.150	0.388	0.965	0.530	-4.353	0.226	-0.051
-all but category: biomass equation	0.382	4.348	35.890	38.384	0.903	0.099	0.052	0.355	0.997	0.274	-0.005	-0.031	0.001
-only category: biomass equation	0.453	0.000	39.665	40.910	0.845	0.126	0.161	0.391	0.967	0.525	-4.353	0.221	-0.057
-all but category: mitochondrial and nitrogen metabolism	0.399	0.000	40.529	41.481	0.909	0.102	0.054	0.344	0.961	0.418	-4.352	0.114	0.007
-only category: mitochondrial and nitrogen metabolism	0.459	0.000	36.510	38.856	0.829	0.131	0.176	0.409	0.980	0.613	-4.353	0.308	-0.073
-all but category: reaction directions and cofactors	0.461	0.000	38.810	40.385	0.828	0.132	0.183	0.399	0.973	0.495	-4.353	0.190	-0.073
-only category: reaction directions and cofactors	0.401	0.000	40.736	41.087	0.909	0.098	0.056	0.356	0.960	0.434	-4.352	0.130	0.007
-all but category: changes of 9.1.2 after 9.1.0	0.379	4.353	35.707	38.774	0.901	0.106	0.057	0.353	0.997	0.307	0.000	0.002	-0.001
-only category: changes of 9.1.2 after 9.1.0	0.448	0.000	39.946	40.506	0.848	0.124	0.149	0.398	0.966	0.530	-4.353	0.225	-0.054
-all but 9.1.2 change: thiamine	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.307	-0.000	0.002	0.000
-all but 9.1.2 change: fumarate	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.302	-0.000	-0.002	0.000
-all but 9.1.2 change: acetate_rnr	0.379	4.353	35.707	38.774	0.901	0.106	0.057	0.353	0.997	0.307	-0.000	0.003	-0.001
-checkout (9.1.2)	0.379	4.353	35.707	38.774	0.902	0.105	0.057	0.353	0.997	0.307	-0.000	0.002	0.000
-released 9.1.0	0.379	4.353	35.707	38.774	0.901	0.106	0.057	0.353	0.997	0.302	-0.000	-0.002	-0.001
+curation of Yeast9.1.3, one part left out or added (replay of v9_1_0.m on Yeast9.0.2 plus the later changes; updated constraints)	growth	glycerol	ethanol	CO2	growth_R2	growth_MRE	MRE_Clim_anaerobic	MRE_Nlim_anaerobic	flux_R2	flux_MRE	change_in_glycerol	change_in_flux_MRE	change_in_growth_R2
+9.0.2 (no section)	0.456	0.000	39.893	40.358	0.841	0.129	0.168	0.405	0.967	0.542	-4.361	0.237	-0.061
+all sections	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.305	0.000	0.000	0.000
+all but 1 (Oac1 malate/sulphate transport)	0.364	4.778	35.418	38.664	0.907	0.107	0.082	0.343	0.997	0.328	0.417	0.023	0.005
+all but 2 (pyrophosphate transport r_4460 import-only)	0.404	4.106	35.012	37.744	0.879	0.105	0.060	0.379	0.998	0.771	-0.255	0.465	-0.023
+all but 3 (mass and charge balance)	0.381	4.330	35.746	38.802	0.903	0.103	0.054	0.352	0.997	0.304	-0.031	-0.002	0.001
+all but 4 (Gcy1 reversed and irreversible)	0.426	0.000	40.102	41.203	0.881	0.114	0.093	0.367	0.967	0.430	-4.361	0.124	-0.021
+all but 5 (mitochondrial ATP synthase reversible)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.301	0.000	-0.005	0.000
+all but 6 (C1/folate directions)	0.381	4.275	35.773	38.807	0.901	0.104	0.054	0.354	0.997	0.305	-0.086	-0.000	-0.001
+all but 7 (r_0227 renamed)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.305	0.000	0.000	0.000
+all but 8 (PFK1 side reaction r_0887 removed)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.309	-0.000	0.003	0.000
+all but 9 (TYR1 cofactor (r_0939))	0.380	4.324	35.731	38.787	0.901	0.105	0.056	0.353	0.997	0.309	-0.037	0.003	-0.001
+all but 10 (esterification irreversible)	0.387	3.725	33.455	37.668	0.896	0.104	0.049	0.360	0.997	0.512	-0.636	0.206	-0.006
+all but 11 (polyphosphate irreversible)	0.389	4.477	35.424	38.579	0.891	0.105	0.048	0.365	0.997	0.309	0.117	0.004	-0.011
+all but 12 (balancing and removals)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.300	0.000	-0.005	-0.000
+all but 13 (GCV blocked)	0.382	3.423	36.766	39.394	0.902	0.104	0.053	0.352	0.993	0.375	-0.938	0.069	0.000
+all but 14 (Glt1 blocked)	0.402	2.306	37.786	39.884	0.901	0.105	0.057	0.352	0.987	0.316	-2.055	0.011	-0.001
+all but 15 (carnitine acetyltransferase blocked)	0.380	3.811	36.330	39.129	0.902	0.105	0.056	0.353	0.995	0.275	-0.549	-0.031	-0.000
+all but 16 (amino-acid ratio (Bjorkeroth 2020))	0.382	4.391	35.686	38.703	0.901	0.104	0.053	0.359	0.997	0.299	0.030	-0.007	-0.001
+all but 17 (protein rescaled to 1 g/gDW)	0.381	4.338	35.735	38.794	0.903	0.103	0.055	0.352	0.997	0.305	-0.023	-0.001	0.001
+all but 18 (biomass pseudoreaction H+ balance)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.305	0.000	0.000	0.000
+all but 19 (biomass NADPH (degree of reduction))	0.381	4.379	35.846	38.361	0.902	0.102	0.055	0.355	0.997	0.280	0.018	-0.026	-0.000
+all but 20 (glycine export allowed)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.305	0.000	0.000	0.000
+all but category: charge and element balance	0.381	4.330	35.746	38.802	0.903	0.103	0.054	0.352	0.997	0.301	-0.031	-0.004	0.001
+only category: charge and element balance	0.450	0.000	39.966	40.426	0.848	0.123	0.154	0.394	0.965	0.539	-4.361	0.234	-0.054
+all but category: biomass equation	0.385	4.386	35.870	38.311	0.901	0.100	0.050	0.362	0.997	0.269	0.025	-0.036	-0.001
+only category: biomass equation	0.453	0.000	39.670	40.917	0.845	0.126	0.161	0.390	0.968	0.525	-4.361	0.220	-0.057
+all but category: mitochondrial and nitrogen metabolism	0.399	0.000	40.532	41.488	0.909	0.102	0.054	0.343	0.961	0.414	-4.361	0.109	0.007
+only category: mitochondrial and nitrogen metabolism	0.468	0.000	36.163	38.613	0.818	0.137	0.200	0.416	0.981	0.626	-4.361	0.320	-0.084
+all but category: reaction directions and cofactors	0.461	0.000	38.813	40.389	0.829	0.132	0.182	0.399	0.974	0.495	-4.361	0.189	-0.073
+only category: reaction directions and cofactors	0.417	0.000	40.568	40.838	0.903	0.103	0.075	0.363	0.961	0.445	-4.361	0.140	0.001
+all but category: changes of 9.1.3 after 9.1.0	0.379	4.361	35.699	38.772	0.901	0.106	0.058	0.352	0.997	0.307	0.000	0.001	-0.001
+only category: changes of 9.1.3 after 9.1.0	0.456	0.000	39.893	40.358	0.841	0.129	0.168	0.405	0.966	0.542	-4.361	0.237	-0.061
+all but 9.1.3 change: thiamine	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.303	0.000	-0.002	0.000
+all but 9.1.3 change: fumarate	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.307	0.000	0.002	-0.000
+all but 9.1.3 change: acetate_rnr	0.379	4.361	35.699	38.772	0.901	0.106	0.058	0.352	0.997	0.305	0.000	-0.001	-0.001
+checkout (9.1.3)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.305	0.000	0.000	0.000
+released 9.1.0	0.379	4.361	35.699	38.772	0.901	0.106	0.058	0.352	0.997	0.302	-0.000	-0.003	-0.001

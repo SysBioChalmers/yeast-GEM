@@ -1,27 +1,27 @@
 variant	scenario	subset	chains	draws_per_chain	n_rxns	rhat_max	frac_rhat_gt_1.01	ess_bulk_min	ess_tail_min
-v902_new	flux_Celton2012	all varying	4	1233	3397	1.0029	0.0	3294	3294
-v902_new	flux_Celton2012	reported	4	1233	10	1.0015	0.0	4406	3536
-v902_new	flux_Celton2012	compared 13C	4	1233	11	1.0015	0.0	4374	4136
-v902_new	flux_Jouhten2008	all varying	4	1036	3348	1.0028	0.0	3230	2793
-v902_new	flux_Jouhten2008	reported	4	1036	10	1.0008	0.0	3395	3686
-v902_new	flux_Jouhten2008	compared 13C	4	1036	19	1.0013	0.0	3523	3719
-v902_new	flux_Nissen01	all varying	4	1066	3357	1.0029	0.0	3314	2758
-v902_new	flux_Nissen01	reported	4	1066	10	1.0011	0.0	3488	3254
-v902_new	flux_Nissen01	compared 13C	4	1066	4	1.0009	0.0	3825	3954
-v902_new	flux_Nissen02	all varying	4	1112	3390	1.0024	0.0	3249	2776
-v902_new	flux_Nissen02	reported	4	1112	10	1.0008	0.0	3629	3586
-v902_new	flux_Nissen02	compared 13C	4	1112	4	1.0008	0.0	3888	3586
-v902_new	flux_Nissen03	all varying	4	1080	3403	1.004	0.0	2668	3019
-v902_new	flux_Nissen03	reported	4	1080	10	1.0012	0.0	3528	3506
-v902_new	flux_Nissen03	compared 13C	4	1080	4	1.0006	0.0	3798	3506
-v902_new	flux_Nissen04	all varying	4	1100	3399	1.0029	0.0	3047	2961
-v902_new	flux_Nissen04	reported	4	1100	10	1.0017	0.0	3875	3823
-v902_new	flux_Nissen04	compared 13C	4	1100	4	1.0007	0.0	3875	3823
-v902_new	flux_Wasylenko2014	all varying	4	1104	3386	1.0033	0.0	2735	2786
-v902_new	flux_Wasylenko2014	reported	4	1104	10	1.0009	0.0	3618	3590
-v902_new	flux_Wasylenko2014	compared 13C	4	1104	27	1.0014	0.0	3706	3993
-v902_new	sjoberg	all varying	4	1100	3394	1.0029	0.0	3157	3085
-v902_new	sjoberg	reported	4	1100	10	1.0013	0.0	3664	3555
+v902_new	flux_Celton2012	all varying	4	1008	3384	1.003	0.0	2980	2740
+v902_new	flux_Celton2012	reported	4	1008	10	1.001	0.0	3047	3260
+v902_new	flux_Celton2012	compared 13C	4	1008	11	1.0009	0.0	3439	3260
+v902_new	flux_Jouhten2008	all varying	4	1050	3374	1.0026	0.0	3078	3009
+v902_new	flux_Jouhten2008	reported	4	1050	10	1.0011	0.0	3849	3692
+v902_new	flux_Jouhten2008	compared 13C	4	1050	19	1.0011	0.0	3350	3544
+v902_new	flux_Nissen01	all varying	4	1173	3360	1.0025	0.0	3452	3134
+v902_new	flux_Nissen01	reported	4	1173	10	1.0012	0.0	3841	3786
+v902_new	flux_Nissen01	compared 13C	4	1173	4	1.0012	0.0	3841	3786
+v902_new	flux_Nissen02	all varying	4	1048	3381	1.0032	0.0	3247	2313
+v902_new	flux_Nissen02	reported	4	1048	10	1.0023	0.0	3570	3290
+v902_new	flux_Nissen02	compared 13C	4	1048	4	1.0004	0.0	3570	3290
+v902_new	flux_Nissen03	all varying	4	1242	3386	1.0024	0.0	3755	3380
+v902_new	flux_Nissen03	reported	4	1242	10	1.0009	0.0	4300	4222
+v902_new	flux_Nissen03	compared 13C	4	1242	4	1.0003	0.0	4300	4222
+v902_new	flux_Nissen04	all varying	4	1036	3389	1.0031	0.0	2928	2822
+v902_new	flux_Nissen04	reported	4	1036	10	1.0014	0.0	3648	3564
+v902_new	flux_Nissen04	compared 13C	4	1036	4	1.0002	0.0	3648	3564
+v902_new	flux_Wasylenko2014	all varying	4	1116	3373	1.0026	0.0	3177	3046
+v902_new	flux_Wasylenko2014	reported	4	1116	10	1.0011	0.0	3864	3425
+v902_new	flux_Wasylenko2014	compared 13C	4	1116	27	1.0005	0.0	3654	3802
+v902_new	sjoberg	all varying	4	1048	3383	1.0027	0.0	2397	2527
+v902_new	sjoberg	reported	4	1048	10	1.001	0.0	3080	3316
 v902_old	flux_Celton2012	all varying	4	1030	3391	1.0034	0.0	1834	2492
 v902_old	flux_Celton2012	reported	4	1030	10	1.002	0.0	3757	3587
 v902_old	flux_Celton2012	compared 13C	4	1030	11	1.0017	0.0	3794	3653
@@ -45,29 +45,29 @@ v902_old	flux_Wasylenko2014	reported	4	1103	10	1.0011	0.0	3638	3805
 v902_old	flux_Wasylenko2014	compared 13C	4	1103	27	1.0017	0.0	3699	3714
 v902_old	sjoberg	all varying	4	1227	3383	1.0035	0.0	3831	3221
 v902_old	sjoberg	reported	4	1227	10	1.0012	0.0	4288	3617
-vdev_new	flux_Celton2012	all varying	4	1050	3366	1.0031	0.0	2845	2848
-vdev_new	flux_Celton2012	reported	4	1050	10	1.001	0.0	3533	3415
-vdev_new	flux_Celton2012	compared 13C	4	1050	12	1.0011	0.0	3533	3415
-vdev_new	flux_Jouhten2008	all varying	4	1151	3368	1.0035	0.0	3480	2780
-vdev_new	flux_Jouhten2008	reported	4	1151	10	1.0016	0.0	4350	4442
-vdev_new	flux_Jouhten2008	compared 13C	4	1151	20	1.0012	0.0	4101	4105
-vdev_new	flux_Nissen01	all varying	4	1046	3374	1.0037	0.0	3267	2878
-vdev_new	flux_Nissen01	reported	4	1046	10	1.0005	0.0	3964	3852
-vdev_new	flux_Nissen01	compared 13C	4	1046	4	1.0004	0.0	4102	3923
-vdev_new	flux_Nissen02	all varying	4	1166	3371	1.0027	0.0	3497	3134
-vdev_new	flux_Nissen02	reported	4	1166	10	1.0011	0.0	4383	4246
-vdev_new	flux_Nissen02	compared 13C	4	1166	4	1.0005	0.0	4550	4246
-vdev_new	flux_Nissen03	all varying	4	1037	3373	1.0031	0.0	2975	2791
-vdev_new	flux_Nissen03	reported	4	1037	10	1.0013	0.0	3765	3665
-vdev_new	flux_Nissen03	compared 13C	4	1037	4	1.0005	0.0	4018	3725
-vdev_new	flux_Nissen04	all varying	4	992	3375	1.0045	0.0	2495	2539
-vdev_new	flux_Nissen04	reported	4	992	10	1.0016	0.0	3803	3579
-vdev_new	flux_Nissen04	compared 13C	4	992	4	1.0016	0.0	3803	3632
-vdev_new	flux_Wasylenko2014	all varying	4	1054	3373	1.0031	0.0	3169	2536
-vdev_new	flux_Wasylenko2014	reported	4	1054	10	1.001	0.0	3859	3678
-vdev_new	flux_Wasylenko2014	compared 13C	4	1054	28	1.0009	0.0	3636	3534
-vdev_new	sjoberg	all varying	4	1104	3352	1.0031	0.0	3388	3093
-vdev_new	sjoberg	reported	4	1104	10	1.0009	0.0	4071	4069
+vdev_new	flux_Celton2012	all varying	4	1006	3383	1.0031	0.0	3015	2721
+vdev_new	flux_Celton2012	reported	4	1006	10	1.0006	0.0	3688	3548
+vdev_new	flux_Celton2012	compared 13C	4	1006	12	1.0015	0.0	3652	3550
+vdev_new	flux_Jouhten2008	all varying	4	1228	3365	1.0023	0.0	3937	3303
+vdev_new	flux_Jouhten2008	reported	4	1228	10	1.0012	0.0	4282	4673
+vdev_new	flux_Jouhten2008	compared 13C	4	1228	20	1.0008	0.0	4282	4534
+vdev_new	flux_Nissen01	all varying	4	1067	3370	1.0031	0.0	3308	2903
+vdev_new	flux_Nissen01	reported	4	1067	10	1.002	0.0	3716	3947
+vdev_new	flux_Nissen01	compared 13C	4	1067	4	1.0005	0.0	3716	4030
+vdev_new	flux_Nissen02	all varying	4	1084	3370	1.0032	0.0	3234	2172
+vdev_new	flux_Nissen02	reported	4	1084	10	1.0023	0.0	3987	4046
+vdev_new	flux_Nissen02	compared 13C	4	1084	4	1.0004	0.0	3987	4070
+vdev_new	flux_Nissen03	all varying	4	1018	3361	1.003	0.0	2979	2592
+vdev_new	flux_Nissen03	reported	4	1018	10	1.0023	0.0	3159	3362
+vdev_new	flux_Nissen03	compared 13C	4	1018	4	1.0005	0.0	3712	3612
+vdev_new	flux_Nissen04	all varying	4	1188	3363	1.003	0.0	3671	3273
+vdev_new	flux_Nissen04	reported	4	1188	10	1.0007	0.0	4440	4343
+vdev_new	flux_Nissen04	compared 13C	4	1188	4	1.0002	0.0	4440	4343
+vdev_new	flux_Wasylenko2014	all varying	4	1074	3363	1.003	0.0	2535	2584
+vdev_new	flux_Wasylenko2014	reported	4	1074	10	1.0023	0.0	3867	3900
+vdev_new	flux_Wasylenko2014	compared 13C	4	1074	28	1.0018	0.0	3580	3460
+vdev_new	sjoberg	all varying	4	1173	3375	1.0033	0.0	3454	3207
+vdev_new	sjoberg	reported	4	1173	10	1.0016	0.0	4203	4074
 vdev_old	flux_Celton2012	all varying	4	1058	3316	1.0034	0.0	2921	2557
 vdev_old	flux_Celton2012	reported	4	1058	10	1.0012	0.0	3748	3778
 vdev_old	flux_Celton2012	compared 13C	4	1058	12	1.0012	0.0	3608	3581

@@ -9,7 +9,7 @@ In loadTaggedModel (line 17)
 In biomassDR (line 17)] 
 Loaded model version: '9.0.2'
 9.0.2                            biomass: -0.041 C-mol/gDW, degree of reduction 4.196 per C-mol
-9.1.2                            biomass: -0.041 C-mol/gDW, degree of reduction 4.365 per C-mol
-9.1.2 without biomass NADPH      biomass: -0.041 C-mol/gDW, degree of reduction 4.219 per C-mol
-9.1.2 anaerobic (updated constraints) biomass: -0.041 C-mol/gDW, degree of reduction 4.360 per C-mol
-9.1.2 anaerobic without biomass NADPH biomass: -0.041 C-mol/gDW, degree of reduction 4.214 per C-mol
+9.1.3                            biomass: -0.041 C-mol/gDW, degree of reduction 4.365 per C-mol
+9.1.3 without biomass NADPH      biomass: -0.041 C-mol/gDW, degree of reduction 4.219 per C-mol
+9.1.3 anaerobic (updated constraints) biomass: -0.041 C-mol/gDW, degree of reduction 4.361 per C-mol
+9.1.3 anaerobic without biomass NADPH biomass: -0.041 C-mol/gDW, degree of reduction 4.215 per C-mol
