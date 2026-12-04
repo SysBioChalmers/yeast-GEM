@@ -1,5 +1,5 @@
 function biomassTermVariants()
-% biomassTermVariants  The 3 mmol/gDW reducing-equivalent term of the 9.1.2 biomass
+% biomassTermVariants  The 3 mmol/gDW reducing-equivalent term of the 9.1.3 biomass
 %   reaction r_4041 in three forms: NADPH (as released), removed, NADH (as the
 %   manuscript and Sjoberg 2024 describe it). Per form: Sjoberg batch (glucose 23)
 %   growth, glycerol and ethanol; anaerobic 13C flux benchmark (R2, mean relative

@@ -1,6 +1,6 @@
 # Anaerobic revision analyses
 
-Simulations that address the reviewer comments on the anaerobic study (the replies are in `response/`), on yeast-GEM 9.1.2 (develop with #423, and the proton symporters as in 9.0.2 except `r_4460`). Each folder answers one comment of the letter to the reviewers and holds its scripts, a README and the summary tables in `results/`; `paper_figures/` reruns everything and builds the figures and Supplementary Tables. The raw samples are not stored: the working folder `ANAEROBIC_RESULTS` holds them and `paper_figures/collect_results.sh` copies the summary tables into the comment folders.
+Simulations that address the reviewer comments on the anaerobic study (the replies are in `response/`), on yeast-GEM 9.1.3 (develop with #423, and the proton symporters as in 9.0.2 except `r_4460`, and the aerobic amino-acid composition of protein also under anaerobic conditions). Each folder answers one comment of the letter to the reviewers and holds its scripts, a README and the summary tables in `results/`; `paper_figures/` reruns everything and builds the figures and Supplementary Tables. The raw samples are not stored: the working folder `ANAEROBIC_RESULTS` holds them and `paper_figures/collect_results.sh` copies the summary tables into the comment folders.
 
 ## Setup
 
@@ -15,7 +15,7 @@ Simulations that address the reviewer comments on the anaerobic study (the repli
 
 Start MATLAB with `addpath('analysis/anaerobic/common'); setupStudy('3.0.0-rc1')`, which puts all folders on the path.
 
-A model is named `<release>_<constraints>` (`common/variantModel.m`), for example `vdev_new`: the yeast-GEM release tag (`dev`: the model of `YEAST_GEM_ROOT`, here 9.1.2) and the anaerobic constraints, `new` for `applyEnvironment(model,'anaerobic')` and `old` for the constraints before 9.1.0 (for 9.1.2 plus thiamine uptake, which the model needs without oxygen). A `+<modifier>` suffix undoes or adds one constraint.
+A model is named `<release>_<constraints>` (`common/variantModel.m`), for example `vdev_new`: the yeast-GEM release tag (`dev`: the model of `YEAST_GEM_ROOT`, here 9.1.3) and the anaerobic constraints, `new` for `applyEnvironment(model,'anaerobic')` and `old` for the constraints before 9.1.0 (for 9.1.3 plus thiamine uptake, which the model needs without oxygen). A `+<modifier>` suffix undoes or adds one constraint.
 
 ## Folders
 

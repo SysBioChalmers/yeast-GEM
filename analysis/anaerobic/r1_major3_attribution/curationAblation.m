@@ -8,7 +8,7 @@ function curationAblation(outName, mode, only)
 %   mode 'sections' (default) also gives the cumulative models; 'fine' splits
 %   sections 7 and 9 and leaves out one at a time; 'categories' adds the leave-out
 %   and add-in of groups of sections (the categories of the reviewer comment) and
-%   the changes of 9.1.2 after 9.1.0 (thiamine, fumarate reductases and the acetate transport and ribonucleotide reductase reactions of #389), which
+%   the changes of 9.1.3 after 9.1.0 (thiamine, fumarate reductases and the acetate transport and ribonucleotide reductase reactions of #389), which
 %   are applied from the checkout model on top of the replay.
 %   mode 'pairs' leaves out every two sections (190 models) and every two categories (10 models).
 %   only: indices of the models to compute (for parallel jobs); the file is then
@@ -89,17 +89,17 @@ if strcmp(mode, 'categories')
         sets(end+1,:) = {['all but category: ' cats{c,1}], setdiff(1:n, cats{c,2}), grp}; %#ok<AGROW>
         sets(end+1,:) = {['only category: ' cats{c,1}], cats{c,2}, {}}; %#ok<AGROW>
     end
-    sets(end+1,:) = {'all but category: changes of 9.1.2 after 9.1.0', 1:n, {}};
-    sets(end+1,:) = {'only category: changes of 9.1.2 after 9.1.0', [], allGroups};
-    for g = allGroups, sets(end+1,:) = {['all but 9.1.2 change: ' g{1}], 1:n, setdiff(allGroups, g)}; end %#ok<AGROW>
-    sets(end+1,:) = {'checkout (9.1.2)', 'dev', {}};
+    sets(end+1,:) = {'all but category: changes of 9.1.3 after 9.1.0', 1:n, {}};
+    sets(end+1,:) = {'only category: changes of 9.1.3 after 9.1.0', [], allGroups};
+    for g = allGroups, sets(end+1,:) = {['all but 9.1.3 change: ' g{1}], 1:n, setdiff(allGroups, g)}; end %#ok<AGROW>
+    sets(end+1,:) = {'checkout (9.1.3)', 'dev', {}};
 end
 if strcmp(mode, 'pairs')   % every two sections, and every two categories, left out together
     assert(n == 20, 'category indices assume the 20 sections of the fine split');
     sets = cell(0,3);
     for i = 1:n-1, for j = i+1:n
         sets(end+1,:) = {sprintf('all but %d and %d (%s; %s)', i, j, S{i,1}, S{j,1}), setdiff(1:n,[i j]), allGroups}; end, end %#ok<AGROW>
-    cats(end+1,:) = {'changes of 9.1.2 after 9.1.0', []};
+    cats(end+1,:) = {'changes of 9.1.3 after 9.1.0', []};
     for a = 1:size(cats,1)-1, for b = a+1:size(cats,1)
         gr = allGroups; if b == size(cats,1), gr = {}; end
         sets(end+1,:) = {['all but categories: ' cats{a,1} '; ' cats{b,1}], setdiff(1:n,[cats{a,2} cats{b,2}]), gr}; end, end %#ok<AGROW>
@@ -165,7 +165,7 @@ vals = [sim(4) sim(1) sim(2) sim(3) R2f mref R2g mean(rel) mean(rel(21:26)) mean
 end
 
 function model = copyReactions(model, final, ids)
-% Reactions of the checkout model (9.1.2) put into the replayed model: the
+% Reactions of the checkout model (9.1.3) put into the replayed model: the
 % stoichiometry and bounds of existing reactions are replaced, new reactions
 % and metabolites are added, and reactions that the checkout model lacks are removed.
 for id = ids

@@ -1,4 +1,4 @@
-"""Effect of each curation and constraint change on the predictions of Yeast9.1.2.
+"""Effect of each curation and constraint change on the predictions of Yeast9.1.3.
 
 figAttribution: one row for each change that is left out of the finished model,
 grouped by the categories of reviewer 1. Panels: change in glycerol production, in the mean relative
@@ -37,7 +37,7 @@ CAT = {  # section number -> category (reviewer 1, major 3)
 }
 COLOUR = {"charge and element balance": "#2a6fdb", "biomass equation": "#eb6834",
           "mitochondrial and nitrogen metabolism": "#1bae7a", "reaction directions and cofactors": "#eda100",
-          "changes of 9.1.2 after 9.1.0": "#8a8a8a", "anaerobic constraints": "#e87bb0"}
+          "changes of 9.1.3 after 9.1.0": "#8a8a8a", "anaerobic constraints": "#e87bb0"}
 METRICS = [("glycerol", "glycerol (mmol gDW$^{-1}$ h$^{-1}$)"), ("flux_MRE", "13C flux error"),
            ("growth_R2", "growth R$^2$")]
 
@@ -55,7 +55,7 @@ for cat in list(COLOUR)[:4]:
 GROUP = {"thiamine": "thiamine (HMP-P synthase, #423)", "fumarate": "fumarate reductases (#423)",
          "acetate_rnr": "acetate transport, ribonucleotide reductase (#389)"}
 for g in GROUP:
-    rows.append(("changes of 9.1.2 after 9.1.0", GROUP[g], cur["all but 9.1.2 change: " + g], None))
+    rows.append(("changes of 9.1.3 after 9.1.0", GROUP[g], cur["all but 9.1.3 change: " + g], None))
 
 fa = {}
 for sets in (read(R / "function_ablation" / "fig1_sjoberg.tsv"),):
@@ -105,7 +105,7 @@ print("written", OUT / "figAttribution.png")
 
 # Categories: model without the category and model with only the category
 import numpy as np
-refs = [("Yeast9.1.2 (all changes)", cur["all sections"]), ("Yeast9.0.2 (no curation)", cur["9.0.2 (no section)"])]
+refs = [("Yeast9.1.3 (all changes)", cur["all sections"]), ("Yeast9.0.2 (no curation)", cur["9.0.2 (no section)"])]
 cats = list(COLOUR)[:4]
 table = [(c, cur["all but category: " + c], cur["only category: " + c]) for c in cats]
 fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharey=True)
@@ -128,7 +128,7 @@ for ax, (metric, title) in zip(axes, METRICS):
         ax.spines[s].set_visible(False)
 axes[0].set_yticks([len(names) - 1 - i for i in range(len(names))])
 axes[0].set_yticklabels(names, fontsize=7)
-fig.legend(handles=[plt.Line2D([], [], marker="s", ls="", color="#555555", label="Yeast9.1.2 without the category"),
+fig.legend(handles=[plt.Line2D([], [], marker="s", ls="", color="#555555", label="Yeast9.1.3 without the category"),
                     plt.Line2D([], [], marker="o", ls="", color="#555555", label="Yeast9.0.2 with only the category"),
                     plt.Line2D([], [], marker="D", ls="", color="#333333", label="reference models")],
            loc="upper center", ncol=3, fontsize=7.5, frameon=False, bbox_to_anchor=(0.6, 1.0))

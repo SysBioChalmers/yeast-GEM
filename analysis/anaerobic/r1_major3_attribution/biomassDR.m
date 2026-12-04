@@ -15,8 +15,8 @@ bio = strcmp(noDR.rxns,'r_4041');
 [~,o] = ismember({'s_1212','s_1207','s_0794'}, noDR.mets);
 noDR.S(o,bio) = noDR.S(o,bio) - [-3; 3; -3];
 b902 = loadTaggedModel(paths.yeast,'9.0.2');
-cases = {{'9.0.2', b902, false}, {'9.1.2', base, false}, {'9.1.2 without biomass NADPH', noDR, false}, ...
-         {'9.1.2 anaerobic (updated constraints)', base, true}, {'9.1.2 anaerobic without biomass NADPH', noDR, true}};
+cases = {{'9.0.2', b902, false}, {'9.1.3', base, false}, {'9.1.3 without biomass NADPH', noDR, false}, ...
+         {'9.1.3 anaerobic (updated constraints)', base, true}, {'9.1.3 anaerobic without biomass NADPH', noDR, true}};
 for c = cases
     m = c{1}{2};
     m = minimal_Y6_local(m);

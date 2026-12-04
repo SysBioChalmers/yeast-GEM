@@ -1,4 +1,4 @@
-"""Deletion strains: measured phenotype against the prediction of Yeast9.1.2.
+"""Deletion strains: measured phenotype against the prediction of Yeast9.1.3.
 
 Reads data/knockout_data_extended.tsv (anaerobic physiology of deletion strains
 with their same-paper references) and results/ko_panel.tsv (pFBA predictions of

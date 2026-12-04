@@ -4,7 +4,7 @@ State of 2026-12-01. This branch holds the simulations for the reviewer comments
 
 ## The model
 
-yeast-GEM 9.1.2 is develop with #423 (thiamine HMP-P synthase, anaerobic thiamine uptake, fumarate reductases) and with the proton symporters as in 9.0.2 except the pyrophosphate symporter `r_4460`, which stays import-only (#434, PR #435). #426 (TYR1 cofactor, carnitine and spermidine gene rules) is not part of the model. GAM 55.3 and NGAM 0.7 apply to all conditions and `applyEnvironment(model,'anaerobic')` does not change them.
+yeast-GEM 9.1.3 is develop with #423 (thiamine HMP-P synthase, anaerobic thiamine uptake, fumarate reductases) and with the proton symporters as in 9.0.2 except the pyrophosphate symporter `r_4460`, which stays import-only (#434, PR #435). #426 (TYR1 cofactor, carnitine and spermidine gene rules) is not part of the model. GAM 55.3 and NGAM 0.7 apply to all conditions and `applyEnvironment(model,'anaerobic')` does not change them. The amino-acid composition of protein is the aerobic one in all conditions.
 
 ## What is in the branch
 
@@ -14,7 +14,7 @@ yeast-GEM 9.1.2 is develop with #423 (thiamine HMP-P synthase, anaerobic thiamin
 
 ## Results
 
-- Growth R² 0.902 and 13C flux error 0.307 for 9.1.2 with the updated constraints, against 0.79 and 0.40 (9.1.2, original constraints), 0.85 and 0.53 (9.0.2, updated), 0.67 and 0.47 (9.0.2, original). Glycerol 4.35 against 4.5 ± 0.4 measured.
+- Growth R² 0.902 and 13C flux error 0.307 for 9.1.3 with the updated constraints, against 0.79 and 0.40 (9.1.3, original constraints), 0.85 and 0.53 (9.0.2, updated), 0.67 and 0.47 (9.0.2, original). Glycerol 4.35 against 4.5 ± 0.4 measured.
 - The growth predictions come from using the general maintenance values instead of the condition-specific ones of the original function (C-limited anaerobic error 0.057 against 0.281).
 - Glycerol needs the mitochondrial and nitrogen sections together with the reaction directions and cofactors; neither gives glycerol alone.
 - `r_4460` import-only decides the 13C agreement: without it the flux error is 0.77. The other 89 symporters change it by 0.007 or less each.
@@ -30,7 +30,7 @@ yeast-GEM 9.1.2 is develop with #423 (thiamine HMP-P synthase, anaerobic thiamin
 2. `r2_major1_deletions/deletion_comparison.py` counts a statement once for each measured quantity it is attached to (28 rows, 18 correct). Count distinct statements (22, 12 correct) and regenerate Supplementary Table S11 and `figDeletions`.
 3. Supplementary Table S12 (CRPS by data set) is not built.
 4. Unverified statements are listed in `OPEN_DECISIONS.md`.
-5. Decisions for the co-authors: FADH2 in the biomass 0.019 or 0.08, the biomass NADPH term, the Mdh1 restriction, naming 9.1.2, the `gpd`, `osm1` and `ald` disagreements as limitations.
+5. Decisions for the co-authors: FADH2 in the biomass 0.019 or 0.08, the biomass NADPH term, the Mdh1 restriction, naming 9.1.3, the `gpd`, `osm1` and `ald` disagreements as limitations.
 
 ## Rules
 

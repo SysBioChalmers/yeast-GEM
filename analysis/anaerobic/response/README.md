@@ -1,6 +1,6 @@
 # Response to the reviewers: material for the co-authors
 
-All simulations are for yeast-GEM 9.1.2 (develop with #423, and the proton symporters as in 9.0.2 except `r_4460`, which is import-only; #426 is not included); the folders of `analysis/anaerobic` hold the scripts and the summary tables.
+All simulations are for yeast-GEM 9.1.3 (develop with #423, and the proton symporters as in 9.0.2 except `r_4460`, which is import-only; #426 is not included); the folders of `analysis/anaerobic` hold the scripts and the summary tables.
 
 | File | Content |
 | --- | --- |
@@ -46,8 +46,8 @@ All simulations are for yeast-GEM 9.1.2 (develop with #423, and the proton sympo
 
 ## Main results
 
-- The updated constraints on 9.1.2 predict glycerol within the measurement error (4.35 against 4.5 ± 0.4 mmol/gDW/h), growth R² 0.90 and a 13C error of 31%; the other three combinations of model version and constraints are worse on each (SZ1).
+- The updated constraints on 9.1.3 predict glycerol within the measurement error (4.35 against 4.5 ± 0.4 mmol/gDW/h), growth R² 0.90 and a 13C error of 31%; the other three combinations of model version and constraints are worse on each (SZ1).
 - The growth improvement comes from the general GAM, NGAM and protein content, not from the curation (SZ2).
 - Glycerol depends on the mitochondrial and nitrogen changes and on the reaction directions together, and the 13C agreement on `r_4460` being import-only; charge and element balance, the biomass equation and the changes after 9.1.0 do not change the predictions (SZ3, SZ4, Supplementary Figure S_c).
-- The fluxes compared with the 13C data are nearly determined in 9.1.2 (95% intervals within 3.1% of the glucose uptake) and not in 9.0.2 (about 90%); the ranking of the models is the same in four chains and in the 99% band.
+- The fluxes compared with the 13C data are nearly determined in 9.1.3 (95% intervals within 3.1% of the glucose uptake) and not in 9.0.2 (about 90%); the ranking of the models is the same in four chains and in the 99% band.
 - The growth class of deletion strains is predicted correctly for 12 of 22 observations (Table S11 still has the earlier count of 18 of 28); the model does not predict the lack of growth of the gpd1 gpd2 mutant.

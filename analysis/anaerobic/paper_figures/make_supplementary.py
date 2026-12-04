@@ -14,7 +14,7 @@ REPO = Path(__file__).resolve().parents[3]
 R = Path(os.environ.get("ANAEROBIC_RESULTS", Path(__file__).resolve().parents[1] / "results"))
 OUT = R / "supplementary"
 FLUX = REPO / "data" / "physiology" / "flux_data_anaerobic.tsv"
-VARIANT = {"vdev_new": "Yeast9.1.2, updated constraints", "vdev_old": "Yeast9.1.2, original constraints plus thiamine uptake",
+VARIANT = {"vdev_new": "Yeast9.1.3, updated constraints", "vdev_old": "Yeast9.1.3, original constraints plus thiamine uptake",
            "v902_new": "Yeast9.0.2, updated constraints", "v902_old": "Yeast9.0.2, original constraints"}
 
 
@@ -153,13 +153,13 @@ def main() -> None:
     rows = []
     for v, lab in label.items():
         s = {r["quantity"]: r["simulated"] for r in sj if r["variant"] == v}
-        rows.append({"change on Yeast9.1.2 with updated constraints": lab, "growth": fmt(s["growth"]),
+        rows.append({"change on Yeast9.1.3 with updated constraints": lab, "growth": fmt(s["growth"]),
                      "glycerol": fmt(s["glycerol"]), "ethanol": fmt(s["ethanol"], 2),
                      "growth_R2": fmt(gr[v]["R2_identity"]), "MRE_C_limited_anaerobic": fmt(gr[v]["MRE_C_limited_anaerobic"]),
                      "flux_MRE": fmt(fx[v]["MRE"])})
     write("SZ2_constraints_undone.tsv", rows)
 
-    # SZ3: curation of Yeast9.1.2 with one part left out or added; SZ4: two parts left out
+    # SZ3: curation of Yeast9.1.3 with one part left out or added; SZ4: two parts left out
     METRICS = ["growth", "glycerol", "ethanol", "CO2", "growth_R2", "growth_MRE", "MRE_Clim_anaerobic",
                "MRE_Nlim_anaerobic", "flux_R2", "flux_MRE"]
     cur = read(R / "curation_ablation.tsv")
@@ -167,7 +167,7 @@ def main() -> None:
     delta = {"glycerol": 3, "flux_MRE": 3, "growth_R2": 3}
     rows = []
     for r in cur:
-        row = {"curation of Yeast9.1.2, one part left out or added (replay of v9_1_0.m on Yeast9.0.2 plus the later changes; updated constraints)": r["set"]}
+        row = {"curation of Yeast9.1.3, one part left out or added (replay of v9_1_0.m on Yeast9.0.2 plus the later changes; updated constraints)": r["set"]}
         row.update({m: fmt(r[m]) for m in METRICS})
         row.update({f"change_in_{m}": fmt(float(r[m]) - float(ref[m])) for m in delta})
         rows.append(row)
@@ -200,7 +200,7 @@ def main() -> None:
     rows = []
     for v in gr:
         s = {r["quantity"]: r["simulated"] for r in sj if r["variant"] == v}
-        rows.append({"constraints undone on Yeast9.1.2": v.replace("vdev_new+", "").replace("+", " and ") or "none",
+        rows.append({"constraints undone on Yeast9.1.3": v.replace("vdev_new+", "").replace("+", " and ") or "none",
                      "growth": fmt(s["growth"]), "glycerol": fmt(s["glycerol"]), "ethanol": fmt(s["ethanol"], 2),
                      "CO2": fmt(s["CO2"], 2), "growth_R2": fmt(gr[v]["R2_identity"]), "growth_MRE": fmt(gr[v]["MRE"]),
                      "MRE_C_limited_anaerobic": fmt(gr[v]["MRE_C_limited_anaerobic"]),
