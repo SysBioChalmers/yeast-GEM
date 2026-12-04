@@ -1,6 +1,6 @@
 # Handover: anaerobic revision analyses
 
-State of 2026-12-04. This branch holds the simulations for the reviewer comments on the yeast-GEM anaerobic manuscript, rerun on the model of the paper (Yeast9.1.3). The letter and the manuscript edits in this folder give the numbers of these results. The manuscript itself still names the model Yeast9.1.2.
+State of 2026-12-04. This branch holds the simulations for the reviewer comments on the yeast-GEM anaerobic manuscript, rerun on the model of the paper (Yeast9.1.3). The letter and the manuscript edits in this folder give the numbers of these results. The manuscript itself still names the model Yeast9.1.0; `MANUSCRIPT_EDITS.md` (section "Model version") lists each place to change to Yeast9.1.3.
 
 ## The model
 
@@ -26,7 +26,7 @@ yeast-GEM 9.1.3 is develop with #423 (thiamine HMP-P synthase, anaerobic thiamin
 
 ## To do
 
-1. Rename Yeast9.1.2 to Yeast9.1.3 in the manuscript.
+1. Apply the version renames (Yeast9.1.0 to Yeast9.1.3) in the manuscript file; Table 2 and Figure 2 need values from Yeast9.1.3.
 2. Supplementary Table S12 (CRPS by data set) is not built.
 3. Unverified statements are listed in `OPEN_DECISIONS.md`.
 4. Decisions for the co-authors: FADH2 in the biomass 0.019 or 0.08, the biomass NADPH term, the Mdh1 restriction, naming 9.1.3, the `gpd`, `osm1` and `ald` disagreements as limitations.

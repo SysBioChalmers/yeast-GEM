@@ -4,6 +4,23 @@ Proposed text for the passages the replies (`RESPONSE_LETTER.md`) promise to cha
 
 ---
 
+## Model version
+
+The manuscript names the model of the paper Yeast9.1.0; the model of the revision is Yeast9.1.3. Every place that names the model version:
+
+| Line | Original | Change |
+| --- | --- | --- |
+| l.26 (abstract) | "These results have been incorporated into the Yeast-GEM 9.1.0 release." | "Yeast-GEM 9.1.3 release" [requires that release 9.1.3 exists in yeast-GEM] |
+| l.98-99 (Methods) | "In the resulting Yeast9.1.0, a python anaerobic_model.py function ... Yeast9.1.0 is distributed with functions that revert ..." | replaced by the Methods text for l.89-101 below |
+| l.322 (Results) | "The final configuration of Yeast9.1.0 with the updated anaerobic constraints" | replaced by the Results text for l.321-332 below |
+| l.375, l.378, l.380 (gene essentiality) | "the 9.1.0 model", "a 9.1.0-variant", "the complete 9.1.0 model version" | "9.1.3", after Table 2 is recomputed for Yeast9.1.3 (see "Gene essentiality paragraph" below) |
+| Table 2, column headers | "9.1.0", "anaerobic curations only" | "9.1.3", after recomputation |
+| l.421 (Figure 2 caption) | "Yeast9.1.0 with the updated constraints (lower values)" | "Yeast9.1.3 with the updated constraints (lower values)" [the flux values of Figure 2 must come from Yeast9.1.3] |
+
+The new text below already names Yeast9.1.3. It names Yeast9.1.0 and Yeast9.1.1 only where it describes the history of the curation (attribution paragraph and "After l.319").
+
+---
+
 ## Methods
 
 ### l.89-101 (software, functions): R1 major 7, R1 minor 2
