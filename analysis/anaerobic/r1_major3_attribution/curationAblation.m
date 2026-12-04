@@ -8,8 +8,8 @@ function curationAblation(outName, mode, only)
 %   mode 'sections' (default) also gives the cumulative models; 'fine' splits
 %   sections 7 and 9 and leaves out one at a time; 'categories' adds the leave-out
 %   and add-in of groups of sections (the categories of the reviewer comment) and
-%   the changes of 9.1.2 after 9.1.0 (thiamine, fumarate reductases and the acetate transport and ribonucleotide reductase reactions of #389), which
-%   are applied from the checkout model on top of the replay.
+%   the changes of 9.1.2 after 9.1.0 (thiamine, fumarate reductases, the acetate transport and ribonucleotide reductase reactions of #389,
+%   and GAM and NGAM of #433), which are applied from the checkout model on top of the replay.
 %   mode 'pairs' leaves out every two sections (190 models) and every two categories (10 models).
 %   only: indices of the models to compute (for parallel jobs); the file is then
 %   results/<outName>_<index>.tsv. Writes results/<outName>.tsv.
@@ -68,7 +68,8 @@ ref910  = loadTaggedModel(paths.yeast,'9.1.0');
 n = size(S,1);
 final = [];
 GROUPS = struct('thiamine', {{'r_1603','r_4788'}}, 'fumarate', {{'r_0454','r_0455','r_1000','r_4264'}}, ...
-    'acetate_rnr', {{'r_4785','r_4786','r_4787'}});   % last: mitochondrial acetate transport and ribonucleotide reductase (#389)
+    'acetate_rnr', {{'r_4785','r_4786','r_4787'}}, ...   % mitochondrial acetate transport and ribonucleotide reductase (#389)
+    'maintenance', {{}});   % GAM and NGAM of the checkout model (#433), see copyMaintenance
 allGroups = fieldnames(GROUPS)';
 cats = {'charge and element balance', [3 12]
         'biomass equation', [16 17 18 19]
@@ -116,7 +117,10 @@ for s = only
         ok = true; msg = '';
     else
         [model, ok, msg] = replay(base902, code(sets{s,2}), paths);
-        for g = sets{s,3}, model = copyReactions(model, final, GROUPS.(g{1})); end
+        for g = sets{s,3}
+            if strcmp(g{1}, 'maintenance'), model = copyMaintenance(model, final);
+            else, model = copyReactions(model, final, GROUPS.(g{1})); end
+        end
     end
     row = table({name}, ok, {msg}, 'VariableNames', {'set','ok','error'});
     vals = nan(1,10);
@@ -193,4 +197,18 @@ for id = ids
         model.lb(mj) = final.lb(fj); model.ub(mj) = final.ub(fj);
     end
 end
+end
+
+function model = copyMaintenance(model, final)
+% GAM and NGAM of the checkout model put into the replayed model. GAM is the ATP
+% coefficient of the biomass pseudoreaction r_4041; ATP, H2O, ADP, phosphate and
+% H+ are shifted by the difference, so that other H+ terms of the replay are kept.
+% NGAM is the fixed flux of r_4046.
+bio = strcmp(model.rxns,'r_4041'); bioF = strcmp(final.rxns,'r_4041');
+atp = strcmp(model.mets,'s_0434'); atpF = strcmp(final.mets,'s_0434');
+d = full(final.S(atpF,bioF) - model.S(atp,bio));   % negative when GAM increases
+for m = {'s_0434','s_0803'}, i = strcmp(model.mets,m{1}); model.S(i,bio) = model.S(i,bio) + d; end
+for m = {'s_0394','s_1322','s_0794'}, i = strcmp(model.mets,m{1}); model.S(i,bio) = model.S(i,bio) - d; end
+ng = strcmp(model.rxns,'r_4046'); ngF = strcmp(final.rxns,'r_4046');
+model.lb(ng) = final.lb(ngF); model.ub(ng) = final.ub(ngF);
 end
