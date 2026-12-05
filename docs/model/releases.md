@@ -2,7 +2,7 @@
 
 <!-- docs-site: concept-page -->
 
-A release has a version number of the form `X.Y.Z`, and a heading with that number in `history.md`. The release workflow of the repository stamps the version, runs the tests, exports the model files, and opens a pull request into `main` that a maintainer approves. The merged release is tagged, published on GitHub and archived on [Zenodo](https://zenodo.org/badge/latestdoi/52777598).
+A release has a version number of the form `X.Y.Z`, and a heading with that number in `history.md`. The release workflow of the repository stamps the version, runs the tests, exports the model files, and opens a pull request into `main` that a maintainer approves. The merged release is tagged, published on GitHub and archived on [Zenodo](https://zenodo.org/records/1494182).
 
 ## Citing a version
 

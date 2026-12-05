@@ -52,7 +52,13 @@ exclude_patterns = [
 ]
 
 # External links that reject crawlers go here, each with the reason.
-linkcheck_ignore: list[str] = []
+linkcheck_ignore: list[str] = [
+    # These sites answer crawlers with 403.
+    r"https://sourceforge\.net/",
+    r"https://www\.sciencedirect\.com/",
+    # A path in a link of history.md that GitHub rate-limits and that predates this site.
+    r"https://github\.com/SysBioChalmers/yeast-GEM/blob/(main|master)/ComplementaryScripts",
+]
 linkcheck_timeout = 20
 linkcheck_retries = 2
 

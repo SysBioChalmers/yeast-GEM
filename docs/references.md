@@ -6,7 +6,7 @@
 
 > Lu H et al. (2019). **A consensus *S. cerevisiae* metabolic model Yeast8 and its ecosystem for comprehensively probing cellular metabolism.** Nature Communications 10: 3586. <https://doi.org/10.1038/s41467-019-11581-3>
 
-Cite the Yeast8 paper for versions before yeast9. Every release is archived on [Zenodo](https://zenodo.org/badge/latestdoi/52777598), and the record of a release gives the citation of that version.
+Cite the Yeast8 paper for versions before yeast9. Every release is archived on [Zenodo](https://zenodo.org/records/1494182), and the record of a release gives the citation of that version.
 
 ## Software
 
