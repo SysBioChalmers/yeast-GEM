@@ -5,7 +5,6 @@
     <img class="site-logo-light" src="_static/yeast-logo.png" alt="yeast-GEM logo, a smiling yeast cell">
     <img class="site-logo-dark" src="_static/yeast-logo-white.png" alt="yeast-GEM logo, a smiling yeast cell">
     <p class="site-title">yeast-GEM</p>
-    <p class="site-tag">MATLAB &amp; Python</p>
   </div>
   <p class="site-tagline">The consensus genome-scale metabolic model of Saccharomyces cerevisiae, curated by the community, with MATLAB and Python tools to load, simulate and curate it.</p>
 </div>
@@ -34,36 +33,6 @@ git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 
 Add the `code` folder to the MATLAB path. [Installation](installation/index.md) lists the RAVEN version that each function needs.
 :::
-::::
-
-## Key features
-
-::::{grid} 1 2 3 3
-
-:::{grid-item-card} Consensus model
-One reconstruction that the yeast community extends through issues and pull requests, with every release archived on Zenodo.
-:::
-
-:::{grid-item-card} Genome-scale
-Reactions, metabolites and genes in fourteen compartments, with a growth reaction and a biomass pseudoreaction. [Model content](model/content.md) gives the identifiers.
-:::
-
-:::{grid-item-card} Validated on every change
-Growth rates, gene essentiality and anaerobic fluxes are compared with experiments on each pull request. See [Validation](model/validation.md).
-:::
-
-:::{grid-item-card} Environments as data
-Anaerobic growth, nitrogen limitation, glycine as nitrogen source and carnitine supplementation are YAML files that MATLAB and Python apply identically.
-:::
-
-:::{grid-item-card} Plain-text source
-The model is a YAML file with TSV tables for cross-references, so a curation is a reviewable text diff. See [Files and formats](model/files.md).
-:::
-
-:::{grid-item-card} Enzyme-constrained version
-ecYeastGEM adds enzyme constraints and is built with geckopy from each yeast-GEM release. It is available from the [ecModels](https://github.com/CompMetEng/ecModels/tree/main/ecYeastGEM) repository.
-:::
-
 ::::
 
 ## Quick start
@@ -118,11 +87,10 @@ Content, files, environments, validation and releases.
 Loading, simulating and curating, with MATLAB and Python side by side.
 :::
 
-:::{grid-item-card} Citations
-:link: references
-:link-type: doc
+:::{grid-item-card} ecYeastGEM
+:link: https://github.com/CompMetEng/ecModels/tree/main/ecYeastGEM
 
-The papers to cite and the licence.
+The enzyme-constrained version of yeast-GEM, built with geckopy from each release.
 :::
 
 ::::
@@ -132,10 +100,6 @@ The papers to cite and the licence.
 > Zhang C et al. (2024). **Yeast9: a consensus genome-scale metabolic model for *S. cerevisiae* curated by the community.** Molecular Systems Biology. <https://doi.org/10.1038/s44320-024-00060-7>
 
 Cite the version that was used as well. [Releases and versions](model/releases.md) explains how.
-
-## Source code
-
-yeast-GEM is released under the CC BY 4.0 licence at [SysBioChalmers/yeast-GEM](https://github.com/SysBioChalmers/yeast-GEM). Bug reports and curation requests go to the [issue tracker](https://github.com/SysBioChalmers/yeast-GEM/issues), and questions to the [discussions](https://github.com/SysBioChalmers/yeast-GEM/discussions). The older [landing page](https://sysbiochalmers.github.io/yeast-GEM/) and the [MEMOTE report](https://sysbiochalmers.github.io/yeast-GEM/release_report.html) of the latest release are on GitHub Pages.
 
 ```{toctree}
 :hidden:
