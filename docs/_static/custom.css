@@ -110,3 +110,12 @@ html[data-theme="dark"] .site-logo-dark { display: inline; }
   font-size: 2.8rem; font-weight: 700; line-height: 1.1;
   color: var(--pst-color-heading); margin: 0;
 }
+
+/* ===== PROJECT LOGO: navbar height =====================================
+   The mascot would make the navbar tall, so it is scaled to the height of
+   the navbar text. */
+.bd-header .navbar-brand { padding: 0; height: auto; }
+.bd-header .navbar-brand img { max-height: 28px; width: auto; }
+.bd-header .navbar-header-items { padding-block: 0; }
+.bd-header .bd-header__inner { padding-block: 0; min-height: 0; }
+.bd-header { --pst-header-height: 2.8rem; }
