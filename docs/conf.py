@@ -1,0 +1,100 @@
+"""Sphinx configuration for the yeast-GEM documentation.
+
+`.readthedocs.yaml` builds from this file; docs/requirements.txt lists the
+Python dependencies of the build. The site follows the `docs-site` standard of
+CompMetEng/skills; a difference from the template is listed in DESIGN.md.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+REPOSITORY = Path(__file__).resolve().parent.parent
+
+
+def documented_version() -> str:
+    """The version of the newest release heading in history.md."""
+    text = (REPOSITORY / "history.md").read_text(encoding="utf-8")
+    match = re.search(r"^#+ yeast (\d+\.\d+\.\d+\S*?):?\s*$", text, re.M)
+    return match.group(1) if match else ""
+
+
+project = "yeast-GEM"
+copyright = "SysBioChalmers"
+author = "The yeast-GEM community"
+release = version = documented_version()
+
+extensions = [
+    "myst_parser",
+    "sphinx_design",
+    "sphinx_copybutton",
+]
+
+source_suffix = {".md": "markdown"}
+root_doc = "index"
+
+myst_enable_extensions = [
+    "colon_fence",  # the ::: directive spelling used throughout the site
+    "deflist",
+    "attrs_inline",
+]
+myst_heading_anchors = 4
+# Straight quotes stay straight: the pages quote MATLAB and Python literals
+# such as 'r_1714', which must paste back into code unchanged.
+smartquotes = False
+
+exclude_patterns = [
+    "_build",
+    "conf.py",
+    "DESIGN.md",
+    "scripts",
+]
+
+# External links that reject crawlers go here, each with the reason.
+linkcheck_ignore: list[str] = []
+linkcheck_timeout = 20
+linkcheck_retries = 2
+
+html_theme = "pydata_sphinx_theme"
+# pydata-sphinx-theme's own template appends "-- {{ project }}" to whatever
+# html_title is, so the project name must not be repeated here.
+html_title = "yeast-GEM documentation"
+html_favicon = "_static/yeast-icon.png"
+html_static_path = ["_static"]
+html_css_files = ["custom.css"]
+# Remembers the language of the code tabs across pages, browser tabs and visits.
+html_js_files = ["language-sync.js"]
+html_show_sourcelink = False
+
+html_theme_options = {
+    "show_nav_level": 1,
+    "navigation_depth": 4,
+    # Only the active path expands.
+    "collapse_navigation": True,
+    "show_toc_level": 2,
+    "use_edit_page_button": False,
+    "icon_links": [
+        {
+            "name": "yeast-GEM on GitHub",
+            "url": "https://github.com/SysBioChalmers/yeast-GEM",
+            "icon": "fa-brands fa-github",
+            "type": "fontawesome",
+        },
+    ],
+    "navbar_end": ["theme-switcher", "navbar-icon-links"],
+    # The logo is a mascot without a wordmark, so the navbar adds the name as text.
+    "logo": {
+        "image_light": "_static/yeast-logo.png",
+        "image_dark": "_static/yeast-logo-white.png",
+        "text": "yeast-GEM",
+    },
+    "announcement": (
+        f"This site documents yeast-GEM <strong>{version}</strong>, "
+        "the consensus genome-scale metabolic model of <em>Saccharomyces cerevisiae</em>."
+    ),
+}
+
+html_context = {
+    "default_mode": "auto",
+}

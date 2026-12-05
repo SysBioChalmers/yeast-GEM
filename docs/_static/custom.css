@@ -1,0 +1,112 @@
+/* ===== PROJECT COLOURS: the only block that differs between sites ======
+   Take the brand colour from the logo. The primary colour is the brand colour
+   itself (tab and border colour); the accent is used for links and the language
+   badge, and is the same as the primary colour when the brand colour is dark
+   enough for text. The dark value keeps a contrast ratio
+   of at least 4.5:1 on the dark page background. The theme reads the
+   --pst-color-* variables as plain colours (for example
+   `border: .125rem solid var(--pst-color-primary)`), so a list of numbers
+   makes every rule that uses them invalid. */
+html[data-theme="light"] {
+  --site-accent: #A04D00;
+  --site-accent-bg: rgba(160, 77, 0, .12);
+  --pst-color-primary: #A04D00;
+  --pst-color-link: #A04D00;
+}
+html[data-theme="dark"] {
+  --site-accent: #F2A65A;
+  --site-accent-bg: rgba(160, 77, 0, .12);
+  --pst-color-primary: #F2A65A;
+  --pst-color-link: #F2A65A;
+}
+
+/* ===== Inline links: visible as links in body text ===================== */
+/* The theme gives body links a colour change but no underline. External
+   references carry their own icon, so they are excluded. */
+.bd-article a:not(.reference.external) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ===== Home page title ================================================
+   The page keeps a real H1 for the document structure, search engines and
+   screen readers. The logo beneath it carries the visible title. Sphinx
+   slugifies the heading "# yeast-GEM" to the section id "yeast-gem", which is
+   unique in the site. */
+#yeast-gem > h1 {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== Tables: fit the article column ================================= */
+/* table-layout:auto has no upper bound on the width; a fixed layout capped at
+   the container makes long cells wrap. */
+.bd-article table {
+  table-layout: fixed;
+  width: 100%;
+  max-width: 100%;
+}
+.bd-article table td,
+.bd-article table th {
+  overflow-wrap: break-word;
+}
+/* Sphinx wraps inline code in a nowrap span. In table cells a long identifier
+   list would widen the table, so there a code token may break. */
+.bd-article table code .pre {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* ===== Home page hero ================================================= */
+.site-hero { text-align: center; padding: 1.5rem 0 1rem; }
+/* align-items:flex-end puts the badge's bottom edge on the logo's bottom
+   edge, whatever the rendered height of the logo is. */
+.site-logo-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: .8rem;
+}
+.site-tag {
+  display: inline-block; font-size: .7rem; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--site-accent);
+  background: var(--site-accent-bg);
+  border-radius: 20px; padding: .2rem .75rem;
+  /* margin 0: the theme's paragraph spacing would lift the badge off the
+     bottom edge of the logo. */
+  margin: 0;
+}
+.site-tagline {
+  font-size: .95rem; color: var(--pst-color-text-muted);
+  max-width: 560px; margin: 0 auto; line-height: 1.65;
+}
+
+/* ===== Home page logo: one image per colour scheme ==================== */
+.site-logo-light, .site-logo-dark {
+  max-width: 340px;
+  width: 100%;
+  height: auto;
+  /* The theme gives content images a white backing. The logos are
+     transparent and read on either background. */
+  background-color: transparent !important;
+}
+.site-logo-dark { display: none; }
+html[data-theme="dark"] .site-logo-light { display: none; }
+html[data-theme="dark"] .site-logo-dark { display: inline; }
+
+/* ===== PROJECT LOGO: the logo is a mascot without a wordmark ============
+   The home page shows the project name as text next to the mascot. */
+.site-logo-light, .site-logo-dark { max-width: 170px; }
+.site-logo-row { align-items: center; gap: 1.2rem; }
+.site-title {
+  font-size: 2.8rem; font-weight: 700; line-height: 1.1;
+  color: var(--pst-color-heading); margin: 0;
+}

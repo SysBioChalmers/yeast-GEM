@@ -1,0 +1,28 @@
+# Names that look like functions but are not functions of the MATLAB code or of
+# the yeastgem package.
+#
+# check_names.py resolves every camelCase and snake_case identifier in the
+# hand-written pages against the sources in code/. Anything listed here is
+# exempt. Each entry is a name that nothing can verify, so the list stays short.
+
+# -- prose terms ------------------------------------------------------------
+camelCase
+
+# -- RAVEN and COBRA Toolbox functions (external to this repository) --------
+getIndexes
+constructEquations
+readYAMLmodel
+solveLP
+importModel
+readCbModel
+checkInstallation
+
+# -- cobrapy -----------------------------------------------------------------
+read_sbml_model
+
+# -- environment file names in data/conditions -------------------------------
+nitrogen_limitation
+glycine_nitrogen
+
+# -- prose terms -------------------------------------------------------------
+snake_case

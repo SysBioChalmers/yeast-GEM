@@ -1,0 +1,34 @@
+# Files and formats
+
+<!-- docs-site: concept-page -->
+
+The `model` folder of the repository holds the model and its annotation.
+
+| File | Content |
+| --- | --- |
+| `yeast-GEM.yml` | The model in RAVEN YAML format: reactions, metabolites, genes, stoichiometry, bounds, gene-reaction rules, subsystems, SBO terms and confidence scores. It is the file that curation edits. |
+| `reactions.tsv`, `metabolites.tsv`, `genes.tsv` | Cross-references to BiGG, ChEBI, KEGG, MetaNetX, EC numbers, SMILES and UniProt, one row per entity, with multiple values joined by `;` |
+| `dependencies.txt` | The versions of the software that produced the files |
+| `yeast-GEM.xml`, `yeast-GEM.txt` | SBML Level 3 Version 1 with the FBC package, and a text listing |
+| `yeast-GEM.xlsx`, `yeast-GEM.mat` | Excel and MATLAB formats |
+
+The exported formats are tracked on the `main` branch and attached to releases. The `develop` branch holds the YAML file and the tables only, and `model/README.md` in the repository describes the columns.
+
+## Loading
+
+`loadYeastYaml` (MATLAB) and `load_yeast_yaml` (Python) read the YAML file and merge the annotation tables into the model, so the loaded model carries the complete annotation. A generic SBML reader such as `importModel`, `readCbModel` or `cobra.io.read_sbml_model` reads the exported XML file.
+
+## Free energy estimates
+
+Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `model_metDeltaG.tsv`. They are group-contribution estimates and are not part of the YAML file. The functions `loadDeltaG` and `load_delta_g` add them to a loaded model.
+
+## Other data
+
+| Folder | Content |
+| --- | --- |
+| `data/conditions` | The [environment](environments.md) files |
+| `data/physiology` | Measured growth, flux and biomass composition data used for validation and for biomass settings |
+| `data/essentialGenes` | Lists of essential and verified genes from the yeast deletion collection |
+| `data/databases` | Database dictionaries and the free energy tables |
+| `data/testResults` | Validation results of the latest release |
+| `data/deprecatedIdentifiers` | Retired reaction and metabolite identifiers |
