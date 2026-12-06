@@ -244,7 +244,14 @@ _Fast subset -- flux-variability and matrix-rank tests are skipped, so this is n
 ### Annotation verification (MetaNetX)
 _Metabolite/reaction identifiers cross-checked against MetaNetX's reference data -- see the full report below for detail._
 
-_not run — the annotation job reported nothing._
+| Finding | Count | &Delta; vs `develop` | |
+| --- | ---: | ---: | :---: |
+| `wrong`, isolated | 30 | 0 | :white_check_mark: |
+| `wrong`, recurring | 13 | 0 | :white_check_mark: |
+| `drift` (safe to `--fix`) | 0 | 0 | :white_check_mark: |
+| `missing` (safe to `--fix`) | 2 | 0 | :white_check_mark: |
+
+[Full report](https://github.com/SysBioChalmers/yeast-GEM/blob/fix/block-proton-leaks-418/data/testResults/annotation_report.md)
 
 :x: = a count rose vs the target branch (regression) &middot; :warning: = a non-zero or worse-than-baseline finding (non-blocking) &middot; :hourglass_flowing_sand: = still running &middot; :grey_question: = the check did not run, or has no baseline yet.
 
