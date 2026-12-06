@@ -1,6 +1,6 @@
 !!omap
 - metaData: !!omap
-  - id: yeastGEM_v9.1.1
+  - id: yeastGEM_develop
   - name: The Consensus Genome-Scale Metabolic Model of Yeast
   - date: "2026-08-28"
   - defaultLB: -1000.0
