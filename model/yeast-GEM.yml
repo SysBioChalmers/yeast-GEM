@@ -1,8 +1,7 @@
 !!omap
 - metaData: !!omap
-  - id: yeastGEM_v9.1.1
+  - id: yeastGEM_develop
   - name: The Consensus Genome-Scale Metabolic Model of Yeast
-  - version: "9.1.1"
   - date: "2026-08-28"
   - defaultLB: -1000.0
   - defaultUB: 1000.0
@@ -43176,12 +43175,13 @@
       - s_0794: 1.0
       - s_0796: -1.0
     - lower_bound: 0.0
-    - upper_bound: 1000.0
+    - upper_bound: 0.0
     - subsystem:
       - Transport [c, e]
     - annotation: !!omap
       - sbo: SBO:0000655
     - confidence_score: 0.0
+    - notes: Blocked by default (LB=UB=0), as a free proton leak would otherwise bypass the ATP cost of restoring the gradient. Set UB to 1000 to simulate a proton leak
   - !!omap
     - id: r_1825
     - name: H+ diffusion
@@ -46363,13 +46363,14 @@
       - s_0794: -1.0
       - s_0799: 1.0
     - lower_bound: 0.0
-    - upper_bound: 1000.0
+    - upper_bound: 0.0
     - subsystem:
       - Transport [c, m]
     - annotation: !!omap
       - pubmed: "22672422"
       - sbo: SBO:0000655
     - confidence_score: 0.0
+    - notes: Blocked by default (LB=UB=0), as a free proton leak would otherwise bypass the ATP cost of restoring the gradient. Set UB to 1000 to simulate a proton leak
   - !!omap
     - id: r_2131
     - name: isocitrate dehydrogenase
