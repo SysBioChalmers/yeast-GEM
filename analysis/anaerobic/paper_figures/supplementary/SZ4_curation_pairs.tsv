@@ -192,10 +192,10 @@ all but 19 and 20 (biomass NADPH (degree of reduction); glycine export allowed)	
 all but categories: charge and element balance; biomass equation	0.397	4.526	35.547	38.066	0.899	0.101	0.053	0.372	0.997	0.270	0.165	-0.036	-0.003			
 all but categories: charge and element balance; mitochondrial and nitrogen metabolism	0.401	0.000	40.545	41.500	0.910	0.101	0.056	0.343	0.961	0.411	-4.361	0.105	0.008			
 all but categories: charge and element balance; reaction directions and cofactors	0.463	0.000	38.894	40.439	0.827	0.132	0.188	0.399	0.973	0.492	-4.361	0.186	-0.075			
-all but categories: charge and element balance; changes of 9.1.3 after 9.1.0	0.381	4.330	35.746	38.802	0.902	0.104	0.054	0.352	0.997	0.304	-0.031	-0.001	0.000			
+all but categories: charge and element balance; changes of 9.1.2 after 9.1.0	0.381	4.330	35.746	38.802	0.902	0.104	0.054	0.352	0.997	0.304	-0.031	-0.001	0.000			
 all but categories: biomass equation; mitochondrial and nitrogen metabolism	0.404	0.000	40.744	41.005	0.908	0.100	0.059	0.352	0.960	0.445	-4.361	0.139	0.006			
 all but categories: biomass equation; reaction directions and cofactors	0.463	0.000	35.794	38.376	0.825	0.131	0.186	0.406	0.981	0.659	-4.361	0.354	-0.077			
-all but categories: biomass equation; changes of 9.1.3 after 9.1.0	0.385	4.386	35.870	38.311	0.900	0.101	0.050	0.362	0.997	0.268	0.025	-0.038	-0.002			
+all but categories: biomass equation; changes of 9.1.2 after 9.1.0	0.385	4.386	35.870	38.311	0.900	0.101	0.050	0.362	0.997	0.268	0.025	-0.038	-0.002			
 all but categories: mitochondrial and nitrogen metabolism; reaction directions and cofactors	0.451	0.000	39.651	40.900	0.846	0.125	0.155	0.390	0.967	0.526	-4.361	0.221	-0.056			
-all but categories: mitochondrial and nitrogen metabolism; changes of 9.1.3 after 9.1.0	0.399	0.000	40.532	41.488	0.909	0.103	0.054	0.343	0.961	0.413	-4.361	0.108	0.007			
-all but categories: reaction directions and cofactors; changes of 9.1.3 after 9.1.0	0.461	0.000	38.813	40.389	0.829	0.132	0.182	0.399	0.974	0.494	-4.361	0.189	-0.073			
+all but categories: mitochondrial and nitrogen metabolism; changes of 9.1.2 after 9.1.0	0.399	0.000	40.532	41.488	0.909	0.103	0.054	0.343	0.961	0.413	-4.361	0.108	0.007			
+all but categories: reaction directions and cofactors; changes of 9.1.2 after 9.1.0	0.461	0.000	38.813	40.389	0.829	0.132	0.182	0.399	0.974	0.494	-4.361	0.189	-0.073			

@@ -138,7 +138,7 @@ jobs:
       - name: Checkout RAVEN
         uses: actions/checkout@v7
         with:
-          repository: SysBioChalmers/RAVEN
+          repository: CompMetEng/RAVEN
           ref: v3.0.0-rc1
           path: RAVEN
 

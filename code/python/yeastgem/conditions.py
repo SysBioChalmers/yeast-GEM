@@ -1,7 +1,7 @@
 """Environments (media, oxygen, nitrogen source, ...) for yeast-GEM.
 
 Each environment is a file ``data/conditions/<name>.yml``. The MATLAB
-``applyEnvironment`` reads the same files and applies the same steps in the
+``applyYeastCondition`` reads the same files and applies the same steps in the
 same order, so both languages give identical models; the numbers in the files
 are read the same way in both (``1e3`` is 1000, ``010`` is 10, ``yes`` is a
 string).

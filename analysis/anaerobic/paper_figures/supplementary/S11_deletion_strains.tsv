@@ -1,0 +1,15 @@
+strain	measured	predicted	growth_ratio	reduction_pct	agree	studies
+adh3	impaired	normal	1.000	0.0	0	Bakker2000
+ald4	normal	normal	1.000	0.0	1	SaintPrix2004
+ald5	normal	normal	1.000	0.0	1	SaintPrix2004
+ald6	normal	normal	0.995	0.5	1	SaintPrix2004
+ald6 ald4 ald5	impaired	normal	0.995	0.5	0	SaintPrix2004
+frd1	normal	normal	1.000	0.0	1	Arikawa1998 Enomoto2002
+frd1 osm1	none	none	0.000	100.0	1	Arikawa1998 Camarasa2003 Camarasa2007 Enomoto2002
+gpd1	normal	normal	1.000	0.0	1	Ansell1997
+gpd1 gpd2	none	impaired	0.889	11.1	0	Ansell1997 Camarasa2007 Nissen2000_Yeast
+gpd2	normal	normal	1.000	0.0	1	Ansell1997 Valadi1998
+kgd1	normal	normal	1.000	0.0	1	Camarasa2003
+mae1	normal	normal	0.974	2.6	1	Boles1998
+osm1	impaired	normal	1.000	0.0	0	Arikawa1998 Enomoto2002
+sdh1	normal	normal	1.000	0.0	1	Camarasa2003

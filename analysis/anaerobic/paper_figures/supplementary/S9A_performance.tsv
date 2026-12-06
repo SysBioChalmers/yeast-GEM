@@ -1,0 +1,5 @@
+Model	Growth rate	Glycerol	Ethanol	CO2	Chemostat growth R2	Chemostat growth MRE	MRE C-limited anaerobic	MRE N-limited anaerobic	13C flux R2	13C flux MRE
+Yeast9.0.2, original constraints	0.538	3.958	34.32	36.81	0.666	0.196	0.462	0.466	0.997	0.467
+Yeast9.0.2, updated constraints	0.456	0	39.89	40.36	0.841	0.129	0.168	0.405	0.967	0.542
+Yeast9.1.2, original constraints plus thiamine uptake	0.471	5.287	33.42	37.21	0.792	0.157	0.279	0.407	0.996	0.403
+Yeast9.1.2, updated constraints	0.379	4.361	35.7	38.77	0.902	0.105	0.058	0.352	0.997	0.305

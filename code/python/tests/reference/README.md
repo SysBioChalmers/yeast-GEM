@@ -71,11 +71,11 @@ direction may flip — until then, MATLAB seeds, Python verifies.
 
 ## Environments: MATLAB and Python give the same changes
 
-Environments (`data/conditions/*.yml`) are applied by `applyEnvironment`
+Environments (`data/conditions/*.yml`) are applied by `applyYeastCondition`
 in MATLAB and `yeastgem.conditions.apply` in Python, two independent
 readers of the same files. [`dumpEnvironments.m`](dumpEnvironments.m)
 writes, per environment, the bounds and stoichiometric coefficients that
-`applyEnvironment` changes to [`environments/`](environments). The test
+`applyYeastCondition` changes to [`environments/`](environments). The test
 [`test_environments_match_matlab.py`](../test_environments_match_matlab.py)
 requires that `yeastgem.conditions.apply` makes the same changes (bounds
 identical, coefficients within 1e-9), so the pull-request CI checks the
@@ -86,8 +86,8 @@ files with MATLAB and commit them:
 matlab -batch "addpath('code'); addpath('code/python/tests/reference'); dumpEnvironments"
 ```
 
-[`testApplyEnvironment.m`](testApplyEnvironment.m) runs the error cases and
-the combination of bound entries of `applyEnvironment` on a small model.
+[`testApplyYeastCondition.m`](testApplyYeastCondition.m) runs the error cases and
+the combination of bound entries of `applyYeastCondition` on a small model.
 
 ## Phase-3 specific: the commit-pipeline equivalence check
 

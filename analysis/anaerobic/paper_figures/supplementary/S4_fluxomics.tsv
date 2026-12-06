@@ -1,0 +1,127 @@
+Dataset	Flux from	Flux to	Reported value 1	Reported value 2	Measured, % of glucose uptake	Reaction ID	Reaction name	Reaction equation	Used for R2 and MRE	pFBA, % of glucose uptake: Yeast9.0.2, original constraints	pFBA, % of glucose uptake: Yeast9.0.2, updated constraints	pFBA, % of glucose uptake: Yeast9.1.2, original constraints plus thiamine uptake	pFBA, % of glucose uptake: Yeast9.1.2, updated constraints	Sampled 2.5%: Yeast9.0.2, original constraints	Sampled 97.5%: Yeast9.0.2, original constraints	Sampled 2.5%: Yeast9.1.2, updated constraints	Sampled median: Yeast9.1.2, updated constraints	Sampled 97.5%: Yeast9.1.2, updated constraints
+Jouhten2008	GlcV	GlcV	6.3	6.58	100	r_1714	D-glucose exchange	D-glucose[extracellular]  <=>	glucose uptake (fixed to the measured value)	100	100	100	100	100	100	100	100	100
+Jouhten2008	G6P	F6P	88	88	88	r_0467	glucose-6-phosphate isomerase	D-glucose 6-phosphate[c]  <=> D-fructose 6-phosphate[c]	yes	86.84	96.9	85.57	88.67	86.84	86.84	88.67	88.67	88.67
+Jouhten2008	F6P	G3P	91	91	91	r_0450	fructose-bisphosphate aldolase	D-fructose 1,6-bisphosphate[c]  <=> dihydroxyacetone phosphate[c] + glyceraldehyde 3-phosphate[c]	yes	87.55	94.91	90.78	92.83	2.69	88.6	92.83	92.83	92.83
+Jouhten2008	G3P	Pep	163	163	163	r_0366	enolase	2-phospho-D-glyceric acid[c]  <=> H2O[c] + phosphoenolpyruvate[c]	yes	166.44	188.95	159.78	168.37	166.44	166.44	168.38	168.38	168.38
+Jouhten2008	Pyr	OaaCit	5	5	5	r_0958	pyruvate carboxylase	ATP[c] + bicarbonate[c] + pyruvate[c]  -> ADP[c] + H+[c] + oxaloacetate[c] + phosphate[c]	yes	11.39	7.36	6.84	5.43	11.4	11.4	5.43	5.55	5.76
+Jouhten2008	G3p	Glycerol	17	17	17	r_0489	glycerol-3-phosphatase	glycerol 3-phosphate[c] + H2O[c]  -> glycerol[c] + phosphate[c]	yes	17.21	6.41	22.99	18.23	17.21	17.21	18.23	18.23	18.23
+Jouhten2008	G6P	P5P	5	5	5	r_0466	glucose 6-phosphate dehydrogenase	D-glucose 6-phosphate[c] + NADP(+)[c]  -> 6-O-phosphono-D-glucono-1,5-lactone[c] + H+[c] + NADPH[c]	yes	9.37	0	11.07	8.75	9.37	9.37	8.75	8.75	8.75
+Jouhten2008	P5P+E4P	F6P+G3P	1	1	1	r_1049	transketolase 1	D-xylulose 5-phosphate[c] + ribose-5-phosphate[c]  <=> glyceraldehyde 3-phosphate[c] + sedoheptulose 7-phosphate[c]	yes	3.12	0.01	3.69	2.91	3.12	3.12	2.91	2.91	2.91
+Jouhten2008	G3P+S7P	F6p+E4P	2	2	2	r_1048	transaldolase	glyceraldehyde 3-phosphate[c] + sedoheptulose 7-phosphate[c]  <=> D-erythrose 4-phosphate[c] + D-fructose 6-phosphate[c]	yes	0	0.01	3.69	2.91	1.07	84.86	2.91	2.91	2.91
+Jouhten2008	PyrCyt	AcO	149	148	148.5	r_0959	pyruvate decarboxylase	H+[c] + pyruvate[c]  -> acetaldehyde[c] + carbon dioxide[c]	yes	151.38	173.45	146.74	158.07	151.39	151.39	158.07	158.07	158.07
+Jouhten2008	AcO	Ethanol	147	147	147	r_2115	alcohol dehydrogenase, (acetaldehyde to ethanol)	acetaldehyde[c] + H+[c] + NADH[c]  -> ethanol[c] + NAD[c]	yes	149.7	167.04	145.3	156.94	146.57	149.63	154.05	155.48	156.87
+Jouhten2008	Ethanol	Ethanolext	147	147	147	r_1761	ethanol exchange	ethanol[extracellular]  ->	yes	149.2	174.47	145.3	156.94	149.2	149.2	156.94	156.94	156.94
+Jouhten2008	AcO	Acetate	2	2	2	r_0173			yes	5.13	0.66	1.45	1.12	5.13	5.13	1.13	1.13	1.13
+Jouhten2008	Acetate	Acetateext	0	0	0	r_1634	acetate exchange	acetate[extracellular]  ->	yes	0	0	0	0	0	0	0	0	0
+Jouhten2008	Pep	PyrCyt	162	162	162	r_0962	pyruvate kinase	ADP[c] + H+[c] + phosphoenolpyruvate[c]  -> ATP[c] + pyruvate[c]	yes	165.02	187.79	158.45	167.33	165.02	165.02	167.33	167.33	167.33
+Jouhten2008	PyrCyt	OaaCyt	5	5	5	r_0958	pyruvate carboxylase	ATP[c] + bicarbonate[c] + pyruvate[c]  -> ADP[c] + H+[c] + oxaloacetate[c] + phosphate[c]	yes	11.39	7.36	6.84	5.43	11.4	11.4	5.43	5.55	5.76
+Jouhten2008	OaaCyt+MalMit	OaaMit+MalCyt	3	3	3	rxxS	rxxS	oxaloacetate[c] + sulphate[m]  <=> oxaloacetate[m] + sulphate[c]										
+Jouhten2008	OaaMit+MalMit	Cit	3	3	3	r_0300	citrate synthase	acetyl-CoA[m] + H2O[m] + oxaloacetate[m]  -> citrate[m] + coenzyme A[m] + H+[m]	yes	2.74	2.23	2.31	1.81	2.74	2.74	1.81	1.81	1.81
+Jouhten2008	PyrMit	AcCCoAMit	4	4	4	r_0113	acetyl-CoA synthetase	acetate[m] + ATP[m] + coenzyme A[m]  -> acetyl-CoA[m] + AMP[m] + diphosphate[m]	yes	0	0	0	0	0	0	0	0	0
+Jouhten2008	PyrCyt	PyrMit	8	8	8	r_2034	pyruvate transport	H+[c] + pyruvate[c]  -> H+[m] + pyruvate[m]	yes	1.08	6.03	4.24	3.35	0.03	1.05	0.1	1.57	3.14
+Jouhten2008	Cit	Oga	3	3	3	r_0658	isocitrate dehydrogenase (NAD+)	isocitrate[m] + NAD[m]  -> 2-oxoglutarate[m] + carbon dioxide[m] + NADH[m]	yes	0	0.58	0	0	0	0	0.04	0.71	1.38
+Jouhten2008	mu	mu	0.1	0.1	1.552795031	r_2111	growth	biomass[c]  ->	yes	2.34	1.91	2.05	1.58	2.34	2.34	1.58	1.58	1.58
+Celton2012	Glucose uptake (mmol/gDW/h)			17.8	100	r_1714	D-glucose exchange	D-glucose[extracellular]  <=>	glucose uptake (fixed to the measured value)	100	100	100	100	100	100	100	100	100
+Celton2012	Glycolysis				84.7	r_0467	glucose-6-phosphate isomerase	D-glucose 6-phosphate[c]  <=> D-fructose 6-phosphate[c]	yes	86.84	96.79	85.57	88.27	86.84	86.84	88.27	88.27	88.27
+Celton2012	PPP				11.4	r_0466	glucose 6-phosphate dehydrogenase	D-glucose 6-phosphate[c] + NADP(+)[c]  -> 6-O-phosphono-D-glucono-1,5-lactone[c] + H+[c] + NADPH[c]	yes	9.37	0	11.07	9.06	9.37	9.37	9.06	9.06	9.06
+Celton2012	Transketolase				5.6	r_1049	transketolase 1	D-xylulose 5-phosphate[c] + ribose-5-phosphate[c]  <=> glyceraldehyde 3-phosphate[c] + sedoheptulose 7-phosphate[c]	yes	3.12	0.02	3.69	3.01	3.12	3.12	3.01	3.01	3.01
+Celton2012	Pyruvate decarboxylase				164.3	r_0959	pyruvate decarboxylase	H+[c] + pyruvate[c]  -> acetaldehyde[c] + carbon dioxide[c]	yes	151.38	172.51	146.74	156.58	151.39	151.39	156.58	156.58	156.58
+Celton2012	Pyruvate carboxylase				4.2	r_0958	pyruvate carboxylase	ATP[c] + bicarbonate[c] + pyruvate[c]  -> ADP[c] + H+[c] + oxaloacetate[c] + phosphate[c]	yes	11.39	7.63	6.84	5.62	11.4	11.4	5.62	5.75	5.97
+Celton2012	Import of oxaloacetate into the mitochondria				3.4	rxxS	rxxS	oxaloacetate[c] + sulphate[m]  <=> oxaloacetate[m] + sulphate[c]										
+Celton2012	Acetaldehyde dehydrogenase				2.4	r_0173			yes	5.13	0.69	1.45	1.16	5.13	5.13	1.16	1.16	1.16
+Celton2012	Acetyl-CoA synthetase				0.3	r_0113	acetyl-CoA synthetase	acetate[m] + ATP[m] + coenzyme A[m]  -> acetyl-CoA[m] + AMP[m] + diphosphate[m]	yes	0	0	0	0	0	0	0	0	0
+Celton2012	Ethanol production				161.9	r_1761	ethanol exchange	ethanol[extracellular]  ->	yes	149.2	173.57	145.3	155.42	149.2	149.2	155.42	155.42	155.42
+Celton2012	Glycerol production				17.8	r_1808	glycerol exchange	glycerol[extracellular]  ->	yes	17.21	0	22.99	18.87	17.21	17.21	18.87	18.87	18.87
+Celton2012	Acetate production				2.1	r_1634	acetate exchange	acetate[extracellular]  ->	yes	0	0	0	0	0	0	0	0	0
+Celton2012	Succinate production				0.3	r_2056	succinate exchange	succinate[extracellular]  ->	yes	0	0	0.22	0.31	0	0	0.31	0.31	0.31
+Celton2012	mu			0.4	2.247191011	r_2111	growth	biomass[c]  ->	yes	2.34	1.97	2.05	1.64	2.34	2.34	1.64	1.64	1.64
+Wasylenko2014	Glucose	Glucose	13.49	13.49	100	r_1714	D-glucose exchange	D-glucose[extracellular]  <=>	glucose uptake (fixed to the measured value)	100	100	100	100	100	100	100	100	100
+Wasylenko2014	mu	mu		0.23	1.704966642	r_2111	growth	biomass[c]  ->	yes	2.34	1.96	2.05	1.63	2.34	2.34	1.63	1.63	1.63
+Wasylenko2014	G6P	Ru5P		0.68	5.040770941	r_0466	glucose 6-phosphate dehydrogenase	D-glucose 6-phosphate[c] + NADP(+)[c]  -> 6-O-phosphono-D-glucono-1,5-lactone[c] + H+[c] + NADPH[c]	yes	9.37	0	11.07	9	9.37	9.37	9	9	9
+Wasylenko2014	G6P	F6P		12.42	92.06819867	r_0467	glucose-6-phosphate isomerase	D-glucose 6-phosphate[c]  <=> D-fructose 6-phosphate[c]	yes	86.84	96.82	85.57	88.35	86.84	86.84	88.35	88.35	88.35
+Wasylenko2014	F6P	FBP		12.62	93.55077835	r_0886	phosphofructokinase	ATP[c] + D-fructose 6-phosphate[c]  -> ADP[c] + D-fructose 1,6-bisphosphate[c] + H+[c]	yes	87.55	94.77	90.78	92.62	1.75	87.78	92.62	92.62	92.62
+Wasylenko2014	Ru5P	X5P		0.38	2.816901408	r_0984	ribulose 5-phosphate 3-epimerase	D-ribulose 5-phosphate[c]  <=> D-xylulose 5-phosphate[c]	yes	5.52	0.63	6.71	5.45	5.52	5.52	5.45	5.45	5.45
+Wasylenko2014	Ru5P	R5P		0.3	2.223869533	r_0982	ribose-5-phosphate isomerase	D-ribulose 5-phosphate[c]  <=> ribose-5-phosphate[c]	yes	3.85	0.62	4.35	3.55	3.85	3.85	3.55	3.55	3.55
+Wasylenko2014	FBP	DHAP+GAP		12.62	93.55077835	r_0450	fructose-bisphosphate aldolase	D-fructose 1,6-bisphosphate[c]  <=> dihydroxyacetone phosphate[c] + glyceraldehyde 3-phosphate[c]	yes	87.55	94.77	90.78	92.62	1.75	87.78	92.62	92.62	92.62
+Wasylenko2014	DHAP	Glyc3P		2.99	22.16456635	r_0491	glycerol-3-phosphate dehydrogenase (NAD)	dihydroxyacetone phosphate[c] + H+[c] + NADH[c]  -> glycerol 3-phosphate[c] + NAD[c]	yes	14.17	0	19.48	18.87	14.24	17.3	15.91	17.32	18.8
+Wasylenko2014	Glyc3P	Glycerol		2.98	22.09043736	r_0489	glycerol-3-phosphatase	glycerol 3-phosphate[c] + H2O[c]  -> glycerol[c] + phosphate[c]	yes	17.21	6.59	22.99	18.75	17.21	17.21	18.75	18.75	18.75
+Wasylenko2014	GAP	3PG		22.42	166.1971831	r_0486	glyceraldehyde-3-phosphate dehydrogenase	glyceraldehyde 3-phosphate[c] + NAD[c] + phosphate[c]  <=> 1,3-bisphospho-D-glycerate[c] + H+[c] + NADH[c]	yes	166.44	188.85	161.54	168.9	166.44	166.44	168.9	168.9	168.9
+Wasylenko2014	3PG	Ser		0.07	0.518902891	r_0917	phosphoserine phosphatase (L-serine)	3-phospho-serine[c] + H2O[c]  -> L-serine[c] + phosphate[c]	yes	0	0.23	1.76	1.43	0	0	1.43	1.43	1.43
+Wasylenko2014	Ser	Gly+C1		0.07	0.518902891	r_0502	glycine hydroxymethyltransferase	L-serine[c] + THF[c]  <=> 5,10-methylenetetrahydrofolate[c] + H2O[c] + L-glycine[c]	yes	1	0.87	0.94	0.77	1	1	0.77	0.77	0.77
+Wasylenko2014	Thr	Gly+AcCHO		0.14	1.037805782	r_1040	threonine aldolase	L-threonine[c]  -> acetaldehyde[c] + L-glycine[c]	yes	3.44	2.47	0	0	3.44	3.44	0	0	0
+Wasylenko2014	3PG	PEP		22.35	165.6782802	r_0366	enolase	2-phospho-D-glyceric acid[c]  <=> H2O[c] + phosphoenolpyruvate[c]	yes	166.44	188.63	159.78	167.46	166.44	166.44	167.47	167.47	167.47
+Wasylenko2014	PEP	PyrCyt		22.23	164.7887324	r_0962	pyruvate kinase	ADP[c] + H+[c] + phosphoenolpyruvate[c]  -> ATP[c] + pyruvate[c]	yes	165.02	187.44	158.45	166.39	165.02	165.02	166.39	166.39	166.39
+Wasylenko2014	PyrCyt	AcCHO+CO2		21.24	157.4499629	r_0959	pyruvate decarboxylase	H+[c] + pyruvate[c]  -> acetaldehyde[c] + carbon dioxide[c]	yes	151.38	172.69	146.74	156.86	151.39	151.39	156.86	156.86	156.86
+Wasylenko2014	PyrCyt	OaaCyt		0.77	5.707931801	r_0958	pyruvate carboxylase	ATP[c] + bicarbonate[c] + pyruvate[c]  -> ADP[c] + H+[c] + oxaloacetate[c] + phosphate[c]	yes	11.39	7.58	6.84	5.58	11.4	11.4	5.59	5.71	5.93
+Wasylenko2014	PyrCyt	PyrMit		0.2	1.482579689	r_2034	pyruvate transport	H+[c] + pyruvate[c]  -> H+[m] + pyruvate[m]	yes	1.08	6.2	4.24	3.45	0.04	1.05	0.09	1.68	3.22
+Wasylenko2014	AcCHO	Ethanol		20.64	153.0022239	r_2115	alcohol dehydrogenase, (acetaldehyde to ethanol)	acetaldehyde[c] + H+[c] + NADH[c]  -> ethanol[c] + NAD[c]	yes	149.7	172.82	145.3	152.65	146.57	149.63	152.71	154.2	155.61
+Wasylenko2014	AcCHO	Acetate		0.74	5.485544848	r_0173			yes	5.13	0.68	1.45	1.16	5.13	5.13	1.16	1.16	1.16
+Wasylenko2014	Acetate	AcCoaCyt		0.43	3.187546331	r_0113	acetyl-CoA synthetase	acetate[m] + ATP[m] + coenzyme A[m]  -> acetyl-CoA[m] + AMP[m] + diphosphate[m]	yes	0	0	0	0	0	0	0	0	0
+Wasylenko2014	Acetate	AcetateExt		0.31	2.297998517	r_1634	acetate exchange	acetate[extracellular]  ->	yes	0	0	0	0	0	0	0	0	0
+Wasylenko2014	OaaCyt	OaaMit		0.32	2.372127502	rxxS	rxxS	oxaloacetate[c] + sulphate[m]  <=> oxaloacetate[m] + sulphate[c]										
+Wasylenko2014	MalMit	PyrMit		0.18	1.33432172	r_0718	malic enzyme (NAD)	(S)-malate[m] + NAD[m]  -> carbon dioxide[m] + NADH[m] + pyruvate[m]	yes	0	0.36	0	1.3	0	0	0.03	0.72	1.45
+Wasylenko2014	MalMit	OaaMit		0.09	0.66716086	r_0713	malate dehydrogenase	(S)-malate[m] + NAD[m]  <=> H+[m] + NADH[m] + oxaloacetate[m]	yes	0.71	2.29	0	1.19	0.71	0.71	1.19	1.32	1.54
+Wasylenko2014	Fum	MalMit		0.1	0.741289844	r_0451	fumarase	fumarate[m] + H2O[m]  <=> (S)-malate[m]	yes	0	0	0	0	0	0	0	0	0
+Wasylenko2014	Cit	Akg		0.23	1.704966642	r_0658	isocitrate dehydrogenase (NAD+)	isocitrate[m] + NAD[m]  -> 2-oxoglutarate[m] + carbon dioxide[m] + NADH[m]	yes	0	0.24	0	0	0	0	0.04	0.72	1.46
+Wasylenko2014	OaaMit	Cit		0.23	1.704966642	r_0300	citrate synthase	acetyl-CoA[m] + H2O[m] + oxaloacetate[m]  -> citrate[m] + coenzyme A[m] + H+[m]	yes	2.74	2.29	2.31	1.86	2.74	2.74	1.86	1.86	1.86
+Wasylenko2014	AcCoaCyt	AcCoaMit		0.3	2.223869533	r_0252	carnitine O-acetyltransferase	(R)-carnitine[c] + acetyl-CoA[c]  -> coenzyme A[c] + O-acetylcarnitine[c]	yes	4.31	0	0	0	4.31	4.31	0	0	0
+Nissen01	mu	out	1	0.1	1.700102006	r_2111	growth	biomass[c]  ->	yes	2.34	1.89	2.05	1.57	2.34	2.34	1.57	1.57	1.57
+Nissen01	glucose_v	out	1	5.882	100	r_1714	D-glucose exchange	D-glucose[extracellular]  <=>	glucose uptake (fixed to the measured value)	100	100	100	100	100	100	100	100	100
+Nissen01	CO2_y	out	6	0.272	163.2	r_1672	carbon dioxide exchange	carbon dioxide[extracellular]  ->	yes	160.04	176.57	161.78	169.99	160.04	160.04	169.99	169.99	169.99
+Nissen01	ethanol_y	out	3	0.497	149.1	r_1761	ethanol exchange	ethanol[extracellular]  ->	yes	149.2	174.64	145.3	157.23	149.2	149.2	157.23	157.23	157.23
+Nissen01	glycerol_y	out	2	0.086	17.2	r_1808	glycerol exchange	glycerol[extracellular]  ->	yes	17.21	0	22.99	18.11	17.21	17.21	18.11	18.11	18.11
+Nissen01	succinate_y	out	1.5	0.003	0.45	r_2056	succinate exchange	succinate[extracellular]  ->	yes	0	0	0.22	0.29	0	0	0.29	0.29	0.29
+Nissen01	acetic_y	out	3	0.002	0.6													
+Nissen01	pyruvate_y	out	2	0.001	0.2													
+Nissen01	protein	out	1	0.45	45													
+Nissen01	RNA	out	1	0.063	6.3													
+Nissen01	NH4_v	out	1	0.093	9.3													
+Nissen01	mannan	out	1	0.131	13.1													
+Nissen01	trehalose	out	1	0.08	8													
+Nissen01	glycogen	out	1	0.084	8.4													
+Nissen01	other_cs	out	1	0.184	18.4													
+Nissen02	mu	out	1	0.2	1.767721407	r_2111	growth	biomass[c]  ->	yes	2.34	1.95	2.05	1.62	2.34	2.34	1.62	1.62	1.62
+Nissen02	glucose_v	out	1	11.314	100	r_1714	D-glucose exchange	D-glucose[extracellular]  <=>	glucose uptake (fixed to the measured value)	100	100	100	100	100	100	100	100	100
+Nissen02	CO2_y	out	6	0.273	163.8	r_1672	carbon dioxide exchange	carbon dioxide[extracellular]  ->	yes	160.04	175.86	161.78	169.07	160.04	160.04	169.08	169.08	169.08
+Nissen02	ethanol_y	out	3	0.496	148.8	r_1761	ethanol exchange	ethanol[extracellular]  ->	yes	149.2	173.87	145.3	155.93	149.2	149.2	155.93	155.93	155.93
+Nissen02	glycerol_y	out	2	0.091	18.2	r_1808	glycerol exchange	glycerol[extracellular]  ->	yes	17.21	0	22.99	18.66	17.21	17.21	18.66	18.66	18.66
+Nissen02	succinate_y	out	1.5	0.003	0.45	r_2056	succinate exchange	succinate[extracellular]  ->	yes	0	0	0.22	0.3	0	0	0.3	0.3	0.3
+Nissen02	acetic_y	out	3	0.003	0.9													
+Nissen02	pyruvate_y	out	2	0.002	0.4													
+Nissen02	protein	out	1	0.5	50													
+Nissen02	RNA	out	1	0.082	8.2													
+Nissen02	NH4_v	out	1	0.11	11													
+Nissen02	mannan	out	1	0.129	12.9													
+Nissen02	trehalose	out	1	0.02	2													
+Nissen02	glycogen	out	1	0.042	4.2													
+Nissen02	other_cs	out	1	0.154	15.4													
+Nissen03	mu	out	1	0.3	1.79147259	r_2111	growth	biomass[c]  ->	yes	2.34	1.97	2.05	1.64	2.34	2.34	1.64	1.64	1.64
+Nissen03	glucose_v	out	1	16.746	100	r_1714	D-glucose exchange	D-glucose[extracellular]  <=>	glucose uptake (fixed to the measured value)	100	100	100	100	100	100	100	100	100
+Nissen03	CO2_y	out	6	0.267	160.2	r_1672	carbon dioxide exchange	carbon dioxide[extracellular]  ->	yes	160.04	175.61	161.78	168.75	160.04	160.04	168.75	168.75	168.76
+Nissen03	ethanol_y	out	3	0.494	148.2	r_1761	ethanol exchange	ethanol[extracellular]  ->	yes	149.2	173.6	145.3	155.47	149.2	149.2	155.47	155.47	155.47
+Nissen03	glycerol_y	out	2	0.095	19	r_1808	glycerol exchange	glycerol[extracellular]  ->	yes	17.21	0	22.99	18.85	17.21	17.21	18.85	18.85	18.85
+Nissen03	succinate_y	out	1.5	0.002	0.3	r_2056	succinate exchange	succinate[extracellular]  ->	yes	0	0	0.22	0.31	0	0	0.31	0.31	0.31
+Nissen03	acetic_y	out	3	0.006	1.8													
+Nissen03	pyruvate_y	out	2	0.003	0.6													
+Nissen03	protein	out	1	0.555	55.5													
+Nissen03	RNA	out	1	0.101	10.1													
+Nissen03	NH4_v	out	1	0.13	13													
+Nissen03	mannan	out	1	0.12	12													
+Nissen03	trehalose	out	1	0	0													
+Nissen03	glycogen	out	1	0.06	6													
+Nissen03	other_cs	out	1	0.126	12.6													
+Nissen04	mu	out	1	0.4	1.803589142	r_2111	growth	biomass[c]  ->	yes	2.34	1.98	2.05	1.65	2.34	2.34	1.65	1.65	1.65
+Nissen04	glucose_v	out	1	22.178	100	r_1714	D-glucose exchange	D-glucose[extracellular]  <=>	glucose uptake (fixed to the measured value)	100	100	100	100	100	100	100	100	100
+Nissen04	CO2_y	out	6	0.261	156.6	r_1672	carbon dioxide exchange	carbon dioxide[extracellular]  ->	yes	160.04	175.49	161.78	168.59	160.04	160.04	168.59	168.59	168.59
+Nissen04	ethanol_y	out	3	0.497	149.1	r_1761	ethanol exchange	ethanol[extracellular]  ->	yes	149.2	173.46	145.3	155.24	149.2	149.2	155.24	155.24	155.24
+Nissen04	glycerol_y	out	2	0.109	21.8	r_1808	glycerol exchange	glycerol[extracellular]  ->	yes	17.21	0	22.99	18.95	17.21	17.21	18.95	18.95	18.95
+Nissen04	succinate_y	out	1.5	0.002	0.3	r_2056	succinate exchange	succinate[extracellular]  ->	yes	0	0	0.22	0.31	0	0	0.31	0.31	0.31
+Nissen04	acetic_y	out	3	0.01	3													
+Nissen04	pyruvate_y	out	2	0.004	0.8													
+Nissen04	protein	out	1	0.6	60													
+Nissen04	RNA	out	1	0.121	12.1													
+Nissen04	NH4_v	out	1	0.15	15													
+Nissen04	mannan	out	1	0.133	13.3													
+Nissen04	trehalose	out	1	0	0													
+Nissen04	glycogen	out	1	0	0													
+Nissen04	other_cs	out	1	0.037	3.7													

@@ -1,0 +1,15 @@
+strain	experiment	predicted	reference
+adh3	impaired	not essential	Bakker et al. 2000
+ald4	not essential	not essential	Saint-Prix et al. 2004
+ald5	not essential	not essential	Saint-Prix et al. 2004
+ald6	not essential	not essential	Saint-Prix et al. 2004
+frd1	not essential	not essential	Arikawa et al. 1998
+gpd1	not essential	not essential	Ansell et al. 1997
+gpd2	not essential	not essential	Ansell et al. 1997
+kgd1	not essential	not essential	Camarasa et al. 2003
+mae1	not essential	not essential	Boles et al. 1998
+osm1	impaired	not essential	Arikawa et al. 1998
+sdh1	not essential	not essential	Camarasa et al. 2003
+frd1 osm1	essential	essential	Arikawa et al. 1998
+gpd1 gpd2	essential	impaired	Ansell et al. 1997
+ald6 ald4 ald5	impaired	not essential	Saint-Prix et al. 2004

@@ -28,3 +28,38 @@ with the auxotrophic markers required by the deletion strains; the
 list is an imperfect-but-stable reference used here for comparative
 benchmarking of model versions. Keep the file frozen unless deliberately
 updating against a newer Stanford snapshot.
+
+## Anaerobic deletion phenotypes
+
+`anaerobic_deletion_phenotypes.tsv` holds the growth phenotype of deletion
+strains in anaerobic cultures, one row per strain (a single deleted gene or a combination of genes).
+
+| Column | Content |
+|---|---|
+| `strain` | Short name of the deleted genes, for example `gpd1 gpd2` |
+| `genes` | Systematic names of the deleted genes, separated by spaces |
+| `phenotype` | `normal`, `impaired` (grows, at a lower rate than the wild type) or `none` (no growth) |
+| `studies` | Short references of the studies, separated by `;` |
+| `dois` | DOIs of the studies, in the same order, separated by `;` |
+| `observations` | What each study reported: the study, the phenotype in square brackets and the statement of the study, separated by `;` |
+
+The `phenotype` of a strain is the best one reported by any study (normal over
+impaired over none), so one study in which a strain grows normally outweighs
+a study in which it does not. A test checks that `phenotype` equals the best of
+the phenotypes in `observations`. Statements that describe the rescue of growth
+(by oxygen, an electron acceptor or a medium component) are not listed.
+Attenuated promoter alleles are not deletions and are not listed.
+
+The test `yeastgem.model_tests.anaerobic_deletions` compares the file with the
+growth predicted by the model with the anaerobic condition applied and glucose
+uptake fixed at 20 mmol/gDW/h. The ratio of the growth rate of the deletion
+strain to that of the wild type is below 0.05 for none, below 0.9 for impaired
+and 0.9 or above for normal. A strain counts as positive when it has a growth
+defect (impaired or none). The analysis of the anaerobic study
+(`analysis/anaerobic/r2_major1_deletions/deletion_comparison.py`) reads the
+same file.
+
+For a new study, add its observation to the row of the strain (or add a row),
+and update `studies`, `dois` and `phenotype`. The `observations` column keeps
+the wording of the source, so the classification can be checked.
+

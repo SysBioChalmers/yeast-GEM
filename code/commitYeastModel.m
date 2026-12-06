@@ -52,7 +52,7 @@ scriptFolder = fileparts(which(mfilename));
 currentDir = cd(scriptFolder);
 
 %Set minimal media
-model = applyEnvironment(model,'minimal_Y6');
+model = applyYeastCondition(model,'minimal_Y6');
 
 %Update SBO terms in model:
 cd missingFields

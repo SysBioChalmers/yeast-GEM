@@ -64,7 +64,7 @@ if ~strcmp(currentBranch,'feat/add_MetaNetX')
     system('git checkout feat/add_MetaNetX');
     [~,currentBranch] = system('git rev-parse --abbrev-ref HEAD');
     if ~strcmp(currentBranch,'feat/add_MetaNetX')
-        error(['ERROR: branch:add_MetaNetX not exists. Check-out the RAVEN toolbox:https://github.com/SysBioChalmers/RAVEN'])
+        error(['ERROR: branch:add_MetaNetX not exists. Check-out the RAVEN toolbox:https://github.com/CompMetEng/RAVEN'])
     end
 end
 cd external/MetaNetX/

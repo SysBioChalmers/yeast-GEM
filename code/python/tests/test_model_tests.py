@@ -92,3 +92,41 @@ def test_find_duplicated_rxns_returns_list(model, capsys):
     captured = capsys.readouterr()
     if groups:
         assert "Name:" in captured.out
+
+
+def test_anaerobic_deletion_phenotype_is_the_best_reported():
+    """Each strain's phenotype is the best one among its observations (one study in which
+    the strain grows normally outweighs the others), and every strain has one row."""
+    from yeastgem.model_tests.anaerobic_deletions import best_reported, read_phenotypes
+
+    strains = read_phenotypes()
+    assert len(strains) > 10
+    for name, entry in strains.items():
+        assert entry["phenotype"] == best_reported(entry["observations"]), name
+        assert len(entry["studies"]) == len(set(entry["studies"])), name
+    assert best_reported("A [impaired] slow; B [normal] wild-type growth; C [none] no growth") == "normal"
+
+
+def test_anaerobic_deletion_growth_classes():
+    from yeastgem.model_tests.anaerobic_deletions import classify_ratio
+
+    assert classify_ratio(0.0) == "none"
+    assert classify_ratio(0.049) == "none"
+    assert classify_ratio(0.05) == "impaired"
+    assert classify_ratio(0.899) == "impaired"
+    assert classify_ratio(0.9) == "normal"
+    assert classify_ratio(1.0) == "normal"
+
+
+def test_anaerobic_deletions(model):
+    """Strains that grow in the literature are never predicted to have a growth defect,
+    and the double deletion of the fumarate reductases is predicted not to grow."""
+    anaerobic = model.copy()
+    conditions.apply(anaerobic, "anaerobic")
+    result = model_tests.anaerobic_deletions(anaerobic)
+    assert result.skipped == []
+    assert result.fp == []
+    assert result.accuracy >= 0.75
+    calls = {c.strain: c for c in result.calls}
+    assert calls["frd1 osm1"].predicted == "none"
+

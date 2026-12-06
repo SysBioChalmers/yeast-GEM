@@ -1,0 +1,7 @@
+Model version	9.0.2	9.1.0-anaerobic curations only	9.1.0
+Genes in model	1161	1161	1143
+Gene essentiality accuracy	0.9030	0.9030	0.9024
+True non-essential genes	950	950	934
+True essential genes	65	65	65
+False non-essential genes	95	95	94
+False essential genes	14	14	14

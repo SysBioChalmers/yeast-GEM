@@ -35,7 +35,7 @@ written into the committed model artifact). See the ΔG entry under
 upstream (`raven_toolbox.conditions`, RAVEN `applyCondition`/`parseYAML`)
 but was pulled back local in 2026-10: yeast-GEM's environments must not
 depend on either toolbox. `yeastgem.conditions` needs only cobrapy and
-pyyaml; the MATLAB `applyEnvironment` needs no toolbox, with its own
+pyyaml; the MATLAB `applyYeastCondition` needs no toolbox, with its own
 reader for the YAML subset used in `data/conditions`. Both apply the
 same steps in the same order and give identical models
 (`tests/reference/compare_environments.py`).
@@ -49,7 +49,7 @@ yeast-GEM now keeps:
   `data/databases/model_{met,rxn}DeltaG.tsv` files, opt-in only.
 - `yeastgem.conditions` — applies `data/conditions/<name>.yml` itself
   (cobrapy and pyyaml only), including `change_amino_acid_ratio`.
-- `code/applyEnvironment.m` — the same in MATLAB, without any toolbox.
+- `code/applyYeastCondition.m` — the same in MATLAB, without any toolbox.
 - `yeastgem.biomass` — wraps the upstream biomass API with the yeast
   `BiomassConfig` (built from `data/yeastgem/ids.yml`);
   `change_amino_acid_ratio` is the one in `yeastgem.conditions`.
@@ -313,7 +313,7 @@ For traceability — so we don't accidentally re-litigate these:
   `increaseVersion`.
 - Environments (minimal_Y6, anaerobic, glycine_nitrogen,
   nitrogen_limitation, carnitine) — these are *data* under
-  `data/conditions/`, applied by yeast-GEM's own `applyEnvironment` /
+  `data/conditions/`, applied by yeast-GEM's own `applyYeastCondition` /
   `yeastgem.conditions`.
 
 ## Cobrapy-direct (no upstream needed)

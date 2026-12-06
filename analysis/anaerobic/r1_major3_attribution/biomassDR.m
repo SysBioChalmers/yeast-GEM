@@ -15,12 +15,12 @@ bio = strcmp(noDR.rxns,'r_4041');
 [~,o] = ismember({'s_1212','s_1207','s_0794'}, noDR.mets);
 noDR.S(o,bio) = noDR.S(o,bio) - [-3; 3; -3];
 b902 = loadTaggedModel(paths.yeast,'9.0.2');
-cases = {{'9.0.2', b902, false}, {'9.1.3', base, false}, {'9.1.3 without biomass NADPH', noDR, false}, ...
-         {'9.1.3 anaerobic (updated constraints)', base, true}, {'9.1.3 anaerobic without biomass NADPH', noDR, true}};
+cases = {{'9.0.2', b902, false}, {'9.1.2', base, false}, {'9.1.2 without biomass NADPH', noDR, false}, ...
+         {'9.1.2 anaerobic (updated constraints)', base, true}, {'9.1.2 anaerobic without biomass NADPH', noDR, true}};
 for c = cases
     m = c{1}{2};
     m = minimal_Y6_local(m);
-    if c{1}{3}, m = applyEnvironment(m, 'anaerobic'); end
+    if c{1}{3}, m = applyYeastCondition(m, 'anaerobic'); end
     m = setParam(m,'lb','r_1714',-10);
     m = setParam(m,'lb','r_4041',0.1);
     m = setParam(m,'obj','r_1714',1);       % minimise glucose uptake (maximise the negative flux)

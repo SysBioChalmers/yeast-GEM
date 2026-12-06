@@ -1,6 +1,6 @@
 # Anaerobic revision analyses
 
-Simulations that address the reviewer comments on the anaerobic study (the replies are in `response/`), on yeast-GEM 9.1.3 (develop with #423, and the proton symporters as in 9.0.2 except `r_4460`, and the aerobic amino-acid composition of protein also under anaerobic conditions). Each folder answers one comment of the letter to the reviewers and holds its scripts, a README and the summary tables in `results/`; `paper_figures/` reruns everything and builds the figures and Supplementary Tables. The raw samples are not stored: the working folder `ANAEROBIC_RESULTS` holds them and `paper_figures/collect_results.sh` copies the summary tables into the comment folders.
+Simulations that address the reviewer comments on the anaerobic study (the replies are in `response/`), on yeast-GEM 9.1.2 (develop with #423, and the proton symporters as in 9.0.2 except `r_4460`, and the aerobic amino-acid composition of protein also under anaerobic conditions). Each folder answers one comment of the letter to the reviewers and holds its scripts, a README and the summary tables in `results/`; `paper_figures/` reruns everything and builds the figures and Supplementary Tables. The raw samples are not stored: the working folder `ANAEROBIC_RESULTS` holds them and `paper_figures/collect_results.sh` copies the summary tables into the comment folders.
 
 ## Setup
 
@@ -15,7 +15,7 @@ Simulations that address the reviewer comments on the anaerobic study (the repli
 
 Start MATLAB with `addpath('analysis/anaerobic/common'); setupStudy('3.0.0-rc1')`, which puts all folders on the path.
 
-A model is named `<release>_<constraints>` (`common/variantModel.m`), for example `vdev_new`: the yeast-GEM release tag (`dev`: the model of `YEAST_GEM_ROOT`, here 9.1.3) and the anaerobic constraints, `new` for `applyEnvironment(model,'anaerobic')` and `old` for the constraints before 9.1.0 (for 9.1.3 plus thiamine uptake, which the model needs without oxygen). A `+<modifier>` suffix undoes or adds one constraint.
+A model is named `<release>_<constraints>` (`common/variantModel.m`), for example `vdev_new`: the yeast-GEM release tag (`dev`: the model of `YEAST_GEM_ROOT`, here 9.1.2) and the anaerobic constraints, `new` for `applyYeastCondition(model,'anaerobic')` and `old` for the constraints before 9.1.0 (for 9.1.2 plus thiamine uptake, which the model needs without oxygen). A `+<modifier>` suffix undoes or adds one constraint.
 
 ## Folders
 
@@ -31,7 +31,7 @@ A model is named `<release>_<constraints>` (`common/variantModel.m`), for exampl
 | `r2_major1_deletions` | deletion strains | `knockoutPanel`, `adh3Gpd2`, `engineeredPanel`, `gpdViability`, `gpdSinkChain`, `frdKnockouts`, `geneDeletionScreen` (single-gene essentiality), `deletion_comparison.py` (Supplementary Table S11 and Figure R2: measured against predicted growth and yields of all deletion strains with data) |
 | `r2_major2_fig3` | what Figure 3C-D compares | `flux_comparison.py` |
 | `r2_major3_protons` | proton diffusion and the plasma-membrane ATPase | `protonBudget` (the FVA of the proton fluxes is in `r1_major5_degeneracy`) |
-| `paper_figures` | | `run_all.m`, `sample_array.sh`, `makeFigures.m`, `make_supplementary.py`, `combine_ablation.py`, `collect_results.sh` |
+| `paper_figures` | | `run_all.m`, `sample_array.sh`, `makeFigures.m`, `fig_main.py` (Figures 1 and 3), `make_supplementary.py`, `combine_ablation.py`, `collect_results.sh` |
 | `common` | | path set-up, model variants, and the v9.1.0 benchmark code (`growthNewSim`, `growthOldSim`, `fluxPredSim`, `sjobergSim`) |
 | `data` | | deletion-strain and engineered-strain measurements, with their sources |
 
@@ -39,7 +39,7 @@ A model is named `<release>_<constraints>` (`common/variantModel.m`), for exampl
 
 1. `sbatch paper_figures/sample_array.sh` (148 chains: 4 models × 13 scenarios, then 3 more chains of 8 scenarios), and `sbatch --array=<tasks> paper_figures/sample_array.sh 0.99` for the 1% band (the Sjöberg, Bakker wild type, Jouhten 2008 and Wasylenko 2014 scenarios of each model).
 2. `run_all()` in MATLAB. The curation ablation is split over jobs: `curationAblation('curation_ablation','categories',k)` for k = 1 to 38 and `curationAblation('curation_pairs','pairs',k:k+4)` for k = 1, 6, ..., 196; `python paper_figures/combine_ablation.py` joins them.
-3. `python r1_major5_degeneracy/chain_diagnostics.py`, `python r2_major2_fig3/flux_comparison.py`, `python r1_major6_gcy1/gcy1_thermodynamics.py`, `python paper_figures/make_supplementary.py`.
+3. `python r1_major5_degeneracy/chain_diagnostics.py`, `python r2_major2_fig3/flux_comparison.py`, `python r1_major6_gcy1/gcy1_thermodynamics.py`, `python paper_figures/make_supplementary.py`, `python paper_figures/fig_main.py`.
 4. `bash paper_figures/collect_results.sh`.
 
 ## Not yet in this folder

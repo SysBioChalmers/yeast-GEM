@@ -1,0 +1,19 @@
+strain	genes	phenotype	studies	dois	observations
+adh3	YMR083W	impaired	Bakker2000	10.1128/JB.182.17.4730-4737.2000	Bakker2000 [impaired] anaerobic batch: maximum specific growth rate 0.22 1/h against 0.33 1/h for the wild type
+ald2	YMR170C	normal	SaintPrix2004	10.1099/mic.0.26999-0	SaintPrix2004 [normal] growth rate and final biomass similar to wild type
+ald2 ald3 ald4 ald5 ald6	YMR170C YMR169C YOR374W YER073W YPL061W	normal	SaintPrix2004	10.1099/mic.0.26999-0	SaintPrix2004 [normal] viable; growth and acetate production similar to ald6Δald4Δald5Δ
+ald3	YMR169C	normal	SaintPrix2004	10.1099/mic.0.26999-0	SaintPrix2004 [normal] growth rate and final biomass similar to wild type
+ald4	YOR374W	normal	SaintPrix2004	10.1099/mic.0.26999-0	SaintPrix2004 [normal] growth rate and final biomass similar to wild type
+ald4 ald5 ald6	YOR374W YER073W YPL061W	impaired	SaintPrix2004	10.1099/mic.0.26999-0	SaintPrix2004 [impaired] lag phase of about 40 h, then growth; fermentation complete after about 160 h (wild type 90 h)
+ald4 ald6	YOR374W YPL061W	impaired	SaintPrix2004	10.1099/mic.0.26999-0	SaintPrix2004 [impaired] decreased growth rate
+ald5	YER073W	normal	SaintPrix2004	10.1099/mic.0.26999-0	SaintPrix2004 [normal] growth rate and final biomass similar to wild type
+ald6	YPL061W	normal	SaintPrix2004	10.1099/mic.0.26999-0	SaintPrix2004 [normal] growth rate and final biomass similar to wild type
+frd1	YEL047C	normal	Arikawa1998;Enomoto2002	10.1111/j.1574-6968.1998.tb13134.x;10.1111/j.1574-6968.2002.tb11377.x	Arikawa1998 [normal] no effect of disruption (grows like wild type); Enomoto2002 [normal] grew well
+frd1 osm1	YEL047C YJR051W	none	Arikawa1998;Camarasa2003;Camarasa2007;Enomoto2002	10.1111/j.1574-6968.1998.tb13134.x;10.1099/mic.0.26007-0;10.1002/yea.1467;10.1111/j.1574-6968.2002.tb11377.x	Arikawa1998 [none] no growth; growth resumes after exposure to air at 90 h (not lethal); Camarasa2003 [none] growth abolished during fermentation; not alleviated on glutamate; Camarasa2007 [none] unable to grow; Enomoto2002 [none] no growth; restored fully by 2 mM methylene blue or 5 mM phenazine methosulfate
+gpd1	YDL022W	normal	Ansell1997	10.1093/emboj/16.9.2179	Ansell1997 [normal] wild-type growth
+gpd1 gpd2	YDL022W YOL059W	none	Ansell1997;Camarasa2007;Nissen2000_Yeast	10.1093/emboj/16.9.2179;10.1002/yea.1467;10.1002/(SICI)1097-0061(20000330)16:5<463::AID-YEA535>3.0.CO;2-3	Ansell1997 [none] no growth (completely inhibited); Camarasa2007 [none] no growth during first 25 h (OD660 ~0.2); Nissen2000_Yeast [none] no growth
+gpd2	YOL059W	normal	Ansell1997;Valadi1998	10.1093/emboj/16.9.2179;10.1007/s002530051317	Ansell1997 [impaired] reduced growth rate; Ansell1997 [normal] anaerobic growth defect not observed (wild-type-like); Valadi1998 [impaired] extended lag phase and reduced exponential growth rate
+kgd1	YIL125W	normal	Camarasa2003	10.1099/mic.0.26007-0	Camarasa2003 [normal] growth rate, final biomass and fermentation activity similar to wild type
+mae1	YKL029C	normal	Boles1998	10.1128/JB.180.11.2875-2882.1998	Boles1998 [normal] anaerobic glucose-limited chemostat at D = 0.10 1/h: physiology the same as the wild type (data not shown)
+osm1	YJR051W	impaired	Arikawa1998;Enomoto2002	10.1111/j.1574-6968.1998.tb13134.x;10.1111/j.1574-6968.2002.tb11377.x	Arikawa1998 [impaired] grew slowly; Enomoto2002 [impaired] grew poorly
+sdh1	YKL148C	normal	Camarasa2003	10.1099/mic.0.26007-0	Camarasa2003 [normal] growth, fermentation rate and by-products (ethanol, succinate, glycerol, acetate, pyruvate, 2-OG, hydroxyglutarate) similar to wild type

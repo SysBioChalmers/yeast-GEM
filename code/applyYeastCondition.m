@@ -1,11 +1,16 @@
-function model = applyEnvironment(model,environment)
-% applyEnvironment
+function model = applyYeastCondition(model,environment)
+% applyYeastCondition
 %   Applies an environment (medium, oxygen availability, nitrogen source,
 %   ...) to yeast-GEM, as defined in data/conditions/<environment>.yml.
 %   The same files are read by the Python yeastgem.conditions.apply, so
 %   both languages apply identical constraints. The function needs no
 %   other toolbox: the files are read with a small reader that supports
 %   the subset of YAML used in data/conditions.
+%
+%   applyYeastCondition is a copy of RAVEN's applyCondition, extended with
+%   the amino_acid_ratio step. It is provided in yeast-GEM to avoid a
+%   dependency on RAVEN, and it has a different name to avoid a function
+%   naming conflict when RAVEN is on the MATLAB path.
 %
 %   Steps, in this order (as yeastgem.conditions.apply):
 %   amino_acid_ratio             'aerobic' or 'anaerobic' column of
@@ -42,7 +47,7 @@ function model = applyEnvironment(model,environment)
 % Output:
 %   model           model with the environment applied
 %
-% Usage: model = applyEnvironment(model,environment)
+% Usage: model = applyYeastCondition(model,environment)
 
 environment = char(environment);
 codeDir = fileparts(mfilename('fullpath'));
@@ -51,13 +56,13 @@ if isfile(environment)
 else
     envFile = fullfile(codeDir,'..','data','conditions',[environment '.yml']);
     if ~isfile(envFile)
-        error('applyEnvironment:unknownEnvironment', ...
+        error('applyYeastCondition:unknownEnvironment', ...
             'No environment file %s.', envFile);
     end
 end
 env = readEnvironmentFile(envFile);
 if isfield(model,'unconstrained') && any(model.unconstrained)
-    error('applyEnvironment:boundaryMets', ...
+    error('applyYeastCondition:boundaryMets', ...
         'Models with boundary metabolites (model.unconstrained) are not supported.');
 end
 
@@ -65,7 +70,7 @@ end
 aerobic = [];
 if isfield(env,'amino_acid_ratio') && ~isempty(env.amino_acid_ratio)
     if ~ischar(env.amino_acid_ratio) || ~any(strcmp(env.amino_acid_ratio,{'aerobic','anaerobic'}))
-        error('applyEnvironment:aminoAcidRatio', ...
+        error('applyYeastCondition:aminoAcidRatio', ...
             'amino_acid_ratio must be aerobic or anaerobic.');
     end
     aerobic = strcmp(env.amino_acid_ratio,'aerobic');
@@ -75,7 +80,7 @@ if isfield(env,'prelude') && isfield(env.prelude,'reset_exchanges') ...
         && ~isempty(env.prelude.reset_exchanges)
     reset = env.prelude.reset_exchanges;
     if ~ischar(reset) || ~any(strcmpi(reset,{'in','out','all'}))
-        error('applyEnvironment:resetExchanges', ...
+        error('applyYeastCondition:resetExchanges', ...
             'reset_exchanges must be in, out or all.');
     end
     % Exchange rule of RAVEN's getExchangeRxns
@@ -116,7 +121,7 @@ if isfield(env,'cofactor_pseudoreaction')
         metIdx = find(model.S(:,rxnIdx));
         unknown = metIdx(isnan(model.metCharges(metIdx)));
         if ~isempty(unknown)
-            warning('applyEnvironment:unknownCharge', ...
+            warning('applyYeastCondition:unknownCharge', ...
                 'Charge balance of %s: no charge for %s, counted as 0.', ...
                 cp.rxn_id, strjoin(model.mets(unknown),', '));
         end
@@ -142,7 +147,7 @@ model.lb(newBounds.idx) = newBounds.lb;
 model.ub(newBounds.idx) = newBounds.ub;
 nUptake = sum(newBounds.hasLb & newBounds.lb == -1000);
 if isfield(env,'expected_uptake_count') && nUptake ~= env.expected_uptake_count
-    warning('applyEnvironment:uptakeCount', ...
+    warning('applyYeastCondition:uptakeCount', ...
         'Expected %d uptake reactions, applied %d.', env.expected_uptake_count, nUptake);
 end
 end
@@ -174,7 +179,7 @@ for i = 1:numel(env.bounds)
         if isfield(b,key{1})
             v = b.(key{1});
             if ~isnumeric(v) || ~isscalar(v) || ~isreal(v) || ~isfinite(v)
-                error('applyEnvironment:bound', ...
+                error('applyYeastCondition:bound', ...
                     '%s: %s must be a finite number.', b.rxn, key{1});
             end
             nb.(key{1})(k,1) = v;
@@ -184,7 +189,7 @@ for i = 1:numel(env.bounds)
 end
 bad = find(nb.lb > nb.ub,1);
 if ~isempty(bad)
-    error('applyEnvironment:bound','%s: lb %g is larger than ub %g.', ...
+    error('applyYeastCondition:bound','%s: lb %g is larger than ub %g.', ...
         model.rxns{nb.idx(bad)}, nb.lb(bad), nb.ub(bad));
 end
 end
@@ -192,7 +197,7 @@ end
 function idx = findIndex(list,id)
 idx = find(strcmp(list,id));
 if isempty(idx)
-    error('applyEnvironment:missingId','%s not in the model.',id);
+    error('applyYeastCondition:missingId','%s not in the model.',id);
 end
 end
 
@@ -210,7 +215,7 @@ for i = 1:numel(rawLines)
         continue
     end
     if contains(content,sprintf('\t'))
-        error('applyEnvironment:yaml','%s: tabs are not allowed (line %d).',fileName,i);
+        error('applyYeastCondition:yaml','%s: tabs are not allowed (line %d).',fileName,i);
     end
     lines{end+1} = strtrim(content); %#ok<AGROW>
     indents(end+1) = numel(content) - numel(strtrim([content 'x'])) + 1; %#ok<AGROW>
@@ -221,7 +226,7 @@ if isempty(lines)
 end
 [data,k] = parseBlock(lines,indents,1,indents(1));
 if k <= numel(lines)
-    error('applyEnvironment:yaml','Unexpected indentation at "%s".',lines{k});
+    error('applyYeastCondition:yaml','Unexpected indentation at "%s".',lines{k});
 end
 end
 
@@ -231,10 +236,10 @@ if startsWith(lines{k},'-')
     while k <= numel(lines) && indents(k) == ind && startsWith(lines{k},'-')
         item = strtrim(lines{k}(2:end));
         if isempty(item)
-            error('applyEnvironment:yaml','Nested block in sequence not supported.');
+            error('applyYeastCondition:yaml','Nested block in sequence not supported.');
         end
         if ~startsWith(item,'{') && ~isempty(splitKey(item))
-            error('applyEnvironment:yaml', ...
+            error('applyYeastCondition:yaml', ...
                 'A mapping in a sequence must be written as { key: value } ("%s").',item);
         end
         value{end+1,1} = parseInline(item); %#ok<AGROW>
@@ -245,7 +250,7 @@ else
     while k <= numel(lines) && indents(k) == ind && ~startsWith(lines{k},'-')
         tok = splitKey(lines{k});
         if isempty(tok)
-            error('applyEnvironment:yaml','Cannot read "%s".',lines{k});
+            error('applyYeastCondition:yaml','Cannot read "%s".',lines{k});
         end
         key = tok{1};
         if isempty(tok{2})
@@ -263,7 +268,7 @@ else
     end
 end
 if k <= numel(lines) && indents(k) > ind
-    error('applyEnvironment:yaml','Unexpected indentation at "%s".',lines{k});
+    error('applyYeastCondition:yaml','Unexpected indentation at "%s".',lines{k});
 end
 end
 
@@ -275,7 +280,7 @@ if startsWith(s,'{') && endsWith(s,'}')
     for i = 1:numel(parts)
         tok = splitKey(parts{i});
         if isempty(tok)
-            error('applyEnvironment:yaml', ...
+            error('applyYeastCondition:yaml', ...
                 'Cannot read "%s" in "%s" (quote values that contain commas).',parts{i},s);
         end
         value.(tok{1}) = parseScalar(tok{2});

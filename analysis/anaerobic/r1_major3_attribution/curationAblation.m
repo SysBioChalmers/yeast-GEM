@@ -1,22 +1,25 @@
-function curationAblation(outName, mode, only)
+function curationAblation(outName, mode, only, saveTo)
 % curationAblation  Which part of the 9.0.2 -> 9.1.0 curation changes the
 %   anaerobic predictions? Replays code/modelCuration/v9_1_0.m section by
 %   section on yeast-GEM 9.0.2: cumulatively (sections 1..k) and leaving one
 %   section out. Every model gets the updated anaerobic constraints (9.1.0
-%   applyEnvironment(model,'anaerobic')) and the manuscript benchmarks: Sjoberg batch (Figure 1),
+%   applyYeastCondition(model,'anaerobic')) and the manuscript benchmarks: Sjoberg batch (Figure 1),
 %   anaerobic fluxomics (Figure 3C-D) and chemostat growth (Figure 3A-B).
 %   mode 'sections' (default) also gives the cumulative models; 'fine' splits
 %   sections 7 and 9 and leaves out one at a time; 'categories' adds the leave-out
 %   and add-in of groups of sections (the categories of the reviewer comment) and
-%   the changes of 9.1.3 after 9.1.0 (thiamine, fumarate reductases and the acetate transport and ribonucleotide reductase reactions of #389), which
+%   the changes of 9.1.2 after 9.1.0 (thiamine, fumarate reductases and the acetate transport and ribonucleotide reductase reactions of #389), which
 %   are applied from the checkout model on top of the replay.
 %   mode 'pairs' leaves out every two sections (190 models) and every two categories (10 models).
 %   only: indices of the models to compute (for parallel jobs); the file is then
 %   results/<outName>_<index>.tsv. Writes results/<outName>.tsv.
+%   only may also be the name of one set; with saveTo (a .mat file) that set's model is
+%   saved there and the benchmarks are skipped.
 
 if nargin < 1, outName = 'curation_ablation'; end
 if nargin < 2, mode = 'sections'; end
 if nargin < 3, only = []; end
+if nargin < 4, saveTo = ''; end
 fine = ismember(mode, {'fine','categories','pairs'});
 paths = setupStudy('3.0.0-rc1');
 scriptFile = fullfile(paths.yeast,'code','modelCuration','v9_1_0.m');
@@ -89,23 +92,24 @@ if strcmp(mode, 'categories')
         sets(end+1,:) = {['all but category: ' cats{c,1}], setdiff(1:n, cats{c,2}), grp}; %#ok<AGROW>
         sets(end+1,:) = {['only category: ' cats{c,1}], cats{c,2}, {}}; %#ok<AGROW>
     end
-    sets(end+1,:) = {'all but category: changes of 9.1.3 after 9.1.0', 1:n, {}};
-    sets(end+1,:) = {'only category: changes of 9.1.3 after 9.1.0', [], allGroups};
-    for g = allGroups, sets(end+1,:) = {['all but 9.1.3 change: ' g{1}], 1:n, setdiff(allGroups, g)}; end %#ok<AGROW>
-    sets(end+1,:) = {'checkout (9.1.3)', 'dev', {}};
+    sets(end+1,:) = {'all but category: changes of 9.1.2 after 9.1.0', 1:n, {}};
+    sets(end+1,:) = {'only category: changes of 9.1.2 after 9.1.0', [], allGroups};
+    for g = allGroups, sets(end+1,:) = {['all but 9.1.2 change: ' g{1}], 1:n, setdiff(allGroups, g)}; end %#ok<AGROW>
+    sets(end+1,:) = {'checkout (9.1.2)', 'dev', {}};
 end
 if strcmp(mode, 'pairs')   % every two sections, and every two categories, left out together
     assert(n == 20, 'category indices assume the 20 sections of the fine split');
     sets = cell(0,3);
     for i = 1:n-1, for j = i+1:n
         sets(end+1,:) = {sprintf('all but %d and %d (%s; %s)', i, j, S{i,1}, S{j,1}), setdiff(1:n,[i j]), allGroups}; end, end %#ok<AGROW>
-    cats(end+1,:) = {'changes of 9.1.3 after 9.1.0', []};
+    cats(end+1,:) = {'changes of 9.1.2 after 9.1.0', []};
     for a = 1:size(cats,1)-1, for b = a+1:size(cats,1)
         gr = allGroups; if b == size(cats,1), gr = {}; end
         sets(end+1,:) = {['all but categories: ' cats{a,1} '; ' cats{b,1}], setdiff(1:n,[cats{a,2} cats{b,2}]), gr}; end, end %#ok<AGROW>
 else
     sets(end+1,:) = {'released 9.1.0', 'ref', {}};
 end
+if ischar(only) && ~isempty(only), only = find(strcmp(sets(:,1), only)); assert(isscalar(only), 'No such set'); end
 if isempty(only), only = 1:size(sets,1); end
 
 T = table();
@@ -120,7 +124,9 @@ for s = only
     end
     row = table({name}, ok, {msg}, 'VariableNames', {'set','ok','error'});
     vals = nan(1,10);
-    if ok
+    if ok && ~isempty(saveTo)
+        save(saveTo, 'model');
+    elseif ok
         try
             vals = benchmarks(model, paths);
         catch e
@@ -154,7 +160,7 @@ end
 function vals = benchmarks(model, paths)
 here = cd(fullfile(paths.yeast,'code','otherChanges'));
 back = onCleanup(@() cd(here));
-modelAn = applyEnvironment(model, 'anaerobic');
+modelAn = applyYeastCondition(model, 'anaerobic');
 sim = sjobergSim(modelAn);
 figure('Visible','off'); [R2f, mref] = fluxPredSim(modelAn); close all
 figure('Visible','off'); [~, e, m] = growthNewSim(model, false); close all
@@ -165,7 +171,7 @@ vals = [sim(4) sim(1) sim(2) sim(3) R2f mref R2g mean(rel) mean(rel(21:26)) mean
 end
 
 function model = copyReactions(model, final, ids)
-% Reactions of the checkout model (9.1.3) put into the replayed model: the
+% Reactions of the checkout model (9.1.2) put into the replayed model: the
 % stoichiometry and bounds of existing reactions are replaced, new reactions
 % and metabolites are added, and reactions that the checkout model lacks are removed.
 for id = ids

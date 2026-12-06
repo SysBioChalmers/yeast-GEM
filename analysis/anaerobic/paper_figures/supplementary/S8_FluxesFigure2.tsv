@@ -1,0 +1,81 @@
+rxn_id	Rxn in GS figure	Comment	OldFluxes	NewFluxes	Start value	End value	reaction
+	->Glc				100	100	
+r_0534	Glc->G6P		100	100	100	100	ATP[c] + D-glucose[c] => ADP[c] + D-glucose 6-phosphate[c] + H+[c]
+r_0466	G6P -> R5P		9.379999999999999	9.08	9.379999999999999	9.08	D-glucose 6-phosphate[c] + NADP(+)[c] => 6-O-phosphono-D-glucono-1,5-lactone[c] + H+[c] + NADPH[c]
+r_0467	G6P->F6P		86.85000000000001	88.24	86.85000000000001	88.24	D-glucose 6-phosphate[c] <=> D-fructose 6-phosphate[c]
+r_0886	F6P->FbP		87.57000000000001	92.54	87.57000000000001	92.54	ATP[c] + D-fructose 6-phosphate[c] => ADP[c] + D-fructose 1,6-bisphosphate[c] + H+[c]
+r_0450	F6P->G3P+DHAP		87.57000000000001	92.54	87.57000000000001	92.54	D-fructose 1,6-bisphosphate[c] <=> dihydroxyacetone phosphate[c] + glyceraldehyde 3-phosphate[c]
+r_1054	DHAP->Ga3P		73.31	73.5	73.31	73.5	dihydroxyacetone phosphate[c] <=> glyceraldehyde 3-phosphate[c]
+	DHAP->G3P	Add r_0491 to r_1746 or r_1809 to account for mitochonddrial glycerol production	17.39	19.04	17.39	19.04	
+r_0491			14.180000000000001	15.989999999999998			dihydroxyacetone phosphate[c] + H+[c] + NADH[c] => glycerol 3-phosphate[c] + NAD[c]
+r_1746			-3.2099999999999995	-3.05			dihydroxyacetone phosphate[m] <=> dihydroxyacetone phosphate[c]
+r_1809			-3.2099999999999995	-3.05			glycerol 3-phosphate[c] <=> glycerol 3-phosphate[m]
+r_0489	G3P->Gly		17.22	18.92	17.22	18.92	glycerol 3-phosphate[c] + H2O[c] => glycerol[c] + phosphate[c]
+r_1808	Gly->		17.22	18.92	17.22	18.92	glycerol[e] => 
+r_0984	R5P->F6P+G3P		5.52	5.5	5.52	5.5	D-ribulose 5-phosphate[c] <=> D-xylulose 5-phosphate[c]
+r_0486	G3P->Pyr		166.48000000000002	168.57	166.48000000000002	168.57	glyceraldehyde 3-phosphate[c] + NAD[c] + phosphate[c] <=> 1,3-bisphospho-D-glycerate[c] + H+[c] + NADH[c]
+r_0961	Pyr[m]->AcCoA[m]		0	2.41	0	2.41	coenzyme A[m] + NAD[m] + pyruvate[m] => acetyl-CoA[m] + carbon dioxide[m] + NADH[m]
+r_0959	Pyr->AcAld		151.41	156.42000000000002	151.41	156.42000000000002	H+[c] + pyruvate[c] => acetaldehyde[c] + carbon dioxide[c]
+r_2115	AcAld->EtOH		149.73000000000002	155.25	149.73000000000002	155.25	acetaldehyde[c] + H+[c] + NADH[c] => ethanol[c] + NAD[c]
+r_1761	EtOH->		149.22	155.25	149.22	155.25	ethanol[e] => 
+r_0173	AcAld->Hac		5.13	1.17	5.13	1.17	acetaldehyde[c] + H2O[c] + NADP(+)[c] => acetate[c] + 2 H+[c] + NADPH[c]
+r_0112	Hac->AcCoA		5.28	1.3599999999999999	5.28	1.3599999999999999	acetate[c] + ATP[c] + coenzyme A[c] => acetyl-CoA[c] + AMP[c] + diphosphate[c]
+r_1632	AcAld->AcAld[m]		0	0	0	0	acetaldehyde[m] <=> acetaldehyde[c]
+r_0113	Hac[m]-AcCoA[m]		0	0	0	0	acetate[m] + ATP[m] + coenzyme A[m] => acetyl-CoA[m] + AMP[m] + diphosphate[m]
+r_1634	Hac[e]->		0	0	0	0	acetate[e] => 
+r_0958	Pyr->Oaa		11.4	5.63	11.4	5.63	ATP[c] + bicarbonate[c] + pyruvate[c] => ADP[c] + H+[c] + oxaloacetate[c] + phosphate[c]
+r_0713	Oaa[m]->Mal[m]		0.72	-1.2	-0.72	1.2	(S)-malate[m] + NAD[m] <=> H+[m] + NADH[m] + oxaloacetate[m]
+r_0714	Oaa->Mal		0	0	0	0	(S)-malate[c] + NAD[c] <=> H+[c] + NADH[c] + oxaloacetate[c]
+r_0300	AcCoA[m]+Oaa[m]->Cit[m]		2.75	1.87	2.75	1.87	acetyl-CoA[m] + H2O[m] + oxaloacetate[m] => citrate[m] + coenzyme A[m] + H+[m]
+r_4262	Cit[m] -> Icit[m]		0	1.87	0	1.87	citrate[m] <=> isocitrate[m]
+	Icit[m]->Akg[m]	Add r_0658 and r_2131	0	1.87	0	1.87	
+r_0658			0	1.31			isocitrate[m] + NAD[m] => 2-oxoglutarate[m] + carbon dioxide[m] + NADH[m]
+r_2131			0	0.5599999999999999			isocitrate[m] + NADP(+)[m] => 2-oxoglutarate[m] + carbon dioxide[m] + NADPH[m]
+r_0452	Fum->Mal		3.18	0.41000000000000003	3.18	0.41000000000000003	fumarate[c] + H2O[c] <=> (S)-malate[c]
+r_2056	Succ->		0	0.31	0	0.31	succinate[e] => 
+r_0832	Akg[m]->SuccCoA[m]		0	0	0	0	2-oxoglutarate[m] + H+[m] + lipoamide[m] => carbon dioxide[m] + S(8)-succinyldihydrolipoamide[m]
+r_1022	SucCoA[m]->Succ[m]		0	0	0	0	ADP[m] + phosphate[m] + succinyl-CoA[m] => ATP[m] + coenzyme A[m] + succinate[m]
+	Mal[m]->Pyr[m]	Add r_0718 and r_0719	2.46	1.6099999999999999	2.46	1.6099999999999999	
+r_0719			2.46	1.6099999999999999			(S)-malate[m] + NADP(+)[m] => carbon dioxide[m] + NADPH[m] + pyruvate[m]
+r_0718			0	0			(S)-malate[m] + NAD[m] => carbon dioxide[m] + NADH[m] + pyruvate[m]
+	Fum[m]->succ[m]	Add r_0451	0	0	0	0	
+r_0454			0	0			FADH2[m] + fumarate[m] <=> FAD[m] + H+[m] + succinate[m]
+r_0451			0	0			fumarate[m] + H2O[m] <=> (S)-malate[m]
+	Fum->Succ	Add r_1000, r_0455 and r_0453	0.25	0.31	0.25	0.31	
+r_0455			0	0.13			FADH2[c] + fumarate[c] <=> FAD[c] + H+[c] + succinate[c]
+r_0453			0.25	0.18			(S)-dihydroorotate[c] + fumarate[c] => orotate[c] + succinate[c]
+r_1000			0	0			FMNH2[c] + fumarate[c] <=> FMN[c] + H+[c] + succinate[c]
+r_0472	Akg+Gln->2Glut		0	0	0	0	2-oxoglutarate[c] + H+[c] + L-glutamine[c] + NADH[c] => 2 L-glutamate[c] + NAD[c]
+r_0471	Akg->Glut		17.41	9.48	17.41	9.48	2-oxoglutarate[c] + ammonium[c] + H+[c] + NADPH[c] => H2O[c] + L-glutamate[c] + NADP(+)[c]
+r_0476	Glut->Gln		2.11	1.71	2.11	1.71	ammonium[c] + ATP[c] + L-glutamate[c] => ADP[c] + H+[c] + L-glutamine[c] + phosphate[c]
+r_2111	->Biomass		2.34	1.6500000000000001	0.5381999999999999	0.3795	biomass[c] => 
+r_0227	ADP->ATP		0	10.11	0	10.11	ATP[c] + H2O[c] => ADP[c] + H+[e] + phosphate[c]
+r_0226	H+[c]->H+[m]		3.09	0.74	3.09	0.74	ADP[m] + 3 H+[c] + phosphate[m] <=> ATP[m] + 2 H+[m] + H2O[m]
+r_1832	H+[e]->		-0.63	9.76	-0.63	9.76	
+Nucleotide biosynthesis -> Fum		Add r_0151 and r_0152	2.99	0.39999999999999997	2.99	0.39999999999999997	
+r_0151			0.22	0.16999999999999998			5-phosphoribosyl-4-(N-succinocarboxamide)-5-aminoimidazole[c] => AICAR[c] + fumarate[c]
+r_0152			2.77	0.22999999999999998			adenylo-succinate[c] <=> AMP[c] + fumarate[c]
+r_1115	NH4+[e]->NH4+		14.899999999999999	10.83	14.899999999999999	10.83	ammonium[e] <=> ammonium[c]
+	Glu[c]->Glu[m]	Add r_1194 and r_1118	1.58	2.35	1.58	2.35	
+r_1194			1.58	2.35			L-glutamate[c] => L-glutamate[m]
+r_1118			0	0			L-aspartate[m] + L-glutamate[c] => L-aspartate[c] + L-glutamate[m]
+	Cit[m]->Cit[c]	Add -r_1112, r_1128, r_1126 and r_1127	-2.7399999999999998	0	2.7399999999999998	0	
+r_1112			0	-0.12			2-oxoglutarate[c] + citrate[m] <=> 2-oxoglutarate[m] + citrate[c]
+r_1128			0	0			citrate[c] + isocitrate[m] <=> citrate[m] + isocitrate[c]
+r_1127			-0.7100000000000001	-0.12			citrate[c] + phosphoenolpyruvate[m] <=> citrate[m] + phosphoenolpyruvate[c]
+r_1126			-2.03	0			(S)-malate[m] + citrate[c] <=> (S)-malate[c] + citrate[m]
+	Akg[c]->Akg[m]	Add -r_2132, r_1099 and r_1112	-0.3799999999999999	-3.0500000000000003	-0.3799999999999999	-3.0500000000000003	
+r_2132			1.15	3.47			(S)-malate[c] + 2-oxoglutarate[m] => (S)-malate[m] + 2-oxoglutarate[c]
+r_1099			0.77	0.54			2-oxoadipic acid[m] + 2-oxoglutarate[c] <=> 2-oxoadipic acid[c] + 2-oxoglutarate[m]
+r_1112			0	-0.12			2-oxoglutarate[c] + citrate[m] <=> 2-oxoglutarate[m] + citrate[c]
+	Mal[c]->Mal[m]	Add r_2132, r_1226, r_4784 and -r_1126	3.1799999999999997	0.3999999999999999	3.1799999999999997	0.3999999999999999	
+r_2132			1.15	3.47			(S)-malate[c] + 2-oxoglutarate[m] => (S)-malate[m] + 2-oxoglutarate[c]
+r_1226			0	0			(S)-malate[c] + phosphate[m] => (S)-malate[m] + phosphate[c]
+r_4784			0	-3.0700000000000003			(S)-malate[c] + sulphate[m] <=> (S)-malate[m] + sulphate[c]
+r_1126			-2.03	0			(S)-malate[m] + citrate[c] <=> (S)-malate[c] + citrate[m]
+	Pyr->Pyr[m]	Add r_2034 and r_1138	1.08	3.47	1.08	3.47	
+r_2034			1.08	3.47			H+[c] + pyruvate[c] => H+[m] + pyruvate[m]
+r_1138			0	0			(R)-lactate[c] + pyruvate[m] <=> (R)-lactate[m] + pyruvate[c]
+	Oaa[c]->Oaa[m]	Add r_1239 and r_4783	2.03	3.0700000000000003	2.03	3.0700000000000003	
+r_1239			2.03	0			H+[c] + oxaloacetate[c] => H+[m] + oxaloacetate[m]
+r_4783			0	3.0700000000000003			oxaloacetate[c] + sulphate[m] <=> oxaloacetate[m] + sulphate[c]

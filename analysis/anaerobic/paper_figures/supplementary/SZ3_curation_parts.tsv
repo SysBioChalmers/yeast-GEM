@@ -1,4 +1,4 @@
-curation of Yeast9.1.3, one part left out or added (replay of v9_1_0.m on Yeast9.0.2 plus the later changes; updated constraints)	growth	glycerol	ethanol	CO2	growth_R2	growth_MRE	MRE_Clim_anaerobic	MRE_Nlim_anaerobic	flux_R2	flux_MRE	change_in_glycerol	change_in_flux_MRE	change_in_growth_R2
+curation of Yeast9.1.2, one part left out or added (replay of v9_1_0.m on Yeast9.0.2 plus the later changes; updated constraints)	growth	glycerol	ethanol	CO2	growth_R2	growth_MRE	MRE_Clim_anaerobic	MRE_Nlim_anaerobic	flux_R2	flux_MRE	change_in_glycerol	change_in_flux_MRE	change_in_growth_R2
 9.0.2 (no section)	0.456	0.000	39.893	40.358	0.841	0.129	0.168	0.405	0.967	0.542	-4.361	0.237	-0.061
 all sections	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.305	0.000	0.000	0.000
 all but 1 (Oac1 malate/sulphate transport)	0.364	4.778	35.418	38.664	0.907	0.107	0.082	0.343	0.997	0.328	0.417	0.023	0.005
@@ -29,10 +29,10 @@ all but category: mitochondrial and nitrogen metabolism	0.399	0.000	40.532	41.48
 only category: mitochondrial and nitrogen metabolism	0.468	0.000	36.163	38.613	0.818	0.137	0.200	0.416	0.981	0.626	-4.361	0.320	-0.084
 all but category: reaction directions and cofactors	0.461	0.000	38.813	40.389	0.829	0.132	0.182	0.399	0.974	0.495	-4.361	0.189	-0.073
 only category: reaction directions and cofactors	0.417	0.000	40.568	40.838	0.903	0.103	0.075	0.363	0.961	0.445	-4.361	0.140	0.001
-all but category: changes of 9.1.3 after 9.1.0	0.379	4.361	35.699	38.772	0.901	0.106	0.058	0.352	0.997	0.307	0.000	0.001	-0.001
-only category: changes of 9.1.3 after 9.1.0	0.456	0.000	39.893	40.358	0.841	0.129	0.168	0.405	0.966	0.542	-4.361	0.237	-0.061
-all but 9.1.3 change: thiamine	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.303	0.000	-0.002	0.000
-all but 9.1.3 change: fumarate	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.307	0.000	0.002	-0.000
-all but 9.1.3 change: acetate_rnr	0.379	4.361	35.699	38.772	0.901	0.106	0.058	0.352	0.997	0.305	0.000	-0.001	-0.001
-checkout (9.1.3)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.305	0.000	0.000	0.000
+all but category: changes of 9.1.2 after 9.1.0	0.379	4.361	35.699	38.772	0.901	0.106	0.058	0.352	0.997	0.307	0.000	0.001	-0.001
+only category: changes of 9.1.2 after 9.1.0	0.456	0.000	39.893	40.358	0.841	0.129	0.168	0.405	0.966	0.542	-4.361	0.237	-0.061
+all but 9.1.2 change: thiamine	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.303	0.000	-0.002	0.000
+all but 9.1.2 change: fumarate	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.307	0.000	0.002	-0.000
+all but 9.1.2 change: acetate_rnr	0.379	4.361	35.699	38.772	0.901	0.106	0.058	0.352	0.997	0.305	0.000	-0.001	-0.001
+checkout (9.1.2)	0.379	4.361	35.699	38.772	0.902	0.105	0.058	0.352	0.997	0.305	0.000	0.000	0.000
 released 9.1.0	0.379	4.361	35.699	38.772	0.901	0.106	0.058	0.352	0.997	0.302	-0.000	-0.003	-0.001

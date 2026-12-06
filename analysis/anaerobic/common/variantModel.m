@@ -1,7 +1,7 @@
 function [modelAn, base, anaerobicFn, post] = variantModel(paths, variant)
 % variantModel  Model for a variant name '<release>_<constraints>'.
-%   release      v902, vdev, ... (yeast-GEM tag), or vdev (the checkout: yeast-GEM 9.1.3, develop with #423 and the proton symporters as in 9.0.2 except r_4460, and the aerobic amino-acid composition of protein also under anaerobic conditions)
-%   constraints  'new' (applyEnvironment(model,'anaerobic')) or 'old' (the
+%   release      vancur (9.0.2 with the curation of 9.1.0 except the category charge and element balance, and the changes of 9.1.2; results/anaerobic_curations_only.mat, made by curationAblation(..., 'categories', 'all but category: charge and element balance', file)), v902, vdev, ... (yeast-GEM tag), or vdev (the checkout: yeast-GEM 9.1.2, develop with #423 and the proton symporters as in 9.0.2 except r_4460, and the aerobic amino-acid composition of protein also under anaerobic conditions)
+%   constraints  'new' (applyYeastCondition(model,'anaerobic')) or 'old' (the
 %                constraints before 9.1.0, anaerobicModel of this checkout)
 %   Returns the anaerobic model, the aerobic base model, the anaerobic function and the step applied after it; the
 %   growth benchmark takes base, anaerobicFn is implied by the benchmark copy
@@ -11,9 +11,13 @@ function [modelAn, base, anaerobicFn, post] = variantModel(paths, variant)
 %   (see modifierStep), e.g. 'vdev_new+mdh1old'.
 
 parts = strsplit(variant, '+');
-tok = regexp(parts{1}, '^v(dev|\d\d\d)_(new|old)$', 'tokens', 'once');
+tok = regexp(parts{1}, '^v(dev|ancur|\d\d\d)_(new|old)$', 'tokens', 'once');
 assert(~isempty(tok), 'Unknown variant %s', variant);
-base = loadTaggedModel(paths.yeast, regexprep(tok{1}, '^(\d)(\d)(\d)$', '$1.$2.$3'));
+if strcmp(tok{1}, 'ancur')   % 9.0.2 with the curation of 9.1.0 without the charge and element balance category
+    base = load(fullfile(paths.results, 'anaerobic_curations_only.mat'), 'model').model;
+else
+    base = loadTaggedModel(paths.yeast, regexprep(tok{1}, '^(\d)(\d)(\d)$', '$1.$2.$3'));
+end
 post = @(m) m;
 if strcmp(tok{1}, 'dev') && strcmp(tok{2}, 'old')
     post = @openThiamine;   % the curated model needs thiamine uptake under anaerobic conditions
@@ -21,7 +25,7 @@ end
 for k = 2:numel(parts)
     post = @(m) modifierStep(post(m), parts{k});
 end
-if strcmp(tok{2}, 'new'), anaerobicFn = @(m) applyEnvironment(m, 'anaerobic'); else, anaerobicFn = @anaerobicModel; end
+if strcmp(tok{2}, 'new'), anaerobicFn = @(m) applyYeastCondition(m, 'anaerobic'); else, anaerobicFn = @anaerobicModel; end
 modelAn = post(anaerobicFn(base));
 end
 

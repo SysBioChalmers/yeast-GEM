@@ -1,12 +1,10 @@
 function makeFigures(optFrac)
 % makeFigures  Figures for the revision from the sampling analysis tables.
-%   makeFigures(0.99999)           9.1.3 and v9.0.2, updated and original
+%   makeFigures(0.99999)           9.1.2 and v9.0.2, updated and original
 %                                  constraints
 %   Fig R1  (a) sampled 95% intervals of the reactions discussed in the text,
 %               first variant, Sjoberg batch, against pFBA;
 %           (b) fluxomics benchmark scored on the samples (CRPS) per model.
-%   Fig R2  independent knockout data (Bakker 2000): growth and glycerol,
-%           measured against each model.
 %   Written to results/figures as PDF and PNG.
 
 if nargin < 1, optFrac = 0.99999; end
@@ -16,9 +14,9 @@ if ~isfolder(out), mkdir(out); end
 slot = [0.165 0.471 0.839; 0.922 0.408 0.204; 0.106 0.686 0.478; 0.929 0.631 0; 0.910 0.482 0.643];  % validated slots 1-5
 in = fullfile(paths.results, sprintf('analysis_opt%g', optFrac));
 variants = {'vdev_new','vdev_old','v902_new','v902_old'};
-labels   = {'9.1.3, updated constraints','9.1.3, original constraints','9.0.2, updated constraints','9.0.2, original constraints'};
+labels   = {'9.1.2, updated constraints','9.1.2, original constraints','9.0.2, updated constraints','9.0.2, original constraints'};
 col = slot([1 2 3 4], :);
-release = '9.1.3';
+release = '9.1.2';
 ink = [0.20 0.20 0.20]; muted = [0.45 0.45 0.45];
 rd = @(f) readtable(fullfile(in, f), 'FileType','text','Delimiter','\t');
 
@@ -83,35 +81,6 @@ xlim(ax, [0 1.2*max(crps)]);
 xlabel(ax, xl);
 title(ax, 'b   Fluxomics score', 'FontWeight','normal', 'FontSize', 9, 'Color', ink);
 saveFig(f, fullfile(out, 'figR1_sampling'));
-
-%% Figure R2
-K = rd('knockouts.tsv');
-f = figure('Visible','off','Units','centimeters','Position',[0 0 14 7.5],'Renderer','painters');
-t = tiledlayout(f, 1, 2, 'TileSpacing','loose', 'Padding','compact');
-panels = {'mu','growth rate (h^{-1})','a   Growth'; 'q_glycerol','glycerol (mmol gDW^{-1} h^{-1})','b   Glycerol'};
-strains = {'bakker_wt','wild type'; 'bakker_adh3','adh3\Delta'};
-hv = gobjects(1, numel(variants)); hm = gobjects(1);
-for p = 1:2
-    ax = nexttile(t); hold(ax,'on');
-    for s = 1:2
-        rows = strcmp(K.scenario, strains{s,1}) & strcmp(K.quantity, panels{p,1});
-        R = K(rows,:);
-        m = R.measured(1); sd = R.measured_sd(1);
-        patch(ax, [s-0.4 s+0.4 s+0.4 s-0.4], [m-sd m-sd m+sd m+sd], [0.85 0.85 0.85], 'EdgeColor','none');
-        hm = plot(ax, [s-0.4 s+0.4], [m m], '-', 'Color', ink, 'LineWidth', 1.5);
-        for k = 1:numel(variants)
-            v = R.median(strcmp(R.variant, variants{k}));
-            hv(k) = plot(ax, s + 0.64*((k-1)/(numel(variants)-1) - 0.5), v, 'o', 'MarkerSize', 7, 'MarkerFaceColor', col(k,:), 'MarkerEdgeColor', 'w', 'LineWidth', 1);
-        end
-    end
-    set(ax, 'XTick', 1:2, 'XTickLabel', strains(:,2), 'XLim', [0.4 2.6], 'FontSize', 8, 'XColor', muted, 'YColor', muted, 'Box','off');
-    yl = ylim(ax); ylim(ax, [yl(1) - 0.06*diff(yl), yl(2) + 0.04*diff(yl)]);
-    ylabel(ax, panels{p,2});
-    title(ax, panels{p,3}, 'FontWeight','normal', 'FontSize', 9, 'Color', ink);
-end
-lg = legend(hv(1).Parent, [hv hm], [labels, {'measured \pm SD'}], 'Box','off','FontSize',7, 'Orientation','horizontal', 'NumColumns', 2);
-lg.Layout.Tile = 'south';
-saveFig(f, fullfile(out, 'figR2_knockouts'));
 end
 
 function saveFig(f, base)
