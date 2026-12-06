@@ -86,3 +86,13 @@ def test_change_amino_acid_ratio_preserves_protein_mass(model):
     biomass.change_amino_acid_ratio(mutated, aerobic=False)
     after_protein = biomass.sum_biomass(mutated)["protein"]
     assert after_protein == pytest.approx(before_protein, rel=1e-4)
+
+
+def test_degree_of_reduction_matches_experiment(model):
+    """The biomass has the experimental degree of reduction of 4.2 per C-mol
+    (Lange and Heijnen 2001, https://doi.org/10.1002/bit.10054), calculated from the
+    exchange fluxes at a growth rate of 0.1 h-1 in minimal medium."""
+    degree, cmol = biomass.degree_of_reduction(model)
+    assert degree == pytest.approx(biomass.EXPERIMENTAL_DEGREE_OF_REDUCTION, abs=0.05)
+    # about 0.041 C-mol per gDW (24.4 g per C-mol)
+    assert cmol == pytest.approx(0.041, abs=0.002)
