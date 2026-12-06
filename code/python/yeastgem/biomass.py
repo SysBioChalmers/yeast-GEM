@@ -245,7 +245,10 @@ def degree_of_reduction(
             continue
         (met, coefficient), = rxn.metabolites.items()
         v = flux[rxn.id] * coefficient  # net uptake is positive
-        atoms = {el: float(n or 1) for el, n in re.findall(r"([A-Z][a-z]?)(\d*\.?\d*)", met.formula or "")}
+        atoms = {
+            el: float(n or 1)
+            for el, n in re.findall(r"([A-Z][a-z]?)(\d*\.?\d*)", met.formula or "")
+        }
         carbon += v * atoms.get("C", 0.0)
         reduction += v * (
             sum(n * _REDUCTION_PER_ELEMENT.get(el, 0) for el, n in atoms.items())
