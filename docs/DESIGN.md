@@ -49,6 +49,7 @@ Home; Installation (MATLAB, Python); The model (content, files, environments, va
 - Ecosystem page (ecYeastGEM and other derived models).
 - Function reference pages (biomass, gene essentiality, model tests).
 - Whether the README should point to this site.
+- Formalise the contributing guidelines, in particular how curation of the YAML source works (`model/yeast-GEM.yml`, the annotation TSV files, `loadYeastYaml` and `saveYeastYaml`, the curation scripts and the pull request checks). The page [Curating the model](guide/curating.md) summarises the current `CONTRIBUTING.md` and is revised when the guidelines are settled.
 
 ## 8. Decisions log
 
