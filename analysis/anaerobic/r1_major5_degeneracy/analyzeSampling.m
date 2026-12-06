@@ -1,6 +1,6 @@
 function analyzeSampling(optFrac, variants, tag)
 % analyzeSampling  Turn the sampling results into the tables for the revision.
-%   analyzeSampling(0.99999)
+%   analyzeSampling(0.99)
 %   analyzeSampling(0.99999, {'v911_new','v911_old','v911c_new','v902_new','v902_old'}, 'v911')
 %   variants default to the four v9.1.0/v9.0.2 variants; tag, if given, is
 %   appended to the output folder name.
@@ -19,7 +19,7 @@ function analyzeSampling(optFrac, variants, tag)
 %                           probability of being active in each direction
 %     protons.tsv           every reaction moving H+ between compartments
 
-if nargin < 1, optFrac = 0.99999; end
+if nargin < 1, optFrac = 0.99; end
 paths = setupStudy('3.0.0-rc1');
 cd(fullfile(paths.yeast, 'code', 'otherChanges'));
 in  = fullfile(paths.results, 'sampling');

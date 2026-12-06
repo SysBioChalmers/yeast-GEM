@@ -1,7 +1,7 @@
 function runSampling(variant, scenario, nSamples, cap, seed, optFrac)
 % runSampling  Sample one (variant, scenario) with RHMC, remove cycles, save.
 %   runSampling('vdev_new', 'sjoberg', 1000, 200, 1)
-%   runSampling('vdev_new', 'sjoberg', 1000, 200, 1, 0.99)   % sensitivity case
+%   runSampling('vdev_new', 'sjoberg', 1000, 200, 1, 0.99999)   % optimal face
 %
 %   Writes results/sampling/<variant>__<scenario>.mat with the raw samples X,
 %   the cycle-free samples W, the per-reaction mixing diagnostics, the pFBA
@@ -14,7 +14,7 @@ if ~isfolder(out), mkdir(out); end
 % anaerobicModel (original constraints) reads its data relative to code/otherChanges.
 cd(fullfile(paths.yeast, 'code', 'otherChanges'));
 
-if nargin < 6, optFrac = 0.99999; end
+if nargin < 6, optFrac = 0.99; end
 [model, spec] = scenarioModel(paths, variant, scenario, optFrac);
 file = sprintf('%s__%s__opt%g', variant, scenario, optFrac);
 if seed ~= 1, file = sprintf('%s__seed%d', file, seed); end   % first chain keeps the original name

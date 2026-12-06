@@ -193,7 +193,7 @@ def main() -> None:
 
     # S10: every compared 13C flux, pFBA and sampled interval
     rows = []
-    for p in read(R / "analysis_opt0.99999" / "fluxomics_points.tsv"):
+    for p in read(R / "analysis_opt0.99" / "fluxomics_points.tsv"):
         rows.append({"model": VARIANT.get(p["variant"], p["variant"]), "dataset": p["dataset"], "rxn": p["rxn"],
                      "name": names.get(p["rxn"], ""), "measured": fmt(p["measured"], 2), "pFBA": fmt(p["pfba"], 2),
                      "sampled_2.5%": fmt(p["q2_5"], 2), "sampled_median": fmt(p["median"], 2),

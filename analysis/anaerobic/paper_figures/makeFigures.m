@@ -1,13 +1,13 @@
 function makeFigures(optFrac)
 % makeFigures  Figures for the revision from the sampling analysis tables.
-%   makeFigures(0.99999)           9.1.2 and v9.0.2, updated and original
+%   makeFigures(0.99)           9.1.2 and v9.0.2, updated and original
 %                                  constraints
 %   Fig R1  (a) sampled 95% intervals of the reactions discussed in the text,
 %               first variant, Sjoberg batch, against pFBA;
 %           (b) fluxomics benchmark scored on the samples (CRPS) per model.
 %   Written to results/figures as PDF and PNG.
 
-if nargin < 1, optFrac = 0.99999; end
+if nargin < 1, optFrac = 0.99; end
 paths = setupStudy('3.0.0-rc1');
 out = fullfile(paths.results, 'figures');
 if ~isfolder(out), mkdir(out); end

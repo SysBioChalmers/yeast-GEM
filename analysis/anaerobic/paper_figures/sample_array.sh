@@ -8,7 +8,7 @@
 # Tasks 52-147: seeds 2-4 of 4 models x 8 flux scenarios, for the convergence
 # diagnostics (chain_diagnostics.py).
 # Usage, from analysis/anaerobic: sbatch [-A account -t 08:00:00] paper_figures/sample_array.sh [optFrac]
-#   optFrac 0.99999 (default) samples the optimal face, 1.01 a 1% band.
+#   optFrac 0.99 (default) samples all solutions with at least 99% of the optimal growth, 0.99999 the optimal face.
 # The environment (MATLAB and Gurobi modules, RAVEN_ROOT, GUROBI_HOME,
 # POLYTOPESAMPLER_ROOT, MATLAB_PREFDIR, YEAST_GEM_ROOT) is that of the caller.
 set -euo pipefail
@@ -22,7 +22,7 @@ else
     U=$((T - 52))
     V=${VARIANTS[$((U / 24))]}; SC=${FLUX[$(((U % 24) / 3))]}; SEED=$((2 + U % 3))
 fi
-OPT=${1:-0.99999}
+OPT=${1:-0.99}
 cd "$SLURM_SUBMIT_DIR/r1_major5_degeneracy"
 echo "Threads 1" > gurobi.env
 matlab -batch "addpath('../common'); runSampling('$V', '$SC', 1000, 200, $SEED, $OPT)"

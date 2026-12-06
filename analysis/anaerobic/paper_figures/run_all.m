@@ -39,8 +39,7 @@ protonBudget();
 
 % R1 major 5: tables and figures from the samples (after sample_array.sh)
 if isfolder(fullfile(yeastRoot(), 'analysis', 'anaerobic', 'results', 'sampling'))
-    analyzeSampling(0.99999);
-    compareSensitivity();
-    makeFigures(0.99999);
+    analyzeSampling(0.99);
+    makeFigures(0.99);
 end
 end
