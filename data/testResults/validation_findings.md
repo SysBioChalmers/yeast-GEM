@@ -10,7 +10,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 
 ## Anaerobic flux median fold error
 
-90 measurements, of which 10 have no comparable ratio and are excluded from the median. Fluxes are scaled to 100 &middot; v/v_glucose.
+90 measurements, of which 11 have no comparable ratio and are excluded from the median. Fluxes are scaled to 100 &middot; v/v_glucose.
 
 | Reaction | Measured | Predicted | Fold error |
 |---|---:|---:|---:|
@@ -19,6 +19,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_0113 | 3.188 | 0 | no flux predicted |
 | r_0252 | 2.224 | 0 | no flux predicted |
 | r_0451 | 0.7413 | 0 | no flux predicted |
+| r_0658 | 3 | 0 | no flux predicted |
 | r_0718 | 1.334 | 0 | no flux predicted |
 | r_1040 | 1.038 | 0 | no flux predicted |
 | r_1634 | 0 | 0 | no flux predicted |
@@ -28,7 +29,6 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_1049 | 1 | 2.907 | 2.907 |
 | r_0917 | 0.5189 | 1.43 | 2.756 |
 | r_2034 | 8 | 3.333 | 2.400 |
-| r_0658 | 3 | 1.256 | 2.389 |
 | r_2034 | 1.483 | 3.429 | 2.313 |
 | r_0173 | 2.4 | 1.163 | 2.063 |
 | r_0984 | 2.817 | 5.436 | 1.930 |
@@ -61,6 +61,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_2111 | 1.7 | 1.574 | 1.080 |
 | r_1672 | 156.6 | 168.6 | 1.077 |
 | r_0489 | 17 | 18.19 | 1.070 |
+| r_2115 | 147 | 157 | 1.068 |
 | r_1761 | 147 | 157 | 1.068 |
 | r_0959 | 148.5 | 158.1 | 1.065 |
 | r_1808 | 17.8 | 18.84 | 1.058 |
@@ -69,7 +70,6 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_1808 | 17.2 | 18.07 | 1.051 |
 | r_0959 | 164.3 | 156.6 | 1.049 |
 | r_1761 | 148.2 | 155.5 | 1.049 |
-| r_2115 | 147 | 154 | 1.048 |
 | r_1761 | 148.8 | 156 | 1.048 |
 | r_2111 | 1.705 | 1.631 | 1.046 |
 | r_0467 | 84.7 | 88.29 | 1.042 |
