@@ -9,9 +9,8 @@ name: Release
 # history.md entries as the notes, closes the issues labelled `fixed in develop`
 # whose fix it contains, and opens the sync-back pull request into develop.
 #
-# Follows the release workflow of Human-GEM, except that the release notes come
-# from history.md, which pull requests fill under its Unreleased heading, instead
-# of the description of the release pull request.
+# The release notes come from history.md, which pull requests fill under its
+# Unreleased heading.
 #
 # See .github/MAINTAINING.md, "Releasing a new version", for the steps around it.
 
@@ -27,8 +26,8 @@ on:
   # The release is finalized from the push to main, not from the release pull
   # request being closed: the head branch is deleted on merge, which takes the
   # merge ref of a pull_request event with it, so that run is not reliably
-  # created (Human-GEM 2.1.0 and 2.1.1 had to be published by hand). A push to
-  # main always produces a run and reads the workflow from main itself. Every
+  # created. A push to main always produces a run and reads the workflow from
+  # main itself. Every
   # push is handled, because the job does nothing once the version in
   # version.txt is released.
   push:

@@ -4,7 +4,7 @@
 - Features:
   - `commit_yeast_model` writes `.xlsx` and `.mat` as well as `.xml` and `.txt`, and the release writes all four in Python, without MATLAB. `yeastgem` requires `raven-toolbox` 3.0.0b3 or later. (PR #441)
 - Chore:
-  - The release workflow follows Human-GEM's: it is finalized from the push to `main`, closes the issues labelled `fixed in develop` whose fix it contains, keeps the `README.md` and model of `develop` in the sync-back pull request, and takes its notes from the `### Unreleased:` section of `history.md`, which it renames. (PR #441)
+  - The release workflow publishes the release from the push to `main`, closes the issues labelled `fixed in develop` whose fix the release contains, keeps the `README.md` and model of `develop` in the sync-back pull request, and takes its notes from the `### Unreleased:` section of `history.md`, which it renames. (PR #441)
 
 ### yeast 9.1.1:
 - Features:
