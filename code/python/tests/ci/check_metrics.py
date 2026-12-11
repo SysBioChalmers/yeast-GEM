@@ -419,7 +419,9 @@ def main() -> int:
             # In _METRICS order, not sorted: the file should read as a walk
             # through the tests, rather than interleaving unrelated numbers
             # because their names happen to sort together.
-            "".join(f"{k}\t{current[k]}\n"
+            # Rounded to 3 decimals, well below the smallest tolerance (5e-3), so
+            # solver noise does not show up in the diff.
+            "".join(f"{k}\t{round(current[k], 3)}\n"
                     for k, _label, _dir, _tol in _METRICS if k in current),
             encoding="utf-8",
         )
