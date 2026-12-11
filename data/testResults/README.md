@@ -491,7 +491,7 @@ a pull request did.
 MetaNetX's reference name/formula/charge alongside each `wrong` entry as
 context for the human decision it needs. Also runnable directly, e.g. scoped
 to just the metabolites/reactions a pull request touched with
-`--mets`/`--rxns` — see [`CONTRIBUTING.md`](../../.github/CONTRIBUTING.md).
+`--mets`/`--rxns` — see [`code/python/annotation/README.md`](../../code/python/annotation/README.md).
 
 ## 4. Not part of this report
 
@@ -505,7 +505,7 @@ column's value, for a human to compare. It is not run by CI: most of what it
 finds predates any one pull request (annotation drift accumulates across the
 whole tsv over time, not from a single edit), so it is a tool a curator runs
 occasionally rather than a pull-request signal. See its own docstring, or
-[`CONTRIBUTING.md`](../../.github/CONTRIBUTING.md).
+[`code/python/annotation/README.md`](../../code/python/annotation/README.md).
 
 ## 5. Files in this folder
 

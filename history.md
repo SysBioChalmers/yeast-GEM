@@ -1,5 +1,10 @@
 # History
 
+### Unreleased:
+- Features:
+  - Documentation website, built from `docs/` and published on Read the Docs. (PR #436)
+- Chore:
+  - Revised contributing guidelines, and a separate guide for maintainers: a pull request records its own change, with a curation script in MATLAB or Python when the change is computed, and a line in `history.md` under `### Unreleased:`, which the release workflow names. (PR #436)
 ### yeast 9.1.1:
 - Features:
   - `yeastgem`, a cobrapy-based Python interface to yeast-GEM under `code/python`. (PR #385)

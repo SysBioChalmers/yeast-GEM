@@ -11,7 +11,7 @@ An introduction to the yeast-GEM model and to the MATLAB and Python tools of thi
 ## 2. Principles
 
 - **Both languages together.** MATLAB and Python appear side by side in linked tabs.
-- **One place per fact.** The README, `CONTRIBUTING.md`, `model/README.md` and `data/testResults/README.md` stay the detailed references; the site summarises and links.
+- **One place per fact.** The README, `CONTRIBUTING.md`, `MAINTAINING.md`, `model/README.md` and `data/testResults/README.md` stay the detailed references; the site summarises and links.
 - **Executed examples.** Python blocks on guide pages are run in CI and compared with the output shown.
 - **Low maintenance.** The site holds no numbers that change with each curation, except in executed examples. The release notes include `history.md`.
 - **Curated content.** A small set of correct pages is preferred to a large set of stale ones.
@@ -20,7 +20,7 @@ An introduction to the yeast-GEM model and to the MATLAB and Python tools of thi
 
 - Sphinx, MyST Markdown, PyData theme, `sphinx-design`, `sphinx-copybutton`. Read the Docs builds with warnings as errors (`.readthedocs.yaml` at the repository root).
 - Scripts in `docs/scripts/` are copies of the `docs-site` scripts with the paths adapted to this layout; `project.yml` holds the settings.
-- The documented version is read from the newest heading of `history.md`.
+- The documented version is read from the newest release heading of `history.md`; the heading `Unreleased` above it is skipped.
 
 ## 4. Site structure
 
@@ -49,9 +49,10 @@ Home; Installation (MATLAB, Python); The model (content, files, environments, va
 - Ecosystem page (ecYeastGEM and other derived models).
 - Function reference pages (biomass, gene essentiality, model tests).
 - Whether the README should point to this site.
-- Formalise the contributing guidelines, in particular how curation of the YAML source works (`model/yeast-GEM.yml`, the annotation TSV files, `loadYeastYaml` and `saveYeastYaml`, the curation scripts and the pull request checks). The page [Curating the model](guide/curating.md) summarises the current `CONTRIBUTING.md` and is revised when the guidelines are settled.
 
 ## 8. Decisions log
 
 - 2026-12-05: site created in `docs/` of the repository, hosted on the existing Read the Docs project `yeast-gem`.
 - 2026-12-05: no upgrade page; ecosystem page deferred.
+- 2026-12-11: contributing guidelines settled, and [Curating the model](guide/curating.md) revised to match. A pull request is the record of its change; a curation script in MATLAB or Python, named after the issue, is needed only for a computed change, and the scripts per release end with 9.1.1. Each pull request adds its line to `history.md` under `### Unreleased:`, which the release workflow renames. Commit messages follow Conventional Commits. `CONTRIBUTING.md` addresses contributors, organised after the CNCF template; reviews, merge methods and releases moved to `.github/MAINTAINING.md`. Contributions are squash-merged into `develop`; the release and sync pull requests get merge commits.
+- 2026-12-11: the release workflow follows Human-GEM's (PR #441): finalized from the push to `main`, model files written in Python with raven-toolbox, `develop`'s README and model kept by the sync-back, and issues labelled `fixed in develop` closed at release. The release notes stay in `history.md`.
