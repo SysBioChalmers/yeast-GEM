@@ -1,5 +1,5 @@
 # Anaerobic conditions for yeast-GEM, applied by applyEnvironment
-# (MATLAB) and yeastgem.conditions.apply (Python). References:
+# (MATLAB, through RAVEN's applyCondition) and yeastgem.conditions.apply (Python). References:
 #   - MDH2 / IDP2 blocking: Hung et al 2004 (10.1074/jbc.M404544200),
 #     Tai et al 2005 (10.1074/jbc.M410573200), Sjöberg et al 2023
 #     (10.1016/j.ymben.2024.01.007)
@@ -18,11 +18,6 @@ cofactor_pseudoreaction:
   remove_mets:
     - { met: s_3714, comment: heme a }
   charge_balance_met: s_0794            # H+ rebalanced after the removal
-
-# Switch amino acid ratio in protein pseudoreaction to the anaerobic
-# column of data/physiology/aminoAcid_Bjorkeroth2020.tsv. Equivalent to
-# `changeAminoAcidRatio(model, false)` in MATLAB.
-amino_acid_ratio: anaerobic
 
 # Add to the biomass pseudoreaction (combine with existing coefficients).
 # FADH2 production constant 0.08 supports Ero1-mediated disulphide bond
