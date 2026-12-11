@@ -73,6 +73,16 @@ html_css_files = ["custom.css"]
 html_js_files = ["language-sync.js"]
 html_show_sourcelink = False
 
+# Only "The model" has pages below it, so only its pages have a left sidebar.
+# The other pages are reached from the top bar, and their headings are in the
+# right sidebar.
+html_sidebars = {
+    "index": [],
+    "installation": [],
+    "ecosystem": [],
+    "guide/*": [],
+}
+
 html_theme_options = {
     "show_nav_level": 1,
     "navigation_depth": 4,

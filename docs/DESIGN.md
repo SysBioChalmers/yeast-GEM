@@ -44,6 +44,7 @@ Home; Installation; The model (overview with environments and validation, conten
 | Only Python examples are executed | The MATLAB functions are being revised; the MATLAB blocks are marked as not run |
 | One `installation.md` with MATLAB and Python tabs, no `guide/index.md`, and no `references.md` (the citations are on the home page and the releases page) | The site is kept lean; the pages would each hold under 40 lines |
 | The environments and validation sections are in `model/index.md` | Each was a page of under 20 lines |
+| Only the pages of "The model" have a left sidebar (`html_sidebars` in `conf.py`) | The other pages have no pages below them, so their section navigation is empty; the headings are in the right sidebar |
 
 ## 7. Open questions
 
