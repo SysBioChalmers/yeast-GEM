@@ -8,7 +8,7 @@ The functions in the `code` folder of the repository need the RAVEN Toolbox. The
 | --- | --- |
 | Load `model/yeast-GEM.xml` (releases) | RAVEN 2.8.3 or later (`importModel`), or the COBRA Toolbox (`readCbModel`) |
 | Load or save `model/yeast-GEM.yml` (`loadYeastYaml`, `saveYeastYaml`) | RAVEN 3.0.0b3 or later, a pre-release from the [RAVEN repository of CompMetEng](https://github.com/CompMetEng/RAVEN/releases) |
-| Apply an environment (`applyEnvironment`) | No other toolbox |
+| Apply an environment (`applyYeastCondition`) | No other toolbox |
 
 ## Install
 

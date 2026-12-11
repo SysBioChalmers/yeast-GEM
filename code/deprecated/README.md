@@ -13,7 +13,6 @@ Each wrapper gives a warning, once per MATLAB session, that names its replacemen
 | `changeGAM` | `setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors)`, with `'ngamRxn'` and `'ngamValue'` for NGAM |
 | `addSBOterms` | `assignSBOterms(model)`. The old function gave the pseudoreaction terms to the last reaction only (a typo), `assignSBOterms` gives them to every reaction. |
 | `findDuplicatedRxns` | `findDuplicateRxns(model)`. The wrapper returns the pairs and no longer prints them. |
-| `applyEnvironment` | `applyYeastCondition(model,environment)` |
 
 `loadDeltaG` and `saveDeltaG` have been removed from yeast-GEM. RAVEN now has functions with the same names, which are
 tab-delimited by default and take the files as arguments, so a call without files does nothing:
