@@ -42,6 +42,8 @@ Home; Installation; The model (overview with environments and validation, conten
 | `check_site.py`, `project.py`, `run_examples.py` and `check_names.py` differ from the plugin copies in their root paths and required files | In-repo layout |
 | The logo is a mascot without wordmark; the home page and navbar add the name as text, and a dark-mode variant has a light border | The logo file has no text |
 | Only Python examples are executed | The MATLAB functions are being revised; the MATLAB blocks are marked as not run |
+| One `installation.md` with MATLAB and Python tabs, no `guide/index.md`, and no `references.md` (the citations are on the home page and the releases page) | The site is kept lean; the pages would each hold under 40 lines |
+| The environments and validation sections are in `model/index.md` | Each was a page of under 20 lines |
 
 ## 7. Open questions
 
