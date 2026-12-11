@@ -16,7 +16,7 @@ Loading yeast-GEM and reading its size, a reaction and its bounds.
 
 ## Load the model
 
-Loading reads the YAML file and merges the annotation tables, which takes about a minute. The model identifier carries the version.
+Loading reads the YAML file and merges the annotation tables, which takes about a minute. The model identifier carries the version: `yeastGEM_v9.1.1` for release 9.1.1, and `yeastGEM_develop` on the `develop` branch, between releases.
 
 ::::{tab-set}
 :::{tab-item} Ⓜ️ MATLAB
@@ -41,7 +41,7 @@ print(len(model.reactions), len(model.metabolites), len(model.genes))
 ```
 
 ```text
-yeastGEM_v9.1.1
+yeastGEM_...
 4105 2749 1146
 ```
 :::
