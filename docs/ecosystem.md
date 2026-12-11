@@ -19,6 +19,16 @@ Each version of ecYeastGEM is derived from one release of yeast-GEM and describe
 | Format of the model | YAML, with exports in SBML, text, Excel and MAT | YAML |
 | Constraints | Stoichiometry and bounds | Stoichiometry, bounds, enzyme usage and a protein pool |
 
+## Other models built on yeast-GEM
+
+ecYeastGEM is rebuilt for each release of yeast-GEM. The models below were built from one version of yeast-GEM and are not updated with new releases, so their reactions and genes follow the version they started from.
+
+| Model | Extends yeast-GEM with | Built from | Repository |
+| --- | --- | --- | --- |
+| pcSecYeast | Protein translation, post-translational modification and secretion, as a proteome-constrained model of the secretory pathway ([Li et al. 2022](https://www.nature.com/articles/s41467-022-30689-7)) | Yeast 8.3.5 | [SysBioChalmers/pcSecYeast](https://github.com/SysBioChalmers/pcSecYeast) |
+| mitoYeast-GEM | An expansion of the mitochondrial compartments | yeast-GEM | [SysBioChalmers/mitoYeast-GEM](https://github.com/SysBioChalmers/mitoYeast-GEM) |
+| Yeast-Species-GEMs | A pan-model for sequenced yeast species, and species-specific models built from it | Yeast 8.3 | [SysBioChalmers/Yeast-Species-GEMs](https://github.com/SysBioChalmers/Yeast-Species-GEMs) |
+
 ## Software
 
 | Software | Use with yeast-GEM |
