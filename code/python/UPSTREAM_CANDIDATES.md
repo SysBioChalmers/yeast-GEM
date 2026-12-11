@@ -23,33 +23,32 @@ RAVEN's `develop3`):
 | `findDuplicatedRxns` (detection only) | `raven_toolbox.manipulation` | `find_duplicate_reactions(model, *, ignore_direction=True)` |
 | `curateMetsRxnsGenes` (batch TSV curation engine) | `raven_toolbox.curation` + RAVEN `core/curateModelFromTables.m` | `batch_curate(model, mets_df=…, genes_df=…, rxns_df=…, rxns_coeffs_df=…, met_id_prefix=…, rxn_id_prefix=…)`, `batch_curate_from_tsv` |
 
-**Reverted:** ΔG persistence (`load_delta_g`/`save_delta_g`) also moved
-upstream at phase 3.5, to `raven_toolbox.annotation.delta_g`'s
-`load_delta_g_csv`/`save_delta_g_csv`, but was pulled back local at
-yeast-GEM#379 stage 2 — the upstream helper is CSV-only, yeast-GEM's own
-tables are tab-separated, and ΔG values were made opt-in only (never
-written into the committed model artifact). See the ΔG entry under
-*Boundary cases* below.
+**Upstream again:** ΔG persistence (`load_delta_g`/`save_delta_g`) is
+delegated to `raven_toolbox.annotation.load_delta_g`/`save_delta_g` (RAVEN:
+`loadDeltaG`/`saveDeltaG`), which are tab-delimited by default and read and
+write yeast-GEM's own tables. ΔG values stay opt-in only (never written
+into the committed model artifact). See the ΔG entry under *Boundary
+cases* below.
 
-**Reverted:** applying environments (`data/conditions/*.yml`) also moved
-upstream (`raven_toolbox.conditions`, RAVEN `applyCondition`/`parseYAML`)
-but was pulled back local in 2026-10: yeast-GEM's environments must not
-depend on either toolbox. `yeastgem.conditions` needs only cobrapy and
-pyyaml; the MATLAB `applyEnvironment` needs no toolbox, with its own
-reader for the YAML subset used in `data/conditions`. Both apply the
-same steps in the same order and give identical models
-(`tests/reference/compare_environments.py`).
+**Upstream again:** applying environments (`data/conditions/*.yml`) is
+delegated to `raven_toolbox.conditions.apply_condition` and RAVEN's
+`applyCondition`, which have the same steps in the same order and give
+identical models (`tests/test_environments_match_matlab.py`). The amino acid
+composition (`amino_acid_ratio`) is no longer a step of an environment; it
+is set separately by `change_amino_acid_ratio` / `changeAminoAcidRatio`.
 
 yeast-GEM now keeps:
 - `yeastgem.compare` — re-export of the upstream `diff_models` under
   the historical names `compare_models` / `ComparisonReport`.
 - `yeastgem.missing_fields` — the legacy `only_last_reaction_for_pseudo=True`
-  bug-compat flag for `add_sbo_terms`, plus a local (not upstream-delegated)
-  ΔG load/save implementation over yeast-GEM's own tab-separated
-  `data/databases/model_{met,rxn}DeltaG.tsv` files, opt-in only.
-- `yeastgem.conditions` — applies `data/conditions/<name>.yml` itself
-  (cobrapy and pyyaml only), including `change_amino_acid_ratio`.
-- `code/applyEnvironment.m` — the same in MATLAB, without any toolbox.
+  bug-compat flag for `add_sbo_terms`, plus the paths of yeast-GEM's own
+  tab-separated `data/databases/model_{met,rxn}DeltaG.tsv` files for the
+  upstream `load_delta_g`/`save_delta_g`, opt-in only.
+- `yeastgem.conditions` — finds `data/conditions/<name>.yml` and applies it
+  with `raven_toolbox.conditions.apply_condition`; also
+  `change_amino_acid_ratio`.
+- `code/applyEnvironment.m` — the same in MATLAB, with RAVEN's
+  `applyCondition`.
 - `yeastgem.biomass` — wraps the upstream biomass API with the yeast
   `BiomassConfig` (built from `data/yeastgem/ids.yml`);
   `change_amino_acid_ratio` is the one in `yeastgem.conditions`.
@@ -277,18 +276,16 @@ Probably worth upstreaming eventually, but the abstraction is less obvious.
 
 ### ΔG notes⇄tsv persistence (`loadDeltaG` / `saveDeltaG`)
 
-- **Current location:** `code/missingFields/loadDeltaG.m`, `saveDeltaG.m`,
-  `code/python/yeastgem/missing_fields.py`.
+- **Current location:** `code/python/yeastgem/missing_fields.py` (the
+  paths); the MATLAB side calls RAVEN's `loadDeltaG`/`saveDeltaG` directly.
 - **Sketch:** generic "persist a named notes key across mets/rxns to a
   delimited file and reload it." Useful for any project that stores a
-  model-adjacent numeric annotation outside the SBML file. Was briefly
-  delegated to `raven_toolbox.annotation.load_delta_g_csv`/
-  `save_delta_g_csv` at phase 3.5, then reverted to a local, tab-separated
-  implementation (yeast-GEM#379 stage 2) — the upstream helper is
-  CSV-only, and yeast-GEM's own tables (`reactions.tsv`,
-  `metabolites.tsv`, `genes.tsv`) are tab-separated.
-- **Why local for now:** column schema and delimiter are a yeast-GEM
-  convention; ΔG is also opt-in only now (never written into
+  model-adjacent numeric annotation outside the SBML file. Now delegated to
+  `raven_toolbox.annotation.load_delta_g`/`save_delta_g` (tab-delimited by
+  default, as yeast-GEM's own tables `reactions.tsv`, `metabolites.tsv`,
+  `genes.tsv`) and to RAVEN's `loadDeltaG`/`saveDeltaG`; yeast-GEM only
+  supplies the file paths.
+- **Why the paths stay local:** ΔG is opt-in only (never written into
   `model/yeast-GEM.yml` or any exported `.xml`/`.txt`/`.xlsx`/`.mat` — see
   [model/README.md](../../model/README.md)), itself a yeast-GEM-specific
   policy choice, not something to push upstream; no second consumer.
@@ -313,8 +310,8 @@ For traceability — so we don't accidentally re-litigate these:
   `increaseVersion`.
 - Environments (minimal_Y6, anaerobic, glycine_nitrogen,
   nitrogen_limitation, carnitine) — these are *data* under
-  `data/conditions/`, applied by yeast-GEM's own `applyEnvironment` /
-  `yeastgem.conditions`.
+  `data/conditions/`, applied with RAVEN's `applyCondition` and
+  `raven_toolbox.conditions.apply_condition`.
 
 ## Cobrapy-direct (no upstream needed)
 

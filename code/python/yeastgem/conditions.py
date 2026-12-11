@@ -1,39 +1,18 @@
 """Environments (media, oxygen, nitrogen source, ...) for yeast-GEM.
 
 Each environment is a file ``data/conditions/<name>.yml``. The MATLAB
-``applyEnvironment`` reads the same files and applies the same steps in the
-same order, so both languages give identical models; the numbers in the files
-are read the same way in both (``1e3`` is 1000, ``010`` is 10, ``yes`` is a
-string).
+``applyEnvironment`` reads the same files and applies them with RAVEN's
+``applyCondition``; :func:`apply` applies them with
+:func:`raven_toolbox.conditions.apply_condition`, which has the same steps in
+the same order, so both languages give identical models. The steps and the
+keys of the file are described in ``raven_toolbox.conditions.apply``:
+``prelude.reset_exchanges``, ``cofactor_pseudoreaction``,
+``biomass_stoichiometry_delta``, ``bounds`` and ``expected_uptake_count``.
 
-This module needs only cobrapy and pyyaml, and from ``yeastgem`` only
-``yeastgem.paths`` (standard library), so applying environments does not
-depend on raven-toolbox: importing ``yeastgem.conditions`` does not import it.
-The environment is checked before the model is changed: an invalid
-environment, including an identifier that is not in the model, raises
-ValueError and leaves the model as it was.
-
-Steps, in this order:
-
-``amino_acid_ratio``
-    ``aerobic`` or ``anaerobic`` column of
-    ``data/physiology/aminoAcid_Bjorkeroth2020.tsv``; the protein
-    pseudoreaction is rescaled to its previous mass (``changeAminoAcidRatio.m``).
-``prelude.reset_exchanges``
-    ``out``, ``in`` or ``all``: set those exchange reactions to (0, 1000), which
-    closes their uptake and opens their secretion. ``out`` are the reactions
-    without products (``A =>``), ``in`` those without substrates (``=> A``) and
-    ``all`` both, as RAVEN's getExchangeRxns.
-``cofactor_pseudoreaction``
-    remove metabolites and recompute the charge-balancing H+ (a metabolite
-    without charge counts as 0, with a warning).
-``biomass_stoichiometry_delta``
-    add coefficients to a reaction.
-``bounds``
-    set lb and/or ub of listed reactions. Entries for one reaction are
-    combined in order, the later value of a key winning.
-``expected_uptake_count``
-    warn if a different number of lb -1000 bounds was applied.
+The amino acid composition of the protein pseudoreaction is not part of an
+environment. :func:`change_amino_acid_ratio` sets the aerobic or anaerobic
+composition of Bjorkeroth et al. (2020), as the MATLAB
+``changeAminoAcidRatio``.
 """
 from __future__ import annotations
 
@@ -46,12 +25,14 @@ from typing import Any
 
 import cobra
 import yaml
+from raven_toolbox.conditions import apply_condition
+from raven_toolbox.conditions import load_condition as _load_condition_file
 
 from yeastgem.paths import find_repo_root
 
 _PROTEIN_MET_NAME = "protein"  # product of the protein pseudoreaction
 
-# Atomic weights as in sumBioMass.m; the generic residue R weighs 0.
+# Atomic weights as in the MATLAB getBiomassFractions; the generic residue R weighs 0.
 _ELEMENT_WEIGHTS = {
     "C": 12.01, "H": 1.008, "N": 14.007, "O": 15.999, "P": 30.974,
     "S": 32.06, "R": 0.0, "Fe": 55.845, "K": 39.098, "Na": 22.99,
@@ -59,24 +40,6 @@ _ELEMENT_WEIGHTS = {
     "Cu": 63.546,
 }
 _FORMULA_TOKEN = re.compile(r"([A-Z][a-z]*)(\d*)")
-
-# Scalars as the MATLAB reader reads them: every number is a decimal number
-# (1e3, 010), only true and false are booleans, yes and no stay strings.
-_NUMBER = re.compile(r"^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$")
-_BOOLEAN = re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$")
-_REPLACED_TAGS = {f"tag:yaml.org,2002:{t}" for t in ("bool", "float", "int", "timestamp")}
-
-
-class _Loader(yaml.SafeLoader):
-    """Reads data/conditions the way the MATLAB reader does."""
-
-
-_Loader.yaml_implicit_resolvers = {
-    first: [(tag, regexp) for tag, regexp in resolvers if tag not in _REPLACED_TAGS]
-    for first, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
-}
-_Loader.add_implicit_resolver("tag:yaml.org,2002:float", _NUMBER, list("-+0123456789."))
-_Loader.add_implicit_resolver("tag:yaml.org,2002:bool", _BOOLEAN, list("tTfF"))
 
 
 @functools.lru_cache(maxsize=1)
@@ -86,85 +49,26 @@ def _ids() -> dict[str, Any]:
         return yaml.safe_load(handle)
 
 
-def load_condition(name: str, *, conditions_dir: Path | None = None) -> dict[str, Any]:
-    """Read ``data/conditions/<name>.yml`` (or a path to such a file)."""
+def condition_path(name: str, *, conditions_dir: Path | None = None) -> Path:
+    """The file of the environment ``name``: ``data/conditions/<name>.yml``, or ``name``
+    itself when it is a path to a ``.yml`` file. FileNotFoundError if there is none."""
     path = Path(name)
     if path.suffix != ".yml":
         base = Path(conditions_dir) if conditions_dir else find_repo_root() / "data" / "conditions"
         path = base / f"{name}.yml"
     if not path.is_file():
         raise FileNotFoundError(f"No environment file {path}")
-    with open(path, encoding="utf-8") as handle:
-        return yaml.load(handle, Loader=_Loader) or {}
+    return path
+
+
+def load_condition(name: str, *, conditions_dir: Path | None = None) -> dict[str, Any]:
+    """Read ``data/conditions/<name>.yml`` (or a path to such a file) into a dict."""
+    return _load_condition_file(condition_path(name, conditions_dir=conditions_dir))
 
 
 def apply(model: cobra.Model, name: str) -> cobra.Model:
     """Apply the environment ``name`` to ``model`` in place and return it."""
-    return apply_condition(model, load_condition(name))
-
-
-def apply_condition(model: cobra.Model, cfg: dict[str, Any]) -> cobra.Model:
-    """Apply a parsed environment (a dict as read by :func:`load_condition`).
-
-    Every identifier is looked up and every value checked before the first
-    change, so an invalid environment raises ValueError with the model as it was.
-    """
-    reset = (cfg.get("prelude") or {}).get("reset_exchanges")
-    if reset is not None:
-        if not isinstance(reset, str) or reset.lower() not in ("in", "out", "all"):
-            raise ValueError(f"reset_exchanges must be in, out or all, not {reset!r}")
-        reset = reset.lower()
-    ratio = cfg.get("amino_acid_ratio")
-    if ratio is not None and ratio not in ("aerobic", "anaerobic"):
-        raise ValueError(f"amino_acid_ratio must be aerobic or anaerobic, not {ratio!r}")
-
-    exchange = {}
-    if reset:
-        for rxn in model.reactions:
-            no_products = not any(c > 0 for c in rxn.metabolites.values())
-            no_substrates = not any(c < 0 for c in rxn.metabolites.values())
-            if {"out": no_products, "in": no_substrates}.get(reset, no_products or no_substrates):
-                exchange[rxn.id] = rxn
-    bounds = _checked_bounds(model, cfg.get("bounds") or [], exchange)
-    amino_acids = _amino_acid_plan(model, aerobic=ratio == "aerobic") if ratio else None
-
-    cp = cfg.get("cofactor_pseudoreaction")
-    if cp:
-        cp_rxn = _find(model.reactions, cp.get("rxn_id"), "Reaction")
-        cp_remove = [_find(model.metabolites, e.get("met"), "Metabolite")
-                     for e in cp.get("remove_mets") or []]
-        cp_balance = (_find(model.metabolites, cp["charge_balance_met"], "Metabolite")
-                      if cp.get("charge_balance_met") else None)
-    delta = cfg.get("biomass_stoichiometry_delta")
-    if delta:
-        delta_rxn = _find(model.reactions, delta.get("rxn_id"), "Reaction")
-        delta_add = {_find(model.metabolites, e.get("met"), "Metabolite"): float(e["coef"])
-                     for e in delta.get("add") or []}
-
-    # Nothing above changed the model; from here on it is changed.
-    if amino_acids:
-        _apply_amino_acid_plan(model, *amino_acids)
-
-    for rxn in exchange.values():
-        rxn.bounds = (0.0, 1000.0)
-
-    if cp:
-        for met in cp_remove:
-            _set_coefficient(cp_rxn, met, 0.0)
-        if cp_balance is not None:
-            _rebalance_charge(cp_rxn, cp_balance)
-
-    if delta:
-        delta_rxn.add_metabolites(delta_add, combine=True)
-
-    n_uptake = 0
-    for rxn, lb, ub, has_lb in bounds:
-        rxn.bounds = (lb, ub)
-        n_uptake += has_lb and lb == -1000
-    expected = cfg.get("expected_uptake_count")
-    if expected is not None and n_uptake != expected:
-        warnings.warn(f"Expected {expected} uptake reactions, applied {n_uptake}.", stacklevel=2)
-    return model
+    return apply_condition(model, condition_path(name))
 
 
 def _find(collection, identifier: Any, kind: str):
@@ -172,35 +76,6 @@ def _find(collection, identifier: Any, kind: str):
     if not isinstance(identifier, str) or identifier not in collection:
         raise ValueError(f"{kind} {identifier!r} is not in the model.")
     return collection.get_by_id(identifier)
-
-
-def _checked_bounds(
-    model: cobra.Model, entries: list[dict[str, Any]], exchange: dict[str, cobra.Reaction]
-) -> list[tuple[cobra.Reaction, float, float, bool]]:
-    """The bounds to set, one per reaction, as (reaction, lb, ub, lb given).
-
-    Entries for one reaction are combined in order, starting from the bounds
-    after the exchange reset. Raises ValueError for a reaction that is not in
-    the model, a non-numeric bound or lb > ub."""
-    combined: dict[str, list] = {}
-    for entry in entries:
-        rxn = _find(model.reactions, entry.get("rxn"), "Reaction")
-        if rxn.id not in combined:
-            lb, ub = (0.0, 1000.0) if rxn.id in exchange else rxn.bounds
-            combined[rxn.id] = [rxn, lb, ub, False]
-        item = combined[rxn.id]
-        for position, key in ((1, "lb"), (2, "ub")):
-            if key in entry:
-                value = entry[key]
-                if isinstance(value, bool) or not isinstance(value, (int, float)) \
-                        or value != value or abs(value) == float("inf"):
-                    raise ValueError(f"{rxn.id}: {key} must be a finite number, not {value!r}")
-                item[position] = float(value)
-                item[3] = item[3] or key == "lb"
-    for rxn, lb, ub, _ in combined.values():
-        if lb > ub:
-            raise ValueError(f"{rxn.id}: lb {lb} is larger than ub {ub}")
-    return [tuple(item) for item in combined.values()]
 
 
 def change_amino_acid_ratio(

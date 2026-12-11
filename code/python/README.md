@@ -6,7 +6,6 @@ Python counterpart to the MATLAB code under [../](..). Builds on
 latter hosts the generic GEM utilities (model diffing, SBO term
 assignment, biomass / curation engines) that `yeastgem` configures with
 the yeast-specific data files under [../../data/](../../data/).
-Environments (`yeastgem.conditions`) need only cobrapy and pyyaml.
 
 See [UPSTREAM_CANDIDATES.md](UPSTREAM_CANDIDATES.md) for the
 function-level upstream tracking.
@@ -49,9 +48,9 @@ in that order. No additional setup needed for the common case.
 |---|---|---|
 | **I/O** | [`yeastgem.io`](yeastgem/io.py) | `load_yeast_yaml` / `save_yeast_yaml` for routine curation (read+merge tsvs / apply canonical state + write `model/yeast-GEM.yml`); `commit_yeast_model` for a local `.xml`/`.txt` build or a release (independently re-applies canonical state → SBML validity → aerobic + anaerobic growth → write). `read_yeast_model`/`write_yeast_model` are deprecated forwarding shims. |
 | **Comparison** | [`yeastgem.compare`](yeastgem/compare.py) | `compare_models` / `ComparisonReport` re-exported from `raven_toolbox.comparison.diff_models`. Use for cross-toolchain semantic-equality checks. |
-| **Conditions** | [`yeastgem.conditions`](yeastgem/conditions.py) | `apply(model, name)` — minimal_Y6, anaerobic, glycine_nitrogen, nitrogen_limitation, carnitine. Files under [`data/conditions/`](../../data/conditions/), shared with the MATLAB `applyEnvironment`; both give identical models. |
+| **Conditions** | [`yeastgem.conditions`](yeastgem/conditions.py) | `apply(model, name)` — minimal_Y6, anaerobic, glycine_nitrogen, nitrogen_limitation, carnitine, applied with `raven_toolbox.conditions.apply_condition`. Files under [`data/conditions/`](../../data/conditions/), shared with the MATLAB `applyEnvironment` (RAVEN's `applyCondition`); both give identical models. The amino acid composition is not part of an environment: call `change_amino_acid_ratio` separately. |
 | **Biomass** | [`yeastgem.biomass`](yeastgem/biomass.py) | `sum_biomass`, `scale_biomass`, `rescale_pseudoreaction`, `set_gam`, `change_amino_acid_ratio`. Configured from [`data/yeastgem/ids.yml`](../../data/yeastgem/ids.yml). |
-| **Annotations** | [`yeastgem.missing_fields`](yeastgem/missing_fields.py) | `add_sbo_terms`. `load_delta_g`/`save_delta_g` — opt-in only: `load_yeast_yaml`/`save_yeast_yaml`/`commit_yeast_model` never call them, since ΔG is estimated, not curator-verified, and never ships in a model file. |
+| **Annotations** | [`yeastgem.missing_fields`](yeastgem/missing_fields.py) | `add_sbo_terms`. `load_delta_g`/`save_delta_g` (over `raven_toolbox.annotation.load_delta_g`/`save_delta_g`) — opt-in only: `load_yeast_yaml`/`save_yeast_yaml`/`commit_yeast_model` never call them, since ΔG is estimated, not curator-verified, and never ships in a model file. |
 | **Model tests** | [`yeastgem.model_tests`](yeastgem/model_tests/) | `growth` (Tobias 2013 chemostat R²), `essential_genes` (Stanford KO collection), `anaerobic_flux_predictions`, `plot_anaerobic`, `find_duplicated_rxns`. |
 | **Curation** | [`yeastgem.curation`](yeastgem/curation.py) | `curate_mets_rxns_genes` / `..._from_tsv` — batch curation from data tables with the yeast `s_`/`r_` id prefixes. |
 
@@ -65,7 +64,7 @@ code/python/
     config.py              # YeastIDs loader (data/yeastgem/ids.yml)
     conditions.py          # apply(model, name)
     biomass.py             # sum_biomass / scale_biomass / set_gam / AA-ratio
-    missing_fields.py      # add_sbo_terms, ΔG CSV persistence
+    missing_fields.py      # add_sbo_terms, ΔG TSV persistence
     curation.py            # batch curation wrapper
     model_tests/           # Tier-3 benchmarks (growth, essential genes, …)
   tests/                   # pytest suite (65 tests across the package)
@@ -101,7 +100,5 @@ Code under [`yeastgem/`](yeastgem/) is *only* yeast-specific
 configuration and orchestration. Anything generic — model diff,
 biomass scaling, curation, annotation — lives in
 [raven-toolbox](https://github.com/SysBioChalmers/raven-toolbox).
-Exception: environments are applied by `yeastgem.conditions` itself, so
-that they depend on no toolbox (as the MATLAB `applyEnvironment`).
 Functions tracked for future upstreaming are in
 [UPSTREAM_CANDIDATES.md](UPSTREAM_CANDIDATES.md).
