@@ -67,7 +67,7 @@ Make a release when `develop` has substantial new work, as a rule of thumb after
 - **Minor** releases change the model substantially: genes, reactions and metabolites from a new genome annotation, several new annotation fields, a new formalism, or several new pathways.
 - **Patch** releases change little: a single new annotation field, corrected formulas or charges, new toolbox versions, reorganised data or refactored code.
 
-The workflow [`release.yml`](workflows/release.yml) makes the release; the administrator starts it and reviews what it produces. It follows the release workflow of [Human-GEM](https://github.com/SysBioChalmers/Human-GEM), except that the release notes come from `history.md` instead of the description of the release pull request.
+The workflow [`release.yml`](workflows/release.yml) makes the release; the administrator starts it and reviews what it produces. The release notes come from `history.md`.
 
 1. Read the `### Unreleased:` section of `history.md` on `develop`. If it misses a change or describes one unclearly, correct it in a pull request into `develop`.
 2. Start the [release workflow](https://github.com/SysBioChalmers/yeast-GEM/actions/workflows/release.yml) with "Run workflow". Choose **Use workflow from: develop**, so that the workflow of the code being released runs, and give the new version `X.Y.Z`. The workflow:
