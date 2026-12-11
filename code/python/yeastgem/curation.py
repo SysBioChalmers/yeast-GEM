@@ -6,8 +6,8 @@ Thin wrapper over :func:`raven_toolbox.curation.batch_curate` (and its
 schema details (column names, MIRIAM-auto-detection, match keys) live
 upstream — see ``raven_toolbox.curation`` for the full reference.
 
-The MATLAB counterpart is ``code/modelCuration/curateMetsRxnsGenes.m``
-(also a shim over RAVEN's ``curateModelFromTables``).
+The MATLAB counterpart is RAVEN's ``curateModelFromTables``, called with
+``'metPrefix','s_','rxnPrefix','r_'``.
 """
 from __future__ import annotations
 
@@ -65,9 +65,9 @@ def curate_mets_rxns_genes_from_tsv(
     rxns_tsv: str | Path | None = None,
     rxns_coeffs_tsv: str | Path | None = None,
 ) -> CurationResult:
-    """File-path convenience wrapper — same shape as the MATLAB
-    ``curateMetsRxnsGenes(model, metsInfo, genesInfo, rxnsCoeffs,
-    rxnsInfo)``."""
+    """File-path convenience wrapper, the same tables as the MATLAB
+    ``curateModelFromTables(model, metsInfo, 'genesInfo', ...,
+    'rxnsCoeffs', ..., 'rxnsInfo', ...)``."""
     return _ra_batch_curate_from_tsv(
         model,
         mets_tsv=mets_tsv,

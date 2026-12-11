@@ -19,7 +19,8 @@ rxns   = fullfile(dataDir, 'DBnewRxnsRxns.tsv');
 coeffs = fullfile(dataDir, 'DBnewRxnsCoeffs.tsv');
 
 model = loadYeastModel;
-model = curateMetsRxnsGenes(model, mets, genes, coeffs, rxns);
+model = curateModelFromTables(model, mets, 'genesInfo', genes, 'rxnsCoeffs', coeffs, ...
+    'rxnsInfo', rxns, 'metPrefix', 's_', 'rxnPrefix', 'r_');
 exportModel(model, outXml);
 fprintf('Wrote %s\n', outXml);
 end

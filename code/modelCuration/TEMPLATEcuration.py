@@ -23,8 +23,8 @@ model = load_yeast_yaml()
 
 # <First step of the curation>
 # Example: add or update metabolites, reactions and genes from tables, in the
-# same format as for curateMetsRxnsGenes in MATLAB: the four VolPolyP*.tsv
-# files in data/modelCuration/v8_6_3 show it. Leave out a table that is not
+# same format as for curateModelFromTables in MATLAB: the four DBnewRxns*.tsv
+# files in data/modelCuration/v8_7_0 show it. Leave out a table that is not
 # needed. The model is changed in place.
 curate_mets_rxns_genes_from_tsv(
     model,

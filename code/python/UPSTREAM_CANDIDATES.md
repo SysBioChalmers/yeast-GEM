@@ -21,7 +21,7 @@ RAVEN's `develop3`):
 | `yeastgem.missing_fields.add_sbo_terms` | `raven_toolbox.annotation.sbo` | `add_sbo_terms` |
 | biomass subsystem (`sumBioMass`/`scaleBioMass`/`rescalePseudoReaction`/`changeGAM`) | `raven_toolbox.biomass` | `BiomassConfig`/`BiomassComponent`, `sum_biomass`, `scale_biomass`, `rescale_pseudoreaction`, `set_gam` |
 | `findDuplicatedRxns` (detection only) | `raven_toolbox.manipulation` | `find_duplicate_reactions(model, *, ignore_direction=True)` |
-| `curateMetsRxnsGenes` (batch TSV curation engine) | `raven_toolbox.curation` + RAVEN `core/curateModelFromTables.m` | `batch_curate(model, mets_df=…, genes_df=…, rxns_df=…, rxns_coeffs_df=…, met_id_prefix=…, rxn_id_prefix=…)`, `batch_curate_from_tsv` |
+| `curateMetsRxnsGenes` (batch TSV curation engine, removed from MATLAB; callers use `curateModelFromTables`) | `raven_toolbox.curation` + RAVEN `curateModelFromTables` | `batch_curate(model, mets_df=…, genes_df=…, rxns_df=…, rxns_coeffs_df=…, met_id_prefix=…, rxn_id_prefix=…)`, `batch_curate_from_tsv` |
 
 **Upstream again:** ΔG persistence (`load_delta_g`/`save_delta_g`) is
 delegated to `raven_toolbox.annotation.load_delta_g`/`save_delta_g` (RAVEN:
@@ -199,29 +199,6 @@ These have clean abstractions and are clearly useful beyond yeast.
 - **Why local for now:** the threshold defaults are yeast-tuned; needs a
   second organism's calibration before being a public API.
 - **Trigger to upstream:** thresholds confirmed reasonable on a second GEM.
-
-### `curateMetsRxnsGenes` → `batch_curate`
-
-- **Current location:** `code/modelCuration/curateMetsRxnsGenes.m`,
-  `code/python/yeastgem/curation.py`.
-- **Proposed upstream signature (ravengem):**
-  ```python
-  def batch_curate(
-      model,
-      *,
-      mets_tsv: str | Path | None = None,
-      rxns_tsv: str | Path | None = None,
-      genes_tsv: str | Path | None = None,
-      rxns_coeffs_tsv: str | Path | None = None,
-  ) -> Model: ...
-  ```
-  Each TSV has a documented schema (columns and meaning); function
-  add/updates entities by matching on `name[compartment]` for metabolites,
-  stoichiometry for reactions, and gene name for genes.
-- **Why local for now:** TSV schemas are project conventions; we want to
-  exercise them on a few yeast curation rounds before locking the columns.
-- **Trigger to upstream:** TSV schemas stable for two consecutive yeast-GEM
-  minor releases.
 
 ### `findDuplicatedRxns` → `find_duplicate_reactions`
 
