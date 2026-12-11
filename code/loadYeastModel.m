@@ -45,9 +45,9 @@ else
     else
         model = importModel(filename);
     end
-    currentDir = pwd;
-    cd(fullfile(funcDir,'missingFields'));
-    model = loadDeltaG(model);
-    cd(currentDir)
+    dbDir = fullfile(funcDir,'..','data','databases');
+    model = loadDeltaG(model, ...
+        'metFile',fullfile(dbDir,'model_metDeltaG.tsv'), ...
+        'rxnFile',fullfile(dbDir,'model_rxnDeltaG.tsv'));
 end
 end

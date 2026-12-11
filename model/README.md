@@ -105,5 +105,6 @@ Loading and saving them is fully opt-in and decoupled from routine curation
 — `loadYeastYaml`/`saveYeastYaml` (Python: `load_yeast_yaml`/`save_yeast_yaml`)
 never touch them, and `commitYeastModel`/`commit_yeast_model` strips them from
 whatever it exports even if the model happens to carry them in memory. Call
-`loadDeltaG.m`/`load_delta_g` to add them to a model, and
-`saveDeltaG.m`/`save_delta_g` to persist any changes back to these files.
+RAVEN's `loadDeltaG`/`load_delta_g` to add them to a model, and
+`saveDeltaG`/`save_delta_g` to persist any changes back to these files
+(MATLAB: `loadDeltaG(model,'metFile',...,'rxnFile',...)`).
