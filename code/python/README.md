@@ -49,7 +49,7 @@ in that order. No additional setup needed for the common case.
 | **I/O** | [`yeastgem.io`](yeastgem/io.py) | `load_yeast_yaml` / `save_yeast_yaml` for routine curation (read+merge tsvs / apply canonical state + write `model/yeast-GEM.yml`); `commit_yeast_model` for a local `.xml`/`.txt` build or a release (independently re-applies canonical state → SBML validity → aerobic + anaerobic growth → write). `read_yeast_model`/`write_yeast_model` are deprecated forwarding shims. |
 | **Comparison** | [`yeastgem.compare`](yeastgem/compare.py) | `compare_models` / `ComparisonReport` re-exported from `raven_toolbox.comparison.diff_models`. Use for cross-toolchain semantic-equality checks. |
 | **Conditions** | [`yeastgem.conditions`](yeastgem/conditions.py) | `apply(model, name)` — minimal_Y6, anaerobic, glycine_nitrogen, nitrogen_limitation, carnitine, applied with `raven_toolbox.conditions.apply_condition`. Files under [`data/conditions/`](../../data/conditions/), shared with the MATLAB `applyYeastCondition` (RAVEN's `applyCondition`); both give identical models. The amino acid composition is not part of an environment: call `change_amino_acid_ratio` separately. |
-| **Biomass** | [`yeastgem.biomass`](yeastgem/biomass.py) | `sum_biomass`, `scale_biomass`, `rescale_pseudoreaction`, `set_gam`, `change_amino_acid_ratio`. Configured from [`data/yeastgem/ids.yml`](../../data/yeastgem/ids.yml). |
+| **Biomass** | [`yeastgem.biomass`](yeastgem/biomass.py) | `sum_biomass`, `scale_biomass`, `rescale_pseudoreaction`, `set_gam`, `change_amino_acid_ratio`. Configured from [`data/yeastgem/biomass.yml`](../../data/yeastgem/biomass.yml). |
 | **Annotations** | [`yeastgem.missing_fields`](yeastgem/missing_fields.py) | `add_sbo_terms`. `load_delta_g`/`save_delta_g` (over `raven_toolbox.annotation.load_delta_g`/`save_delta_g`) — opt-in only: `load_yeast_yaml`/`save_yeast_yaml`/`commit_yeast_model` never call them, since ΔG is estimated, not curator-verified, and never ships in a model file. |
 | **Model tests** | [`yeastgem.model_tests`](yeastgem/model_tests/) | `growth` (Tobias 2013 chemostat R²), `essential_genes` (Stanford KO collection), `anaerobic_flux_predictions`, `plot_anaerobic`, `find_duplicated_rxns`. |
 | **Curation** | [`yeastgem.curation`](yeastgem/curation.py) | `curate_mets_rxns_genes` / `..._from_tsv` — batch curation from data tables with the yeast `s_`/`r_` id prefixes. |
@@ -61,7 +61,7 @@ code/python/
   yeastgem/                # the package
     io.py                  # load_yeast_yaml + save_yeast_yaml + commit_yeast_model
     compare.py             # backwards-compat shim → raven_toolbox.comparison
-    config.py              # YeastIDs loader (data/yeastgem/ids.yml)
+    config.py              # YeastIDs loader (data/yeastgem/biomass.yml)
     conditions.py          # apply(model, name)
     biomass.py             # sum_biomass / scale_biomass / set_gam / AA-ratio
     missing_fields.py      # add_sbo_terms, ΔG TSV persistence

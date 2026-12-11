@@ -13,7 +13,6 @@ def test_load_ids_has_expected_keys():
     ids = load_ids()
     assert ids.biomass_rxn == "r_4041"
     assert ids.protein_rxn == "r_4047"
-    assert ids.cofactor_rxn == "r_4598"
     assert ids.proton_met == "s_0794"
 
 
@@ -38,7 +37,6 @@ def test_ids_exist_in_model(model):
     ids = load_ids()
     assert ids.biomass_rxn in {r.id for r in model.reactions}
     assert ids.protein_rxn in {r.id for r in model.reactions}
-    assert ids.cofactor_rxn in {r.id for r in model.reactions}
     assert ids.proton_met in {m.id for m in model.metabolites}
 
 

@@ -2,11 +2,12 @@ function cfg = yeastBiomassConfig()
 % yeastBiomassConfig
 %   Biomass layout of yeast-GEM in the form that RAVEN's biomass functions
 %   (getBiomassFractions, scaleBiomassFraction, scaleBiomassPseudoreaction,
-%   getGAM, setGAM) expect, read from data/yeastgem/ids.yml (the file that
+%   getGAM, setGAM) expect, read from data/yeastgem/biomass.yml (the file that
 %   is also read by the Python yeastgem package). The identifiers of the
 %   biomass reactions and metabolites therefore live in one place.
 %
-%   Requires RAVEN (parseYAML).
+%   Requires RAVEN (parseYAML). The file is read once per MATLAB session; run
+%   'clear yeastBiomassConfig' after editing it.
 %
 % Output:
 %   cfg     struct with the fields
@@ -16,15 +17,21 @@ function cfg = yeastBiomassConfig()
 %                             reaction
 %             components      cell array of structs (name,
 %                             pseudoreaction_name, mass_strategy and, where
-%                             ids.yml has them, metabolite_name and
+%                             biomass.yml has them, metabolite_name and
 %                             scale_with)
 %             gam_cofactors   names of the metabolites that carry the GAM,
 %                             for setGAM
 %
 % Usage: cfg = yeastBiomassConfig()
 
+persistent cached
+if ~isempty(cached)
+    cfg = cached;
+    return
+end
+
 codeDir = fileparts(mfilename('fullpath'));
-ids = parseYAML(fullfile(codeDir,'..','data','yeastgem','ids.yml'));
+ids = parseYAML(fullfile(codeDir,'..','data','yeastgem','biomass.yml'));
 
 cfg = struct();
 cfg.biomass_rxn   = ids.biomass_rxn;
@@ -45,4 +52,5 @@ for i = 1:numel(ids.biomass_components)
         cfg.components{i}.scale_with = comp.scale_with;
     end
 end
+cached = cfg;
 end

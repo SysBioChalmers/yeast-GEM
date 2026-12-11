@@ -1,18 +1,15 @@
-# Canonical yeast-GEM identifiers.
-#
-# This file is the single source of truth for the yeast-specific IDs that
-# generic algorithms in code/ and code/python/yeastgem/ need as
-# parameters. It is consumed by:
-#   - MATLAB: code/yeastBiomassConfig.m (and downstream functions)
+# Biomass layout of yeast-GEM: the reactions, metabolites and component
+# definitions that RAVEN and raven-toolbox need to sum and scale the biomass.
+# It is read by:
+#   - MATLAB: code/yeastBiomassConfig.m
 #   - Python: yeastgem.config.load_ids()
 #
 # Update this file alongside any model change that renames or replaces a
-# canonical reaction or metabolite.
+# reaction or metabolite listed here, including the pseudoreaction names.
 
 # Core pseudoreaction reaction IDs ---------------------------------------
 biomass_rxn: r_4041            # biomass pseudoreaction
 protein_rxn: r_4047            # protein pseudoreaction
-cofactor_rxn: r_4598           # cofactor pseudoreaction
 ngam_rxn: r_4046               # non-growth associated maintenance reaction
 
 # Core metabolite IDs -----------------------------------------------------

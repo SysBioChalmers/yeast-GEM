@@ -17,17 +17,16 @@ composition of Bjorkeroth et al. (2020), as the MATLAB
 from __future__ import annotations
 
 import csv
-import functools
 import re
 import warnings
 from pathlib import Path
 from typing import Any
 
 import cobra
-import yaml
 from raven_toolbox.conditions import apply_condition
 from raven_toolbox.conditions import load_condition as _load_condition_file
 
+from yeastgem.config import load_ids
 from yeastgem.paths import find_repo_root
 
 _PROTEIN_MET_NAME = "protein"  # product of the protein pseudoreaction
@@ -40,13 +39,6 @@ _ELEMENT_WEIGHTS = {
     "Cu": 63.546,
 }
 _FORMULA_TOKEN = re.compile(r"([A-Z][a-z]*)(\d*)")
-
-
-@functools.lru_cache(maxsize=1)
-def _ids() -> dict[str, Any]:
-    """The canonical identifiers of ``data/yeastgem/ids.yml``."""
-    with open(find_repo_root() / "data" / "yeastgem" / "ids.yml", encoding="utf-8") as handle:
-        return yaml.safe_load(handle)
 
 
 def condition_path(name: str, *, conditions_dir: Path | None = None) -> Path:
@@ -94,9 +86,9 @@ def _amino_acid_plan(
     """What :func:`change_amino_acid_ratio` sets, with every metabolite looked up
     and weighed, so that a missing metabolite or formula raises before the model
     is changed."""
-    ids = _ids()
-    rxn = _find(model.reactions, ids["protein_rxn"], "Reaction")
-    proton = _find(model.metabolites, ids["proton_met"], "Metabolite")
+    ids = load_ids()
+    rxn = _find(model.reactions, ids.protein_rxn, "Reaction")
+    proton = _find(model.metabolites, ids.proton_met, "Metabolite")
     column = 4 if aerobic else 5
     path = Path(aa_tsv) if aa_tsv else (
         find_repo_root() / "data" / "physiology" / "aminoAcid_Bjorkeroth2020.tsv")
@@ -156,7 +148,7 @@ def _rebalance_charge(
 def _protein_mass(model: cobra.Model) -> float:
     """Protein fraction [g/gDW] (sumBioMass.m): substrate MWs of the protein
     pseudoreaction, two protons (2.016) removed per charged tRNA."""
-    rxn = model.reactions.get_by_id(_ids()["protein_rxn"])
+    rxn = model.reactions.get_by_id(load_ids().protein_rxn)
     return sum(
         -c * (_formula_weight(m) - 2.016) for m, c in rxn.metabolites.items() if c < 0
     ) / 1000.0

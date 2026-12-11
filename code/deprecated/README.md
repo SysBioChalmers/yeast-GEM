@@ -23,6 +23,6 @@ saveDeltaG(model,'metFile','data/databases/model_metDeltaG.tsv','rxnFile','data/
 ```
 
 `yeastBiomassConfig` (in `code/`) builds the `cfg` structure that the RAVEN biomass functions take,
-from `data/yeastgem/ids.yml`.
+from `data/yeastgem/biomass.yml`.
 
 Older scripts that were superseded without a replacement are in `code/.deprecated`.

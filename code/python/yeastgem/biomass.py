@@ -1,7 +1,7 @@
 """Yeast-specific biomass helpers — wrappers over raven_toolbox.biomass.
 
 The generic mechanism (sum / scale / rescale / set_gam) lives upstream.
-This module configures it with the yeast layout (``data/yeastgem/ids.yml``)
+This module configures it with the yeast layout (``data/yeastgem/biomass.yml``)
 and adds the one yeast-only operation: :func:`change_amino_acid_ratio`,
 which rewrites the protein pseudoreaction from
 ``data/physiology/aminoAcid_Bjorkeroth2020.tsv``.
@@ -40,7 +40,7 @@ from yeastgem.config import load_ids
 
 @lru_cache(maxsize=1)
 def yeast_biomass_config() -> BiomassConfig:
-    """Build a :class:`BiomassConfig` from ``data/yeastgem/ids.yml``."""
+    """Build a :class:`BiomassConfig` from ``data/yeastgem/biomass.yml``."""
     ids = load_ids()
     components = tuple(
         BiomassComponent(
@@ -89,7 +89,7 @@ def rescale_pseudoreaction(
 ) -> None:
     """Multiply the substrate coefficients of a component pseudoreaction
     by ``factor`` and rebalance H+. The lipid chain pseudoreaction is rescaled together with
-    ``lipid_backbone`` (``scale_with`` in ``ids.yml``)."""
+    ``lipid_backbone`` (``scale_with`` in ``biomass.yml``)."""
     _ra_rescale_pseudoreaction(model, yeast_biomass_config(), component, factor)
 
 
@@ -101,9 +101,9 @@ def set_gam(
 ) -> None:
     """Set GAM (and optionally NGAM) on the yeast-GEM biomass pseudoreaction.
 
-    NGAM is the reaction ``ids.yml::ngam_rxn``; pass ``ngam`` to fix its bounds at
+    NGAM is the reaction ``biomass.yml::ngam_rxn``; pass ``ngam`` to fix its bounds at
     ``(ngam, ngam)``. The cofactor metabolite set comes from
-    ``ids.yml::gam_cofactors``.
+    ``biomass.yml::gam_cofactors``.
     """
     ids = load_ids()
     _ra_set_gam(
