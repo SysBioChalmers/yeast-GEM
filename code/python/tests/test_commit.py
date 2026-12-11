@@ -47,10 +47,21 @@ def test_commit_yeast_model_does_not_write_yaml(model, isolated_paths):
     assert not yio.YAML_PATH.exists()
 
 
-def test_commit_yeast_model_rejects_unsupported_formats(model, isolated_paths):
-    """'xlsx'/'mat' need RAVEN; only 'xml'/'txt' are available in Python."""
-    with pytest.raises(ValueError, match="xlsx"):
-        commit_yeast_model(model.copy(), formats=("xlsx",))
+def test_commit_yeast_model_rejects_unknown_formats(model, isolated_paths):
+    with pytest.raises(ValueError, match="json"):
+        commit_yeast_model(model.copy(), formats=("json",))
+
+
+def test_commit_yeast_model_writes_xlsx_and_mat(model, isolated_paths):
+    """The release writes all four formats; the .mat struct is named
+    'model', as in every release that RAVEN's exportForGit wrote."""
+    import scipy.io
+
+    commit_yeast_model(model.copy(), formats=("xlsx", "mat"))
+    folder = yio.MODEL_PATH.parent
+    assert (folder / "yeast-GEM.xlsx").stat().st_size > 100_000
+    assert [name for name, _, _ in scipy.io.whosmat(folder / "yeast-GEM.mat")] == ["model"]
+    assert not yio.MODEL_PATH.exists()
 
 
 def test_commit_yeast_model_never_ships_delta_g(model, isolated_paths):

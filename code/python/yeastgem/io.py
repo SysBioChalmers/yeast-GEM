@@ -282,13 +282,18 @@ def write_yeast_model(model: cobra.Model) -> None:
 
 # --- commit / export ------------------------------------------------------
 
-_COMMIT_FORMATS = ("xml", "txt")
+_COMMIT_FORMATS = ("xml", "txt", "xlsx", "mat")
+_DEFAULT_COMMIT_FORMATS = ("xml", "txt")
+
+# The name of the struct in model/yeast-GEM.mat, as RAVEN's exportForGit
+# writes it in every earlier release.
+_MAT_VARNAME = "model"
 
 
 def commit_yeast_model(
     model: cobra.Model,
     *,
-    formats: tuple[str, ...] = _COMMIT_FORMATS,
+    formats: tuple[str, ...] = _DEFAULT_COMMIT_FORMATS,
     allow_no_growth: bool = True,
 ) -> cobra.Model:
     """Prepare the yeast-GEM artifacts for a curation PR or a release.
@@ -300,9 +305,9 @@ def commit_yeast_model(
     ``git commit``; it does not perform the commit itself. Use this for a
     local build or a release; for a routine curation save, use
     :func:`save_yeast_yaml` instead, which is faster and does not require
-    SBML validation. Mirrors `code/commitYeastModel.m`, except only
-    ``'xml'``/``'txt'`` are available here: ``'xlsx'``/``'mat'`` need
-    RAVEN, so use the MATLAB ``commitYeastModel`` for those.
+    SBML validation. Mirrors `code/commitYeastModel.m`; the release
+    (``code/python/release/increase_version.py``) writes all four formats
+    with it.
 
     Does not write ``model/yeast-GEM.yml`` or the annotation tsvs — that
     is exclusively :func:`save_yeast_yaml`'s job. Never writes ΔG either,
@@ -342,8 +347,9 @@ def commit_yeast_model(
     model
         Model to commit.
     formats
-        Which file formats to write, any of ``'xml'``, ``'txt'`` (default
-        both).
+        Which file formats to write, any of ``'xml'``, ``'txt'``,
+        ``'xlsx'``, ``'mat'`` (default ``'xml'`` and ``'txt'``). The
+        ``.mat`` file holds the model as a RAVEN struct named ``model``.
     allow_no_growth
         When True (default), an aerobic-growth failure warns rather
         than raises. When False, it raises ``RuntimeError``.
@@ -357,8 +363,7 @@ def commit_yeast_model(
     if unknown:
         raise ValueError(
             f"commit_yeast_model cannot write {sorted(unknown)}: only "
-            f"{_COMMIT_FORMATS} are available in Python. 'xlsx'/'mat' need "
-            "RAVEN -- use the MATLAB commitYeastModel for those."
+            f"{_COMMIT_FORMATS} are available."
         )
 
     conditions.apply(model, "minimal_Y6")
@@ -377,7 +382,7 @@ def commit_yeast_model(
     if formats:
         export_for_git(
             exportable, MODEL_PATH.parent, prefix="yeast-GEM",
-            formats=formats, sub_dirs=False,
+            formats=formats, sub_dirs=False, varname=_MAT_VARNAME,
         )
 
     return model
