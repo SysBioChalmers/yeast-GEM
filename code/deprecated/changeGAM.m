@@ -1,7 +1,7 @@
 function model = changeGAM(model,GAM,NGAM)
 % changeGAM
 %   DEPRECATED. Use setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors),
-%   with cfg = yeastBiomassConfig(), and 'ngamRxn' (cfg.ngam_rxn) and
+%   with cfg = yeastConfig(), and 'ngamRxn' (cfg.ngam_rxn) and
 %   'ngamValue' for NGAM.
 %
 %   Wrapper that is kept so that existing scripts keep working; it will be
@@ -19,10 +19,10 @@ if isempty(warned)
     warned = true;
     warning('yeastGEM:deprecated', ...
         ['changeGAM is deprecated and will be removed in a future version of ' ...
-         'yeast-GEM. Use setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors) with cfg = yeastBiomassConfig() instead.']);
+         'yeast-GEM. Use setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors) with cfg = yeastConfig() instead.']);
 end
 
-cfg = yeastBiomassConfig();
+cfg = yeastConfig();
 if nargin > 2
     model = setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors, ...
         'ngamRxn',cfg.ngam_rxn,'ngamValue',NGAM);

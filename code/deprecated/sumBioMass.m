@@ -1,6 +1,6 @@
 function [X,P,C,R,D,L,I,F] = sumBioMass(model,dispOutput)
 % sumBioMass
-%   DEPRECATED. Use getBiomassFractions(model,yeastBiomassConfig()).
+%   DEPRECATED. Use getBiomassFractions(model,yeastConfig()).
 %
 %   Wrapper that is kept so that existing scripts keep working; it will be
 %   removed in a future version of yeast-GEM.
@@ -18,10 +18,10 @@ if isempty(warned)
     warned = true;
     warning('yeastGEM:deprecated', ...
         ['sumBioMass is deprecated and will be removed in a future version of ' ...
-         'yeast-GEM. Use getBiomassFractions(model,yeastBiomassConfig()) instead.']);
+         'yeast-GEM. Use getBiomassFractions(model,yeastConfig()) instead.']);
 end
 
-f = getBiomassFractions(model,yeastBiomassConfig());
+f = getBiomassFractions(model,yeastConfig());
 X = f.total;
 P = f.protein;
 C = f.carbohydrate;

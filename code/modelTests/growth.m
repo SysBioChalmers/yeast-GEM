@@ -91,7 +91,7 @@ end
 
 if strcmp(mode2,'N')
     % P content in NH3-lim 0.1/h chemostat, per 10.1016/j.femsyr.2005.04.003
-    cfg = yeastBiomassConfig();
+    cfg = yeastConfig();
     model_origin = scaleBiomassFraction(model_origin,cfg,'protein',0.28);
     % Assume that RNA decreased by the same amount (40%)
     model_origin = scaleBiomassFraction(model_origin,cfg,'RNA',0.0329,'balanceOut','carbohydrate');

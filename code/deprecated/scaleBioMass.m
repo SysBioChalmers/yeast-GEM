@@ -1,6 +1,6 @@
 function model = scaleBioMass(model,component,new_value,balance_out,dispOutput)
 % scaleBioMass
-%   DEPRECATED. Use scaleBiomassFraction(model,yeastBiomassConfig(),
+%   DEPRECATED. Use scaleBiomassFraction(model,yeastConfig(),
 %   component,newValue,'balanceOut',balanceOut), where the component 'lipid'
 %   is called 'lipid_backbone'.
 %
@@ -22,13 +22,13 @@ if isempty(warned)
     warned = true;
     warning('yeastGEM:deprecated', ...
         ['scaleBioMass is deprecated and will be removed in a future version of ' ...
-         'yeast-GEM. Use scaleBiomassFraction(model,yeastBiomassConfig(),component,newValue,''balanceOut'',balanceOut) instead.']);
+         'yeast-GEM. Use scaleBiomassFraction(model,yeastConfig(),component,newValue,''balanceOut'',balanceOut) instead.']);
 end
 
 if nargin < 4
     balance_out = '';
 end
-model = scaleBiomassFraction(model,yeastBiomassConfig(),lipidToBackbone(component),new_value, ...
+model = scaleBiomassFraction(model,yeastConfig(),lipidToBackbone(component),new_value, ...
     'balanceOut',lipidToBackbone(balance_out));
 end
 

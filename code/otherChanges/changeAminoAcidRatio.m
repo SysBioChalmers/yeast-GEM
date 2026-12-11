@@ -35,7 +35,7 @@ fclose(fid);
 aaRatio = aaRatio(:,col);
 aaRatio = [-aaRatio; aaRatio];
 
-cfg = yeastBiomassConfig();
+cfg = yeastConfig();
 P = getBiomassFractions(model,cfg).protein;
 protRxn  = find(strcmp(model.rxns,'r_4047'));
 [~, tRNAidxs] = ismember(tRNAids,model.mets);

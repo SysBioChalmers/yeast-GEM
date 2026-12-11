@@ -1,8 +1,9 @@
-# Biomass layout of yeast-GEM: the reactions, metabolites and component
-# definitions that RAVEN and raven-toolbox need to sum and scale the biomass.
+# Identifiers and layouts of yeast-GEM that functions in code/ take as
+# parameters instead of hard-coding them: the biomass layout, the GAM and NGAM
+# definitions and the metabolites and reactions they refer to.
 # It is read by:
-#   - MATLAB: code/yeastBiomassConfig.m
-#   - Python: yeastgem.config.load_ids()
+#   - MATLAB: code/yeastConfig.m
+#   - Python: yeastgem.config.load_config()
 #
 # Update this file alongside any model change that renames or replaces a
 # reaction or metabolite listed here, including the pseudoreaction names.

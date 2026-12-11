@@ -7,9 +7,9 @@ Each wrapper gives a warning, once per MATLAB session, that names its replacemen
 
 | Deprecated function | Use instead |
 |---|---|
-| `sumBioMass` | `getBiomassFractions(model,yeastBiomassConfig())`. The fractions are no longer displayed. |
-| `scaleBioMass` | `scaleBiomassFraction(model,yeastBiomassConfig(),component,newValue,'balanceOut',balanceOut)`. The component `lipid` is called `lipid_backbone`, and the composition is no longer displayed. |
-| `rescalePseudoReaction` | `scaleBiomassPseudoreaction(model,yeastBiomassConfig(),component,factor)`. The component `lipid` is called `lipid_backbone`. |
+| `sumBioMass` | `getBiomassFractions(model,yeastConfig())`. The fractions are no longer displayed. |
+| `scaleBioMass` | `scaleBiomassFraction(model,yeastConfig(),component,newValue,'balanceOut',balanceOut)`. The component `lipid` is called `lipid_backbone`, and the composition is no longer displayed. |
+| `rescalePseudoReaction` | `scaleBiomassPseudoreaction(model,yeastConfig(),component,factor)`. The component `lipid` is called `lipid_backbone`. |
 | `changeGAM` | `setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors)`, with `'ngamRxn'` and `'ngamValue'` for NGAM |
 | `addSBOterms` | `assignSBOterms(model)`. The old function gave the pseudoreaction terms to the last reaction only (a typo), `assignSBOterms` gives them to every reaction. |
 | `findDuplicatedRxns` | `findDuplicateRxns(model)`. The wrapper returns the pairs and no longer prints them. |
@@ -22,7 +22,7 @@ model = loadDeltaG(model,'metFile','data/databases/model_metDeltaG.tsv','rxnFile
 saveDeltaG(model,'metFile','data/databases/model_metDeltaG.tsv','rxnFile','data/databases/model_rxnDeltaG.tsv');
 ```
 
-`yeastBiomassConfig` (in `code/`) builds the `cfg` structure that the RAVEN biomass functions take,
-from `data/yeastgem/biomass.yml`.
+`yeastConfig` (in `code/`) builds the `cfg` structure that the RAVEN biomass functions take,
+from `data/yeastgem/config.yml`.
 
 Older scripts that were superseded without a replacement are in `code/.deprecated`.

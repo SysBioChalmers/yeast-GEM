@@ -49,7 +49,7 @@ yeast-GEM now keeps:
 - `code/applyYeastCondition.m` — the same in MATLAB, with RAVEN's
   `applyCondition`.
 - `yeastgem.biomass` — wraps the upstream biomass API with the yeast
-  `BiomassConfig` (built from `data/yeastgem/biomass.yml`);
+  `BiomassConfig` (built from `data/yeastgem/config.yml`);
   `change_amino_acid_ratio` is the one in `yeastgem.conditions`.
 
 ## Pending — not yet moved

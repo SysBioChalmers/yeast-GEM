@@ -1,7 +1,7 @@
 """Yeast-specific biomass helpers — wrappers over raven_toolbox.biomass.
 
 The generic mechanism (sum / scale / rescale / set_gam) lives upstream.
-This module configures it with the yeast layout (``data/yeastgem/biomass.yml``)
+This module configures it with the yeast layout (``data/yeastgem/config.yml``)
 and adds the one yeast-only operation: :func:`change_amino_acid_ratio`,
 which rewrites the protein pseudoreaction from
 ``data/physiology/aminoAcid_Bjorkeroth2020.tsv``.
@@ -35,13 +35,13 @@ from raven_toolbox.biomass import (
 )
 
 from yeastgem.conditions import change_amino_acid_ratio as _change_amino_acid_ratio
-from yeastgem.config import load_ids
+from yeastgem.config import load_config
 
 
 @lru_cache(maxsize=1)
 def yeast_biomass_config() -> BiomassConfig:
-    """Build a :class:`BiomassConfig` from ``data/yeastgem/biomass.yml``."""
-    ids = load_ids()
+    """Build a :class:`BiomassConfig` from ``data/yeastgem/config.yml``."""
+    ids = load_config()
     components = tuple(
         BiomassComponent(
             name=c.name,
@@ -89,7 +89,7 @@ def rescale_pseudoreaction(
 ) -> None:
     """Multiply the substrate coefficients of a component pseudoreaction
     by ``factor`` and rebalance H+. The lipid chain pseudoreaction is rescaled together with
-    ``lipid_backbone`` (``scale_with`` in ``biomass.yml``)."""
+    ``lipid_backbone`` (``scale_with`` in ``config.yml``)."""
     _ra_rescale_pseudoreaction(model, yeast_biomass_config(), component, factor)
 
 
@@ -101,11 +101,11 @@ def set_gam(
 ) -> None:
     """Set GAM (and optionally NGAM) on the yeast-GEM biomass pseudoreaction.
 
-    NGAM is the reaction ``biomass.yml::ngam_rxn``; pass ``ngam`` to fix its bounds at
+    NGAM is the reaction ``config.yml::ngam_rxn``; pass ``ngam`` to fix its bounds at
     ``(ngam, ngam)``. The cofactor metabolite set comes from
-    ``biomass.yml::gam_cofactors``.
+    ``config.yml::gam_cofactors``.
     """
-    ids = load_ids()
+    ids = load_config()
     _ra_set_gam(
         model, value,
         biomass_rxn=ids.biomass_rxn,

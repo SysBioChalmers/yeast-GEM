@@ -1,4 +1,4 @@
-"""Load the yeast-GEM biomass layout from data/yeastgem/biomass.yml."""
+"""Load the yeast-GEM biomass layout from data/yeastgem/config.yml."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -8,12 +8,12 @@ import yaml
 
 from yeastgem.io import REPO_PATH
 
-_IDS_PATH = REPO_PATH / "data" / "yeastgem" / "biomass.yml"
+_CONFIG_PATH = REPO_PATH / "data" / "yeastgem" / "config.yml"
 
 
 @dataclass(frozen=True)
 class BiomassComponentConfig:
-    """One entry under ``biomass_components`` in biomass.yml."""
+    """One entry under ``biomass_components`` in config.yml."""
 
     name: str
     mass_strategy: str  # see raven_toolbox.biomass.config.MassStrategy
@@ -22,10 +22,10 @@ class BiomassComponentConfig:
 
 
 @dataclass(frozen=True)
-class YeastIDs:
-    """Canonical yeast-GEM identifiers consumed by generic algorithms.
+class YeastConfig:
+    """Yeast-GEM identifiers and biomass layout consumed by generic algorithms.
 
-    The YAML file is read by ``code/yeastBiomassConfig.m`` too, so MATLAB and
+    The YAML file is read by ``code/yeastConfig.m`` too, so MATLAB and
     Python share one definition.
     """
 
@@ -38,9 +38,9 @@ class YeastIDs:
     biomass_components: tuple[BiomassComponentConfig, ...]
 
 
-def load_ids(path: Path | str | None = None) -> YeastIDs:
-    """Load and return the canonical yeast IDs from biomass.yml."""
-    path = Path(path) if path else _IDS_PATH
+def load_config(path: Path | str | None = None) -> YeastConfig:
+    """Load and return the canonical yeast IDs from config.yml."""
+    path = Path(path) if path else _CONFIG_PATH
     with open(path) as f:
         data = yaml.safe_load(f)
     components = tuple(
@@ -55,7 +55,7 @@ def load_ids(path: Path | str | None = None) -> YeastIDs:
         )
         for c in data.get("biomass_components", [])
     )
-    return YeastIDs(
+    return YeastConfig(
         biomass_rxn=data["biomass_rxn"],
         protein_rxn=data["protein_rxn"],
         ngam_rxn=data["ngam_rxn"],

@@ -2,7 +2,7 @@
 
 Unit-level coverage of the generic biomass mechanism lives upstream in
 ``raven_toolbox/tests/test_biomass.py``; here we just confirm that the
-yeast config (loaded from ``data/yeastgem/biomass.yml``) talks to the
+yeast config (loaded from ``data/yeastgem/config.yml``) talks to the
 upstream API correctly on the real ~4100-reaction model.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from yeastgem import biomass
 def test_yeast_biomass_config_components(model):
     cfg = biomass.yeast_biomass_config()
     names = {c.name for c in cfg.components}
-    # Mirrors biomass.yml::biomass_components.
+    # Mirrors config.yml::biomass_components.
     assert names == {
         "protein", "carbohydrate", "RNA", "DNA",
         "lipid_backbone", "ion", "cofactor",

@@ -1,23 +1,23 @@
 """Tests for ``yeastgem.config`` (canonical yeast IDs)."""
 from __future__ import annotations
 
-from yeastgem import YeastIDs, load_ids
+from yeastgem import YeastConfig, load_config
 
 
-def test_load_ids_returns_dataclass():
-    ids = load_ids()
-    assert isinstance(ids, YeastIDs)
+def test_load_config_returns_dataclass():
+    ids = load_config()
+    assert isinstance(ids, YeastConfig)
 
 
-def test_load_ids_has_expected_keys():
-    ids = load_ids()
+def test_load_config_has_expected_keys():
+    ids = load_config()
     assert ids.biomass_rxn == "r_4041"
     assert ids.protein_rxn == "r_4047"
     assert ids.proton_met == "s_0794"
 
 
-def test_load_ids_pseudoreaction_map_complete():
-    ids = load_ids()
+def test_load_config_pseudoreaction_map_complete():
+    ids = load_config()
     expected = {
         "biomass", "protein", "carbohydrate",
         "lipid_backbone",
@@ -27,21 +27,21 @@ def test_load_ids_pseudoreaction_map_complete():
     assert ids.pseudoreaction_names["biomass"] == "biomass pseudoreaction"
 
 
-def test_load_ids_gam_cofactors_match_legacy():
-    ids = load_ids()
+def test_load_config_gam_cofactors_match_legacy():
+    ids = load_config()
     # Mirrors the hardcoded list in legacy changeGAM.m
     assert ids.gam_cofactors == ["ATP", "ADP", "H2O", "H+", "phosphate"]
 
 
 def test_ids_exist_in_model(model):
-    ids = load_ids()
+    ids = load_config()
     assert ids.biomass_rxn in {r.id for r in model.reactions}
     assert ids.protein_rxn in {r.id for r in model.reactions}
     assert ids.proton_met in {m.id for m in model.metabolites}
 
 
 def test_ids_name_the_ngam_reaction_and_the_linked_lipid_chain(model):
-    ids = load_ids()
+    ids = load_config()
     ngam = model.reactions.get_by_id(ids.ngam_rxn)
     assert ngam.name == "non-growth associated maintenance reaction"
     lipid = next(c for c in ids.biomass_components if c.name == "lipid_backbone")

@@ -7,7 +7,7 @@
 % uptake minimised; GAM is the value that gives the smallest sum of squared
 % relative errors of the three exchange fluxes. The fit is done by RAVEN's
 % fitParameters, with the position of GAM in the biomass reaction taken from
-% yeastBiomassConfig (the coefficients of the cofactors of cfg.gam_cofactors).
+% yeastConfig (the coefficients of the cofactors of cfg.gam_cofactors).
 %
 %   model        yeast-GEM model with the GAM term in its biomass reaction
 %   plotFitting  true to plot the measured and fitted fluxes (default false)
@@ -23,7 +23,7 @@ if nargin<2
 end
 
 funcDir = fileparts(mfilename('fullpath'));
-cfg = yeastBiomassConfig();
+cfg = yeastConfig();
 
 %Load chemostat data: dilution rate, glucose and oxygen uptake, CO2 production.
 expData = readmatrix(fullfile(funcDir,'..','..','data','physiology','chemostatData_VanHoek1998.tsv'), ...

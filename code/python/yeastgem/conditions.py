@@ -26,7 +26,7 @@ import cobra
 from raven_toolbox.conditions import apply_condition
 from raven_toolbox.conditions import load_condition as _load_condition_file
 
-from yeastgem.config import load_ids
+from yeastgem.config import load_config
 from yeastgem.paths import find_repo_root
 
 _PROTEIN_MET_NAME = "protein"  # product of the protein pseudoreaction
@@ -86,7 +86,7 @@ def _amino_acid_plan(
     """What :func:`change_amino_acid_ratio` sets, with every metabolite looked up
     and weighed, so that a missing metabolite or formula raises before the model
     is changed."""
-    ids = load_ids()
+    ids = load_config()
     rxn = _find(model.reactions, ids.protein_rxn, "Reaction")
     proton = _find(model.metabolites, ids.proton_met, "Metabolite")
     column = 4 if aerobic else 5
@@ -148,7 +148,7 @@ def _rebalance_charge(
 def _protein_mass(model: cobra.Model) -> float:
     """Protein fraction [g/gDW] (sumBioMass.m): substrate MWs of the protein
     pseudoreaction, two protons (2.016) removed per charged tRNA."""
-    rxn = model.reactions.get_by_id(load_ids().protein_rxn)
+    rxn = model.reactions.get_by_id(load_config().protein_rxn)
     return sum(
         -c * (_formula_weight(m) - 2.016) for m, c in rxn.metabolites.items() if c < 0
     ) / 1000.0

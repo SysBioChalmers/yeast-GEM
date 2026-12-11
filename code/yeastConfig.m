@@ -1,13 +1,13 @@
-function cfg = yeastBiomassConfig()
-% yeastBiomassConfig
-%   Biomass layout of yeast-GEM in the form that RAVEN's biomass functions
+function cfg = yeastConfig()
+% yeastConfig
+%   Identifiers and layouts of yeast-GEM, read from data/yeastgem/config.yml
+%   (the file that is also read by the Python yeastgem package). The
+%   structure has the fields that RAVEN's biomass functions
 %   (getBiomassFractions, scaleBiomassFraction, scaleBiomassPseudoreaction,
-%   getGAM, setGAM) expect, read from data/yeastgem/biomass.yml (the file that
-%   is also read by the Python yeastgem package). The identifiers of the
-%   biomass reactions and metabolites therefore live in one place.
+%   getGAM, setGAM) expect, so it can be passed to them directly.
 %
 %   Requires RAVEN (parseYAML). The file is read once per MATLAB session; run
-%   'clear yeastBiomassConfig' after editing it.
+%   'clear yeastConfig' after editing it.
 %
 % Output:
 %   cfg     struct with the fields
@@ -17,12 +17,12 @@ function cfg = yeastBiomassConfig()
 %                             reaction
 %             components      cell array of structs (name,
 %                             pseudoreaction_name, mass_strategy and, where
-%                             biomass.yml has them, metabolite_name and
+%                             config.yml has them, metabolite_name and
 %                             scale_with)
 %             gam_cofactors   names of the metabolites that carry the GAM,
 %                             for setGAM
 %
-% Usage: cfg = yeastBiomassConfig()
+% Usage: cfg = yeastConfig()
 
 persistent cached
 if ~isempty(cached)
@@ -31,7 +31,7 @@ if ~isempty(cached)
 end
 
 codeDir = fileparts(mfilename('fullpath'));
-ids = parseYAML(fullfile(codeDir,'..','data','yeastgem','biomass.yml'));
+ids = parseYAML(fullfile(codeDir,'..','data','yeastgem','config.yml'));
 
 cfg = struct();
 cfg.biomass_rxn   = ids.biomass_rxn;

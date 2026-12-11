@@ -1,6 +1,6 @@
 function model = rescalePseudoReaction(model,metName,f)
 % rescalePseudoReaction
-%   DEPRECATED. Use scaleBiomassPseudoreaction(model,yeastBiomassConfig(),
+%   DEPRECATED. Use scaleBiomassPseudoreaction(model,yeastConfig(),
 %   component,factor), where the component 'lipid' is called
 %   'lipid_backbone'. It rescales the lipid chain pseudoreaction as well.
 %
@@ -18,11 +18,11 @@ if isempty(warned)
     warned = true;
     warning('yeastGEM:deprecated', ...
         ['rescalePseudoReaction is deprecated and will be removed in a future version of ' ...
-         'yeast-GEM. Use scaleBiomassPseudoreaction(model,yeastBiomassConfig(),component,factor) instead.']);
+         'yeast-GEM. Use scaleBiomassPseudoreaction(model,yeastConfig(),component,factor) instead.']);
 end
 
 if strcmp(metName,'lipid')
     metName = 'lipid_backbone';
 end
-model = scaleBiomassPseudoreaction(model,yeastBiomassConfig(),metName,f);
+model = scaleBiomassPseudoreaction(model,yeastConfig(),metName,f);
 end
