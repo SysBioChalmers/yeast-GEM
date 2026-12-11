@@ -58,11 +58,11 @@ The pull request in each row is the one whose run last wrote those files.
 
 | Result files | Produced by | Last updated by |
 |---|---|---|
-| `qc_findings.md`, `qc_metrics.tsv`, `model_qc_summary.md` | `model_qc.py`, `build_qc_report.py` | <!-- last:qc -->**PR #440** |
-| `qc_status.tsv` (YAML lint, YAML and SBML round-trip) | `model_file_checks.py` | <!-- last:qc -->**PR #440** |
-| `validation_findings.md`, `validation_metrics.tsv`, `essentialGenes.tsv` | `check_metrics.py` | <!-- last:qc -->**PR #440** |
-| `annotation_report.md`, `annotation_metrics.tsv` | `verify_annotations.py` | <!-- last:qc -->**PR #440** |
-| `memote_score.md` | `memote_snapshot.py` (fast subset on every pull request, full suite on demand) | <!-- last:memote -->**PR #440** |
+| `qc_findings.md`, `qc_metrics.tsv`, `model_qc_summary.md` | `model_qc.py`, `build_qc_report.py` | <!-- last:qc -->**PR #436** |
+| `qc_status.tsv` (YAML lint, YAML and SBML round-trip) | `model_file_checks.py` | <!-- last:qc -->**PR #436** |
+| `validation_findings.md`, `validation_metrics.tsv`, `essentialGenes.tsv` | `check_metrics.py` | <!-- last:qc -->**PR #436** |
+| `annotation_report.md`, `annotation_metrics.tsv` | `verify_annotations.py` | <!-- last:qc -->**PR #436** |
+| `memote_score.md` | `memote_snapshot.py` (fast subset on every pull request, full suite on demand) | <!-- last:memote -->**PR #436** |
 
 ## 2. Latest release results
 
@@ -491,7 +491,7 @@ a pull request did.
 MetaNetX's reference name/formula/charge alongside each `wrong` entry as
 context for the human decision it needs. Also runnable directly, e.g. scoped
 to just the metabolites/reactions a pull request touched with
-`--mets`/`--rxns` — see [`CONTRIBUTING.md`](../../.github/CONTRIBUTING.md).
+`--mets`/`--rxns` — see [`code/python/annotation/README.md`](../../code/python/annotation/README.md).
 
 ## 4. Not part of this report
 
@@ -505,7 +505,7 @@ column's value, for a human to compare. It is not run by CI: most of what it
 finds predates any one pull request (annotation drift accumulates across the
 whole tsv over time, not from a single edit), so it is a tool a curator runs
 occasionally rather than a pull-request signal. See its own docstring, or
-[`CONTRIBUTING.md`](../../.github/CONTRIBUTING.md).
+[`code/python/annotation/README.md`](../../code/python/annotation/README.md).
 
 ## 5. Files in this folder
 

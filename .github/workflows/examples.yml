@@ -1,0 +1,45 @@
+name: Guide examples
+
+# Runs the Python blocks of docs/guide/ and checks that they print what the
+# page shows. See docs/scripts/run_examples.py. The MATLAB blocks are marked as
+# not run. The weekly schedule finds a model change that alters a printed
+# number; refresh the page with `python docs/scripts/run_examples.py --update`.
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "docs/guide/**"
+      - "docs/scripts/run_examples.py"
+      - ".github/workflows/examples.yml"
+  pull_request:
+    paths:
+      - "docs/guide/**"
+      - "docs/scripts/run_examples.py"
+      - ".github/workflows/examples.yml"
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install yeastgem
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e code/python pyyaml
+
+      - name: Run guide examples
+        run: python docs/scripts/run_examples.py --language python
