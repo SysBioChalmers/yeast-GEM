@@ -28,7 +28,7 @@ is resolved from PyPI via the `raven-toolbox>=0.4.0` constraint in
 from yeastgem import load_yeast_yaml, save_yeast_yaml
 
 model = load_yeast_yaml()
-print(model.optimize().objective_value)        # → ~0.088 / h on the default media
+print(model.optimize().objective_value)        # → ~0.081 / h on the default media
 
 # Make some changes …
 save_yeast_yaml(model)                          # routine curation save
