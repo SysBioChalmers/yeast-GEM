@@ -26,7 +26,8 @@ GAM = iteration(model,GAM-10:1:GAM+10,exp_data);
 %3rd iteration:
 GAM = iteration(model,GAM-1:0.1:GAM+1,exp_data);
 
-model = changeGAM(model,GAM);
+cfg = yeastBiomassConfig();
+model = setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors);
 
 %Plot fit:
 mod_data = simulateChemostat(model,exp_data);
@@ -50,11 +51,12 @@ end
 
 function GAM = iteration(model,GAM,exp_data)
 
+cfg = yeastBiomassConfig();
 fitting = ones(size(GAM))*1000;
 
 for i = 1:length(GAM)
     %Modify GAM:
-    model_i = changeGAM(model,GAM(i));
+    model_i = setGAM(model,GAM(i),cfg.biomass_rxn,cfg.gam_cofactors);
     
     %Simulate model and calculate fitting:
     mod_data   = simulateChemostat(model_i,exp_data);

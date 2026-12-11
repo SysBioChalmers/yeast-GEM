@@ -21,7 +21,10 @@ GAM   = 30.49;  %Data from Nissen et al. 1997
 P     = 0.461;  %Data from Nissen et al. 1997
 NGAM  = 0;      %Refit done in Jouthen et al. 2012
 
-model = changeGAM(model,GAM,NGAM);
+cfg   = yeastBiomassConfig();
+model = setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors, ...
+    'ngamRxn',model.rxns(strcmp(model.rxnNames,'non-growth associated maintenance reaction')), ...
+    'ngamValue',NGAM);
 model = scaleBioMassOld(model,'protein',P,'carbohydrate',false);
 
 %2nd change: Removes the requirement of heme a, NAD(PH), coenzyme A in the biomass equation

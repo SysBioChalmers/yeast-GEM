@@ -35,9 +35,10 @@ fclose(fid);
 aaRatio = aaRatio(:,col);
 aaRatio = [-aaRatio; aaRatio];
 
-[~, P] = sumBioMass(model,false);
+cfg = yeastBiomassConfig();
+P = getBiomassFractions(model,cfg).protein;
 protRxn  = find(strcmp(model.rxns,'r_4047'));
 [~, tRNAidxs] = ismember(tRNAids,model.mets);
 model.S(tRNAidxs,protRxn) = aaRatio;
-model = scaleBioMass(model,'protein',P,[],false);
+model = scaleBiomassFraction(model,cfg,'protein',P);
 end
