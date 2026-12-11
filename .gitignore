@@ -85,3 +85,6 @@ __pycache__/
 *.doc*
 *.ppt*
 *.bak
+
+# Documentation build
+docs/_build/

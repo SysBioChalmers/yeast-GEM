@@ -1,9 +1,9 @@
 ## Model curation
 
-Scripts for curating different parts of the model.
+Curation scripts, and functions that help to curate the model.
 
-Curations between each model release are gathered in consolidated curation scripts that are named after the model version that they generate. E.g. v8_6_1.m includes updates that regenerates model version 8.6.1. These scripts can replicate the curation process, but earlier model releases are best downloaded here: https://github.com/SysBioChalmers/yeast-GEM/releases.
+A curation script records a change to the model that is computed rather than typed: derived from a data file or a database, or one rule applied to many reactions, metabolites or genes. It is named after the issue that it resolves, or the pull request if there is no issue, such as `issue434_proton_symport_bounds.m`, and is written in MATLAB or Python from [TEMPLATEcuration.m](TEMPLATEcuration.m) or [TEMPLATEcuration.py](TEMPLATEcuration.py). Run on `model/yeast-GEM.yml` of the branch that its pull request targets, it gives `model/yeast-GEM.yml` of the pull request. Data that only one script reads are in a folder of the same name in [data/modelCuration](../../data/modelCuration). See "Record the change" in [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) for when a script is needed.
 
-TEMPLATEcuration.m is the template script that should be used to generate a new consolidated curation script after a new model has just been released.
+Until release 9.1.1, the curations between two releases were collected in one script per release, such as `v9_1_1.m`, which converts release 9.1.0 into release 9.1.1. These scripts start from an earlier release with `getEarlierModelVersion` and are kept as a record; they are not maintained to run on the current model. Earlier releases themselves are best downloaded from [GitHub](https://github.com/SysBioChalmers/yeast-GEM/releases).
 
-In addition, this folder contains generic functions that are useful for model curation. These functions should be written in a generic format, so that they could be reused for future curations.
+The functions in this folder, such as `curateMetsRxnsGenes`, are written to be reused in later curations.
