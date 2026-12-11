@@ -4,10 +4,11 @@
 [![GitHub Discussions](https://img.shields.io/github/discussions/sysbiochalmers/yeast-gem)](https://github.com/SysBioChalmers/yeast-GEM/discussions)
 [![Memote report](https://github.com/SysBioChalmers/yeast-GEM/actions/workflows/memote-release.yml/badge.svg)](https://sysbiochalmers.github.io/yeast-GEM/release_report.html)
 [![DOI](https://zenodo.org/badge/52777598.svg)](https://zenodo.org/badge/latestdoi/52777598)
+[![Documentation](https://readthedocs.org/projects/yeast-gem/badge/?version=latest)](https://yeast-gem.readthedocs.io/)
 
 # Description
 
-This repository contains the current consensus genome-scale metabolic model of _Saccharomyces cerevisiae_. It is the continuation of the legacy project [yeastnet](https://sourceforge.net/projects/yeast/).
+This repository contains the current consensus genome-scale metabolic model of _Saccharomyces cerevisiae_. It is the continuation of the legacy project [yeastnet](https://sourceforge.net/projects/yeast/). The [documentation](https://yeast-gem.readthedocs.io/) describes the model, its files and environments, and how to load, simulate and curate it in MATLAB and Python.
 
 # Citation
 
