@@ -1,240 +1,184 @@
-## Contributor guidelines
+# Contributing to yeast-GEM
 
-First of all, thank you for contributing to yeast-GEM! Anybody is welcome to contribute, but please abide by the following guidelines.
+Thank you for considering a contribution to yeast-GEM, the consensus genome-scale metabolic model of *Saccharomyces cerevisiae*. Corrections, new reactions, annotations, code, documentation and bug reports are all welcome. Everyone who contributes a commit or a review to a release is listed as an author of its [Zenodo record](https://zenodo.org/records/1494182).
 
-You can contribute in 2 main ways: by creating issues, and by sending pull requests (PRs) with additions, deletions, corrections, etc. to the model.
+Please follow our [code of conduct](CODE_OF_CONDUCT.md) in issues, pull requests and discussions.
 
-### Reporting issues in the model
+- [Ways to contribute](#ways-to-contribute)
+- [Reporting an issue](#reporting-an-issue)
+- [Setting up](#setting-up)
+- [Changing the model](#changing-the-model)
+- [Changing code or documentation](#changing-code-or-documentation)
+- [The life of a pull request](#the-life-of-a-pull-request)
+- [Branches and commit messages](#branches-and-commit-messages)
 
-Report an issue at https://github.com/SysBioChalmers/yeast-GEM/issues if you note any of the following:
+Members of the development team also follow [MAINTAINING.md](MAINTAINING.md), which covers reviews, merges and releases.
 
-* Incorrect annotation for any model component.
-* Missing feature or field you would like the model to have.
-* Bug/weird simulation results.
-* Lacking documentation.
-* Any type of feedback.
+## Ways to contribute
 
-If you are unsure about the issue, consider asking first in our [Gitter chat room](https://gitter.im/SysBioChalmers/yeast-GEM) or [GitHub Discussion forum](https://github.com/SysBioChalmers/yeast-GEM/discussions).
+- **Report a problem** in the model, such as a wrong annotation or an unexpected simulation result, or in the code or documentation: open an [issue](#reporting-an-issue).
+- **Curate the model**: correct or add reactions, metabolites, genes and annotations, in a pull request. See [Changing the model](#changing-the-model).
+- **Improve the code or the documentation**: the MATLAB functions in `code`, the Python package `yeastgem` in `code/python`, and the documentation site in `docs`. See [Changing code or documentation](#changing-code-or-documentation).
+- **Review pull requests** and answer questions in the [discussion forum](https://github.com/SysBioChalmers/yeast-GEM/discussions).
 
-When creating the issue, please make sure:
+To find something to work on, look at the issues labelled [help wanted](https://github.com/SysBioChalmers/yeast-GEM/labels/help%20wanted). Before you start, comment on the issue, or open one for your idea, and assign it to yourself. This avoids duplicated work, and others may point you to earlier work.
 
-* You tested your code (if any) with all requirements for running the model.
-* You did your analysis in the `main` branch of the repository.
-* You provide any necessary files/links needed for understanding the issue.
-* You checked that a similar issue does not exist already
+Ask a question in the [discussion forum](https://github.com/SysBioChalmers/yeast-GEM/discussions), or in the issue that you are working on.
 
-Feel free to also comment on any of the [open issues](https://github.com/SysBioChalmers/yeast-GEM/issues). When doing so, please comply with our [code of conduct](https://github.com/SysBioChalmers/yeast-GEM/blob/main/.github/CODE_OF_CONDUCT.md).
+## Reporting an issue
 
-Finally, if you like yeast-GEM please remember to 'star' our Github page (click on the star at top right corner), that way we also have an idea of who is using yeast-GEM!
+Check that a similar [issue](https://github.com/SysBioChalmers/yeast-GEM/issues) does not exist, and comment there if it does. In a new issue:
 
-### Contributing to the model
+- state the release or branch that you used, and the software that you used to load the model;
+- give the code and the files that reproduce the problem;
+- for an error in the model, give the identifiers of the reactions, metabolites or genes, and the evidence: a reference, a database entry or data.
 
-Do you want to contribute to the model with some additions or improvements? Consider starting by raising an issue and assign it to yourself to describe what you want to achieve. This way, we reduce the risk of duplicated efforts and you may also get suggestions on how to best proceed, e.g. there may be half-finished work in some branch that you could start with. Also, feel free to browse our [open issues](https://github.com/SysBioChalmers/yeast-GEM/issues) and our [ongoing projects](https://github.com/SysBioChalmers/yeast-GEM/projects): Anything tagged with "help wanted" is open to whoever wants to implement it!
+## Setting up
 
-Here is how to set up yeast-GEM for local development to contribute smaller features or changes that you can implement yourself:
+1. Install the software listed for developers in the [README](../README.md#developer): RAVEN 3 for MATLAB, or the `yeastgem` package for Python.
+2. Fork the repository on GitHub and clone your fork:
+   ```
+   git clone https://github.com/<your GitHub name>/yeast-GEM.git
+   ```
+3. For Python, install the package with its development tools:
+   ```
+   pip install -e "yeast-GEM/code/python/[dev]"
+   ```
+4. Create a branch from `develop`, named as described in [Branches](#branches):
+   ```
+   cd yeast-GEM
+   git checkout develop
+   git checkout -b fix/descriptive-name
+   ```
 
-1. First of all, make sure that you have all [requirements](https://github.com/SysBioChalmers/yeast-GEM#developer) for contributing to yeast-GEM.
+## Changing the model
 
-2. Fork the yeast-GEM repository on GitHub (go to https://github.com/SysBioChalmers/yeast-GEM & click on the upper right corner).
+### Load, edit and save
 
-3. Clone your fork locally:
-    ```
-    git clone https://github.com/<your Github name>/yeast-GEM.git
-    ```
+The model is the file `model/yeast-GEM.yml` together with the annotation tables `model/reactions.tsv`, `model/metabolites.tsv` and `model/genes.tsv`; [model/README.md](../model/README.md) describes the files. Change the model by loading it, editing it and saving it, in MATLAB or in Python:
 
-4. Check out the branch that you want to contribute to. Most likely that will be ``develop``:
-    ```
-    git checkout develop
-    ```
+```matlab
+model = loadYeastYaml();
+% edit the model
+saveYeastYaml(model);
+```
 
-5. Create a branch for local development based on the previously checked out branch ([see below](#branching-model) for details on the branching model and how to name your branch):
-    ```
-    git checkout -b name-of-your-branch
-    ```
+```python
+from yeastgem import load_yeast_yaml, save_yeast_yaml
 
-6. Now you can make your changes locally!
-    * Always make your changes in MATLAB and never directly editing the model files. For loading the model use `loadYeastYaml.m`, and for saving it back use `saveYeastYaml.m` — it applies the canonical medium, adds SBO terms, checks aerobic/anaerobic growth, and writes `model/yeast-GEM.yml`. Only when you need a local `.xml`/`.txt`/`.xlsx`/`.mat` build (e.g. to test against another tool that needs SBML) run `commitYeastModel.m` separately; most curation never needs it, since routine PRs only change `model/yeast-GEM.yml` and the annotation tsvs. Python curators have the same three functions: `load_yeast_yaml`/`save_yeast_yaml`/`commit_yeast_model` in the `yeastgem` package.
-    * Reaction, metabolite and gene cross-reference identifiers (KEGG, BiGG, ChEBI, MetaNetX, EC numbers, UniProt) live in `model/reactions.tsv`, `model/metabolites.tsv` and `model/genes.tsv`, not in `model/yeast-GEM.yml` itself (see [model/README.md](../model/README.md)). Curate those directly by editing the matching column — no RAVEN or cobrapy needed. `loadYeastYaml.m`/`load_yeast_yaml` merges them back into the model automatically, so this is transparent for any other kind of curation. A newly added reaction, metabolite or gene needs a row added to the matching tsv too, and CI fails the build if the model and the tsvs disagree about which ids exist. `reactions.tsv`/`metabolites.tsv` also carry a `name` column: the yml stays authoritative, so if you rename a reaction or metabolite, update the tsv row's `name` to match in the same change — CI fails the build otherwise. Removing a reaction or metabolite also needs an entry in `data/deprecatedIdentifiers/deprecatedReactions.tsv` or `deprecatedMetabolites.tsv` (CI reports, but does not block, if this is missed) — and reusing a deprecated id for something new fails the build.
-    * `python code/python/annotation/verify_annotations.py --all` (or `--mets`/`--rxns` with a comma-separated id list) cross-checks `reactions.tsv`/`metabolites.tsv` identifiers against MetaNetX's structure-matched reference tables and reports any that are wrong, missing, or drifted to a deprecated MetaNetX id. Runs on every pull request (a dedicated `annotation` job in `model-qc.yml`, since it needs a ~200MB MetaNetX download — cached across runs) and reports into the same pull-request comment as the rest of `model-qc.yml`, compared against the target branch's own last-committed summary rather than a fresh run on it, the same way the MEMOTE score is — see `data/testResults/README.md`. Not a gate: `wrong` needs a human decision, not a pass/fail rule — a real structural difference (e.g. a sugar's ring vs. open-chain tautomer, or a monatomic ion vs. its neutral atom) can register as a mismatch without being a curation mistake, so check the metabolite's MetaNetX reference name/formula/charge (shown alongside the finding) before deciding. You can also run it yourself locally, e.g. scoped to just the metabolites/reactions you are curating with `--mets`/`--rxns`. `--fix` applies the safe corrections (missing/drift) directly to the tsvs; it rewrites the whole file with `\n` line endings, so the diff will show every row as touched even though only the fixed cells' values actually changed — check the *content* diff before committing, not the line count. Every run also writes a full markdown report and a `key<TAB>value` summary into `--out` (default `data/testResults`, matching `model_qc.py`) with every finding, not just the console preview. `wrong` findings are further split into isolated — a unique suggested correction, worth a look on its own — and recurring — the same correction shared by 3+ entities, grouped into a collapsible section so you can sanity-check the pattern once instead of row by row.
-    * `python code/python/annotation/verify_annotation_consistency.py --all` (or `--mets`/`--rxns`) checks something the tool above does not: whether an entity's own columns (e.g. `chebi` and `kegg.compound`) agree with each other via MetaNetX's id graph, independent of structure — resolved, where possible, using the entity's own structure match or a majority of its other columns, giving a suggested fix and the MetaNetX name/formula behind each column's value; where nothing settles it, those same names/formulas are shown for you to compare by eye. Not run in CI — most of what it finds predates any one pull request, since annotation drift accumulates across the whole tsv over time rather than from a single edit — so run it yourself after curating a batch of annotation, or before a release, and work through the report (default `--out data/annotation`) by hand. No `--fix`: even a resolved conflict can touch multiple columns at once, which deserves a final look before committing.
-    * Curations to the model are consolidated in scripts that can convert a model from one yeast-GEM release (=version) to the next. Therefore, use the `/code/modelCuration/TEMPLATEcuration.m` file, or contribute directly to an existing `v$VERSION.m` script, where `$VERSION` matches the most recent yeast-GEM release. If the most recent release is 8.6.0, there will be a `/code/modelCuration/v8_6_0.m` script that consolidates curations to be applied to release 8.6.0.
-    * See the `TEMPLATEcuration.m` script with more description on how to use this file. Look at previous curations files (e.g. `v8_6_0.m`) to get an idea of how this works.
-    * As much as possible follow the model conventions:
-      - For metabolite and/or reaction names, please avoid any unconventional characters (e.g. Greek letters).
-      - For new genes, please use as id the [systematic names from SGD](http://seq.yeastgenome.org/help/community/nomenclature-conventions).
-    * Store generic scripts in the appropriate folder in `/code` and data (as `.tsv` files) in the appropriate folder in `/data`. If a data file is just to apply one round of curation (for instance a table with selected gene associations to be corrected), it should be stored in the appropriate subfolder in `/code/modelCuration`. If you think no folder is adequate for your script/data, feel free to create your own folder. Note that binary data such as `.mat` structures or `.xls` tables cannot be stored in the repo (as they cannot be version-controlled, and they increment too much the size of the repo).
-    * When you are done making changes, review locally your changes with `git diff` or any git client, to make sure you are modifying the model as you intended.
+model = load_yeast_yaml()
+# edit the model
+save_yeast_yaml(model)
+```
 
-7. Commit your changes and push your branch to GitHub.
-    ```
-    git add .
-    git commit -m "Title of your commit"
-    git push origin name-of-your-branch
-    ```
-    [See below](#semantic-commits) for recommendations on how to name your commits. In case of larger updates, you can of course make several commits on a single contribution. However, if you need to do too many commits, consider if your contribution could be instead split into separate branches (making it easier for reviewing later).
+Loading merges the annotation tables into the model. Saving applies the canonical medium, adds SBO terms, checks aerobic and anaerobic growth, and writes `model/yeast-GEM.yml`. Do not edit `model/yeast-GEM.yml` by hand.
 
-8. Submit a pull request through the GitHub website (https://help.github.com/articles/creating-a-pull-request-from-a-fork/) to the `develop` branch of the original SysBioChalmers repo (not your fork). We recommend ticking the box "Allow edits from maintainers" if you wish for us to be able to contribute directly to your branch (speeding-up the reviewing process).
+`commitYeastModel` and `commit_yeast_model` write `.xml`, `.txt`, `.xlsx` and `.mat` files for testing with other software. Do not commit these files: a release creates them on `main`.
 
-Note that steps 3, 4, 5 and 7 can be done, if you prefer, with any git client, such as [Github Desktop](https://desktop.github.com/).
+### Identifiers and annotations
 
-Finally, and for larger features that you want to work on collaboratively, you may consider to first request to join our development team to get write access to the repository so that you can create a branch directly in the main repository (or simply ask the administrator to create a branch for you). Once you have a new branch, you can push your changes directly to the main repository and when finished, submit a pull request from that branch to ``develop``. [See below](#development-team-guidelines) for more details.
+- **New reaction, metabolite or gene:** add a row for it to `reactions.tsv`, `metabolites.tsv` or `genes.tsv`.
+- **Removed reaction or metabolite:** add its identifier to `data/deprecatedIdentifiers/deprecatedReactions.tsv` or `deprecatedMetabolites.tsv`. A deprecated identifier is never used again.
+- **Renamed reaction or metabolite:** change the `name` column of its row in the table to match.
+- **Cross-references** (KEGG, BiGG, ChEBI, MetaNetX, EC numbers, UniProt) are in the tables, not in `model/yeast-GEM.yml`. Edit the column of the table directly; no toolbox is needed. The scripts in [code/python/annotation](../code/python/annotation/README.md) check the identifiers against MetaNetX.
 
-Thank you very much for contributing to yeast-GEM!
+### Record the change
 
-#### Branching model
+The pull request is the record of the change: its description says what changed and why, and its diff of `model/yeast-GEM.yml` and the tables shows the change itself. Two additions are needed in some cases.
 
-* `develop`: Is the branch all pull-requests should be based on.
+**A curation script**, when the change is computed rather than typed: derived from a data file or a database, or one rule applied to many reactions, metabolites or genes. The script lets a reviewer and later curators repeat the change.
 
-* `main`: Is only touched by the administrator and is the branch with the tested & reviewed model that is released or ready for the next release.
+- Write it in MATLAB or Python, starting from [TEMPLATEcuration.m](../code/modelCuration/TEMPLATEcuration.m) or [TEMPLATEcuration.py](../code/modelCuration/TEMPLATEcuration.py).
+- Name it after the issue that it resolves, or the pull request if there is no issue, for example `code/modelCuration/issue434_proton_symport_bounds.m`.
+- Keep the data that only this script reads in a folder of the same name in `data/modelCuration`. Data that can be reused belong in `data/physiology` or `data/databases`.
+- The script loads the model with `loadYeastYaml` or `load_yeast_yaml`, and ends with `saveYeastYaml` or `save_yeast_yaml`. Run on `model/yeast-GEM.yml` of the target branch, it gives the `model/yeast-GEM.yml` of the pull request.
 
-* `gh-pages`: Is only touched by the administrator and for maintaining the [landing page](http://sysbiochalmers.github.io/yeast-GEM/) of yeast-GEM.
+**A line in `history.md`**, under the heading `### Unreleased:` at the top, in the group that fits: Features, Fixes or Chore. Add the heading if the last release removed it. The line states the change for a user of the model and ends with the pull request number, which you add once the pull request is open:
 
-* `{chore, doc, feat, fix, refactor, style}/descriptive-name`: Any other branch created in the model. If you work on a fix, start the branch name with `fix/`, if you work on a feature, start the branch name with `feat/`. Examples: `fix/format_reactions` or `feat/new_algorithms`. [See below](#semantic-commits) for more details on the possible actions you can use.
+```markdown
+### Unreleased:
+- Fixes:
+  - HMP-P synthase uses histidine and pyridoxal 5'-phosphate; thiamine uptake is open in the anaerobic environment. (PR #423)
+```
 
-* `release/X.Y.Z`: Created and merged automatically by the [Release workflow](#releasing-a-new-version). Never create or push to one of these by hand.
+A change that users of the model or the code do not notice, such as a change to CI, needs no line.
 
-Never merge `main` into `develop` directly, and never push to `develop` from `main`. The binary model files (`.mat`, `.xlsx`) are tracked on `main` only; merging `main` into `develop` by hand would carry them across, which `branch-hygiene.yml` then blocks on every subsequent pull request until they are removed again. The release workflow's sync-back pull request (see [below](#releasing-a-new-version)) is the only sanctioned way for `main`'s content to reach `develop`.
+### Conventions
 
-#### Semantic commits
+- Names of reactions and metabolites use no unconventional characters, such as Greek letters.
+- New genes use their systematic names in the [*Saccharomyces* Genome Database](https://www.yeastgenome.org) as identifiers, such as `YFL058W`.
+- Generic code goes in the matching folder of `code`, and data as TSV files in the matching folder of `data`.
+- Binary files, such as `.mat` and `.xlsx`, are not committed.
 
-Please use concise descriptive commit messages. Ideally, use semantic commit messages to make it easier to show what you are aiming to do:
+## Changing code or documentation
 
-`action-object: brief description`
-* `action` = {`feat`, `fix`, `refactor`, `style`, `doc`, `chore`, `test`}
-* `object` (optional field) = {`rxn`, `rxn.annot`, `rxn.prop`, `met`, `met.annot`, `met.prop`, `gene`, `gene.annot`, `comp`, `comp.annot`, `data`}
-
-`action` refers to what exactly are you doing in the commit, following a [standard definition](http://karma-runner.github.io/2.0/dev/git-commit-msg.html) in software development:
-* `chore`: updating toolbox, data files, etc.
-* `doc`: updating documentation or explanatory comments in functions.
-* `feat`: new feature added, e.g. new reaction / metabolite / function / etc.
-* `fix`: something that was incorrect in the model and now has been corrected.
-* `refactor`: see [code refactoring](https://en.wikipedia.org/wiki/Code_refactoring).
-* `style`: minor format changes of model, functions or data (spaces, semi-colons, etc., no code change).
-
-`object` may or may not be used, and refers to the receiver of the action, i.e. what part of the model/data are you modifying:
-* `object`: Used when adding/removing/modifying the whole object (`rxn`, `met`, `gene`, `comp` or `data`).
-* `object.annot`: Annotation of the object (e.g. KEGG IDs, EC numbers, etc). Applies for `rxn`, `met`, `gene` or `comp`.
-* `object.prop`: Any other property of the object (e.g. formulas, charge, stoich coeffs, LB, UB, etc). Applies for `rxn` or `met`.
-
-Some examples:
-
-|commit|commit message|
-|:---:|:---:|
-|Add new rxns|`feat-rxn: methanol pathway`|
-|Remove a metabolite|`fix-met: duplicated citrate`|
-|Add metabolite formula|`feat-met.prop: carbohydrate formulas`|
-|Fix rxn stoichiometry|`fix-rxn.prop: complex V stoich coeffs`|
-|Update gene IDs|`fix-gene.annot: update IDs from SWISSPROT`|
-|Format name of compartment|`style-comp.annot: remove uppercases`|
-|Split a rxn in 2|`refactor-rxn: split isomerase in 2 steps`|
-|Add some data|`feat-data: metabolomics data`|
-|Update documentation of function|`doc: addDBnewRxn.m`|
-|Update toolbox|`chore: update RAVEN version`|
-
-More examples [here](https://github.com/SysBioChalmers/yeast-GEM/commits/main). A more detailed explanation or comments is encouraged to be left in the commit description.
-
-## Development team guidelines
-
-This section is meant for the development team of yeast-GEM. As a member of the development team, you should comply with all [previous contributor guidelines](#contributor-guidelines) as well. Besides that, please also consider the following guidelines.
-
-### Creating pull requests
-
-Changes to the model _cannot_ be directly committed to the `main` or `develop` branches (in fact they are protected). Commits are made to side-branches, after which pull requests are made for merging with `develop`. For this, follow the [instructions](#contributing-to-the-model) for contributors, but consider that as members of the development team have write access to the repository, you can create a branch directly in the main repository without needing to fork, for your convenience. This means that you can:
-
-* Skip step 2 of the contribution process.
-* In step 3 of the contribution process, clone directly the original repo:
+- **MATLAB** functions are in `code`, and need RAVEN 3 on the MATLAB path.
+- **Python** code is the package `yeastgem` in `code/python`; [code/python/README.md](../code/python/README.md) maps its functions. Before you push, run the linter and the tests as CI does:
   ```
-  git clone https://github.com/SysBioChalmers/yeast-GEM.git
+  ruff check code/python
+  cd code/python
+  pytest
+  ```
+- **Documentation** is in `docs`, built with Sphinx; [docs/DESIGN.md](../docs/DESIGN.md) describes its structure and style. Build it as CI does:
+  ```
+  pip install -r docs/requirements.txt
+  sphinx-build -W --keep-going -b html docs docs/_build/html
   ```
 
-Follow all other steps in the same way. Also, when creating your pull request (or after you have created it):
-* Choose 1 or more members of the team (ideally with knowledge on the pull request) as reviewers. Note that the person making the pull request and the reviewer _cannot_ be the same person.
-* Assign appropriate [labels](https://github.com/SysBioChalmers/yeast-GEM/issues/labels).
-* Assign the pull request to one of the available [projects](https://github.com/SysBioChalmers/yeast-GEM/projects), if applicable.
+A change that users of the code notice, such as a new function or a changed result, gets a line in `history.md` as described in [Record the change](#record-the-change).
 
-### Reviewing pull requests
+## The life of a pull request
 
-Every pull request must be approved by at least one reviewer before it can be merged. When reviewing someone else's pull request, keep in mind the following aspects:
-* **Compatibility:** First of all, make sure that the model still loads and saves cleanly through `loadYeastYaml.m` & `saveYeastYaml.m` (or `load_yeast_yaml`/`save_yeast_yaml` in Python) and that no errors appear — most PRs only touch `model/yeast-GEM.yml` and the annotation tsvs, so this is normally quick to check. Also confirm the `metaData` block's `id`, `name` and `version` fields in `model/yeast-GEM.yml` haven't changed unexpectedly: those become the model's identity (`model id`/`metaid`/`name`) once exported to SBML, and a stray change there would conflict with the version stamp the next release applies. (`model/dependencies.txt` and the `.xml`/`.txt`/`.xlsx`/`.mat` files are release artifacts now — `commitYeastModel`/`commit_yeast_model` regenerates them independently at release time, so a routine PR touching only the yml/tsvs never changes them; there's nothing to check there for an ordinary pull request.)
-* **Documentation:** Every change should be justified with a reference/link/argument. This can be provided as data in `/data`, or directly as a comment in the pull request.
-* **Reproducibility:** If there are any added scripts, make sure that if you run them, the model gets updated from how it was in `develop` to how it is in the pull request. For this, you may _locally_ switch to the corresponding branch, replace `model/yeast-GEM.yml` with the copy from `develop` before the changes (`loadYeastYaml`/`load_yeast_yaml` reads that file, not `.xml`, for routine curation), and run the associated curation script — it should end with `saveYeastYaml`/`save_yeast_yaml`, and the resulting `model/yeast-GEM.yml` should match the pull request's. Remember to stash any undesired changes afterwards.
-* **Style:** Ensure that the changes to the model are compliant with the model's rxn/met/gene naming conventions (when unsure, take a look at a similar field in the model). Also, make sure that scripts have a compliant style, and datasets are straight-forward to understand.
-* When commenting in the review, please comply with our [code of conduct](https://github.com/SysBioChalmers/yeast-GEM/blob/main/.github/CODE_OF_CONDUCT.md).
-* Avoid vague comments and try to be as explicit as possible (e.g.: _"Please include X here"_ instead of _"X could be included here"_).
-* As much as possible, try to keep the review process in the pull request discussion, and not in separate private emails.
+1. **Open.** Push your branch and open a pull request from it into `develop` of `SysBioChalmers/yeast-GEM`. Tick "Allow edits from maintainers", so that reviewers can push small corrections. Open it as a draft to get early feedback; the checks run on drafts too. Its description:
+   - names the issue that it resolves, as `Closes #123`. The issue then gets the label `wip`, and `fixed in develop` once the pull request is merged; it is closed at the next release. Write `Part of #123` for a pull request that resolves only part of an issue;
+   - lists what changed. For reactions, a table with the identifier, name, previous and new equation or bounds, and gene rule, as in [#423](https://github.com/SysBioChalmers/yeast-GEM/pull/423);
+   - gives the evidence for each change: a reference, a data file or an argument;
+   - states the changes to earlier simulation results that a user would notice.
 
-## Administrator guidelines
+   Split a large contribution into pull requests that can be reviewed one by one.
+2. **Checks.** GitHub Actions checks the pull request; [data/testResults/README.md](../data/testResults/README.md) describes each check. The workflow `model-qc.yml` measures the model of the pull request and of `develop` in the same run, and posts one comment with the difference. A pull request fails when:
+   - the model cannot grow;
+   - the identifiers or names of reactions and metabolites differ between `model/yeast-GEM.yml` and the tables;
+   - a deprecated identifier is in use;
+   - `model/yeast-GEM.yml` has a duplicated key or a reaction without metabolites;
+   - `model/yeast-GEM.yml` fails the YAML lint, or does not survive a round trip through YAML or SBML;
+   - a binary model file or `version.txt` is added (`branch-hygiene.yml`);
+   - the tests of the Python package fail (`python.yml`).
 
-This section is meant for the administrator of this repo. The main duties of the administrator are:
-* To make sure conventions and standards in the model are kept.
-* To keep the repository clean and organized, i.e. avoid redundancy in functions and/or data, and keep coherency in naming of files.
-* To manage package dependencies and regularly update them.
-* To help in the reviewing process of external pull requests by assigning reviewers, [labels](https://github.com/SysBioChalmers/yeast-GEM/issues/labels) and [projects](https://github.com/SysBioChalmers/yeast-GEM/projects), if applicable.
-* To keep [issues](https://github.com/SysBioChalmers/yeast-GEM/issues) with the proper labels, and to close them once they are fixed in the `main` branch.
-* In cases of disagreement between contributors, to decide how to resolve the issue.
-* To merge open pull requests into `develop` regularly (see [below](#merging-contributions)).
-* To generate new releases of the model regularly (see [below](#releasing-a-new-version)).
+   Other findings, such as a lower gene essentiality accuracy, are reported for the reviewers to weigh. `model-qc.yml` commits its results to `data/testResults` of your branch, in a commit named `chore: update model QC results [skip ci]`: pull before you push again. For a pull request from a fork, the workflow cannot write to the branch or comment; the checks still run, and the log of the run shows their result.
+3. **Review.** A member of the development team reviews the pull request, and may ask for changes or push small corrections. Answer each comment in the pull request, and push the changes to the same branch.
+4. **Merge.** Once it is approved, the checks pass and it has been open for at least a day, a maintainer merges it into `develop` with "Squash and merge". Its commits become one commit, titled with the title of the pull request.
+5. **Release.** The change reaches `main` and the users of the model with the next release. Its line in `history.md` becomes part of the release notes, and the issue that it resolves is closed with a link to the release.
 
-### Merging contributions
-The following points should be considered when merging branches to `develop`:
-* Make sure the branch gets accepted by at least one developer with writing access.
-* Wait at least a day before merging, to allow other developers to inspect the pull request.
+## Branches and commit messages
 
-`develop` is never merged into `main` by hand: a release cuts `release/X.Y.Z` from `develop`, builds and stamps it, and opens a reviewed pull request into `main` (see [Releasing a new version](#releasing-a-new-version)) — any conflict between the two branches surfaces there, not from routine merges into `develop`. The one place a conflict can still appear is the release workflow's own sync-back pull request (`main` back into `develop`, opened automatically after each release): if `develop` has diverged a lot in `model/yeast-GEM.yml` since the release was cut, resolve it there like any other merge conflict.
+### Branches
 
-### Managing python dependencies
+- `develop`: the target of every pull request.
+- `main`: the latest release. Only the release workflow changes it.
+- `gh-pages`: the [landing page](https://sysbiochalmers.github.io/yeast-GEM/) and the MEMOTE reports. Only the administrator and workflows change it.
+- `release/X.Y.Z` and `sync/main-to-develop-X.Y.Z`: created by the release workflow. Never create or push to one by hand.
+- Any other branch starts with the type of change, as in commit messages, followed by a short description: `fix/proton-symport-bounds`, `feat/methanol-pathway`.
 
-We use [pip-tools](https://github.com/jazzband/pip-tools) for managing dependencies:
+Never merge `main` into your branch or into `develop`: the binary model files are on `main` only, and `branch-hygiene.yml` fails every pull request that brings them to `develop`. Update your branch from `develop` instead.
 
-* If a new dependency is needed for users/developers:
-  1. Add the dependency to `/requirements/requirements.in` or `/requirements/dev-requirements.in`, respectively (note that by default any requirement in `requirements.in` will also be in `dev-requirements.in`).
-  2. From `/requirements`, run `pip-compile requirements.in` and/or `pip-compile dev-requirements.in` as needed.
+### Commit messages
 
-* If dependencies need to be upgraded, from `/requirements` run:
-  ```
-  pip-compile --upgrade requirements.in
-  pip-compile --upgrade dev-requirements.in
-  ```
-  Dependencies should be upgraded regularly, but always first tested in separate branches.
+Commit messages, and the titles of pull requests, have the form `type: description`, with the description in the imperative and without a full stop:
 
-### Releasing a new version
+| Type | Use |
+| --- | --- |
+| `feat` | a new reaction, metabolite, gene, function or dataset |
+| `fix` | a correction of the model or the code |
+| `refactor` | a change of the code that keeps its behaviour |
+| `style` | formatting only |
+| `docs` | documentation and comments |
+| `test` | tests |
+| `ci` | GitHub Actions workflows |
+| `chore` | maintenance, such as dependencies and generated files |
 
-* A merge of `develop` with `main` invokes a new release.
-* A new release should be made as soon as there is substantial new work in `develop` (as rule of thumb, after around 3 pull request merges).
-
-yeast-GEM follows [semantic versioning](https://semver.org/), adapted to GEMs:
-* A `major` release is seldom used and only meant for a new publication. Backwards compatibility should be, ideally, always preserved.
-* A `minor` release involves a substantial change in the model (several new reactions/metabolites/genes), such as:
-  * Addition of genes/reactions/metabolites from a whole genome annotation.
-  * Addition of several annotation fields.
-  * Inclusion of a major new formalism in the model.
-  * Addition of a plurality of pathways.
-* A `patch` release is the most common one and is done when only few things have changed in the model, or there are only changes that have to do with format, such as:
-  * Adding a single new annotation field.
-  * Fixing some chemical formulas/charges.
-  * Updating toolboxes.
-  * Re-organization of data
-  * Refactoring of code.
-
-The release itself is automated by [`.github/workflows/release.yml`](../.github/workflows/release.yml). The administrator's job is to trigger it, review what it produces, and approve the resulting pull requests -- not to run any of the steps by hand.
-
-1. Update `history.md` by hand, putting the description of everything to be released at the top under a new `### yeast X.Y.Z:` heading. This is the only manual editing step; everything else reads this heading to know what version is being released.
-2. Trigger the [Release workflow](https://github.com/SysBioChalmers/yeast-GEM/actions/workflows/release.yml) with "Run workflow", giving it the version number (`X.Y.Z`, matching the heading from step 1). It will:
-   * validate that `X.Y.Z` is a legal bump from `version.txt` and that `history.md` has a matching heading, and cut `release/X.Y.Z` from `develop`;
-   * run `code/python/release/increase_version.py`, the Python port of `increaseVersion.m`: stamp the version and date into `model/yeast-GEM.yml`, run the model tests, and refresh `README.md`, `data/testResults/README.md`, `growth.md`/`growth.png` and `essentialGenes.tsv`;
-   * export `model/yeast-GEM.xml`, `.txt`, `.xlsx` and `.mat` from the now-stamped `.yml`, via RAVEN -- the one step that still needs MATLAB: there is no Python writer for `.txt`/`.xlsx`/`.mat`, and `.xml` is produced alongside them here so all four come from the same, single RAVEN export rather than `.xml` from one writer and the rest from another;
-   * take a memote snapshot and open a pull request from `release/X.Y.Z` into `main`.
-3. Review the pull request like any other: check the model-quality and validation-metrics comment for regressions, and the linked memote snapshot. Wait at least a day, get at least one approving review, then merge.
-4. On merge, the workflow tags `vX.Y.Z`, publishes the GitHub release, and opens a pull request syncing `main` back into `develop` -- with the binary model files removed again, so they never reach `develop` (see `branch-hygiene.yml`, which would otherwise flag them). Merge that pull request too.
-5. Review the [Zenodo](https://zenodo.org) release: every new release from GitHub (step 4) automatically triggers a new release in Zenodo. However, so far it is not possible to fully customize this release, and some manual curation is needed. This includes:
-    * Ensuring the title of the release has the format `SysBioChalmers/yeast-GEM: yeast X.Y.Z`.
-    * Correcting author names to include all commit authors and PR reviewers that contributed to the release.
-    * Ensuring the version of the release has the format `vX.Y.Z`.
-    * Setting the language to English.
-    * Adding any grant IDs (if applicable).
-
-   Make sure to both save & publish your edits. You will find the new release at the top of [all Zenodo releases](https://zenodo.org/search?page=1&size=20&q=conceptrecid:%221494182%22&sort=-publication_date&all_versions=True). Note that it might take some minutes for the Zenodo release to appear after you create the release in GitHub.
+For example `fix: restore the directions of 89 proton symport reactions` or `feat: methanol assimilation pathway`. Explain the reason for a change in the body of the commit message. The title of the pull request matters most: it becomes the commit on `develop`.
 
 ## Acknowledgments
 
-These contribution guidelines were written based on the contribution guidelines of [opencobra/cobrapy](https://github.com/opencobra/cobrapy/blob/develop/.github/CONTRIBUTING.rst) and [SysBioChalmers/RAVEN](https://github.com/SysBioChalmers/RAVEN/wiki/DevGuidelines).
+These guidelines are based on those of [opencobra/cobrapy](https://github.com/opencobra/cobrapy/blob/devel/.github/CONTRIBUTING.rst) and [SysBioChalmers/RAVEN](https://github.com/SysBioChalmers/RAVEN/wiki/DevGuidelines), and organised following the [CNCF contributing guide template](https://contribute.cncf.io/projects/best-practices/templates/contributing).
