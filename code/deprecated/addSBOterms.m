@@ -21,6 +21,4 @@ if isempty(warned)
 end
 
 model = assignSBOterms(model,struct('onlyLastReactionForPseudo',true));
-geneSBO = repmat({'SBO:0000243'},size(model.genes));    %Gene
-model = editMiriam(model,'gene','all','sbo',geneSBO,'fill');
 end

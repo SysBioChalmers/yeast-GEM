@@ -61,9 +61,8 @@ currentDir = cd(scriptFolder);
 model = applyEnvironment(model,'minimal_Y6');
 
 %Update SBO terms in model (the pseudoreaction terms go to the last
-%reaction only, as in the former addSBOterms; genes are SBO:0000243):
+%reaction only, as in the former addSBOterms):
 model = assignSBOterms(model,struct('onlyLastReactionForPseudo',true));
-model = editMiriam(model,'gene','all','sbo',repmat({'SBO:0000243'},size(model.genes)),'fill');
 
 %Check if model can grow:
 checkGrowth(model,'aerobic',allowNoGrowth)
