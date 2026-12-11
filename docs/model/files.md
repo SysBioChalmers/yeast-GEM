@@ -32,3 +32,6 @@ Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `
 | `data/databases` | Database dictionaries and the free energy tables |
 | `data/testResults` | Validation results of the latest release |
 | `data/deprecatedIdentifiers` | Retired reaction and metabolite identifiers |
+| `data/annotation` | Report on the consistency of the cross-references |
+| `data/modelCuration` | Data files of past curation scripts |
+| `data/yeastgem` | `ids.yml`, the identifiers of the biomass and maintenance reactions that the biomass functions read |
