@@ -1,5 +1,5 @@
-function model = applyEnvironment(model,environment)
-% applyEnvironment
+function model = applyYeastCondition(model,environment)
+% applyYeastCondition
 %   Applies an environment (medium, oxygen availability, nitrogen source,
 %   ...) to yeast-GEM, as defined in data/conditions/<environment>.yml.
 %   The same files are read by the Python yeastgem.conditions.apply.
@@ -23,7 +23,7 @@ function model = applyEnvironment(model,environment)
 % Output:
 %   model           model with the environment applied
 %
-% Usage: model = applyEnvironment(model,environment)
+% Usage: model = applyYeastCondition(model,environment)
 
 environment = char(environment);
 if isfile(environment)
@@ -32,12 +32,12 @@ else
     codeDir = fileparts(mfilename('fullpath'));
     envFile = fullfile(codeDir,'..','data','conditions',[environment '.yml']);
     if ~isfile(envFile)
-        error('applyEnvironment:unknownEnvironment', ...
+        error('applyYeastCondition:unknownEnvironment', ...
             'No environment file %s.', envFile);
     end
 end
 if isfield(model,'unconstrained') && any(model.unconstrained)
-    error('applyEnvironment:boundaryMets', ...
+    error('applyYeastCondition:boundaryMets', ...
         'Models with boundary metabolites (model.unconstrained) are not supported.');
 end
 model = applyCondition(model,envFile);

@@ -89,8 +89,8 @@ jobs:
       # yeast-GEM#379 stage 2), same version constraint as code/python/pyproject.toml.
       - name: Install dependencies
         run: |
-          # TEMPORARY: the raven-toolbox branch of #211, until 3.0.0b4 is released
-          pip install cobra numpy==1.26.4 rdkit pyyaml "raven-toolbox @ git+https://github.com/CompMetEng/raven-toolbox.git@feat/delta-g-tsv"
+          # TEMPORARY: the raven-toolbox branch that combines the open pull requests, until 3.0.0b4 is released
+          pip install cobra numpy==1.26.4 rdkit pyyaml "raven-toolbox @ git+https://github.com/CompMetEng/raven-toolbox.git@ci/yeast-gem-440"
           pip install "git+https://github.com/Devlin-Moyer/macaw.git@main" \
             || echo "::warning::MACAW is unavailable; its rows will show as not run"
 

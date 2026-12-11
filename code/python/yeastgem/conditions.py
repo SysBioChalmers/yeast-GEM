@@ -1,7 +1,7 @@
 """Environments (media, oxygen, nitrogen source, ...) for yeast-GEM.
 
 Each environment is a file ``data/conditions/<name>.yml``. The MATLAB
-``applyEnvironment`` reads the same files and applies them with RAVEN's
+``applyYeastCondition`` reads the same files and applies them with RAVEN's
 ``applyCondition``; :func:`apply` applies them with
 :func:`raven_toolbox.conditions.apply_condition`, which has the same steps in
 the same order, so both languages give identical models. The steps and the

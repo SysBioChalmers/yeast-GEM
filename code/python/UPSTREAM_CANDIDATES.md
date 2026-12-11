@@ -18,7 +18,7 @@ RAVEN's `develop3`):
 | yeast-GEM module (was) | Upstream home | Public API |
 |---|---|---|
 | `yeastgem.compare.compare_models` / `ComparisonReport` | `raven_toolbox.comparison` | `diff_models`, `DiffReport` |
-| `yeastgem.missing_fields.add_sbo_terms` | `raven_toolbox.annotation.sbo` | `add_sbo_terms` (with `only_last_reaction_for_pseudo` legacy flag) |
+| `yeastgem.missing_fields.add_sbo_terms` | `raven_toolbox.annotation.sbo` | `add_sbo_terms` |
 | biomass subsystem (`sumBioMass`/`scaleBioMass`/`rescalePseudoReaction`/`changeGAM`) | `raven_toolbox.biomass` | `BiomassConfig`/`BiomassComponent`, `sum_biomass`, `scale_biomass`, `rescale_pseudoreaction`, `set_gam` |
 | `findDuplicatedRxns` (detection only) | `raven_toolbox.manipulation` | `find_duplicate_reactions(model, *, ignore_direction=True)` |
 | `curateMetsRxnsGenes` (batch TSV curation engine) | `raven_toolbox.curation` + RAVEN `core/curateModelFromTables.m` | `batch_curate(model, mets_df=…, genes_df=…, rxns_df=…, rxns_coeffs_df=…, met_id_prefix=…, rxn_id_prefix=…)`, `batch_curate_from_tsv` |
@@ -40,14 +40,13 @@ is set separately by `change_amino_acid_ratio` / `changeAminoAcidRatio`.
 yeast-GEM now keeps:
 - `yeastgem.compare` — re-export of the upstream `diff_models` under
   the historical names `compare_models` / `ComparisonReport`.
-- `yeastgem.missing_fields` — the legacy `only_last_reaction_for_pseudo=True`
-  bug-compat flag for `add_sbo_terms`, plus the paths of yeast-GEM's own
+- `yeastgem.missing_fields` — the paths of yeast-GEM's own
   tab-separated `data/databases/model_{met,rxn}DeltaG.tsv` files for the
   upstream `load_delta_g`/`save_delta_g`, opt-in only.
 - `yeastgem.conditions` — finds `data/conditions/<name>.yml` and applies it
   with `raven_toolbox.conditions.apply_condition`; also
   `change_amino_acid_ratio`.
-- `code/applyEnvironment.m` — the same in MATLAB, with RAVEN's
+- `code/applyYeastCondition.m` — the same in MATLAB, with RAVEN's
   `applyCondition`.
 - `yeastgem.biomass` — wraps the upstream biomass API with the yeast
   `BiomassConfig` (built from `data/yeastgem/ids.yml`);

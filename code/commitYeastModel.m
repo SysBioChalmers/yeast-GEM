@@ -52,11 +52,10 @@ scriptFolder = fileparts(which(mfilename));
 currentDir = cd(scriptFolder);
 
 %Set minimal media
-model = applyEnvironment(model,'minimal_Y6');
+model = applyYeastCondition(model,'minimal_Y6');
 
-%Update SBO terms in model (the pseudoreaction terms go to the last
-%reaction only, as in the former addSBOterms):
-model = assignSBOterms(model,struct('onlyLastReactionForPseudo',true));
+%Update SBO terms in model:
+model = assignSBOterms(model);
 
 %deltaG is an estimated, not curator-verified value, so it never goes
 %into the exported .xml/.txt/.xlsx/.mat -- strip it regardless of

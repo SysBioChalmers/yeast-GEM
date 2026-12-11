@@ -1,7 +1,8 @@
 function model = changeGAM(model,GAM,NGAM)
 % changeGAM
 %   DEPRECATED. Use setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors),
-%   with cfg = yeastBiomassConfig(), and 'ngamRxn' and 'ngamValue' for NGAM.
+%   with cfg = yeastBiomassConfig(), and 'ngamRxn' (cfg.ngam_rxn) and
+%   'ngamValue' for NGAM.
 %
 %   Wrapper that is kept so that existing scripts keep working; it will be
 %   removed in a future version of yeast-GEM.
@@ -23,9 +24,8 @@ end
 
 cfg = yeastBiomassConfig();
 if nargin > 2
-    ngamRxn = model.rxns(strcmp(model.rxnNames,'non-growth associated maintenance reaction'));
     model = setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors, ...
-        'ngamRxn',ngamRxn,'ngamValue',NGAM);
+        'ngamRxn',cfg.ngam_rxn,'ngamValue',NGAM);
 else
     model = setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors);
 end

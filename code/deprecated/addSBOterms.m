@@ -1,14 +1,14 @@
 function model = addSBOterms(model)
 % addSBOterms
-%   DEPRECATED. Use assignSBOterms(model,struct('onlyLastReactionForPseudo',
-%   true)) and add SBO:0000243 to the genes with editMiriam.
+%   DEPRECATED. Use assignSBOterms(model).
 %
 %   Wrapper that is kept so that existing scripts keep working; it will be
 %   removed in a future version of yeast-GEM.
 %
 %   Adds SBO terms to metabolites, reactions and genes that do not have
-%   one. Like the original function it assigns the pseudoreaction terms to
-%   the last reaction only (a typo in the loop of the original).
+%   one. Unlike the original function, which assigned the pseudoreaction
+%   terms to the last reaction only (a typo in its loop), all reactions
+%   get them.
 %
 % Usage: model = addSBOterms(model)
 
@@ -17,8 +17,8 @@ if isempty(warned)
     warned = true;
     warning('yeastGEM:deprecated', ...
         ['addSBOterms is deprecated and will be removed in a future version of ' ...
-         'yeast-GEM. Use assignSBOterms(model,struct(''onlyLastReactionForPseudo'',true)) instead.']);
+         'yeast-GEM. Use assignSBOterms(model) instead.']);
 end
 
-model = assignSBOterms(model,struct('onlyLastReactionForPseudo',true));
+model = assignSBOterms(model);
 end

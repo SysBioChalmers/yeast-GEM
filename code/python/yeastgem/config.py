@@ -17,6 +17,8 @@ class BiomassComponentConfig:
 
     name: str
     mass_strategy: str  # see raven_toolbox.biomass.config.MassStrategy
+    metabolite_name: str | None = None
+    scale_with: tuple[tuple[str, str], ...] = ()  # (pseudoreaction name, metabolite name)
 
 
 @dataclass(frozen=True)
@@ -30,6 +32,7 @@ class YeastIDs:
     biomass_rxn: str
     protein_rxn: str
     cofactor_rxn: str
+    ngam_rxn: str
     proton_met: str
     pseudoreaction_names: dict[str, str]
     gam_cofactors: list[str]
@@ -42,13 +45,22 @@ def load_ids(path: Path | str | None = None) -> YeastIDs:
     with open(path) as f:
         data = yaml.safe_load(f)
     components = tuple(
-        BiomassComponentConfig(name=c["name"], mass_strategy=c["mass_strategy"])
+        BiomassComponentConfig(
+            name=c["name"],
+            mass_strategy=c["mass_strategy"],
+            metabolite_name=c.get("metabolite_name"),
+            scale_with=tuple(
+                (s["pseudoreaction_name"], s["metabolite_name"])
+                for s in c.get("scale_with", [])
+            ),
+        )
         for c in data.get("biomass_components", [])
     )
     return YeastIDs(
         biomass_rxn=data["biomass_rxn"],
         protein_rxn=data["protein_rxn"],
         cofactor_rxn=data["cofactor_rxn"],
+        ngam_rxn=data["ngam_rxn"],
         proton_met=data["proton_met"],
         pseudoreaction_names=dict(data["pseudoreaction_names"]),
         gam_cofactors=list(data["gam_cofactors"]),

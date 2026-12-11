@@ -1,16 +1,18 @@
-function findDuplicatedRxns(model)
+function pairs = findDuplicatedRxns(model)
 % findDuplicatedRxns
-%   DEPRECATED. Use findDuplicateRxns(model), which returns the pairs.
+%   DEPRECATED. Use findDuplicateRxns(model).
 %
 %   Wrapper that is kept so that existing scripts keep working; it will be
 %   removed in a future version of yeast-GEM.
 %
-%   Find and print reactions that have the same stoichiometry (forwards or
-%   backwards).
+%   Find reactions that have the same stoichiometry (forwards or
+%   backwards). Nothing is printed any more.
 %
 %   model   genome-scale model
 %
-% Usage: findDuplicatedRxns(model)
+%   pairs   the reaction indexes of each pair of duplicate reactions
+%
+% Usage: pairs = findDuplicatedRxns(model)
 
 persistent warned
 if isempty(warned)
@@ -21,11 +23,4 @@ if isempty(warned)
 end
 
 pairs = findDuplicateRxns(model);
-for k = 1:size(pairs,1)
-    for i = pairs(k,:)
-        constructEquations(model,model.rxns(i));
-        disp(['Name: ' model.rxnNames{i} ' - GPR: ' model.grRules{i} ' - LB=' num2str(model.lb(i)) ' - UB=' num2str(model.ub(i))])
-    end
-    disp(" ")
-end
 end

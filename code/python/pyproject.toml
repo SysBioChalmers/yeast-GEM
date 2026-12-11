@@ -17,9 +17,9 @@ keywords = ["systems biology", "metabolic model", "yeast", "Saccharomyces cerevi
 # top. This mirrors the MATLAB side, where code/ is a thin layer over the\r
 # RAVEN toolbox.\r
 dependencies = [
-    # TEMPORARY: the branch of raven-toolbox#211 (load_delta_g/save_delta_g), until 3.0.0b4 is
+    # TEMPORARY: the branch that combines the open raven-toolbox pull requests (load_delta_g, gene SBO, linked pseudoreactions), until 3.0.0b4 is
     # released; then require "raven-toolbox>=3.0.0b4" again.
-    "raven-toolbox @ git+https://github.com/CompMetEng/raven-toolbox.git@feat/delta-g-tsv",
+    "raven-toolbox @ git+https://github.com/CompMetEng/raven-toolbox.git@ci/yeast-gem-440",
     "cobra>=0.29",
     "pandas>=2.0",
     "pyyaml>=6.0",

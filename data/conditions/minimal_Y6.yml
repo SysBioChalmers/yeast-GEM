@@ -4,7 +4,7 @@
 # and lipid chain exchanges are blocked as they are biomass internals,
 # not media. Reference: doi:10.1371/journal.pcbi.1004530.
 #
-# Applied by applyEnvironment (MATLAB) and yeastgem.conditions.apply (Python).
+# Applied by applyYeastCondition (MATLAB) and yeastgem.conditions.apply (Python).
 
 name: minimal_Y6
 description: Minimal media for aerobic glucose-limited growth.

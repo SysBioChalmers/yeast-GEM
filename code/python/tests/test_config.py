@@ -21,7 +21,7 @@ def test_load_ids_pseudoreaction_map_complete():
     ids = load_ids()
     expected = {
         "biomass", "protein", "carbohydrate",
-        "lipid_backbone", "lipid_chain",
+        "lipid_backbone",
         "RNA", "DNA", "ion", "cofactor",
     }
     assert set(ids.pseudoreaction_names) == expected
@@ -40,3 +40,12 @@ def test_ids_exist_in_model(model):
     assert ids.protein_rxn in {r.id for r in model.reactions}
     assert ids.cofactor_rxn in {r.id for r in model.reactions}
     assert ids.proton_met in {m.id for m in model.metabolites}
+
+
+def test_ids_name_the_ngam_reaction_and_the_linked_lipid_chain(model):
+    ids = load_ids()
+    ngam = model.reactions.get_by_id(ids.ngam_rxn)
+    assert ngam.name == "non-growth associated maintenance reaction"
+    lipid = next(c for c in ids.biomass_components if c.name == "lipid_backbone")
+    assert lipid.metabolite_name == "lipid backbone"
+    assert lipid.scale_with == (("lipid chain pseudoreaction", "lipid chain"),)

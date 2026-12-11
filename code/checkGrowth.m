@@ -17,7 +17,7 @@ function checkGrowth(model,condition,allowNoGrowth)
 % Usage: checkGrowth(model,condition,allowNoGrowth)
 
 if strcmp(condition,'anaerobic')
-    model = applyEnvironment(model,'anaerobic');
+    model = applyYeastCondition(model,'anaerobic');
 end
 try
     xPos = strcmp(model.rxnNames,'growth');

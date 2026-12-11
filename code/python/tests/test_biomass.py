@@ -86,3 +86,21 @@ def test_change_amino_acid_ratio_preserves_protein_mass(model):
     biomass.change_amino_acid_ratio(mutated, aerobic=False)
     after_protein = biomass.sum_biomass(mutated)["protein"]
     assert after_protein == pytest.approx(before_protein, rel=1e-4)
+
+
+def test_rescale_lipid_backbone_scales_the_chain_with_it(model):
+    mutated = model.copy()
+    by_name = {r.name: r for r in mutated.reactions}
+    backbone = by_name["lipid backbone pseudoreaction"]
+    chain = by_name["lipid chain pseudoreaction"]
+    before = {r.id: dict(r.metabolites) for r in (backbone, chain)}
+    biomass.rescale_pseudoreaction(mutated, "lipid_backbone", 2.0)
+    for rxn, product in ((backbone, "lipid backbone"), (chain, "lipid chain")):
+        for met, coef in before[rxn.id].items():
+            if met.name == product:
+                # the product keeps its coefficient
+                assert rxn.metabolites[met] == pytest.approx(coef)
+            elif not met.charge:
+                assert rxn.metabolites[met] == pytest.approx(2 * coef)
+        total_charge = sum((m.charge or 0) * c for m, c in rxn.metabolites.items())
+        assert total_charge == pytest.approx(0)

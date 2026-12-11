@@ -1,4 +1,4 @@
-# Anaerobic conditions for yeast-GEM, applied by applyEnvironment
+# Anaerobic conditions for yeast-GEM, applied by applyYeastCondition
 # (MATLAB, through RAVEN's applyCondition) and yeastgem.conditions.apply (Python). References:
 #   - MDH2 / IDP2 blocking: Hung et al 2004 (10.1074/jbc.M404544200),
 #     Tai et al 2005 (10.1074/jbc.M410573200), Sjöberg et al 2023

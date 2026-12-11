@@ -33,19 +33,12 @@ _DELTA_G_NOTE_KEY = "deltaG"
 
 
 def add_sbo_terms(model: cobra.Model) -> cobra.Model:
-    """Assign SBO terms with yeast-GEM defaults.
+    """Assign SBO terms to metabolites, reactions and genes.
 
-    Thin wrapper over :func:`raven_toolbox.annotation.add_sbo_terms`. The
-    ``only_last_reaction_for_pseudo=True`` flag reproduces the legacy
-    MATLAB ``addSBOterms.m`` typo (``for i = numel(model.rxns)``) so
-    yeast-GEM stays byte-equivalent through the upstream migration.
-    Fixing that bug is a future behaviour-change PR; flip this flag to
-    ``False`` (the upstream default) once the change is lock-stepped
-    with the MATLAB side.
-
-    The genes get ``SBO:0000243`` from the upstream helper as well.
+    Same as :func:`raven_toolbox.annotation.add_sbo_terms`, whose defaults are the yeast-GEM
+    naming conventions.
     """
-    return _ra_add_sbo_terms(model, only_last_reaction_for_pseudo=True)
+    return _ra_add_sbo_terms(model)
 
 
 def load_delta_g(model: cobra.Model, *,
