@@ -23,15 +23,15 @@ The numbers of reactions, metabolites and genes, and the validation results of a
 
 ## Environments
 
-An environment is a YAML file in `data/conditions` that changes the medium and a few reactions of the model. `applyEnvironment` (MATLAB) and `yeastgem.conditions.apply` (Python) read the same files, so both languages apply identical constraints.
+An environment is a YAML file in {repodir}`data/conditions <data/conditions>` that changes the medium and a few reactions of the model. `applyEnvironment` (MATLAB) and `yeastgem.conditions.apply` (Python) read the same files, so both languages apply identical constraints.
 
 | Environment | Effect |
 | --- | --- |
-| `minimal_Y6` | Defined minimal medium with ammonium, glucose (uptake limited to 1 mmol/gDW/h), oxygen, phosphate, sulphate and trace elements. It closes the uptake of all other exchange reactions, and blocks bicarbonate and the lipid backbone and chain exchanges. It is the canonical medium that `saveYeastYaml` applies. |
-| `anaerobic` | Blocks oxygen uptake, opens the uptake of sterols, fatty acids, nicotinate, pantothenate and thiamine, blocks MDH2 and IDP2, and changes the amino acid ratio and the biomass cofactors (heme a is removed, and an FADH2 term is added to the biomass reaction) |
-| `nitrogen_limitation` | Enables glutamate synthase (`r_0472`) and two reactions of the glycine cleavage system (`r_0501`, `r_0507`) |
-| `glycine_nitrogen` | Enables the three reactions of the glycine cleavage system for growth on glycine as the nitrogen source |
-| `carnitine` | Opens the carnitine O-acetyltransferase reaction (`r_0252`) and the carnitine exchange (`r_1545`) |
+| {repo}`minimal_Y6 <data/conditions/minimal_Y6.yml>` | Defined minimal medium with ammonium, glucose (uptake limited to 1 mmol/gDW/h), oxygen, phosphate, sulphate and trace elements. It closes the uptake of all other exchange reactions, and blocks bicarbonate and the lipid backbone and chain exchanges. It is the canonical medium that `saveYeastYaml` applies. |
+| {repo}`anaerobic <data/conditions/anaerobic.yml>` | Blocks oxygen uptake, opens the uptake of sterols, fatty acids, nicotinate, pantothenate and thiamine, blocks MDH2 and IDP2, and changes the amino acid ratio and the biomass cofactors (heme a is removed, and an FADH2 term is added to the biomass reaction) |
+| {repo}`nitrogen_limitation <data/conditions/nitrogen_limitation.yml>` | Enables glutamate synthase (`r_0472`) and two reactions of the glycine cleavage system (`r_0501`, `r_0507`) |
+| {repo}`glycine_nitrogen <data/conditions/glycine_nitrogen.yml>` | Enables the three reactions of the glycine cleavage system for growth on glycine as the nitrogen source |
+| {repo}`carnitine <data/conditions/carnitine.yml>` | Opens the carnitine O-acetyltransferase reaction (`r_0252`) and the carnitine exchange (`r_1545`) |
 
 Each file starts with a comment that cites the literature for its settings. The steps that a file can contain are applied in a fixed order: amino acid ratio, reset of exchange reactions, cofactor pseudoreaction, biomass stoichiometry, then bounds. An invalid value or an identifier that is not in the model raises an error before the model changes.
 
@@ -43,13 +43,13 @@ The model is compared with experimental data on every pull request that changes 
 
 | Check | Data | Reports |
 | --- | --- | --- |
-| Growth prediction | Chemostat growth rates under four conditions (nitrogen-limited and carbon-limited, aerobic and anaerobic), Tobias 2013 | Coefficient of determination |
-| Gene essentiality | Essential and viable genes of the Stanford yeast deletion collection | Accuracy and the counts of true and false predictions |
-| Anaerobic fluxes | Fermentation products and intracellular fluxes of anaerobic cultures | Fold errors and relative error of exchange rates |
-| MEMOTE | The MEMOTE test suite | Score |
-| Annotation | MetaNetX reference tables | Wrong, missing and outdated identifiers |
+| Growth prediction | Chemostat growth rates under four conditions (nitrogen-limited and carbon-limited, aerobic and anaerobic), Tobias 2013 | {repo}`Coefficient of determination <data/testResults/growth.md>` |
+| Gene essentiality | Essential and viable genes of the Stanford yeast deletion collection | {repo}`Accuracy and the counts of true and false predictions <data/testResults/essentialGenes.tsv>` |
+| Anaerobic fluxes | Fermentation products and intracellular fluxes of anaerobic cultures | {repo}`Fold errors and relative error of exchange rates <data/testResults/validation_metrics.tsv>` |
+| MEMOTE | The MEMOTE test suite | {repo}`Score <data/testResults/memote_score.md>` |
+| Annotation | MetaNetX reference tables | {repo}`Wrong, missing and outdated identifiers <data/testResults/annotation_report.md>` |
 
-The results of the latest release are in `data/testResults` of the repository, where the README describes each metric, and the [MEMOTE report](https://sysbiochalmers.github.io/yeast-GEM/release_report.html) of the latest release is on GitHub Pages.
+The results are in {repodir}`data/testResults <data/testResults>` of the repository, where the README describes each metric. The [MEMOTE report](https://sysbiochalmers.github.io/yeast-GEM/release_report.html) of the latest release is on GitHub Pages.
 
 The checks are available as functions in both languages: `growth`, `essentialGenes` and `anaerobic_flux_predictions` in MATLAB, and `yeastgem.model_tests` in Python.
 

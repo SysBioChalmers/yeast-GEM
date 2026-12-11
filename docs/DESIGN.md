@@ -60,3 +60,4 @@ Home; Installation; The model (overview with environments and validation, conten
 - 2026-12-11: the README links to the site with a badge and a sentence in the description.
 - 2026-12-11: ecosystem page added, with ecYeastGEM (distributed from CompMetEng/ecModels) and the software around the model.
 - 2026-12-11: pages merged to keep the site lean: one Installation page, environments and validation in the model overview, and one Getting started page that includes the simulation. The citations page is removed.
+- 2026-12-12: links to files of the repository use the roles `repo` and `repodir` (`extlinks` in `conf.py`). They point to the branch or tag that Read the Docs builds, and to `develop` for pull request and local builds, so a release of the site links to the files of that release.

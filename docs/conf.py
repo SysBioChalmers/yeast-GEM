@@ -7,6 +7,7 @@ CompMetEng/skills; a difference from the template is listed in DESIGN.md.
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
@@ -20,6 +21,19 @@ def documented_version() -> str:
     return match.group(1) if match else ""
 
 
+def repository_ref() -> str:
+    """The branch or tag of the repository that links to files point to.
+
+    Read the Docs builds a tag or a branch from the revision it names. Pull
+    request builds and local builds point to `develop`, which holds the
+    development version of the files.
+    """
+    ref = os.environ.get("READTHEDOCS_GIT_IDENTIFIER", "")
+    if os.environ.get("READTHEDOCS_VERSION_TYPE") == "external" or not ref:
+        return "develop"
+    return ref
+
+
 project = "yeast-GEM"
 copyright = "SysBioChalmers"
 author = "The yeast-GEM community"
@@ -29,7 +43,15 @@ extensions = [
     "myst_parser",
     "sphinx_design",
     "sphinx_copybutton",
+    "sphinx.ext.extlinks",
 ]
+
+# {repo}`text <path>` links to a file of the repository in the revision that
+# the site documents.
+extlinks = {
+    "repo": (f"https://github.com/SysBioChalmers/yeast-GEM/blob/{repository_ref()}/%s", "%s"),
+    "repodir": (f"https://github.com/SysBioChalmers/yeast-GEM/tree/{repository_ref()}/%s", "%s"),
+}
 
 source_suffix = {".md": "markdown"}
 root_doc = "index"
