@@ -31,7 +31,7 @@ pip install -e yeast-GEM/code/python
 git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 ```
 
-Add the `code` folder to the MATLAB path. [Installation](installation/index.md) lists the RAVEN version that each function needs.
+Add the `code` folder to the MATLAB path. [Installation](installation.md) lists the RAVEN version that each function needs.
 :::
 ::::
 
@@ -67,7 +67,7 @@ print(f"Growth rate: {sol.objective_value:.4f} h-1")
 ::::{grid} 1 2 2 2
 
 :::{grid-item-card} Installation
-:link: installation/index
+:link: installation
 :link-type: doc
 
 Software for the model, the MATLAB functions and the Python package.
@@ -80,11 +80,11 @@ Software for the model, the MATLAB functions and the Python package.
 Content, files, environments, validation and releases.
 :::
 
-:::{grid-item-card} Guide
-:link: guide/index
+:::{grid-item-card} Getting started
+:link: guide/getting-started
 :link-type: doc
 
-Loading, simulating and curating, with MATLAB and Python side by side.
+Loading and simulating the model, with MATLAB and Python side by side.
 :::
 
 :::{grid-item-card} Ecosystem
@@ -100,14 +100,16 @@ ecYeastGEM, the enzyme-constrained version of yeast-GEM, and the software around
 
 > Zhang C et al. (2024). **Yeast9: a consensus genome-scale metabolic model for *S. cerevisiae* curated by the community.** Molecular Systems Biology. <https://doi.org/10.1038/s44320-024-00060-7>
 
-Cite the version that was used as well. [Releases and versions](model/releases.md) explains how.
+Cite the version that was used as well. [Releases and versions](model/releases.md) lists the earlier publications and explains how.
+
+The model and the repository are released under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) licence.
 
 ```{toctree}
 :hidden:
 
-installation/index
+installation
 model/index
-guide/index
+guide/getting-started
+guide/curating
 ecosystem
-references
 ```

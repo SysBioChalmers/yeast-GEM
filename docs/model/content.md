@@ -44,7 +44,7 @@ Each metabolite exists once per compartment, so one compound has several `s_` id
 
 ## Reactions that are blocked by default
 
-Five groups of reactions have both bounds at zero, because the enzymes are repressed, the substrate is absent in a defined medium, or the reaction has no gene association and bypasses the cost of energy conservation. An [environment](environments.md) opens the first three groups, and the upper bound of the proton leaks can be set to 1000 to simulate a leak.
+Five groups of reactions have both bounds at zero, because the enzymes are repressed, the substrate is absent in a defined medium, or the reaction has no gene association and bypasses the cost of energy conservation. An [environment](index.md#environments) opens the first three groups, and the upper bound of the proton leaks can be set to 1000 to simulate a leak.
 
 | Reactions | Reason | Environment |
 | --- | --- | --- |

@@ -26,7 +26,7 @@ Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `
 
 | Folder | Content |
 | --- | --- |
-| `data/conditions` | The [environment](environments.md) files |
+| `data/conditions` | The [environment](index.md#environments) files |
 | `data/physiology` | Measured growth, flux and biomass composition data used for validation and for biomass settings |
 | `data/essentialGenes` | Lists of essential and verified genes from the yeast deletion collection |
 | `data/databases` | Database dictionaries and the free energy tables |

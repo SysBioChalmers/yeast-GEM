@@ -48,7 +48,7 @@ The pull request is the record of a change: its description lists the changes an
 
 ## Checks on a pull request
 
-The workflow `model-qc.yml` compares the branch with `develop` and reports in a comment, as described in [Validation](../model/validation.md). A pull request fails when the model cannot grow, when the tables and the YAML file disagree about the identifiers or names, when a retired identifier is reused, or when the YAML file is malformed. The workflow commits its results to the branch of the pull request.
+The workflow `model-qc.yml` compares the branch with `develop` and reports in a comment, as described in [Validation](../model/index.md#validation). A pull request fails when the model cannot grow, when the tables and the YAML file disagree about the identifiers or names, when a retired identifier is reused, or when the YAML file is malformed. The workflow commits its results to the branch of the pull request.
 
 ## Conventions
 

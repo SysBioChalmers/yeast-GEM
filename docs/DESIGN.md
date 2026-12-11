@@ -24,7 +24,7 @@ An introduction to the yeast-GEM model and to the MATLAB and Python tools of thi
 
 ## 4. Site structure
 
-Home; Installation (MATLAB, Python); The model (content, files, environments, validation, releases); Guide (getting started, simulating growth, curating); Citations.
+Home; Installation; The model (overview with environments and validation, content, files, releases); Getting started; Curating the model; Ecosystem. The site stays lean: a page is added only when its content does not fit an existing one. The citations are on the home page and, with the earlier publications, on the releases page.
 
 ## 5. Conventions
 
@@ -52,7 +52,8 @@ Home; Installation (MATLAB, Python); The model (content, files, environments, va
 
 - 2026-12-05: site created in `docs/` of the repository, hosted on the existing Read the Docs project `yeast-gem`.
 - 2026-12-05: no upgrade page; ecosystem page deferred.
-- 2026-12-11: contributing guidelines settled, and [Curating the model](guide/curating.md) revised to match. A pull request is the record of its change; a curation script in MATLAB or Python, named after the issue, is needed only for a computed change, and the scripts per release end with 9.1.1. Each pull request adds its line to `history.md` under `### Unreleased:`, which the release workflow renames. Commit messages follow Conventional Commits. `CONTRIBUTING.md` addresses contributors, organised after the CNCF template; reviews, merge methods and releases moved to `.github/MAINTAINING.md`. Contributions are squash-merged into `develop`; the release and sync pull requests get merge commits.
-- 2026-12-11: the release workflow (PR #441) writes the model files in Python with raven-toolbox, is finalized from the push to `main`, keeps `develop`'s README and model in the sync-back, and closes the issues labelled `fixed in develop` at release. The release notes stay in `history.md`.
+- 2026-12-11: contributing guidelines settled, and [Curating the model](guide/curating.md) revised to match them. `CONTRIBUTING.md` and `MAINTAINING.md` hold the details.
+- 2026-12-11: the release workflow (PR #441) writes the model files in Python with raven-toolbox. The release notes stay in `history.md`.
 - 2026-12-11: the README links to the site with a badge and a sentence in the description.
 - 2026-12-11: ecosystem page added, with ecYeastGEM (distributed from CompMetEng/ecModels) and the software around the model.
+- 2026-12-11: pages merged to keep the site lean: one Installation page, environments and validation in the model overview, and one Getting started page that includes the simulation. The citations page is removed.
