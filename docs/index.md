@@ -87,10 +87,11 @@ Content, files, environments, validation and releases.
 Loading, simulating and curating, with MATLAB and Python side by side.
 :::
 
-:::{grid-item-card} ecYeastGEM
-:link: https://github.com/CompMetEng/ecModels/tree/main/ecYeastGEM
+:::{grid-item-card} Ecosystem
+:link: ecosystem
+:link-type: doc
 
-The enzyme-constrained version of yeast-GEM, built with geckopy from each release.
+ecYeastGEM, the enzyme-constrained version of yeast-GEM, and the software around the model.
 :::
 
 ::::
@@ -107,5 +108,6 @@ Cite the version that was used as well. [Releases and versions](model/releases.m
 installation/index
 model/index
 guide/index
+ecosystem
 references
 ```

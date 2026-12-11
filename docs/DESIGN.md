@@ -46,7 +46,6 @@ Home; Installation (MATLAB, Python); The model (content, files, environments, va
 ## 7. Open questions
 
 - Execute the MATLAB blocks in CI with `matlab-actions` and a RAVEN 3 checkout, after the functions settle.
-- Ecosystem page (ecYeastGEM and other derived models).
 - Function reference pages (biomass, gene essentiality, model tests).
 
 ## 8. Decisions log
@@ -56,3 +55,4 @@ Home; Installation (MATLAB, Python); The model (content, files, environments, va
 - 2026-12-11: contributing guidelines settled, and [Curating the model](guide/curating.md) revised to match. A pull request is the record of its change; a curation script in MATLAB or Python, named after the issue, is needed only for a computed change, and the scripts per release end with 9.1.1. Each pull request adds its line to `history.md` under `### Unreleased:`, which the release workflow renames. Commit messages follow Conventional Commits. `CONTRIBUTING.md` addresses contributors, organised after the CNCF template; reviews, merge methods and releases moved to `.github/MAINTAINING.md`. Contributions are squash-merged into `develop`; the release and sync pull requests get merge commits.
 - 2026-12-11: the release workflow (PR #441) writes the model files in Python with raven-toolbox, is finalized from the push to `main`, keeps `develop`'s README and model in the sync-back, and closes the issues labelled `fixed in develop` at release. The release notes stay in `history.md`.
 - 2026-12-11: the README links to the site with a badge and a sentence in the description.
+- 2026-12-11: ecosystem page added, with ecYeastGEM (distributed from CompMetEng/ecModels) and the software around the model.
