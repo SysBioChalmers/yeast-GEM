@@ -23,16 +23,6 @@ Each version of ecYeastGEM is derived from one release of yeast-GEM and describe
 
 pcSecYeast extends yeast-GEM with protein translation, post-translational modification and secretion, as a proteome-constrained model of the secretory pathway ([Li et al. 2022](https://www.nature.com/articles/s41467-022-30689-7)). It was built from Yeast 8.3.5 and is not updated with new releases of yeast-GEM, so its reactions and genes follow that version. The repository is [SysBioChalmers/pcSecYeast](https://github.com/SysBioChalmers/pcSecYeast).
 
-## Models of other yeast species
-
-Models of other yeast species were reconstructed with yeast-GEM as one of the template models. Each repository holds the model of one species.
-
-| Species | Template models | Repository | Citation |
-| --- | --- | --- | --- |
-| *Yarrowia lipolytica* W29 | yeast-GEM | [SysBioChalmers/Yarrowia_lipolytica_W29-GEM](https://github.com/SysBioChalmers/Yarrowia_lipolytica_W29-GEM) | [Kerkhoven et al. 2016](https://doi.org/10.1038/npjsba.2016.5) |
-| *Rhodotorula toruloides* | yeast-GEM and the *Y. lipolytica* model | [SysBioChalmers/rhto-GEM](https://github.com/SysBioChalmers/rhto-GEM) | [Tiukova et al. 2019](https://doi.org/10.1002/bit.27162) |
-| *Kluyveromyces marxianus* | iOD907 and yeast-GEM | [SysBioChalmers/Kluyveromyces_marxianus-GEM](https://github.com/SysBioChalmers/Kluyveromyces_marxianus-GEM) | [Marcišauskas et al. 2019](https://doi.org/10.1186/s12859-019-3134-5) |
-
 ## Software
 
 | Software | Use with yeast-GEM |
