@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gpd1 gpd2 curation alternatives</title>
+<meta name="claude:search" content="An explainer of every single model change and pair of changes that makes the gpd1 gpd2 double knockout lethal in an anaerobic yeast genome-scale model. A pathway plate marks where each family of changes cuts the knockout's redox routes, followed by a literature verdict per family and one section per family with its mechanism and full table of change sets. Reads like a biochemistry wall chart combined with a metabolic modelling report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical explainer for a model curator
+   IDEA a biochemistry wall-chart plate of the double knockout's redox routes, each family's cut marked on it
+   PICTURE the pathway map: glycolysis, ethanol, the deleted glycerol branch, the threonine sink, lettered cut markers
+   COLOUR white ground, ink #10131a, carmine #c1121f for NADH and cuts, prussian #0b4f8a for NADPH; night #0f1217
+   TYPE Literata 600 display + Literata text
+   LAYOUT plate left with the family index in a narrow column at right; sections below; phone: title, plate (scrolls), index */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#596070,#a3a9b4);--rule:light-dark(#d9dce2,#2a2f38);--car:light-dark(#c1121f,#ff6b74);--pru:light-dark(#0b4f8a,#79b6ec);--wash:light-dark(#f4f5f7,#161a21);--del:light-dark(#8a909a,#6b717c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin:0 0 14px;text-wrap:balance;max-width:22em}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--mute);max-width:66ch}
+.top{padding-bottom:12px}
+.plate{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-top:12px}
+.scroll{overflow-x:auto}
+figure{margin:0}
+.map{display:block;width:100%;min-width:640px;height:auto;color:var(--ink)}
+.map text{font-family:Literata,Georgia,serif;fill:currentColor}
+.map .n rect{fill:var(--bg);stroke:currentColor;stroke-width:1.3}
+.map .n text{font-size:13px;text-anchor:middle;dominant-baseline:central}
+.map .e{stroke:currentColor;stroke-width:1.5;fill:none;marker-end:url(#ah)}
+.map .lab{font-size:12px}
+.map .pr{fill:var(--pru)}
+.map .ne{fill:var(--car)}
+.map .del rect{stroke:var(--del);stroke-dasharray:4 3}
+.map .del text,.map .dl{fill:var(--del)}
+.map .ed{stroke:var(--del);stroke-dasharray:4 3;stroke-width:1.5;fill:none}
+.map .box{fill:var(--wash);stroke:var(--rule)}
+.map .k circle{fill:var(--car);stroke:var(--bg);stroke-width:2}
+.map .k text{fill:#fff;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.map .k{transition:opacity .2s;cursor:pointer}
+.map.focus .k:not(.on){opacity:.18}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:70ch}
+.idx{display:grid;gap:2px;border-top:2px solid var(--ink)}
+.fam{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:11px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;border-radius:4px}
+.fam:hover,.fam:focus-visible{background:var(--wash);outline:none}
+.fam b{font-weight:600}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--car);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.dot.o{background:var(--del)}
+.fam small{display:block;font-size:13.5px;color:var(--mute);line-height:1.45}
+.idxnote{font-size:13.5px;color:var(--mute);margin-top:10px}
+.fam small.vd{color:var(--car);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:18px;margin:0 0 14px;border-top:1px solid var(--rule);padding-top:16px}
+.figs div{font-size:14px;color:var(--mute);line-height:1.4}
+.figs strong{display:block;font-size:clamp(24px,3vw,32px);color:var(--ink);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.sec{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chips span{font-size:13.5px;border:1px solid var(--rule);border-radius:4px;padding:2px 8px;background:var(--wash)}
+.tag{font-size:13.5px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch{display:block}
+.ch+.ch{margin-top:4px}
+.ch code{font-family:inherit;font-weight:600}
+.ch i{font-style:normal;color:var(--mute);font-size:13px}
+.low{color:var(--car);font-weight:600}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+ul{margin:0 0 12px;padding-left:1.2em;max-width:68ch}
+li{margin-bottom:6px}
+.foot{color:var(--mute);font-size:14px}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.stack td.cc{display:block}.stack td.cc::before{display:none}}
+@media(prefers-reduced-motion:reduce){.map .k{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Five families of model changes make anaerobic gpd1 gpd2 lethal</h1>
+<p class="lede">An exhaustive screen of single changes and pairs found 106 minimal change sets in yeast-GEM 9.1.2. Another 14 need the thermodynamic class curation T, which makes 19 aldehyde dehydrogenases and 32 AMP-forming acyl-CoA ligases irreversible and removes one gene-less reaction. Grouped by what they cut, the sets form five families, plus one pair that qualifies only formally. A literature check then found a contradicted change in every set. None has been run through the validation tests.</p>
+</div></header>
+
+<section class="band plate wrap" aria-label="Redox routes and where each family cuts them">
+<figure>
+<div class="scroll">
+<svg class="map" id="map" viewBox="0 0 760 540" role="img" aria-label="Pathway map of the gpd1 gpd2 double knockout's redox routes, with lettered markers where each family of changes cuts them">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<rect class="box" x="100" y="288" width="190" height="64" rx="6"/>
+<text class="lab" x="195" y="310" text-anchor="middle" font-weight="600">lipid backbone</text>
+<text class="lab" x="195" y="327" text-anchor="middle">acyl-DHAP route in the ER</text>
+<text class="lab" x="195" y="343" text-anchor="middle">membrane and lipid particles</text>
+<rect class="box" x="556" y="228" width="190" height="128" rx="6"/>
+<text class="lab" x="651" y="250" text-anchor="middle" font-weight="600">smaller NADH sinks</text>
+<text class="lab" x="651" y="270" text-anchor="middle">propionate loop</text>
+<text class="lab" x="651" y="288" text-anchor="middle">fumarate reduction via FMN</text>
+<text class="lab" x="651" y="306" text-anchor="middle">CoA and PAP turnover</text>
+<text class="lab" x="651" y="324" text-anchor="middle">malate–OAA shuttles</text>
+<text class="lab" x="651" y="344" text-anchor="middle" font-style="italic">closed by T or a partner</text>
+<line class="e" x1="83" y1="50" x2="138" y2="50"/>
+<line class="e" x1="190" y1="50" x2="261" y2="50"/><text class="lab" x="226" y="38" text-anchor="middle">glycolysis</text>
+<line class="e" x1="337" y1="50" x2="402" y2="50"/><text class="lab" x="370" y="38" text-anchor="middle">GAPDH</text><text class="lab ne" x="370" y="70" text-anchor="middle">+NADH</text>
+<line class="e" x1="476" y1="50" x2="528" y2="50"/><text class="lab" x="502" y="38" text-anchor="middle">Pdc</text>
+<line class="e" x1="630" y1="50" x2="678" y2="50"/><text class="lab" x="654" y="30" text-anchor="middle">Adh</text><text class="lab ne" x="654" y="78" text-anchor="middle">−NADH</text>
+<line class="e" x1="165" y1="62" x2="165" y2="156"/><text class="lab" x="148" y="104" text-anchor="end">G6PDH, 6PGDH</text><text class="lab pr" x="148" y="120" text-anchor="end">+2 NADPH</text>
+<path class="e" d="M192,170H240V60"/><text class="lab" x="216" y="200" text-anchor="middle">non-oxidative</text><text class="lab" x="216" y="215" text-anchor="middle">PPP</text>
+<line class="e" x1="275" y1="62" x2="275" y2="286"/><text class="lab" x="265" y="244" text-anchor="end">Gat1/2, Ayr1</text><text class="lab pr" x="265" y="260" text-anchor="end">−NADPH</text>
+<line class="ed" x1="322" y1="62" x2="322" y2="146"/><line class="ed" x1="322" y1="172" x2="322" y2="236"/>
+<text class="lab dl" x="336" y="100">Gpd1, Gpd2</text><text class="lab dl" x="336" y="116">deleted</text>
+<path d="M315,97l14,14M329,97l-14,14" stroke="var(--car)" stroke-width="2"/>
+<line class="e" x1="440" y1="62" x2="440" y2="146"/><text class="lab" x="452" y="108">Pyc, Aat</text>
+<line class="e" x1="440" y1="172" x2="440" y2="236"/><text class="lab" x="452" y="200">Hom3, Hom2</text><text class="lab pr" x="452" y="216">−NADPH</text>
+<line class="e" x1="440" y1="262" x2="440" y2="326"/><text class="lab" x="458" y="290">Hom6</text><text class="lab ne" x="458" y="306">−NADH</text>
+<line class="e" x1="440" y1="352" x2="440" y2="416"/><text class="lab" x="452" y="388">Thr1, Thr4</text>
+<line class="e" x1="480" y1="430" x2="651" y2="430"/><text class="lab" x="545" y="418" text-anchor="middle">Ilv1/Cha1, Pdc</text><text class="lab" x="545" y="452" text-anchor="middle">then Adh, <tspan class="ne">−NADH</tspan></text>
+<line class="e" x1="440" y1="442" x2="440" y2="501"/><text class="lab" x="458" y="468">Gly1</text><text class="lab" x="458" y="484">+ acetaldehyde → ethanol, <tspan class="ne">−NADH</tspan></text>
+<line class="e" x1="580" y1="62" x2="580" y2="146"/><text class="lab" x="592" y="100">Ald6</text><text class="lab pr" x="592" y="116">+NADPH</text>
+<g class="n"><rect x="13" y="38" width="70" height="24" rx="12"/><text x="48" y="50">glucose</text></g>
+<g class="n"><rect x="140" y="38" width="50" height="24" rx="12"/><text x="165" y="50">G6P</text></g>
+<g class="n"><rect x="263" y="38" width="74" height="24" rx="12"/><text x="300" y="50">triose-P</text></g>
+<g class="n"><rect x="404" y="38" width="72" height="24" rx="12"/><text x="440" y="50">pyruvate</text></g>
+<g class="n"><rect x="530" y="38" width="100" height="24" rx="12"/><text x="580" y="50">acetaldehyde</text></g>
+<g class="n"><rect x="680" y="38" width="64" height="24" rx="12"/><text x="712" y="50">ethanol</text></g>
+<g class="n"><rect x="138" y="158" width="54" height="24" rx="12"/><text x="165" y="170">Ru5P</text></g>
+<g class="n"><rect x="547" y="148" width="66" height="24" rx="12"/><text x="580" y="160">acetate</text></g>
+<g class="n del"><rect x="299" y="148" width="46" height="24" rx="12"/><text x="322" y="160">G3P</text></g>
+<g class="n del"><rect x="287" y="238" width="70" height="24" rx="12"/><text x="322" y="250">glycerol</text></g>
+<g class="n"><rect x="401" y="148" width="78" height="24" rx="12"/><text x="440" y="160">aspartate</text></g>
+<g class="n"><rect x="378" y="238" width="124" height="24" rx="12"/><text x="440" y="250">Asp-semialdehyde</text></g>
+<g class="n"><rect x="397" y="328" width="86" height="24" rx="12"/><text x="440" y="340">homoserine</text></g>
+<g class="n"><rect x="400" y="418" width="80" height="24" rx="12"/><text x="440" y="430">threonine</text></g>
+<g class="n"><rect x="653" y="418" width="74" height="24" rx="12"/><text x="690" y="430">propanol</text></g>
+<g class="n"><rect x="408" y="503" width="64" height="24" rx="12"/><text x="440" y="515">glycine</text></g>
+<g transform="translate(30,410)">
+<line class="ed" x1="0" y1="0" x2="30" y2="0"/><text class="lab" x="42" y="4">deleted in gpd1 gpd2</text>
+<circle cx="15" cy="28" r="9" fill="var(--car)"/><text class="lab" x="42" y="32">where a family cuts</text>
+<text class="lab ne" x="0" y="60">±NADH</text><text class="lab" x="58" y="60">made or used</text>
+<text class="lab pr" x="0" y="88">±NADPH</text><text class="lab" x="58" y="88">made or used</text>
+</g>
+<a href="#fam-E"><g class="k" data-f="E"><circle cx="654" cy="50" r="11"/><text x="654" y="50">E</text></g></a>
+<a href="#fam-P"><g class="k" data-f="P"><circle cx="165" cy="110" r="11"/><text x="165" y="110">P</text></g></a>
+<a href="#fam-L"><g class="k" data-f="L"><circle cx="275" cy="150" r="11"/><text x="275" y="150">L</text></g></a>
+<a href="#fam-H"><g class="k" data-f="H"><circle cx="440" cy="296" r="11"/><text x="440" y="296">H</text></g></a>
+<a href="#fam-G"><g class="k" data-f="G"><circle cx="622" cy="430" r="11"/><text x="622" y="430">G</text></g></a>
+<a href="#fam-G"><g class="k" data-f="G"><circle cx="440" cy="470" r="11"/><text x="440" y="470">G</text></g></a>
+</svg>
+</div>
+<figcaption>The double knockout's redox routes in the model. Glycerol, the normal sink for surplus NADH, is gone. Each lettered marker shows where a family of changes cuts a remaining route. Select a marker or a family to jump to its section.</figcaption>
+</figure>
+<aside>
+<nav class="idx" id="idx" aria-label="Families of change sets"></nav>
+<p class="idxnote">Counts are minimal change sets on 9.1.2, plus those that need T. Wild type: anaerobic growth relative to 9.1.2. Aerobic: in how many sets the aerobic double knockout still grows, as it does in reality.</p>
+</aside>
+</section>
+
+<section class="band sec"><div class="wrap">
+<h2>Without glycerol, the threonine pathway becomes the double knockout's NADH sink</h2>
+<div class="two"><div>
+<p>Ethanol formation is redox-neutral: Adh takes up the NADH that GAPDH made for the same triose. The NADH left over from biomass synthesis needs a net sink. In the wild type that sink is glycerol: Gpd1 and Gpd2 take up 3.2 mmol/gDW/h of NADH.</p>
+<p>The double knockout routes the surplus through threonine instead. Hom6 reduces aspartate semialdehyde with NADH. Threonine then leaves as propanol, which takes up a second NADH at Adh, or as glycine plus acetaldehyde, which Adh reduces to ethanol. Per threonine the route takes up two NADH, one more than glycolysis made for its carbon. It also needs NADPH, for Hom2 and for Gdh, which fixes the nitrogen for aspartate. The oxidative pentose phosphate pathway supplies that NADPH, at three times the wild type's flux.</p>
+</div><div>
+<div class="figs">
+<div><strong>89%</strong>growth of the double knockout, relative to the wild type (0.294 vs 0.330 h⁻¹)</div>
+<div><strong>3.0</strong>mmol/gDW/h NADH through Hom6</div>
+<div><strong>2.8</strong>mmol/gDW/h propanol secreted</div>
+<div><strong>8.1 vs 2.7</strong>mmol/gDW/h NADPH from the oxidative PPP, knockout vs wild type</div>
+</div>
+<p class="tag">pFBA, anaerobic, glucose uptake 20 mmol/gDW/h. Fluxes from 9.1.2 plus T; 9.1.2 alone gives the same growth rates.</p>
+</div></div>
+</div></section>
+
+<section class="band sec" id="evidence"><div class="wrap">
+<h2>The literature contradicts at least one change in every set</h2>
+<div class="two"><div>
+<p>A literature check of each change found that every minimal set contains a change that contradicts known yeast biology. The double knockout's escape route is real biology at the wrong scale. Each step from Hom6 to n-propanol is a real enzyme with the right cofactor and direction. But the model runs Hom6 at 16 times the wild-type flux and makes 60–300 times the n-propanol yeast makes, while the real mutant dies with all these genes intact.</p>
+<p><b>Supported on their own:</b> curation T; amino-acid/H+ symporters made import-only, which reverses #435 unless exporters are added; closing 6-phosphogluconate export; blocking the mitochondrial CoA loop (r_0119, r_0334, r_1997); forbidding CoA export from peroxisomes (r_1700) and malate export through Oac1 (r_4784); and limiting the gene-less propionate transports (r_4608, r_4681, r_4686). No single one and no pair makes the knockout lethal. All of them together have not been tested.</p>
+<p class="tag">Two research tracks were not completed: the phenotype benchmark with families E and Other, and Hom6 cofactor use with threonine-pathway capacity. Those verdicts rest on the other tracks and basic facts. Full report: reports/Evidence for gpd1 gpd2 curations.md in the catalogue folder.</p>
+</div><div>
+<div class="scroll"><table class="stack"><thead><tr><th>Family</th><th>Verdict</th><th>Deciding evidence</th></tr></thead><tbody>
+<tr><td data-l="Family">E</td><td data-l="Verdict">Contradicted</td><td data-l="Evidence">Ethanol is the main fermentation product and leaves by diffusion. The acetaldehyde rescue of the real mutant depends on Adh.</td></tr>
+<tr><td data-l="Family">H</td><td data-l="Verdict">Contradicted at the anchor</td><td data-l="Evidence">Hom6 uses NADH: Km 7 µM vs 28 µM for NADPH (Jacques 2001). 11 of the 24 partners are supported on their own.</td></tr>
+<tr><td data-l="Family">P</td><td data-l="Verdict">Contradicted at the anchor</td><td data-l="Evidence">Anaerobic oxidative PPP flux is 5–11% of glucose uptake, zwf1Δ is viable, and the non-oxidative branch runs both ways. Only closing 6PG export is supported, weakly.</td></tr>
+<tr><td data-l="Family">L</td><td data-l="Verdict">Contradicted</td><td data-l="Evidence">The transports are bookkeeping connectors with no gene. The acyl-DHAP route is the real backbone source, and the aerobic knockout grows.</td></tr>
+<tr><td data-l="Family">G</td><td data-l="Verdict">Propanol side contradicted</td><td data-l="Evidence">n-Propanol is a wild-type product of Pdc and Adh. Glycine/H+ symport import-only is supported by thermodynamics.</td></tr>
+<tr><td data-l="Family">Other</td><td data-l="Verdict">Contradicted</td><td data-l="Evidence">Pdc is the gateway to fermentation. Removing maintenance ATP only lifts the wild type over the line.</td></tr>
+<tr><td data-l="Family">T</td><td data-l="Verdict">Supported</td><td data-l="Evidence">Aldehyde oxidation has ΔrG'° ≈ −55 kJ/mol; pyrophosphatase pulls the ligases forward; r_4571 is known only in E. coli.</td></tr>
+</tbody></table></div>
+</div></div>
+</div></section>
+
+<section class="band sec" id="fam-E"><div class="wrap">
+<h2>E: stopping ethanol formation removes the largest NADH outlet</h2>
+<p>In the wild type, ethanol formation takes up 31 of the 34 mmol/gDW/h of NADH that GAPDH makes. Without it, the wild type secretes 13.5 instead of 3.8 mmol/gDW/h of glycerol and grows at 39%. The double knockout has no outlet that large, so it dies. Each set is a single change, and each removes the main fermentation product.</p>
+<div class="t" data-f="E"></div>
+</div></section>
+
+<section class="band sec" id="fam-H"><div class="wrap">
+<h2>H: removing Hom6-NADH makes the threonine route NADH-neutral</h2>
+<p>With r_0546 gone, Hom6 can only use NADPH, so the threonine route takes up no more NADH than glycolysis made for it. On 9.1.2 plus T, that alone is lethal.</p>
+<p>On 9.1.2 the knockout still finds a smaller sink, and a second change is needed. The 24 partners fall into groups: the propionate loop that T closes, the propanol exit, fumarate reduction through FMN, CoA and PAP turnover, and mitochondrial malate and oxaloacetate exchange. NAD-isocitrate dehydrogenase and water diffusion complete the list. How each partner shuts the remaining sink has not been traced one by one.</p>
+<p class="tag">Second changes paired with Hom6-NADH on 9.1.2:</p>
+<div class="chips" data-p="H"></div>
+<details><summary>All change sets in family H</summary><div class="t" data-f="H"></div></details>
+</div></section>
+
+<section class="band sec" id="fam-P"><div class="wrap">
+<h2>P: blocking the pentose phosphate pathway makes NADPH cost NADH</h2>
+<p>The threonine route needs NADPH, and the oxidative pentose phosphate pathway supplies it. With G6PDH blocked, the wild type takes NADPH from Ald6 instead: 2.4 mmol/gDW/h of acetaldehyde goes to acetate, and 2.2 of acetate is secreted. It grows at 84%. Each acetaldehyde sent to Ald6 is one fewer that takes up NADH as ethanol. NADPH bought this way adds NADH, and the threonine route stops being a net NADH sink. This mechanism comes from the stoichiometry and the wild-type trace; the double knockout cannot grow, so there is no flux to trace.</p>
+<ul>
+<li><b>On 9.1.2 plus T:</b> blocking G6PDH (r_0466) or the lactonase (r_0091) is enough on its own. Blocking 6PGDH, the epimerase, transaldolase or transketolase 1 also needs 6-phosphogluconate export closed (r_4458 or r_4538). Otherwise G6PDH still makes NADPH, and the cell exports the 6-phosphogluconate.</li>
+<li><b>On 9.1.2:</b> every block needs a partner. G6PDH and the lactonase pair with the same small sinks as family H, or with water or proton export closed. 6PGDH and the non-oxidative steps pair only with water or proton export closed. Those pairs are not traced. Closing water export also cuts the aerobic wild type to 13% and kills the aerobic double knockout. Closing proton export cuts the anaerobic wild type to 59%.</li>
+</ul>
+<p class="tag">Second changes in family P:</p>
+<div class="chips" data-p="P"></div>
+<details><summary>All change sets in family P</summary><div class="t" data-f="P"></div></details>
+</div></section>
+
+<section class="band sec" id="fam-L"><div class="wrap">
+<h2>L: cutting NADPH or DHAP supply to the lipid compartments starves the knockout of lipid backbones</h2>
+<p>Without Gpd, the double knockout can make the glycerol backbone of its lipids only through the acyl-DHAP route: Gat1 or Gat2, then Ayr1 with NADPH. The model places that route in the ER-membrane and lipid-particle compartments. Each set forbids one gene-less transport into the ER membrane and one into the lipid particle, for NADPH, NADP+ or DHAP. The knockout then dies for lack of lipids, not because of NADH. The wild type is unaffected because it makes glycerol 3-phosphate. The aerobic double knockout dies too, which is wrong for a strain that grows aerobically.</p>
+<div class="t" data-f="L"></div>
+</div></section>
+
+<section class="band sec" id="fam-G"><div class="wrap">
+<h2>G: closing both threonine exits, glycine and propanol, stops the route</h2>
+<p>Threonine made with Hom6-NADH leaves either as propanol or, through Gly1, as glycine plus acetaldehyde, which Adh reduces to ethanol. Closing one exit sends everything through the other, so each set closes one of each.</p>
+<ul>
+<li><b>Glycine exit:</b> block Gly1 (r_1040), forbid glycine export by the proton symporter (r_1173), or block glycine exchange (r_1810).</li>
+<li><b>Propanol exit:</b> block Adh on propanal (r_4652), forbid propanol export (r_4657), or block propanol exchange (r_4659). On 9.1.2 plus T, blocking Pdc on 2-oxobutanoate (r_4651) also works.</li>
+</ul>
+<p>The wild type keeps all of its growth.</p>
+<div class="t" data-f="G"></div>
+</div></section>
+
+<section class="band sec" id="fam-O"><div class="wrap">
+<h2>Other: one pair qualifies only by lifting the wild type over the line</h2>
+<p>Blocking pyruvate decarboxylase (r_0959) alone takes the wild type to 8% of its growth, below the 10% limit. Also removing the maintenance ATP drain (r_4046, fixed at 0.7 mmol/gDW/h) lifts the wild type to 10.2%, while the double knockout stays dead. The pair meets the criteria only formally.</p>
+<div class="t" data-f="O"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+<div>
+<h2>What the screen covers</h2>
+<ul>
+<li><b>Conditions:</b> anaerobic minimal medium, glucose uptake 20 mmol/gDW/h, FBA with Gurobi and RAVEN 3.0.0b3. Aerobic checks use glucose uptake 10.</li>
+<li><b>Change types:</b> block a reaction, or forbid one direction of a reversible reaction.</li>
+<li><b>Reactions:</b> every reaction except growth, biomass and the two GPD reactions, including exchanges, transports and gene-less reactions.</li>
+<li><b>Set sizes:</b> all single changes and all pairs, with exact pruning. Only minimal sets are kept.</li>
+<li><b>Lethal:</b> double knockout below 10% of the changed wild type.</li>
+<li><b>Wild type:</b> the changed wild type keeps at least 10% of 9.1.2's anaerobic growth.</li>
+<li><b>Single knockouts:</b> gpd1 loses no reaction in the model. gpd2 grows like the changed wild type in every set listed; this was recorded, not used as a filter.</li>
+<li><b>Percentages in the tables:</b> wild type relative to 9.1.2 under the same condition; aerobic double knockout relative to the changed aerobic wild type.</li>
+</ul>
+</div>
+<div>
+<h2>What it leaves out</h2>
+<ul>
+<li><b>Adding reactions:</b> can never make a knockout lethal on its own.</li>
+<li><b>Cofactor swaps and relocations:</b> each is a removal plus an addition, so they can only work where the removal appears here.</li>
+<li><b>GPR changes:</b> making a reaction require GPD1 or GPD2 works for 257 reactions on 9.1.2. For 254 of them the result is trivial, because the wild type needs the reaction anyway. The other three are the ethanol changes of family E. On 9.1.2 plus T, G6PDH, the lactonase and Hom6-NADH join them.</li>
+<li><b>Not covered:</b> stoichiometry and biomass changes, sets of three or more changes beyond what T supplies, and other glucose uptake rates.</li>
+<li><b>Not assessed:</b> the essentiality and growth validation, and the combination of all supported changes. Several sets close an exchange or export of a product yeast makes, which counts as a cap at zero.</li>
+</ul>
+<p class="foot">Full tables: CATALOGUE.md and tables/catalogue_base.tsv, tables/catalogue_T.tsv in analysis/anaerobic/r2_major1_deletions/gpd_curation_catalogue.</p>
+</div>
+</div></section>
+
+<script>
+{
+const DATA = __DATA__;
+const NAMES = {E:'Stop ethanol formation',H:'Remove Hom6-NADH',P:'Block the pentose phosphate pathway',L:'Cut NADPH or DHAP supply to lipid compartments',G:'Close a glycine exit and a propanol exit',O:'Other: wild type barely over the line'};
+const VERD = {E:'contradicted',H:'contradicted: Hom6 uses NADH',P:'contradicted',L:'contradicted',G:'propanol side contradicted',O:'contradicted'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc = x => Math.round(100 * x) + '%';
+const range = a => { const lo = Math.round(100 * Math.min(...a)), hi = Math.round(100 * Math.max(...a)); return lo === hi ? lo + '%' : lo + '–' + hi + '%'; };
+const idx = document.getElementById('idx'), map = document.getElementById('map');
+idx.innerHTML = ['E','H','P','L','G','O'].map(f => {
+  const b = DATA.filter(d => d.f === f && d.bg === '9.1.2'), t = DATA.filter(d => d.f === f && d.bg === 'T'), all = b.concat(t);
+  const av = all.filter(d => d.ad >= 0.1).length;
+  const n = b.length + (t.length ? ' + ' + t.length + ' with T' : '');
+  return `<a class="fam" href="#fam-${f}" data-f="${f}"><span class="dot${f === 'O' ? ' o' : ''}">${f === 'O' ? '·' : f}</span><span><b>${esc(NAMES[f])}</b><small>${n} sets · wild type ${range(all.map(d => d.wt))} · aerobic knockout grows in ${av} of ${all.length}</small><small class="vd">Literature: ${esc(VERD[f])}</small></span></a>`;
+}).join('');
+const focus = f => { map.classList.toggle('focus', !!f); map.querySelectorAll('.k').forEach(k => k.classList.toggle('on', k.dataset.f === f)); };
+idx.querySelectorAll('.fam').forEach(a => { a.addEventListener('mouseenter', () => focus(a.dataset.f)); a.addEventListener('focus', () => focus(a.dataset.f)); a.addEventListener('mouseleave', () => focus(null)); a.addEventListener('blur', () => focus(null)); });
+map.querySelectorAll('.k').forEach(k => { k.addEventListener('mouseenter', () => focus(k.dataset.f)); k.addEventListener('mouseleave', () => focus(null)); });
+const cell = c => `<span class="ch"><code>${esc(c[0])}</code> ${esc(c[1])}: ${esc(c[2])} <i>${esc(c[3])}; ${esc(c[4])}</i></span>`;
+document.querySelectorAll('.t').forEach(el => {
+  const rows = DATA.filter(d => d.f === el.dataset.f).sort((a, b) => (a.bg > b.bg) - (a.bg < b.bg) || b.wt - a.wt);
+  el.innerHTML = `<div class="scroll"><table class="stack"><thead><tr><th>Changes</th><th class="num">Wild type, anaerobic</th><th class="num">Wild type, aerobic</th><th class="num">gpd1 gpd2, aerobic</th><th>Background</th></tr></thead><tbody>` +
+    rows.map(d => `<tr><td class="cc">${d.ch.map(cell).join('')}</td><td class="num" data-l="Wild type, anaerobic">${pc(d.wt)}</td><td class="num${d.aw < 0.1 ? ' low' : ''}" data-l="Wild type, aerobic">${pc(d.aw)}</td><td class="num${d.ad < 0.1 ? ' low' : ''}" data-l="gpd1 gpd2, aerobic">${pc(d.ad)}</td><td data-l="Background">${d.bg === 'T' ? 'needs T' : '9.1.2'}</td></tr>`).join('') + '</tbody></table></div>';
+});
+document.querySelectorAll('.chips').forEach(el => {
+  const f = el.dataset.p, anchor = f === 'H' ? ['r_0546'] : ['r_0466','r_0091','r_0889','r_0984','r_1048','r_1049','r_1050'];
+  const seen = new Map();
+  DATA.filter(d => d.f === f && d.ch.length === 2).forEach(d => d.ch.filter(c => !anchor.includes(c[0])).forEach(c => seen.set(c[0] + ' ' + c[1], c[2])));
+  el.innerHTML = [...seen].map(([k, v]) => `<span title="${esc(k)}">${esc(v)}</span>`).join('');
+});
+}
+</script>
+</body>
+</html>
