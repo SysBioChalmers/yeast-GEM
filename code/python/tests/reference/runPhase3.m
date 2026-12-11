@@ -14,7 +14,7 @@ addpath(fullfile(yeastGemPath, 'code', 'modelCuration'));
 addpath(fullfile(yeastGemPath, 'code', 'otherChanges'));
 addpath(fullfile(yeastGemPath, 'code', 'missingFields'));
 
-model = loadYeastModel;
+model = loadYeastYaml;
 fcn = str2func(funcName);
 fcn(model, false, true, false);
 

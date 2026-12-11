@@ -114,7 +114,7 @@ Make sure to load/save the model with the corresponding wrapper functions:
   saveYeastYaml(model);    % saving, after editing model
   ```
   * If RAVEN is not installed, you can also use COBRA-native functions (`readCbModel`, `writeCbModel`), but these model-files cannot be committed back to the GitHub repository.
-  * `commitYeastModel(model)` writes a local `.xml`/`.txt`/`.xlsx`/`.mat` build instead, for testing against tools that need SBML; most curation never needs it.
+  * `saveYeastYaml(model,true,false,{'xml','txt','xlsx','mat'})` also writes a local `.xml`/`.txt`/`.xlsx`/`.mat` build, for testing against tools that need SBML; most curation never needs it.
 * In Python, with the [`yeastgem`](code/python/README.md) package:  
 Before opening Python, the following command only needs to be run once, in the yeast-GEM root folder:  
   ```bash

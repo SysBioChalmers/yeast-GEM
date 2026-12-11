@@ -17,7 +17,7 @@ addpath(fullfile(yeastGemPath, 'code', 'otherChanges'));
 addpath(fullfile(yeastGemPath, 'code', 'missingFields'));
 addpath(fullfile(yeastGemPath, 'code', 'modelTests'));
 
-model = loadYeastModel;
+model = loadYeastYaml;
 
 % --- growth -----------------------------------------------------------
 fprintf('Running growth...\n');

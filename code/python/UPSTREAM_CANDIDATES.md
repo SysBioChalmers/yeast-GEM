@@ -282,7 +282,7 @@ For traceability — so we don't accidentally re-litigate these:
   `anaerobic_flux_predictions`, `plotAnaerobic`, `anaerobiosis`,
   `changeAminoAcidRatio`.
 - Repo orchestration: `loadYeastModel` (drop entirely or keep as
-  default-path shim), `commitYeastModel`, `getEarlierModelVersion`,
+  default-path shim), `saveYeastYaml` (with its `formats` input), `getEarlierModelVersion`,
   `increaseVersion`.
 - Environments (minimal_Y6, anaerobic, glycine_nitrogen,
   nitrogen_limitation, carnitine) — these are *data* under
@@ -295,8 +295,7 @@ These are not "upstream candidates" because cobrapy already covers them and
 yeastgem just calls cobrapy directly:
 
 - gene-deletion loop in `essentialGenes` → `cobra.flux_analysis.single_gene_deletion`
-- mass-balance check inside `CheckBalanceforSce` (the wrapper drops; we keep
-  the yeast-specific results-table formatting) → `Reaction.check_mass_balance`
+- mass-balance check of new reactions → `Reaction.check_mass_balance`
 
 ## Maintenance
 

@@ -19,8 +19,8 @@ function regenerate()
 % phase 1 of the port (scaffold), this file documents the contract:
 %
 %   1. Load model with loadYeastModel.
-%   2. Run the canonical commit pipeline (saveYeastModel /
-%      commitYeastModel) into yeast-GEM.xml in this folder.
+%   2. Run the canonical commit pipeline (saveYeastYaml with
+%      its formats input) into yeast-GEM.xml in this folder.
 %   3. Run growth, essentialGenes, anaerobic_flux_predictions,
 %      sumBioMass and persist the numeric results to metrics.yml.
 %   4. Record MATLAB / RAVEN / solver / git SHA to provenance.yml.

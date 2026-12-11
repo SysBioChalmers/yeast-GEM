@@ -13,6 +13,9 @@ Each wrapper gives a warning, once per MATLAB session, that names its replacemen
 | `changeGAM` | `setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors)`, with `'ngamRxn'` and `'ngamValue'` for NGAM |
 | `addSBOterms` | `assignSBOterms(model)`. The old function gave the pseudoreaction terms to the last reaction only (a typo), `assignSBOterms` gives them to every reaction. |
 | `findDuplicatedRxns` | `findDuplicateRxns(model)`. The wrapper returns the pairs and no longer prints them. |
+| `saveYeastModel` | `saveYeastYaml(model)`, or `saveYeastYaml(model,allowNoGrowth,false,formats)` for the `.xml`/`.txt`/`.xlsx`/`.mat` files. |
+| `loadYeastModel` | `loadYeastYaml` |
+| `minimal_Y6` | `applyYeastCondition(model,'minimal_Y6')` |
 
 `loadDeltaG` and `saveDeltaG` have been removed from yeast-GEM. RAVEN now has functions with the same names, which are
 tab-delimited by default and take the files as arguments, so a call without files does nothing:
@@ -25,4 +28,13 @@ saveDeltaG(model,'metFile','data/databases/model_metDeltaG.tsv','rxnFile','data/
 `yeastConfig` (in `code/`) builds the `cfg` structure that the RAVEN biomass functions take,
 from `data/yeastgem/config.yml`.
 
-Older scripts that were superseded without a replacement are in `code/.deprecated`.
+### Functions without a replacement
+
+These functions are no longer used routinely. They are kept for reference and are not maintained.
+
+| Function | What it does |
+|---|---|
+| `addConfidenceScores` | Gives reactions a rough confidence score from their PubMed references and gene associations. |
+| `checkMetBalance` | Prints all reactions that consume, produce or transport a metabolite, with fluxes if given. |
+
+The folders `missingFields`, `modelCuration` and `otherChanges` contain older scripts that were integrated into the model or superseded without a replacement.
