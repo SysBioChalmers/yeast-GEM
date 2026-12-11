@@ -1,0 +1,153 @@
+== EC 1.2.1.* and aldehyde dehydrogenases
+r_0012   1.2.1.88     [    0  1000] oxFwd=1 H2O            1-pyrroline-5-carboxylate dehydrogenase            1-pyrroline-5-carboxylate[m] + 2 H2O[m] + NAD[m] => H+[m] + L-glutamate[m] + NADH[m] | YHR037W
+r_0115   1.2.1.38;2.7.2.8 [    0  1000] oxFwd=0 ATP,noNAD      acetylglutamate kinase                             ATP[m] + N-acetyl-L-glutamate[m] => ADP[m] + N-acetyl-L-gamma-glutamyl phosphate[m] | YER069W
+r_0166   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=0                aldehyde dehydrogenase (2-methylbutanol, NAD)      2-methylbutanal[c] + H+[c] + NADH[c] => 2-methylbutanol[c] + NAD[c] | YBR145W or YDL168W or YOL086C
+r_0167   1.1.1.1      [    0  1000] oxFwd=0                aldehyde dehydrogenase (2-methylbutanol, NAD)      2-methylbutanal[m] + H+[m] + NADH[m] => 2-methylbutanol[m] + NAD[m] | YGL256W or YMR083W
+r_0168   1.1.1.-;1.1.1.2 [    0  1000] oxFwd=0                aldehyde dehydrogenase (2-methylbutanol, NADP)     2-methylbutanal[c] + H+[c] + NADPH[c] => 2-methylbutanol[c] + NADP(+)[c] | YCR105W or YDR368W or YMR318C
+r_0169   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=0                aldehyde dehydrogenase (2-phenylethanol, NAD)      H+[c] + NADH[c] + phenylacetaldehyde[c] => 2-phenylethanol[c] + NAD[c] | YBR145W or YDL168W or YOL086C
+r_0170   1.1.1.1      [    0  1000] oxFwd=0                aldehyde dehydrogenase (2-phenylethanol, NAD)      H+[m] + NADH[m] + phenylacetaldehyde[m] => 2-phenylethanol[m] + NAD[m] | YGL256W or YMR083W
+r_0171   1.1.1.2      [    0  1000] oxFwd=0                aldehyde dehydrogenase (2-phenylethanol, NADP)     H+[c] + NADPH[c] + phenylacetaldehyde[c] => 2-phenylethanol[c] + NADP(+)[c] | YCR105W or YMR318C
+r_0172   1.2.1.3      [    0  1000] oxFwd=1 H2O            aldehyde dehydrogenase (3-aminopropanal, NAD)      3-aminopropanal[c] + H2O[c] + NAD[c] => beta-alanine[c] + 2 H+[c] + NADH[c] | YMR170C or YMR169C
+r_0173   1.2.1.4      [    0  1000] oxFwd=1 H2O            aldehyde dehydrogenase (acetaldehyde, NADP)        acetaldehyde[c] + H2O[c] + NADP(+)[c] => acetate[c] + 2 H+[c] + NADPH[c] | YPL061W
+r_0174   1.2.1.5      [    0  1000] oxFwd=1 H2O            aldehyde dehydrogenase (acetylaldehyde, NAD)       acetaldehyde[m] + H2O[m] + NAD[m] => acetate[m] + 2 H+[m] + NADH[m] | YOR374W
+r_0175   1.2.1.5      [    0  1000] oxFwd=1 H2O            aldehyde dehydrogenase (acetylaldehyde, NADP)      acetaldehyde[m] + H2O[m] + NADP(+)[m] => acetate[m] + 2 H+[m] + NADPH[m] | YER073W or YOR374W
+r_0176   1.2.1.5      [    0  1000] oxFwd=1 H2O            aldehyde dehydrogenase (indole-3-acetaldehyde, NAD) H2O[m] + indol-3-ylacetaldehyde[m] + NAD[m] => 2 H+[m] + indole-3-acetate[m] + NADH[m] | YOR374W
+r_0177   1.2.1.4      [    0  1000] oxFwd=1 H2O            aldehyde dehydrogenase (indole-3-acetaldehyde, NADP) H2O[c] + indol-3-ylacetaldehyde[c] + NADP(+)[c] => 2 H+[c] + indole-3-acetate[c] + NADPH[c] | YPL061W
+r_0178   1.2.1.5      [    0  1000] oxFwd=1 H2O            aldehyde dehydrogenase (indole-3-acetaldehyde, NADP) H2O[m] + indol-3-ylacetaldehyde[m] + NADP(+)[m] => 2 H+[m] + indole-3-acetate[m] + NADPH[m] | YER073W or YOR374W
+r_0179   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=0                aldehyde dehydrogenase (isoamyl alcohol, NAD)      3-methylbutanal[c] + H+[c] + NADH[c] => isoamylol[c] + NAD[c] | YBR145W or YDL168W or YOL086C
+r_0180   1.1.1.1      [    0  1000] oxFwd=0                aldehyde dehydrogenase (isoamyl alcohol, NAD)      3-methylbutanal[m] + H+[m] + NADH[m] => isoamylol[m] + NAD[m] | YGL256W or YMR083W
+r_0181   1.1.1.2      [    0  1000] oxFwd=0                aldehyde dehydrogenase (isoamyl alcohol, NADP)     3-methylbutanal[c] + H+[c] + NADPH[c] => isoamylol[c] + NADP(+)[c] | YCR105W or YMR318C
+r_0182   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=0                aldehyde dehydrogenase (isobutyl alcohol, NAD)     H+[c] + isobutyraldehyde[c] + NADH[c] => isobutanol[c] + NAD[c] | YBR145W or YDL168W or YOL086C
+r_0183   1.1.1.1      [    0  1000] oxFwd=0                aldehyde dehydrogenase (isobutyl alcohol, NAD)     H+[m] + isobutyraldehyde[m] + NADH[m] => isobutanol[m] + NAD[m] | YGL256W or YMR083W
+r_0184   1.1.1.2      [    0  1000] oxFwd=0                aldehyde dehydrogenase (isobutyl alcohol, NADP)    H+[c] + isobutyraldehyde[c] + NADPH[c] => isobutanol[c] + NADP(+)[c] | YCR105W or YMR318C
+r_0185   1.2.1.3      [    0  1000] oxFwd=1 H2O            aldehyde dehydrogenase (phenylacetaldehyde, NAD)   H2O[c] + NAD[c] + phenylacetaldehyde[c] => 2 H+[c] + NADH[c] + phenylacetic acid[c] | YMR169C or YMR170C
+r_0186   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=0                aldehyde dehydrogenase (tryptophol, NAD)           H+[c] + indol-3-ylacetaldehyde[c] + NADH[c] => NAD[c] + tryptophol[c] | YBR145W or YDL168W or YOL086C
+r_0187   1.1.1.1      [    0  1000] oxFwd=0                aldehyde dehydrogenase (tryptophol, NAD)           H+[m] + indol-3-ylacetaldehyde[m] + NADH[m] => NAD[m] + tryptophol[m] | YGL256W or YMR083W
+r_0201   1.2.1.5      [    0  1000] oxFwd=1 H2O            Aminobutyraldehyde dehydrogenase                   4-aminobutanal[m] + H2O[m] + NAD[m] => gamma-aminobutyrate[m] + 2 H+[m] + NADH[m] | YOR374W
+r_0219   1.2.1.11     [    0  1000] oxFwd=0 Pi             aspartate-semialdehyde dehydrogenase               4-phospho-L-aspartate[c] + H+[c] + NADPH[c] => L-aspartate 4-semialdehyde[c] + NADP(+)[c] + phosphate[c] | YDR158W
+r_0443   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=1                formaldehyde dehydrogenase                         formaldehyde[c] + glutathione[c] + NAD[c] => H+[c] + NADH[c] + S-formylglutathione[c] | YDL168W
+r_0445   1.2.1.2      [    0  1000] oxFwd=1                formate dehydrogenase                              formate[c] + NAD[c] => carbon dioxide[c] + NADH[c] | YOR388C
+r_0473   1.2.1.41     [    0  1000] oxFwd=0 Pi             glutamate-5-semialdehyde dehydrogenase             H+[c] + L-gamma-glutamyl phosphate[c] + NADPH[c] => L-glutamic 5-semialdehyde[c] + NADP(+)[c] + phosphate[c] | YOR323C
+r_0486   1.2.1.12     [-1000  1000] oxFwd=1 Pi             glyceraldehyde-3-phosphate dehydrogenase           glyceraldehyde 3-phosphate[c] + NAD[c] + phosphate[c] <=> 1,3-bisphospho-D-glycerate[c] + H+[c] + NADH[c] | YGR192C or YJL052W or YJR009C
+r_0672   1.2.1.88     [-1000  1000] oxFwd=1 H2O            L-1-pyrroline-3-hydroxy-5-carboxylate dehydrogenase 1-pyrroline-3-hydroxy-5-carboxylic acid[m] + 2 H2O[m] + NAD[m] <=> erythro-4-hydroxy-L-glutamic acid[m] + H+[m] + NADH[m] | YHR037W
+r_0673   1.2.1.88     [-1000  1000] oxFwd=1 H2O            L-4-hydroxyglutamate semialdehyde dehydrogenase    H2O[m] + L-4-hydroxyglutamic semialdehyde[m] + NAD[m] <=> erythro-4-hydroxy-L-glutamic acid[m] + 2 H+[m] + NADH[m] | YHR037W
+r_0678   1.2.1.31;1.2.1.95;2.7.8.7 [    0  1000] oxFwd=0 ATP            L-aminoadipate-semialdehyde dehydrogenase (NADPH)  ATP[c] + H+[c] + L-2-aminoadipate[c] + NADPH[c] => AMP[c] + diphosphate[c] + L-allysine[c] + NADP(+)[c] | YBR115C and YGL154C
+r_0696                [    0  1000] oxFwd=1 H2O            lactaldehyde dehydrogenase                         (S)-lactaldehyde[c] + H2O[c] + NAD[c] => (S)-lactate[c] + 2 H+[c] + NADH[c] | YOL151W
+r_0759   1.2.1.38;2.7.2.8 [    0  1000] oxFwd=0 Pi             N-acetyl-g-glutamyl-phosphate reductase            H+[m] + N-acetyl-L-gamma-glutamyl phosphate[m] + NADPH[m] => 2-acetamido-5-oxopentanoate[m] + NADP(+)[m] + phosphate[m] | YER069W
+r_1023   1.2.1.16     [    0  1000] oxFwd=1 H2O            succinate-semialdehyde dehydrogenase (NADP)        H2O[c] + NADP(+)[c] + succinic semialdehyde[c] => 2 H+[c] + NADPH[c] + succinate[c] | YBR006W
+r_2116   1.2.1.3      [    0  1000] oxFwd=1 H2O            acetaldehyde dehydrogenase                         acetaldehyde[c] + H2O[c] + NAD[c] => acetate[c] + 2 H+[c] + NADH[c] | YMR110C or YMR170C or YER073W or YOR374W
+r_4291   1.2.1.3      [-1000  1000] oxFwd=1 H2O            D-Glyceraldehyde:NAD+ oxidoreductase               D-glyceraldehyde[c] + H2O[c] + NAD[c] <=> 2 H+[c] + NADH[c] + D-Glycerate[c] | YMR110C
+r_4292   1.2.1.3      [-1000  1000] oxFwd=1 H2O            4-Aminobutyraldehyde:NAD+ oxidoreductase           4-aminobutanal[c] + H2O[c] + NADP(+)[c] <=> gamma-aminobutyrate[c] + 2 H+[c] + NADPH[c] | YMR110C
+r_4293   1.2.1.3      [    0  1000] oxFwd=1 H2O            4-aminobutanal:NAD+ 1-oxidoreductase; 4-aminobutyraldehyde:NAD+ oxidoreductase 4-aminobutanal[c] + H2O[c] + NAD[c] => gamma-aminobutyrate[c] + 2 H+[c] + NADH[c] | YMR110C
+r_4294   1.2.1.3      [    0  1000] oxFwd=1 H2O            Indole-3-acetaldehyde:NAD+ oxidoreductase          H2O[c] + indol-3-ylacetaldehyde[c] + NAD[c] => 2 H+[c] + indole-3-acetate[c] + NADH[c] | YMR110C
+r_4295   1.2.1.3      [-1000  1000] oxFwd=1 H2O            2-Propyn-1-al:NAD+ oxidoreductase                  H2O[c] + NAD[c] + 2-Propynal[c] <=> 2 H+[c] + NADH[c] + Propynoate[c] | YMR110C
+r_4296   1.2.1.3      [    0  1000] oxFwd=1 H2O            D-Glucuronolactone:NAD+ oxidoreductase             2 H2O[c] + NAD[c] + D-Glucuronolactone[c] => 3 H+[c] + NADH[c] + D-Glucarate[c] | YMR110C
+r_4297   1.2.1.3      [-1000  1000] oxFwd=1 H2O            4-Trimethylammoniobutanal:NAD+ 1-oxidoreductase; 4-Trimethylammoniobutanal:NAD+ oxidoreductase H2O[c] + NAD[c] + 4-Trimethylammoniobutanal[c] <=> 2 H+[c] + NADH[c] + 4-Trimethylammoniobutanoate[c] | YMR110C
+r_4298   1.2.1.3      [-1000  1000] oxFwd=1 H2O            (S)-Methylmalonate semialdehyde:NAD+ oxidoreductase H2O[c] + NAD[c] + (S)-Methylmalonate semialdehyde[c] <=> 2 H+[c] + NADH[c] + Methylmalonate[c] | YMR110C
+r_4299   1.2.1.3      [-1000  1000] oxFwd=1 H2O            Imidazole acetaldehyde:NAD+ oxidoreductase         H2O[c] + NAD[c] + Imidazole-4-acetaldehyde[c] <=> 2 H+[c] + NADH[c] + Imidazole-4-acetate[c] | YMR110C
+r_4300   1.2.1.3      [-1000  1000] oxFwd=1 H2O            3alpha,7alpha-Dihydroxy-5beta-cholestan-26-al:NAD+ oxidoreductase H2O[c] + NAD[c] + 3alpha,7alpha-Dihydroxy-5beta-cholestan-26-al[c] <=> 2 H+[c] + NADH[c] + 3alpha,7alpha-Dihydroxy-5beta-cholestanate[c] | YMR110C
+r_4301   1.2.1.3      [-1000  1000] oxFwd=1 H2O            5-Hydroxyindoleacetaldehyde:NAD+ oxidoreductase    H2O[c] + NAD[c] + 5-Hydroxyindoleacetaldehyde[c] <=> 2 H+[c] + NADH[c] + 5-Hydroxyindoleacetate[c] | YMR110C
+r_4302   1.2.1.3      [-1000  1000] oxFwd=1 H2O            N4-Acetylaminobutanal:NAD+ oxidoreductase          H2O[c] + NAD[c] + N4-Acetylaminobutanal[c] <=> 2 H+[c] + NADH[c] + 4-Acetamidobutanoate[c] | YMR110C
+r_4303   1.2.1.3      [-1000  1000] oxFwd=1 H2O            Fatty aldehyde dehydrogenase HFD1 (EC 1.2.1.3)     H2O[c] + NAD[c] + trans-3-Chloroallyl aldehyde[c] <=> 2 H+[c] + NADH[c] + trans-3-Chloroacrylic acid[c] | YMR110C
+r_4304   1.2.1.3      [-1000  1000] oxFwd=1 H2O            Fatty aldehyde dehydrogenase HFD1 (EC 1.2.1.3)     H2O[c] + NAD[c] + cis-3-Chloroallyl aldehyde[c] <=> 2 H+[c] + NADH[c] + cis-3-Chloroacrylic acid[c] | YMR110C
+r_4305   1.2.1.3      [-1000  1000] oxFwd=1 H2O            Chloroacetaldehyde:NAD+ oxidoreductase             H2O[c] + NAD[c] + Chloroacetaldehyde[c] <=> 2 H+[c] + NADH[c] + Chloroacetic acid[c] | YMR110C
+r_4306   1.2.1.3      [-1000  1000] oxFwd=1 H2O            Aldehyde:NAD+ oxidoreductase                       H2O[c] + NAD[c] + Perillyl aldehyde[c] <=> 2 H+[c] + NADH[c] + Perillic acid[c] | YMR110C
+r_4307   1.2.1.3      [-1000  1000] oxFwd=1 H2O            farnesal:NAD+ oxidoreductase                       H2O[c] + NAD[c] + 2-trans,6-trans-Farnesal[c] <=> 2 H+[c] + NADH[c] + Farnesoic acid[c] | YMR110C
+r_4573   1.2.1.-;1.2.1.18;1.2.1.27 [    0  1000] oxFwd=1 CoA            3-Oxopropanoate:NAD+ oxidoreductase (decarboxylating, CoA-acetylating) coenzyme A[c] + NAD[c] + 3-oxopropanoate[c] => acetyl-CoA[c] + carbon dioxide[c] + NADH[c] | 
+r_4574   1.2.1.-;1.2.1.18 [    0  1000] oxFwd=1 CoA            3-Oxopropanoate:NADP+ oxidoreductase (decarboxylating, CoA-acetylating) coenzyme A[c] + NADP(+)[c] + 3-oxopropanoate[c] => acetyl-CoA[c] + carbon dioxide[c] + NADPH[c] | 
+r_4652   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=0                aldehyde dehydrogenase (1-propanol, NAD)           H+[c] + NADH[c] + propanal[c] => NAD[c] + propanol[c] | YBR145W or YDL168W or YOL086C
+r_4653   1.1.1.1      [    0  1000] oxFwd=0                aldehyde dehydrogenase (1-propanol, NAD)           H+[m] + NADH[m] + propanal[m] => NAD[m] + propanol[m] | YGL256W or YMR083W
+r_4654   1.1.1.-;1.1.1.2 [    0  1000] oxFwd=0                aldehyde dehydrogenase (1-propanol, NADP)          H+[c] + NADPH[c] + propanal[c] => NADP(+)[c] + propanol[c] | YCR105W or YDR368W or YMR318C
+r_4661   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=0                aldehyde dehydrogenase (methionol, NAD)            H+[c] + NADH[c] + methional[c] => NAD[c] + methionol[c] | YBR145W or YDL168W or YOL086C
+r_4662   1.1.1.1      [    0  1000] oxFwd=0                aldehyde dehydrogenase (methionol, NAD)            H+[m] + NADH[m] + methional[m] => NAD[m] + methionol[m] | YGL256W or YMR083W
+r_4663   1.1.1.-;1.1.1.2 [    0  1000] oxFwd=0                aldehyde dehydrogenase (methionol, NADP)           H+[c] + NADPH[c] + methional[c] => NADP(+)[c] + methionol[c] | YCR105W or YDR368W or YMR318C
+r_4670   1.1.1.-;1.1.1.1;1.1.1.284 [    0  1000] oxFwd=0                aldehyde dehydrogenase (tyrosol, NAD)              H+[c] + NADH[c] + (4-hydroxyphenyl)acetaldehyde[c] => NAD[c] + tyrosol[c] | YBR145W or YDL168W or YOL086C
+r_4671   1.1.1.1      [    0  1000] oxFwd=0                aldehyde dehydrogenase (tyrosol, NAD)              H+[m] + NADH[m] + (4-hydroxyphenyl)acetaldehyde[m] => NAD[m] + tyrosol[m] | YGL256W or YMR083W
+r_4672   1.1.1.-;1.1.1.2 [    0  1000] oxFwd=0                aldehyde dehydrogenase (tyrosol, NADP)             H+[c] + NADPH[c] + (4-hydroxyphenyl)acetaldehyde[c] => NADP(+)[c] + tyrosol[c] | YCR105W or YDR368W or YMR318C
+r_4678   1.2.1.5      [-1000  1000] oxFwd=1 H2O            aldehyde dehydrogenase                             H2O[c] + NAD[c] + propanal[c] <=> H+[c] + NADH[c] + propionate[c] | YMR170C or YMR169C or YOR374W
+r_4718   1.2.1.3      [-1000  1000] oxFwd=1 H2O            isobutyraldehyde dehydrogenase, c                  H2O[c] + isobutyraldehyde[c] + NAD[c] <=> 2 H+[c] + NADH[c] + isobutyrate[c] | YOR374W or YPL061W
+r_4719   1.2.1.3      [-1000  1000] oxFwd=1 H2O            2-methylbutanal dehydrogenase, c                   2-methylbutanal[c] + H2O[c] + NAD[c] <=> 2 H+[c] + NADH[c] + 2-methylbutyrate[c] | YOR374W or YPL061W
+== EC 6.2.1.* and reactions with ATP -> AMP + diphosphate
+r_0112   6.2.1.1      irr [    0  1000] acetyl-CoA synthetase                              acetate[c] + ATP[c] + coenzyme A[c] => acetyl-CoA[c] + AMP[c] + diphosphate[c] | YAL054C or YLR153C
+r_0113   6.2.1.1      irr [    0  1000] acetyl-CoA synthetase                              acetate[m] + ATP[m] + coenzyme A[m] => acetyl-CoA[m] + AMP[m] + diphosphate[m] | YAL054C
+r_0114   6.2.1.1      irr [    0  1000] acetyl-CoA synthetase nuclear                      acetate[n] + ATP[n] + coenzyme A[n] => acetyl-CoA[n] + AMP[n] + diphosphate[n] | YLR153C
+r_0157   6.1.1.7      irr [    0  1000] alanyl-tRNA synthetase                             ATP[c] + L-alanine[c] + tRNA(Ala)[c] => Ala-tRNA(Ala)[c] + AMP[c] + diphosphate[c] | YOR335C
+r_0208   6.3.4.5      REV [-1000  1000] argininosuccinate synthase                         ATP[c] + L-aspartate[c] + L-citrulline[c] <=> (N(omega)-L-arginino)succinic acid[c] + AMP[c] + diphosphate[c] + H+[c] | YOL058W
+r_0209   6.1.1.19     irr [    0  1000] arginyl-tRNA synthetase                            ATP[c] + L-arginine[c] + tRNA(Arg)[c] => AMP[c] + Arg-tRNA(Arg)[c] + diphosphate[c] | YDR341C
+r_0210   6.1.1.19     irr [    0  1000] arginyl-tRNA synthetase                            ATP[m] + L-arginine[m] + tRNA(Arg)[m] => AMP[m] + Arg-tRNA(Arg)[m] + diphosphate[m] | YHR091C
+r_0211   6.3.5.4      irr [    0  1000] asparagine synthase (glutamine-hydrolysing)        ATP[c] + H2O[c] + L-aspartate[c] + L-glutamine[c] => AMP[c] + diphosphate[c] + H+[c] + L-asparagine[c] + L-glutamate[c] | YGR124W or YPR145W
+r_0212   6.1.1.22     irr [    0  1000] Asparaginyl-tRNA synthetase                        ATP[c] + L-asparagine[c] + tRNA(Asn)[c] => AMP[c] + Asn-tRNA(Asn)[c] + diphosphate[c] | YHR019C
+r_0213   6.1.1.22     irr [    0  1000] asparaginyl-tRNA synthetase, miotchondrial         ATP[m] + L-asparagine[m] + tRNA(Asn)[m] => AMP[m] + Asn-tRNA(Asn)[m] + diphosphate[m] | YCR024C
+r_0220   6.1.1.12     irr [    0  1000] Aspartyl-tRNA synthetase                           ATP[c] + L-aspartate[c] + tRNA(Asp)[c] => AMP[c] + Asp-tRNA(Asp)[c] + diphosphate[c] | YLL018C
+r_0221   6.1.1.12     irr [    0  1000] Aspartyl-tRNA synthetase                           ATP[m] + L-aspartate[m] + tRNA(Asp)[m] => AMP[m] + Asp-tRNA(Asp)[m] + diphosphate[m] | YPL104W
+r_0313   6.1.1.16     irr [    0  1000] cysteinyl-tRNA synthetase                          ATP[c] + L-cysteine[c] + tRNA(Cys)[c] => AMP[c] + Cys-tRNA(Cys)[c] + diphosphate[c] | YNL247W
+r_0399   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (decanoate)                 ATP[p] + coenzyme A[p] + decanoate[p] <=> AMP[p] + decanoyl-CoA[p] + diphosphate[p] | YER015W
+r_0400   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (dodecanoate)               ATP[p] + coenzyme A[p] + laurate[p] <=> AMP[p] + diphosphate[p] + lauroyl-CoA[p] | YER015W
+r_0402   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (hexadecanoate)             ATP[p] + coenzyme A[p] + palmitate[p] <=> AMP[p] + diphosphate[p] + palmitoyl-CoA[p] | YER015W
+r_0410   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (octanoate)                 ATP[p] + coenzyme A[p] + octanoate[p] <=> AMP[p] + diphosphate[p] + octanoyl-CoA[p] | YER015W
+r_0412   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (tetradecanoate)            ATP[p] + coenzyme A[p] + myristate[p] <=> AMP[p] + diphosphate[p] + myristoyl-CoA[p] | YER015W
+r_0478   6.1.1.18     irr [    0  1000] glutaminyl-tRNA synthetase                         ATP[c] + L-glutamine[c] + tRNA(Gln)[c] => AMP[c] + diphosphate[c] + Gln-tRNA(Gln)[c] | YOR168W
+r_0479   6.1.1.17     irr [    0  1000] glutamyl-tRNA synthetase                           ATP[c] + L-glutamate[c] + tRNA(Glu)[c] => AMP[c] + diphosphate[c] + Glu-tRNA(Glu)[c] | YGL245W
+r_0480   6.1.1.17     irr [    0  1000] glutamyl-tRNA synthetase                           ATP[m] + L-glutamate[m] + tRNA(Glu)[m] => AMP[m] + diphosphate[m] + Glu-tRNA(Glu)[m] | YOL033W
+r_0512   6.1.1.14     irr [    0  1000] glycyl-tRNA synthetase                             ATP[c] + L-glycine[c] + tRNA(Gly)[c] => AMP[c] + diphosphate[c] + Gly-tRNA(Gly)[c] | YBR121C or YPR081C
+r_0514   6.3.5.2      irr [    0  1000] GMP synthase                                       ATP[c] + H2O[c] + L-glutamine[c] + xanthosine-5-phosphate[c] => AMP[c] + diphosphate[c] + GMP[c] + 2 H+[c] + L-glutamate[c] | YMR217W
+r_0539   6.1.1.21     irr [    0  1000] histidyl-tRNA synthetase                           ATP[c] + L-histidine[c] + tRNA(His)[c] => AMP[c] + diphosphate[c] + His-tRNA(His)[c] | YPR033C
+r_0540   6.1.1.21     irr [    0  1000] histidyl-tRNA synthetase                           ATP[m] + L-histidine[m] + tRNA(His)[m] => AMP[m] + diphosphate[m] + His-tRNA(His)[m] | YPR033C
+r_0665   6.1.1.5      irr [    0  1000] isoleucyl-tRNA synthetase                          ATP[c] + L-isoleucine[c] + tRNA(Ile)[c] => AMP[c] + diphosphate[c] + Ile-tRNA(Ile)[c] | YBL076C
+r_0666   6.1.1.5      irr [    0  1000] isoleucyl-tRNA synthetase                          ATP[m] + L-isoleucine[m] + tRNA(Ile)[m] => AMP[m] + diphosphate[m] + Ile-tRNA(Ile)[m] | YPL040C
+r_0668   6.2.1.5      REV [-1000  1000] itaconate-CoA ligase (ADP-forming)                 ATP[m] + coenzyme A[m] + itaconate[m] <=> ADP[m] + itaconyl-CoA[m] + phosphate[m] | YGR244C and YOR142W
+r_0678   1.2.1.31;1.2.1.95;2.7.8.7 irr [    0  1000] L-aminoadipate-semialdehyde dehydrogenase (NADPH)  ATP[c] + H+[c] + L-2-aminoadipate[c] + NADPH[c] => AMP[c] + diphosphate[c] + L-allysine[c] + NADP(+)[c] | YBR115C and YGL154C
+r_0701   6.1.1.4      irr [    0  1000] leucyl-tRNA synthetase                             ATP[c] + L-leucine[c] + tRNA(Leu)[c] => AMP[c] + diphosphate[c] + Leu-tRNA(Leu)[c] | YPL160W
+r_0702   6.1.1.4      irr [    0  1000] leucyl-tRNA synthetase                             ATP[m] + L-leucine[m] + tRNA(Leu)[m] => AMP[m] + diphosphate[m] + Leu-tRNA(Leu)[m] | YLR382C
+r_0711   6.1.1.6      irr [    0  1000] lysyl-tRNA synthetase                              ATP[c] + L-lysine[c] + tRNA(Lys)[c] => AMP[c] + diphosphate[c] + Lys-tRNA(Lys)[c] | YDR037W
+r_0712   6.1.1.6      irr [    0  1000] lysyl-tRNA synthetase                              ATP[m] + L-lysine[m] + tRNA(Lys)[m] => AMP[m] + diphosphate[m] + Lys-tRNA(Lys)[m] | YNL073W
+r_0729   6.1.1.10     irr [    0  1000] methionyl-tRNA synthetase                          ATP[c] + L-methionine[c] + tRNA(Met)[c] => AMP[c] + diphosphate[c] + Met-tRNA(Met)[c] | YGR264C
+r_0730   6.1.1.10     irr [    0  1000] methionyl-tRNA synthetase                          ATP[m] + L-methionine[m] + tRNA(Met)[m] => AMP[m] + diphosphate[m] + Met-tRNA(Met)[m] | YGR171C
+r_0768   6.3.5.1      irr [    0  1000] NAD synthase                                       ATP[c] + deamido-NAD(+)[c] + H2O[c] + L-glutamine[c] => AMP[c] + diphosphate[c] + H+[c] + L-glutamate[c] + NAD[c] | YHR074W
+r_0769   6.3.5.1      REV [-1000  1000] NAD synthase                                       ATP[n] + deamido-NAD(+)[n] + H2O[n] + L-glutamine[n] <=> AMP[n] + diphosphate[n] + H+[n] + L-glutamate[n] + NAD[n] | YHR074W
+r_0843   6.3.2.1      irr [    0  1000] pantothenate synthase                              (R)-pantoate[c] + ATP[c] + beta-alanine[c] => (R)-pantothenate[c] + AMP[c] + diphosphate[c] + H+[c] | YIL145C
+r_0852   6.1.1.20     irr [    0  1000] phenylalanyl-tRNA synthetase                       ATP[c] + L-phenylalanine[c] + tRNA(Phe)[c] => AMP[c] + diphosphate[c] + Phe-tRNA(Phe)[c] | YFL022C and YLR060W
+r_0853   6.1.1.20     irr [    0  1000] phenylalanyl-tRNA synthetase                       ATP[m] + L-phenylalanine[m] + tRNA(Phe)[m] => AMP[m] + diphosphate[m] + Phe-tRNA(Phe)[m] | YPR047W
+r_0941   6.1.1.15     irr [    0  1000] prolyl-tRNA synthetase                             ATP[c] + L-proline[c] + tRNA(Pro)[c] => AMP[c] + diphosphate[c] + Pro-tRNA(Pro)[c] | YHR020W
+r_0995   6.1.1.11     irr [    0  1000] seryl-tRNA synthetase                              ATP[c] + L-serine[c] + tRNA(Ser)[c] => AMP[c] + diphosphate[c] + Ser-tRNA(Ser)[c] | YDR023W or YHR011W
+r_1022   6.2.1.5      irr [    0  1000] succinate-CoA ligase (ADP-forming)                 ADP[m] + phosphate[m] + succinyl-CoA[m] => ATP[m] + coenzyme A[m] + succinate[m] | YGR244C and YOR142W
+r_1042   6.1.1.3      irr [    0  1000] threonyl-tRNA synthetase                           ATP[c] + L-threonine[c] + tRNA(Thr)[c] => AMP[c] + diphosphate[c] + Thr-tRNA(Thr)[c] | YIL078W
+r_1043   6.1.1.3      irr [    0  1000] threonyl-tRNA synthetase                           ATP[m] + L-threonine[m] + tRNA(Thr)[m] => AMP[m] + diphosphate[m] + Thr-tRNA(Thr)[m] | YKL194C
+r_1057   6.1.1.2      irr [    0  1000] tryptophanyl-tRNA synthetase                       ATP[c] + L-tryptophan[c] + tRNA(Trp)[c] => AMP[c] + diphosphate[c] + Trp-tRNA(Trp)[c] | YOL097C
+r_1058   6.1.1.2      irr [    0  1000] tryptophanyl-tRNA synthetase                       ATP[m] + L-tryptophan[m] + tRNA(Trp)[m] => AMP[m] + diphosphate[m] + Trp-tRNA(Trp)[m] | YDR268W
+r_1066   6.1.1.1      irr [    0  1000] tyrosyl-tRNA synthetase                            ATP[c] + L-tyrosine[c] + tRNA(Tyr)[c] => AMP[c] + diphosphate[c] + Tyr-tRNA(Tyr)[c] | YGR185C
+r_1067   6.1.1.1      irr [    0  1000] tyrosyl-tRNA synthetase                            ATP[m] + L-tyrosine[m] + tRNA(Tyr)[m] => AMP[m] + diphosphate[m] + Tyr-tRNA(Tyr)[m] | YPL097W
+r_1089   6.1.1.9      irr [    0  1000] valyl-tRNA synthetase                              ATP[c] + L-valine[c] + tRNA(Val)[c] => AMP[c] + diphosphate[c] + Val-tRNA(Val)[c] | YGR094W
+r_1090   6.1.1.9      irr [    0  1000] valyl-tRNA synthetase                              ATP[m] + L-valine[m] + tRNA(Val)[m] => AMP[m] + diphosphate[m] + Val-tRNA(Val)[m] | YGR094W
+r_2194   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (dodecanoate), ER membrane  coenzyme A[erm] + ATP[erm] + laurate[erm] <=> lauroyl-CoA[erm] + AMP[erm] + diphosphate[erm] | YOR317W
+r_2195   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (tetradecanoate), ER membrane coenzyme A[erm] + ATP[erm] + myristate[erm] <=> myristoyl-CoA[erm] + AMP[erm] + diphosphate[erm] | YMR246W or YOR317W
+r_2196   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (hexadecanoate), ER membrane coenzyme A[erm] + ATP[erm] + palmitate[erm] <=> palmitoyl-CoA[erm] + AMP[erm] + diphosphate[erm] | YMR246W or YOR317W
+r_2197   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (hexadecenoate), ER membrane coenzyme A[erm] + ATP[erm] + palmitoleate[erm] <=> palmitoleoyl-CoA(4-)[erm] + AMP[erm] + diphosphate[erm] | YMR246W or YOR317W
+r_2198   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (octadecanoate), ER membrane coenzyme A[erm] + ATP[erm] + stearate[erm] <=> stearoyl-CoA[erm] + AMP[erm] + diphosphate[erm] | YMR246W or YOR317W
+r_2199   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (octadecenoate), ER membrane coenzyme A[erm] + ATP[erm] + oleate[erm] <=> oleoyl-CoA[erm] + AMP[erm] + diphosphate[erm] | YMR246W or YOR317W
+r_2200   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (dodecanoate), lipid particle coenzyme A[lp] + ATP[lp] + laurate[lp] <=> diphosphate[lp] + AMP[lp] + lauroyl-CoA[lp] | YOR317W
+r_2201   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (tetradecanoate), lipid particle coenzyme A[lp] + ATP[lp] + myristate[lp] <=> diphosphate[lp] + AMP[lp] + myristoyl-CoA[lp] | YMR246W or YOR317W
+r_2202   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (hexadecanoate), lipid particle coenzyme A[lp] + ATP[lp] + palmitate[lp] <=> diphosphate[lp] + AMP[lp] + palmitoyl-CoA[lp] | YMR246W or YOR317W
+r_2203   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (hexadecenoate), lipid particle coenzyme A[lp] + ATP[lp] + palmitoleate[lp] <=> diphosphate[lp] + AMP[lp] + palmitoleoyl-CoA(4-)[lp] | YMR246W or YOR317W
+r_2204   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (octadecanoate), lipid particle coenzyme A[lp] + ATP[lp] + stearate[lp] <=> diphosphate[lp] + AMP[lp] + stearoyl-CoA[lp] | YMR246W or YOR317W
+r_2205   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (octadecenoate), lipid particle coenzyme A[lp] + ATP[lp] + oleate[lp] <=> diphosphate[lp] + AMP[lp] + oleoyl-CoA[lp] | YMR246W or YOR317W
+r_2206   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (hexadecenoate), peroxisome ATP[p] + coenzyme A[p] + palmitoleate[p] <=> AMP[p] + diphosphate[p] + palmitoleoyl-CoA(4-)[p] | YER015W
+r_2207   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (octadecanoate), peroxisome ATP[p] + coenzyme A[p] + stearate[p] <=> AMP[p] + diphosphate[p] + stearoyl-CoA[p] | YER015W
+r_2208   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (octadecenoate), peroxisome ATP[p] + coenzyme A[p] + oleate[p] <=> AMP[p] + diphosphate[p] + oleoyl-CoA[p] | YER015W
+r_2209   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (arachidate), cell envelope ATP[ce] + coenzyme A[ce] + arachidate[ce] <=> AMP[ce] + diphosphate[ce] + icosanoyl-CoA[ce] | YIL009W
+r_2210   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (behenate), cell envelope   ATP[ce] + coenzyme A[ce] + behenate[ce] <=> AMP[ce] + diphosphate[ce] + docosanoyl-CoA[ce] | YIL009W
+r_2211   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (lignoceric acid), cell envelope ATP[ce] + coenzyme A[ce] + lignoceric acid[ce] <=> AMP[ce] + diphosphate[ce] + tetracosanoyl-CoA[ce] | YIL009W
+r_2212   6.2.1.3      REV [-1000  1000] fatty-acid--CoA ligase (cerotic acid), cell envelope ATP[ce] + coenzyme A[ce] + cerotic acid[ce] <=> AMP[ce] + diphosphate[ce] + hexacosanoyl-CoA[ce] | YIL009W
+r_2213                REV [-1000  1000] fatty-acid--CoA ligase (behenate), ER membrane     coenzyme A[erm] + ATP[erm] + behenate[erm] <=> docosanoyl-CoA[erm] + AMP[erm] + diphosphate[erm] | YBR041W
+r_2214                REV [-1000  1000] fatty-acid--CoA ligase (lignoceric acid), ER membrane coenzyme A[erm] + ATP[erm] + lignoceric acid[erm] <=> tetracosanoyl-CoA[erm] + AMP[erm] + diphosphate[erm] | YBR041W
+r_2215                REV [-1000  1000] fatty-acid--CoA ligase (cerotic acid), ER membrane coenzyme A[erm] + ATP[erm] + cerotic acid[erm] <=> hexacosanoyl-CoA[erm] + AMP[erm] + diphosphate[erm] | YBR041W
+r_2216                REV [-1000  1000] fatty-acid--CoA ligase (behenate), lipid particle  coenzyme A[lp] + ATP[lp] + behenate[lp] <=> diphosphate[lp] + AMP[lp] + docosanoyl-CoA[lp] | YBR041W
+r_2217                REV [-1000  1000] fatty-acid--CoA ligase (lignoceric acid), lipid particle coenzyme A[lp] + ATP[lp] + lignoceric acid[lp] <=> diphosphate[lp] + AMP[lp] + tetracosanoyl-CoA[lp] | YBR041W
+r_2218                REV [-1000  1000] fatty-acid--CoA ligase (cerotic acid), lipid particle coenzyme A[lp] + ATP[lp] + cerotic acid[lp] <=> diphosphate[lp] + AMP[lp] + hexacosanoyl-CoA[lp] | YBR041W
+r_4164   6.-.-.-      REV [-1000  1000] oxalate:CoA ligase (AMP-forming)                   ATP[p] + coenzyme A[p] + Oxalate[p] <=> AMP[p] + diphosphate[p] + Oxalyl-CoA[p] | YBR222C
+r_4187   6.1.1.15     irr [    0  1000] L-proline:tRNA(Pro) ligase (AMP-forming)           ATP[m] + L-proline[m] + tRNA(Pro)[m] => AMP[m] + diphosphate[m] + Pro-tRNA(Pro)[m] | YER087W
+r_4396   6.2.1.16     irr [    0  1000] Acetoacetate:CoA ligase (AMP-forming)              ATP[c] + coenzyme A[c] + acetoacetate[c] => acetoacetyl-CoA[c] + AMP[c] + diphosphate[c] | 
+r_4584   6.2.1.3      irr [    0  1000] long-chain-fatty-acid---CoA ligase                 ATP[c] + coenzyme A[c] + (9Z,12Z)-octadecadienoate[c] => AMP[c] + diphosphate[c] + trans-2,cis-9-octadecadienoyl-CoA[c] | YOR317W or YER015W or YMR246W or YIL009W
+r_4679   6.2.1.3      REV [-1000  1000] short-chain-fatty-acid-CoA ligase (propionate)     ATP[p] + coenzyme A[p] + propionate[p] <=> AMP[p] + diphosphate[p] + H+[p] + propionyl-CoA[p] | YOR317W or YER015W or YIL009W or YMR246W
+== gene-less SEED-named reactions
+r_4571   [-1000  1000] seed:rxn00681        coenzyme A[c] + H+[c] + 2-hydroxyglutarate[c] <=> glyoxylate[c] + H2O[c] + propionyl-CoA[c]

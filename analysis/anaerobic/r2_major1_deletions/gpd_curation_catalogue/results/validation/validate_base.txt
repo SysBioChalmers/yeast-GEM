@@ -1,0 +1,42 @@
+[base] strain            aer_mu    an_mu  an_Ygly  an_prop  an_succ  an_secr
+[base] wild type         0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] adh3              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] mae1              0.8506   0.3218   0.1003   0.0000   0.0603   0.3218
+[base] ald6              0.8567   0.3285   0.1023   0.0000   0.0615   0.3285
+[base] ald5              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] ald4              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] ald6 ald4 ald5    0.8567   0.3285   0.1023   0.0000   0.0615   0.3285
+[base] kgd1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] gdh1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] gdh1 gdh3         0.0000   0.0000      NaN      NaN      NaN   0.0000
+[base] sdh1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] gpd1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] gpd2              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] gpd1 gpd2         0.8566   0.2935   0.0000   2.8465   0.5979   0.2935
+[base] gpp1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] gpp2              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] gpp1 gpp2         0.8567   0.2940   0.0000   2.8313   0.5990   0.2940
+[base] frd1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] osm1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] frd1 osm1         0.8567   0.0000      NaN      NaN      NaN   0.0000
+[base] ole1              0.0000   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] adh3 gpd2         0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] hom6              0.0000   0.0000      NaN      NaN      NaN   0.0000
+[base] gly1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] cha1              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] lot6              0.8567   0.3303   0.0969   0.0000   0.0619   0.3303
+[base] gpd1 gpd2 anaerobic rescue: +acetoin 5 -> 0.4121, +acetoin 1 -> 0.3184, +acetaldehyde 5 -> 0.4121
+[base] growth R2 0.9014 | essentiality acc 0.9027 (TP 937 TN 65 FN 14 FP 94) | anaerobic flux MFE 1.0618 (unpredicted 11) | exchange MRE 0.0631 | NH4/ATPase 1.072
+[base] wt         aerobic 0.8567 | anaerobic 0.3303 | +acetoin 0.3303 | +acetaldehyde 0.4124
+[base] gpd1       aerobic 0.8567 | anaerobic 0.3303 | +acetoin 0.3303 | +acetaldehyde 0.4124
+[base] gpd2       aerobic 0.8567 | anaerobic 0.3303 | +acetoin 0.3303 | +acetaldehyde 0.4124
+[base] gpd1 gpd2  aerobic 0.8566 | anaerobic 0.2935 | +acetoin 0.2935 | +acetaldehyde 0.4121
+[base] gpp1 gpp2  aerobic 0.8567 | anaerobic 0.2940 | +acetoin 0.2940 | +acetaldehyde 0.4124
+[base] frd1 osm1  aerobic 0.8567 | anaerobic 0.0000 | +acetoin 0.0000 | +acetaldehyde 0.0000
+[base] adh3 gpd2  aerobic 0.8567 | anaerobic 0.3303 | +acetoin 0.3303 | +acetaldehyde 0.4124
+[base] acetoin exchange , acetaldehyde exchange r_1631
+[base] wt anaerobic pFBA: r_1808 glycerol exchange 3.792; r_1761 ethanol exchange 31.198; r_2056 succinate exchange 0.062; r_1634 acetate exchange 0.000; r_4659 propanol exchange 0.000; r_1810 L-glycine exchange 0.026; r_2033 pyruvate exchange 0.000; r_1654 ammonium exchange -2.171
+[base] aer_minimal: 193 lethal genes (ratio < 1e-6), 224 with ratio < 0.5
+[base] an_minimal: 157 lethal genes (ratio < 1e-6), 159 with ratio < 0.5
+[base] aer_complete: 79 lethal genes (ratio < 1e-6), 113 with ratio < 0.5
+[base] an_complete: 67 lethal genes (ratio < 1e-6), 73 with ratio < 0.5

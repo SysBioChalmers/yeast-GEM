@@ -8,7 +8,7 @@ No structural curation makes the anaerobic gpd1 gpd2 double knockout lethal with
 
 The double knockout escapes through real biology at the wrong scale. Hom6 reduces aspartate semialdehyde with NADH. Threonine then leaves as n-propanol or as glycine plus acetaldehyde. Every step of this route is a real enzyme with the right cofactor and direction. But the model runs Hom6 at 16 times the wild-type flux and secretes 60–300 times the n-propanol that yeast makes. The real mutant dies with all of these genes present. That makes it a capacity problem, which blocks, reversibility, cofactors and GPRs cannot express.
 
-Curation T and a handful of other changes are supported on their own. No single one and no pair makes the knockout lethal. All of them together have not been tested yet.
+Curation T and a handful of other changes are supported on their own. All of them together (set S, section 7) do not make the knockout lethal either: it keeps 87.5% of wild-type growth, and its escape through Hom6 and n-propanol grows rather than shrinks.
 
 ## The question and the rules
 
@@ -65,7 +65,7 @@ Validation with the repository tests, from `compareValidation`:
 
 The model gpp1 gpp2 double knockout also grows anaerobically (0.89 of wild type with T). In reality it needs acetaldehyde (Påhlman et al. 2001).
 - **Bypass:** a lipid futile cycle carries 2.46 mmol/gDW/h. It runs through ER Pah1 (r_2345) and Faa1/Faa4 (r_2202, r_2205), about 150 times the normal glycerolipid flux.
-- **No structural fix:** on C1, 259 single changes make gpp1 gpp2 lethal, but every one also kills the wild type; the best keeps the wild type at 0.126 (`screenKO.m`, `results/screen_gpp12.log`).
+- **No structural fix:** on C1, 259 single changes make gpp1 gpp2 lethal, but every one also kills the wild type; the best keeps the wild type at 0.126 (`screenKO.m`, `results/screen_gpp12.txt`).
 
 ### 5. Exhaustive screen (`CATALOGUE.md`)
 
@@ -115,23 +115,67 @@ Changes supported on their own:
 
 Their verdicts rest on the other tracks and on basic facts. The notes behind the report are in `research_notes/`.
 
+### 7. All supported changes together (set S, `supportedSet.m`)
+
+S is T plus every other change the literature check supports:
+- the 23 reversible amino-acid/H+ symporters made import-only, which is the symporter class from family G;
+- the 9 reversible phosphoester/H+ symporters made import-only: 6-phosphogluconate (r_4458) and 8 other phosphoesters and nucleotide monophosphates with no excretion evidence in #434. With r_4458 import-only, the 6-phosphogluconate exchange r_4538 can carry no flux, so it needs no block. The full list of both classes is in `results/supported_set.txt`;
+- r_0119, r_0334 and r_1997 blocked (the mitochondrial CoA loop);
+- r_1700 forward forbidden (free CoA out of peroxisomes);
+- r_4784 reverse forbidden (malate out through Oac1);
+- r_4608 blocked, r_4681 reverse and r_4686 forward forbidden (gene-less transports of the propionate loop);
+- r_4570 forward forbidden (NAD+-dependent D-2-hydroxyglutarate oxidation).
+
+The variants add gene-less H+ antiport exporters as test reactions for the 18 amino acids with excretion evidence in #434, then a glycine exporter, then Cha1 (r_0692) switched off. Cha1 is not expressed without serine or threonine in the medium, which makes that last variant an expression assumption rather than a structural curation.
+
+Anaerobic results at glucose uptake 20. Mutant and rescue values are fractions of the same set's wild type; fluxes are those of the double knockout, in mmol/gDW/h.
+
+| Set | Wild type (fraction of 9.1.2) | gpd1, gpd2 | gpd1 gpd2 | gpp1 gpp2 | gpd1 gpd2 aerobic | Rescues: acetaldehyde, acetoin, acetate, mhpF + acetate | Hom6-NADH | n-propanol |
+|---|---|---|---|---|---|---|---|---|
+| 9.1.2 | 0.330 (1.00) | 1.00, 1.00 | 0.888 | 0.890 | 1.00 | 1.25, 1.25, 0.91, 1.18 | 3.02 | 2.85 |
+| T | 0.330 (1.00) | 1.00, 1.00 | 0.888 | 0.890 | 1.00 | 1.25, 1.25, 0.91, 1.18 | 3.02 | 2.85 |
+| T + amino-acid symporters | 0.330 (1.00) | 1.00, 1.00 | 0.888 | 0.890 | 1.00 | 1.25, 1.25, 0.91, 1.18 | 3.03 | 2.86 |
+| S | 0.317 (0.96) | 1.00, 1.00 | 0.875 | 0.876 | 1.00 | 1.25, 1.25, 0.89, 1.19 | 3.82 | 3.66 |
+| S + #434 exporters | 0.317 (0.96) | 1.00, 1.00 | 0.875 | 0.876 | 1.00 | 1.25, 1.25, 0.89, 1.19 | 3.82 | 3.66 |
+| S + #434 exporters + glycine exporter | 0.317 (0.96) | 1.00, 1.00 | 0.875 | 0.877 | 1.00 | 1.25, 1.25, 0.89, 1.19 | 3.81 | 3.65 |
+| S + #434 exporters + Cha1 off | 0.317 (0.96) | 1.00, 1.00 | 0.875 | 0.876 | 1.00 | 1.25, 1.25, 0.89, 1.19 | 3.82 | 3.36 |
+
+- **The knockout survives every variant at 87.5%.** Its escape grows: Hom6-NADH rises from 3.0 to 3.8 and n-propanol from 2.85 to 3.66. Without Cha1, Ilv1 still makes 2-oxobutanoate from threonine.
+- **The Oac1 change is the only one that touches the wild type** (`supportedLoo.m`). It removes a malate/oxaloacetate exchange that the wild type ran at 0.62. The wild type then makes more glycerol (4.17 vs 3.79) and grows 3.9% slower. The amino-acid symporters cost 0.2%. Every other change costs nothing.
+- **A new wrong prediction:** the ape1 knockout (YKL103C, vacuolar aminopeptidase I) becomes lethal in anaerobic minimal medium.
+  - **Cause:** with the glycine symporter r_1173 import-only, the anaerobic wild type must still get rid of 0.025 mmol/gDW/h of glycine. It does so by making Ala-Gly in the vacuole with Ape1 run backwards (r_4203), then secreting the dipeptide (r_4474, r_4473, r_4496). Peptide synthesis by a hydrolase run in reverse is not feasible.
+  - **Consequence:** with Ape1 made hydrolysis-only, the S wild type cannot grow anaerobically at all. Restoring r_1173 on its own makes the ape1 knockout viable again (0.317) (`traceYKL.m`, `traceYKL2.m`).
+  - **Requirement:** the symporter class therefore needs a glycine exit as well as the #434 exporters. The reversible peptidases are a hydrolase class that could be curated like T.
+
+Validation (`runSupported`, `compareValidation`):
+
+| Set | Growth R² | Essentiality accuracy | TP/TN/FN/FP | Flux MFE | Exchange MRE | NH4/ATPase |
+|---|---|---|---|---|---|---|
+| 9.1.2 | 0.9014 | 0.9027 | 937/65/14/94 | 1.0618 | 0.0631 | 1.072 |
+| T | 0.9008 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0631 | 1.072 |
+| S | 0.9080 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0585 | 1.071 |
+| S without the Oac1 change | 0.9029 | 0.9036 | 937/66/14/93 | 1.0622 | 0.0609 | 1.071 |
+
+Compared with 9.1.2:
+- **CAB4 (YGR277C):** essential in all four conditions, which comes from T and is correct.
+- **APE1 (YKL103C):** lethal in anaerobic minimal medium, which is wrong (see above).
+- **With the Oac1 change:** the anaerobic growth ratios of the ipp1 (YBR011C) and fum1 (YPL262W) knockouts also move by more than 0.05.
+
+The repository essentiality score is unchanged by the ape1 call, because that score does not use the anaerobic minimal condition.
+
 ## Open decisions
 
 1. **Export as a cap.** Does closing the export or exchange of a product yeast makes count as a cap at zero? The report treats it as one, but this has not been confirmed.
 2. **Capacity.** Either document the double knockout as a known false positive, with its mechanism, or introduce enzyme-capacity constraints (for example kcat and abundance for the threonine-pathway enzymes). The second is a new kind of constraint under the no-cap rule.
 3. **Symporters:** whether to revisit #435 by making the amino-acid/H+ symporters import-only and adding exporters.
-4. **T on its own merits:** whether to adopt T and the other supported fixes regardless of the knockout. They barely change validation.
+4. **T on its own merits:** whether to adopt T and the other supported fixes regardless of the knockout. T barely changes validation. S raises growth R² from 0.901 to 0.908, but it brings the ape1 false lethal unless a glycine exit is added (section 7).
 
 ## Next steps
 
-1. **Test the supported changes together** (T, symporters import-only with exporters, 6PG export closed, CoA and Oac1 fixes, propionate transports) against the full benchmark:
-   - anaerobic gpd1 gpd2 below 10%;
-   - aerobic gpd1 gpd2 viable;
-   - acetaldehyde, acetoin and mhpF-plus-acetate rescues viable;
-   - wild type at least 10%;
-   - then `validate`.
-2. **Test the corrections that were not screened:**
-   - forbid r_4570 forward (yeast oxidises D-2-hydroxyglutarate with FAD-dependent Dld2/Dld3);
+1. **Combined test of all supported changes: done** (section 7). The knockout is not lethal. If S is adopted for its own sake, two things must come with it:
+   - a glycine exit, together with the #434 exporters;
+   - a decision on hydrolysis-only peptidases.
+2. **Test the corrections that were not screened.** The r_4570 forward restriction is now part of S. Still to test:
    - r_1000 with FRD1 only (Osm1 sits in the ER and mitochondria);
    - the unsupported GPRs of r_4679 (FAA1–4) and r_1642 (YPR011C);
    - r_0119 rewritten as the Pcd1 reaction or ACP transfer;
@@ -161,7 +205,9 @@ Gurobi 13.0.1 is expected at `C:/gurobi1301/win64/matlab`; edit `initGpd.m` othe
 3. **Candidates:**
    - `runClass('T')` and `runClass('C1c')` run `strainPanel` and `validate`.
    - `runCandidate('C1' | 'C1b' | 'C2' | 'C3')` and `runSet('Badh' | 'Bpdc' | 'Cadh' | 'Cpdc')` cover the early candidates.
-   - `compareValidation({...})` prints the table above.
+   - `supportedSet` writes `supportedSet.mat` and prints the table in section 7.
+   - Then `runSupported('S')` and `runSupported('Snooac')` run `validate`, and `supportedLoo` attributes the wild-type change to single changes.
+   - `compareValidation({...})` prints the validation tables.
 4. **Explainer page:** `python page_data.py <folder with catalogue_*.tsv> > page_data.json`, then replace `__DATA__` in `page_template.html`.
 
 The only edits to the scripts since the runs: the workspace path is now read from `GPD_WS` in `initGpd.m`, `initGpdWs.m` and `prepModel.m`, instead of being hard-coded.
@@ -176,8 +222,11 @@ The only edits to the scripts since the runs: the workspace path is now read fro
 | `research_notes/` | Cited notes behind the report: families G, H partners, L, P and T |
 | `explainer/index.html` | Explainer page with the pathway map, verdicts and all tables |
 | `results/screen_pairs2/`, `results/screen_pairs3/` | Raw screen output (first screen on T with wild type ≥ 90%; complete screens on 9.1.2 and T) |
-| `results/validation/` | `validate` logs for 9.1.2, T, C1, C1b, C1c, C2, C3, Badh, Bpdc, Cadh, Cpdc. Set definitions are in `runCandidate.m`, `runSet.m` and `classMods.m`. |
-| `results/twins.tsv`, `results/classify.log`, `results/screen_gpp12.log` | Twin audit, class listing, gpp1 gpp2 screen |
+| `results/validation/` | `validate` logs for 9.1.2 (`base`), T, C1, C1b, C1c, C2, C3, Badh, Bpdc, Cadh, Cpdc, S and Snooac. Set definitions are in `runCandidate.m`, `runSet.m`, `classMods.m` and `supportedSet.m`. |
+| `results/supported_set.txt` | Output of `supportedSet`: both symporter classes and the benchmark table of section 7 |
+| `results/twins.tsv`, `results/classify.txt`, `results/screen_gpp12.txt` | Twin audit, class listing, gpp1 gpp2 screen |
+
+Logs are saved as `.txt` because the repository ignores `*.log`.
 
 Scripts by purpose:
 
@@ -186,8 +235,8 @@ Scripts by purpose:
 | Set-up and LP helpers | `initGpd`, `initGpdWs`, `baseline`, `prepModel`, `applyMods` (`'r_x'` blocks, `'r_x:fwd'` sets lb = 0, `'r_x:rev'` sets ub = 0), `classMods`, `lpSetup`, `lpGrowth`, `lpPFBA`, `koGrowth`, `completeY7`, `lpTime` |
 | Complete screens | `pairScreen2` + `mergePairs` (T, wild type ≥ 90%), `pairScreen3` + `annotate3` (9.1.2 and T, wild type ≥ 10%), `catalogue.py` |
 | Classes and audits | `classify`, `twins`, `twinEffect`, `testGpdGpp`, `screenKO` |
-| Candidate checks | `strainPanel`, `validate`, `runClass`, `runSet`, `runCandidate`, `compareValidation`, `groupA`, `richTest`, `robust` |
-| Tracing | `traceKO`, `traceP`, `traceWT`, `traceMets`, `chk` (families E and Other), `analyseSinks`, `showRxns`, `listRev` |
+| Candidate checks | `strainPanel`, `validate`, `runClass`, `runSet`, `runCandidate`, `supportedSet`, `runSupported`, `compareValidation`, `groupA`, `richTest`, `robust` |
+| Tracing | `traceKO`, `traceP`, `traceWT`, `traceMets`, `chk` (families E and Other), `supportedLoo`, `traceYKL`, `traceYKL2`, `analyseSinks`, `showRxns`, `listRev` |
 | Early exploration | `screenSingles`, `screenPairs` (stricter early thresholds), `testSets`, `autoChain`, `chainStep`, `capSweep` (flux caps, which are not allowed as curation) |
 | Explainer page | `page_data.py`, `page_template.html` |
 

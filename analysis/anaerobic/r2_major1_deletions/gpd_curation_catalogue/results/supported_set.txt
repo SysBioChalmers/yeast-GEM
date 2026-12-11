@@ -1,0 +1,45 @@
+Amino-acid/H+ symporters made import-only (23):
+  r_1173 L-glycine (YCL025C or YKR039W or YOL020W or YOR348C or YPL265W)
+  r_1183 L-alanine (YCL025C or YKR039W or YOR348C or YPL265W)
+  r_1184 L-arginine (YEL063C or YKR039W or YNL270C)
+  r_1186 L-asparagine (YCL025C or YDR508C or YKR039W or YPL265W)
+  r_1190 L-aspartate (YFL055W or YKR039W or YPL265W)
+  r_1192 L-cysteine (YBR068C or YBR069C or YCL025C or YDR046C or YDR508C or YKR039W or YOL020W)
+  r_1196 L-glutamate (YCL025C or YFL055W or YKR039W or YPL265W)
+  r_1199 L-glutamine (YCL025C or YDR508C or YKR039W or YPL265W)
+  r_1201 L-histidine (YBR069C or YGR191W or YKR039W)
+  r_1205 L-isoleucine (YBR068C or YBR069C or YCL025C or YDR046C or YKR039W)
+  r_1211 L-leucine (YBR068C or YBR069C or YCL025C or YDR046C or YDR508C or YKR039W)
+  r_1213 L-lysine (YKR039W or YNL268W)
+  r_1214 L-methionine (YBR068C or YCL025C or YDR046C or YDR508C or YGR055W or YHL036W or YKR039W)
+  r_1215 L-phenylalanine (YBR068C or YCL025C or YDR046C or YKR039W or YOL020W)
+  r_1216 L-proline (YKR039W or YOR348C)
+  r_1217 L-serine (YCL025C or YDR508C or YFL055W or YKR039W or YPL265W or YDR105C)
+  r_1218 L-threonine (YCL025C or YDR508C or YKR039W)
+  r_1219 L-tryptophan (YBR068C or YBR069C or YDR046C or YKR039W or YOL020W)
+  r_1223 L-tyrosine (YBR068C or YBR069C or YCL025C or YDR046C or YKR039W or YOL020W)
+  r_1224 L-valine (YBR068C or YBR069C or YCL025C or YDR046C or YKR039W)
+  r_1238 ornithine (YKR039W)
+  r_4356 2-aminobutanoate ()
+  r_4469 L-citrulline (YKR039W)
+Phosphoester/H+ symporters made import-only (9):
+  r_4367 N(omega)-phospho-L-arginine ()
+  r_4444 2-phospho-D-glyceric acid ()
+  r_4445 3-phosphonato-D-glycerate(3-) ()
+  r_4450 3-phospho-serine ()
+  r_4451 GMP ()
+  r_4458 6-phospho-D-gluconate ()
+  r_4459 D-mannose 1-phosphate ()
+  r_4463 AMP ()
+  r_4466 CMP ()
+
+set                                                    wt_an wt/ref   gpd1   gpd2   gpd12   gpp12 |  wt_aer  gpd12a | +acald +acoin  +acet  +mhpF |   Hom6   prop    gly
+9.1.2                                                 0.3303   1.00   1.00   1.00   0.888   0.890 |  0.8567   1.000 |  1.248  1.248  0.909  1.180 |   3.02   2.85   0.02
+T                                                     0.3303   1.00   1.00   1.00   0.888   0.890 |  0.8552   1.000 |  1.248  1.248  0.909  1.180 |   3.02   2.85   0.02
+T + amino-acid symporters                             0.3296   1.00   1.00   1.00   0.888   0.890 |  0.8547   1.000 |  1.248  1.248  0.908  1.181 |   3.03   2.86   0.00
+S: all supported, no exporters                        0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8547   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.66   0.00
+S + exporters (#434 amino acids)                      0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8547   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.66   0.00
+S + exporters + glycine exporter                      0.3169   0.96   1.00   1.00   0.875   0.877 |  0.8547   1.000 |  1.246  1.246  0.891  1.187 |   3.81   3.65   0.02
+S + exporters + Cha1 off (expression, not structural)  0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8547   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.36   0.00
+Ratios: mutants and rescues relative to the same set's anaerobic wild type; wt/ref relative to 9.1.2.
+Fluxes of the anaerobic gpd1 gpd2 (pFBA, mmol/gDW/h): Hom6-NADH r_0546, propanol r_4659, glycine r_1810.
