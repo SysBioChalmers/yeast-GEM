@@ -136,9 +136,9 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 ```
 
 ```text
-0.0811
+0.0828
 0.0109
-1.7044
+1.7086
 ```
 :::
 ::::
@@ -149,7 +149,7 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 | --- | --- | --- |
 | The growth rate is zero after an edit | A reaction that the biomass needs is blocked | Check the bounds of the exchange reactions of the medium |
 | `readYAMLmodel` is undefined, or the YAML does not read | RAVEN 2.x is on the MATLAB path | Install RAVEN 3.0.0b4 or later |
-| `loadYeastModel` warns that it is deprecated | The function is a shim | Call `loadYeastYaml` |
+| A function warns that it is deprecated | The function is a wrapper in `code/deprecated` | Call the replacement that the warning names, see [Functions](functions.md#deprecated-functions) |
 | The Python package cannot find the repository | It was installed without `-e` | Install with `pip install -e`, or set `YEAST_GEM_PATH` |
 | `applyYeastCondition` raises an error and the model is unchanged | The environment file has an invalid value or an identifier that is not in the model | Correct the file; the check runs before any change |
 

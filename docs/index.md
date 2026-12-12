@@ -55,7 +55,7 @@ fprintf('Growth rate: %.4f h-1\n', sol.f);
 ```
 
 ```text
-Growth rate: 0.0811 h-1
+Growth rate: 0.0828 h-1
 ```
 :::
 :::{tab-item} 🐍 Python
@@ -70,7 +70,7 @@ print(f"Growth rate: {sol.objective_value:.4f} h-1")
 ```
 
 ```text
-Growth rate: 0.0811 h-1
+Growth rate: 0.0828 h-1
 ```
 :::
 ::::
@@ -117,6 +117,7 @@ The model and the repository are released under the [Creative Commons Attributio
 
 model/index
 guide/getting-started
+guide/functions
 guide/curating
 ecosystem
 ```

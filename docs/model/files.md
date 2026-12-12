@@ -35,3 +35,7 @@ Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `
 | `data/annotation` | Report on the consistency of the cross-references |
 | `data/modelCuration` | Data files of past curation scripts |
 | `data/yeastgem` | `config.yml`, the identifiers and layouts of the biomass, GAM and NGAM that the functions read |
+
+## Code
+
+The `code` folder holds the MATLAB functions, in the folders `code/modelCuration`, `code/modelTests`, `code/missingFields` and `code/otherChanges`, and the Python package `yeastgem` in `code/python`. The folder `code/deprecated` holds wrappers that will be removed in a future version. The functions are listed in [Functions](../guide/functions.md).

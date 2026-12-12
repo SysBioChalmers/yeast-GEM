@@ -36,7 +36,7 @@ save_yeast_yaml(model)
 ::::
 
 4. Add a row to `reactions.tsv`, `metabolites.tsv` or `genes.tsv` for each new entity, and an entry in `data/deprecatedIdentifiers` for each removed reaction or metabolite.
-5. If the change is computed, from a data file or as one rule applied to many entities, save the code as a curation script in `code/modelCuration`, named after the issue.
+5. If the change is computed, from a data file or as one rule applied to many entities, save the code as a curation script in `code/modelCuration`, named after the issue. Call the functions of RAVEN and `yeastgem` for the biomass, maintenance and SBO terms, not the functions in `code/deprecated`, see [Functions](functions.md).
 6. Add a line that describes the change under the heading `Unreleased` of `history.md`.
 7. Open a pull request against `develop`, and describe what changed and the evidence for it.
 

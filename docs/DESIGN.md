@@ -66,3 +66,4 @@ Home; Installation; The model (overview with environments and validation, conten
 - 2026-12-12: the Installation page is removed. The model files need no installation; set-up is only needed for the functions, which need RAVEN or raven-toolbox, so it is a section of Getting started that links to their documentation for the solver.
 - 2026-12-12: the footer of every page links to the lab and to the documentation of RAVEN and GECKO (`_templates/site-footer.html`), as the sibling sites do.
 - 2026-12-12: page views are counted with GoatCounter (`yeast-gem.goatcounter.com`), which sets no cookies.
+- 2026-12-12: a Functions page (`guide/functions.md`) lists the MATLAB and Python function pairs and the deprecated functions, written by hand because the function names come from RAVEN and `yeastgem`; `check_names.py` verifies the `yeastgem` and yeast-GEM names, and the RAVEN names are in `known_names.txt`.
