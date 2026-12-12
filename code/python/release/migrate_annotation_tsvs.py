@@ -1,7 +1,6 @@
 """Independent verification for the annotation-tsv migration (yeast-GEM#379).
 
-The migration itself runs through real MATLAB
-(``code/modelCuration/migrateAnnotationTsvs.m``): it extracts reaction,
+The migration itself ran through MATLAB: it extracts reaction,
 metabolite and gene cross-reference annotation (KEGG, BiGG, ChEBI,
 MetaNetX, EC codes, UniProt) out of ``model/yeast-GEM.yml`` into
 ``model/reactions.tsv``, ``model/metabolites.tsv`` and

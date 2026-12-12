@@ -86,14 +86,15 @@ mod_data = zeros(size(exp_data));
 solresult = zeros(length(model_origin.rxns),length(exp_data(:,1)));
 
 if mode1 == 2
-    model_origin = applyEnvironment(model_origin,'anaerobic');
+    model_origin = applyYeastCondition(model_origin,'anaerobic');
 end
 
 if strcmp(mode2,'N')
     % P content in NH3-lim 0.1/h chemostat, per 10.1016/j.femsyr.2005.04.003
-    model_origin = scaleBioMass(model_origin,'protein',0.28,'',false);
+    cfg = yeastConfig();
+    model_origin = scaleBiomassFraction(model_origin,cfg,'protein',0.28);
     % Assume that RNA decreased by the same amount (40%)
-    model_origin = scaleBioMass(model_origin,'RNA',0.0329,'carbohydrate',false);
+    model_origin = scaleBiomassFraction(model_origin,cfg,'RNA',0.0329,'balanceOut','carbohydrate');
     % Glutamate synthase derepressed under nitrogen limitation
     model_origin = setParam(model_origin,'ub','r_0472',1000);
     % Glycine cleavage system is derepressed under nitrogen limitation

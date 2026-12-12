@@ -1,43 +1,62 @@
 name: Release
 
-# Cuts a release branch from develop, runs the Python side of the release
-# (code/python/release/increase_version.py -- stamps the version, runs the
-# model tests, refreshes the derived docs), regenerates the binary model
-# files with RAVEN, takes a memote snapshot, and opens the release PR into
-# main for a human to approve. On merge, tags the release, publishes it on
-# GitHub, and opens the sync-back PR into develop.
+# Cuts a release branch from develop, and builds the release in Python with
+# code/python/release/increase_version.py: it names the release in history.md,
+# stamps the version, runs the model tests, refreshes the derived docs, and
+# writes the model files (.xml, .txt, .xlsx, .mat) with raven-toolbox. Takes a
+# memote snapshot, and opens the release pull request into main for a human to
+# approve. Once it is merged, tags the release, publishes it on GitHub with its
+# history.md entries as the notes, closes the issues labelled `fixed in develop`
+# whose fix it contains, and opens the sync-back pull request into develop.
 #
-# See .github/CONTRIBUTING.md, "Releasing a new version", for the routine
-# this replaces, and the scratchpad plan this was built from for the
-# reasoning behind cutting from develop rather than main.
+# The release notes come from history.md, which pull requests fill under its
+# Unreleased heading.
+#
+# See .github/MAINTAINING.md, "Releasing a new version", for the steps around it.
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "New version, e.g. 9.1.1 -- must match the top heading in history.md"
-        required: true
-  pull_request:
-    types: [closed]
+        description: "New version to cut, e.g. 9.1.2 (run the workflow from develop)"
+        required: false
+      finalize_version:
+        description: "Version already merged into main, to tag and publish"
+        required: false
+  # The release is finalized from the push to main, not from the release pull
+  # request being closed: the head branch is deleted on merge, which takes the
+  # merge ref of a pull_request event with it, so that run is not reliably
+  # created. A push to main always produces a run and reads the workflow from
+  # main itself. Every
+  # push is handled, because the job does nothing once the version in
+  # version.txt is released.
+  push:
     branches: [main]
 
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: release
   cancel-in-progress: false
 
+env:
+  # Generated or stamped at release time, tracked on main only. Kept in one
+  # place because the build commit and the sync-back need the same list;
+  # branch-hygiene.yml rejects them on develop.
+  RELEASE_ONLY_FILES: >-
+    model/yeast-GEM.mat model/yeast-GEM.txt model/yeast-GEM.xlsx
+    model/yeast-GEM.xml version.txt
+
 jobs:
-  # --- Cut the branch --------------------------------------------------
+  # --- Cut the branch ------------------------------------------------------
 
   cut:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.version != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    outputs:
-      branch: release/${{ github.event.inputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,28 +69,29 @@ jobs:
       - name: Install yeastgem
         run: pip install -e code/python/
 
-      # Fails loudly here, before a branch exists, rather than partway
-      # through the build job.
-      - name: Validate the version
+      # Fails here, before a branch exists, rather than partway through the
+      # build job. Reads the current version from origin/main, since develop
+      # does not track version.txt.
+      - name: Validate the version and history.md
         run: |
           python code/python/release/increase_version.py validate \
-            --version "${{ github.event.inputs.version }}"
+            --version "${{ inputs.version }}"
 
       - name: Cut the release branch
         run: |
-          git checkout -b "release/${{ github.event.inputs.version }}"
-          git push origin "release/${{ github.event.inputs.version }}"
+          git checkout -b "release/${{ inputs.version }}"
+          git push origin "release/${{ inputs.version }}"
 
-  # --- Python side of the release ---------------------------------------
+  # --- Build the release ---------------------------------------------------
 
   build:
     needs: cut
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.cut.outputs.branch }}
+          ref: release/${{ inputs.version }}
 
       - uses: actions/setup-python@v6
         with:
@@ -90,95 +110,39 @@ jobs:
           LICENSEID: ${{ secrets.GUROBI_LICENSEID }}
         run: python code/python/tests/ci/pipeline.py licence
 
-      - name: Run the release build
+      # Names the release in history.md, stamps model/yeast-GEM.yml, runs the
+      # model tests, refreshes README.md and data/testResults, writes
+      # version.txt, and writes model/yeast-GEM.{xml,txt,xlsx,mat} and
+      # model/dependencies.txt with raven-toolbox.
+      - name: Build the release
         run: |
           python code/python/release/increase_version.py build \
-            --version "${{ github.event.inputs.version }}"
+            --version "${{ inputs.version }}"
 
       # release/X.Y.Z is not protected, so the default token can push to it
-      # directly -- everything into main or develop still goes through a
-      # reviewed PR.
+      # directly. Everything into main or develop still goes through a
+      # reviewed pull request. The release-only files are ignored on develop,
+      # hence -f.
       - name: Commit
         run: |
           git config user.name "yeast-gem-bot"
           git config user.email "yeast-gem-bot@users.noreply.github.com"
-          git add version.txt model/yeast-GEM.yml README.md data/testResults/
-          git commit -m "chore: version ${{ github.event.inputs.version }}"
+          git add -f $RELEASE_ONLY_FILES
+          git add model/yeast-GEM.yml model/dependencies.txt history.md \
+            README.md data/testResults/
+          git commit -m "chore: version ${{ inputs.version }}"
           git push
 
-  # --- Binary model files (RAVEN, MATLAB) --------------------------------
-  #
-  # UNVERIFIED. Everything above this point was tested against the real
-  # repository before this workflow was written -- this job was not, since
-  # doing so needs a MATLAB run this environment cannot perform. Treat the
-  # first real run of this job as a dry run: watch it, and check the
-  # binaries it produces before trusting them.
+  # --- Memote, then open the release pull request ---------------------------
 
-  export-binaries:
+  open-pr:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: release/${{ github.event.inputs.version }}
-
-      # getToolboxVersion walks up to a .git directory to find RAVEN's
-      # version for model/dependencies.txt, so RAVEN has to be an
-      # actual checkout (which actions/checkout provides), not an
-      # extracted release archive -- see `git log -- code/increaseVersion.m`
-      # (removed; this job replaces it) for why this bit a release before.
-      #
-      # v3.0.0-rc1, not main or develop: readYAMLmodel/writeYAMLmodel/
-      # exportForGit only agree with the model/yeast-GEM.yml format written
-      # by raven-toolbox>=0.4.0 (adopted in yeast-GEM #396/#397) as of RAVEN
-      # #698/#699, which shipped in v3.0.0-rc1 but are still absent from
-      # main/develop and from every released 2.11.x. Move this to a
-      # stable release tag once RAVEN cuts one that includes them.
-      - name: Checkout RAVEN
-        uses: actions/checkout@v7
-        with:
-          repository: SysBioChalmers/RAVEN
-          ref: v3.0.0-rc1
-          path: RAVEN
-
-      - uses: matlab-actions/setup-matlab@v3
-
-      # exportForGit alone, not commitYeastModel: commitYeastModel
-      # independently re-applies minimal media, re-adds SBO terms,
-      # re-validates and re-checks growth by design (it never trusts that
-      # saveYeastYaml already ran) -- all needing a solver, all
-      # re-deriving what the Python build step already wrote and already
-      # tested. exportForGit just writes the four derived files from the
-      # .yml the Python step stamped.
-      - name: Export .xml, .txt, .xlsx and .mat
-        uses: matlab-actions/run-command@v3
-        with:
-          command: |
-            addpath(genpath('RAVEN'));
-            cd model;
-            model = readYAMLmodel('yeast-GEM.yml');
-            exportForGit(model, 'yeast-GEM', '.', {'xml', 'txt', 'xlsx', 'mat'}, false, false);
-
-      - name: Commit
-        run: |
-          git config user.name "yeast-gem-bot"
-          git config user.email "yeast-gem-bot@users.noreply.github.com"
-          git add -f model/yeast-GEM.xml model/yeast-GEM.txt \
-            model/yeast-GEM.xlsx model/yeast-GEM.mat model/dependencies.txt
-          git commit -m "chore: export model files for ${{ github.event.inputs.version }}"
-          git push
-
-  # --- Memote, then open the PR ------------------------------------------
-
-  open-pr:
-    needs: export-binaries
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: release/${{ github.event.inputs.version }}
+          ref: release/${{ inputs.version }}
 
       - uses: actions/checkout@v7
         with:
@@ -200,13 +164,10 @@ jobs:
           python -m pip install "pip<24.1"
           pip install -r code/requirements/requirements.txt
 
-      # Visible before approval rather than discovered after merge --
-      # the whole point of moving this here from the release: published
-      # trigger. That trigger still exists on memote-release.yml as a
-      # fallback for a release published by hand outside this workflow,
-      # since a GITHUB_TOKEN-authored release from the finalize job below
-      # will not fire it (GITHUB_TOKEN actions do not trigger further
-      # workflow runs).
+      # Visible before approval rather than discovered after merge.
+      # memote-release.yml still takes a snapshot when a release is published
+      # by hand, since a release that the finalize job below publishes with
+      # GITHUB_TOKEN does not trigger other workflows.
       - name: Memote snapshot
         run: |
           memote report snapshot --solver-timeout 30 \
@@ -221,29 +182,46 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_user_name: yeast-gem-bot
-          commit_message: "chore: memote snapshot for ${{ github.event.inputs.version }}"
+          commit_message: "chore: memote snapshot for ${{ inputs.version }}"
           file_pattern: release_report.html
           branch: gh-pages
           repository: gh-pages-repo
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # The description shows the release notes for review; they are read
+      # from history.md again when the release is published.
       - name: Open the release pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
         run: |
-          gh pr create --base main --head "release/${{ github.event.inputs.version }}" \
-            --title "chore: version ${{ github.event.inputs.version }}" \
-            --body "Automated release build for ${{ github.event.inputs.version }}. Review the model-quality and validation-metrics comment below, and the [memote snapshot](https://sysbiochalmers.github.io/yeast-GEM/release_report.html), before approving."
+          {
+            echo "Automated release build for $VERSION. Review the Model QC comment and the [memote snapshot](https://sysbiochalmers.github.io/yeast-GEM/release_report.html) before approving."
+            echo
+            echo "Merge with **Create a merge commit**, never squash: \`main\` must contain the commits of \`develop\`, or the next release conflicts with it. Merging tags v$VERSION, publishes the release with the notes below, and opens the sync-back pull request into \`develop\`."
+            echo
+            echo "## Release notes, from history.md"
+            echo
+            awk -v heading="### yeast $VERSION:" '
+              $0 == heading { found=1; next }
+              found && /^### / { exit }
+              found { print }
+            ' history.md
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "release/$VERSION" \
+            --title "chore: version $VERSION" --body-file "$RUNNER_TEMP/body.md"
 
-  # --- On merge: tag, release, sync back ----------------------------------
+  # --- Once merged: tag, publish, close issues, sync back -------------------
 
   finalize:
+    # Driven by the push to main that lands a release, with a dispatch fallback
+    # for a release that has already landed. Does nothing once the version in
+    # version.txt is released, so an ordinary push to main, a re-run or a
+    # release published by hand are all safe.
     if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.merged == true &&
-      github.event.pull_request.base.ref == 'main' &&
-      startsWith(github.event.pull_request.head.ref, 'release/')
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.finalize_version != '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -252,49 +230,126 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      # The tag keeps the "vX.Y.Z" form (matches every existing tag), but
-      # the release title and body follow the "yeast X.Y.Z" / history.md
-      # convention already used by every release published before this
-      # workflow existed.
-      - name: Extract the history.md entry for this version
+      # version.txt on main is what the build stamped, so it names the release
+      # that has landed; the dispatch input overrides it for an older one.
+      - name: Work out which version to release
+        id: v
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          version="${{ github.event.pull_request.head.ref }}"
-          version="${version#release/}"
+          version="${{ inputs.finalize_version }}"
+          [ -n "$version" ] || version="$(tr -d '[:space:]' < version.txt)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "Release v$version already exists; nothing to finalize."
+            echo "todo=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "todo=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Fails on purpose when the section is missing or empty: a release that
+      # reaches main without notes should stop rather than publish an empty one.
+      - name: Take the release notes from history.md
+        if: steps.v.outputs.todo == 'true'
+        run: |
+          version="${{ steps.v.outputs.version }}"
           awk -v heading="### yeast $version:" '
             $0 == heading { found=1; next }
             found && /^### / { exit }
             found { print }
-          ' history.md > release_notes.md
+          ' history.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::history.md has no entries under '### yeast $version:'"
+            exit 1
+          fi
 
+      # The tag keeps the "vX.Y.Z" form of every existing tag, and the release
+      # title the "yeast X.Y.Z" form of every earlier release.
       - name: Tag and publish the release
+        if: steps.v.outputs.todo == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          version="${{ github.event.pull_request.head.ref }}"
-          version="${version#release/}"
+          version="${{ steps.v.outputs.version }}"
           gh release create "v$version" --target main --title "yeast $version" \
-            --notes-file release_notes.md
+            --notes-file "$RUNNER_TEMP/notes.md"
 
-      # Everything except the binaries and version.txt: main after the
-      # release is develop plus a reviewable series of commits (the release
-      # branch's own history), so this is an ordinary merge rather than the
-      # kind of merge-commit-only content that caused the divergence this
-      # replaced.
-      - name: Open the sync-back pull request into develop
+      # Closes the issues labelled `fixed in develop` (see issue-labels.yml)
+      # whose fix is in this release. An issue counts as released only if
+      # every merged pull request into develop that references it has its
+      # merge commit on main. An issue fixed over several pull requests, or by
+      # one merged after the release branch was cut, stays open with its label
+      # until the release that has them all.
+      - name: Close the issues fixed in this release
+        if: steps.v.outputs.todo == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          version="${{ github.event.pull_request.head.ref }}"
-          version="${version#release/}"
+          version="${{ steps.v.outputs.version }}"
+          url="https://github.com/${{ github.repository }}/releases/tag/v$version"
+          for n in $(gh issue list --label "fixed in develop" --state open \
+                       --limit 500 --json number --jq '.[].number'); do
+            found=0
+            pending=""
+            for pr in $(gh api --paginate "repos/${{ github.repository }}/issues/$n/timeline" \
+                          --jq '.[] | select(.event == "cross-referenced")
+                                    | .source.issue
+                                    | select(.pull_request.merged_at != null)
+                                    | .number' | sort -u); do
+              sha=$(gh api "repos/${{ github.repository }}/pulls/$pr" \
+                      --jq 'select(.base.ref == "develop") | .merge_commit_sha')
+              [ -n "$sha" ] || continue
+              found=$((found + 1))
+              git merge-base --is-ancestor "$sha" HEAD || pending="$pending #$pr"
+            done
+            if [ "$found" -gt 0 ] && [ -z "$pending" ]; then
+              gh issue edit "$n" --remove-label "fixed in develop"
+              gh issue close "$n" --reason completed --comment "Fixed in [yeast $version]($url)."
+              echo "#$n closed"
+            elif [ "$found" -eq 0 ]; then
+              echo "::warning::#$n is labelled 'fixed in develop', but no merged pull request into develop references it; left open"
+            else
+              echo "#$n left open: not yet released:$pending"
+            fi
+          done
+
+      # Merges main into develop without the release-only files, and keeps
+      # develop's README.md and model/yeast-GEM.yml: the release stamped the
+      # statistics into the README and the version into the model, and develop
+      # stays a model ahead of the last release rather than at a version.
+      - name: Open the sync-back pull request into develop
+        if: steps.v.outputs.todo == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="${{ steps.v.outputs.version }}"
+          if git ls-remote --exit-code --heads origin "sync/main-to-develop-$version" >/dev/null 2>&1; then
+            echo "sync/main-to-develop-$version already exists; leaving it alone."
+            exit 0
+          fi
           git config user.name "yeast-gem-bot"
           git config user.email "yeast-gem-bot@users.noreply.github.com"
           git fetch origin develop
           git checkout -b "sync/main-to-develop-$version" origin/develop
-          git merge --no-commit --no-ff origin/main
-          git rm --cached model/yeast-GEM.mat model/yeast-GEM.xlsx \
-            model/yeast-GEM.xml model/yeast-GEM.txt version.txt
-          git commit -m "chore: merge main into develop after $version, without binaries or version.txt"
+          # A conflict in README.md or model/yeast-GEM.yml is resolved below
+          # by keeping develop's; a conflict anywhere else stops the job.
+          git merge --no-commit --no-ff origin/main || true
+          git rm --cached --ignore-unmatch $RELEASE_ONLY_FILES
+          git checkout origin/develop -- README.md model/yeast-GEM.yml
+          conflicts=$(git diff --name-only --diff-filter=U)
+          if [ -n "$conflicts" ]; then
+            echo "::error::merging main into develop conflicts in: $conflicts. Merge it by hand on sync/main-to-develop-$version."
+            exit 1
+          fi
+          git commit -m "chore: merge main into develop after $version, without the release-only files"
           git push origin "sync/main-to-develop-$version"
+          cat > "$RUNNER_TEMP/body.md" <<EOF
+          Brings $version back into \`develop\`, keeping the release-only files off it (see branch-hygiene.yml), and keeping \`develop\`'s \`README.md\` and \`model/yeast-GEM.yml\`, which the release stamped.
+
+          Merge with **Create a merge commit**, never squash: \`develop\` must contain the release commit of \`main\`, or the next release conflicts with it.
+
+          If pull requests were merged into \`develop\` after the release branch was cut, move their lines in \`history.md\` from under \`### yeast $version:\` to a new \`### Unreleased:\` heading in this pull request.
+          EOF
           gh pr create --base develop --head "sync/main-to-develop-$version" \
             --title "chore: sync main into develop after $version" \
-            --body "Brings $version back into develop, keeping the binary model files, .xml/.txt and version.txt off it. See branch-hygiene.yml, which would otherwise flag them."
+            --body-file "$RUNNER_TEMP/body.md"

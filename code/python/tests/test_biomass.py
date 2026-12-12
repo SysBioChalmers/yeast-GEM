@@ -2,7 +2,7 @@
 
 Unit-level coverage of the generic biomass mechanism lives upstream in
 ``raven_toolbox/tests/test_biomass.py``; here we just confirm that the
-yeast config (loaded from ``data/yeastgem/ids.yml``) talks to the
+yeast config (loaded from ``data/yeastgem/config.yml``) talks to the
 upstream API correctly on the real ~4100-reaction model.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from yeastgem import biomass
 def test_yeast_biomass_config_components(model):
     cfg = biomass.yeast_biomass_config()
     names = {c.name for c in cfg.components}
-    # Mirrors ids.yml::biomass_components.
+    # Mirrors config.yml::biomass_components.
     assert names == {
         "protein", "carbohydrate", "RNA", "DNA",
         "lipid_backbone", "ion", "cofactor",
@@ -96,3 +96,21 @@ def test_degree_of_reduction_matches_experiment(model):
     assert degree == pytest.approx(biomass.EXPERIMENTAL_DEGREE_OF_REDUCTION, abs=0.05)
     # about 0.041 C-mol per gDW (24.4 g per C-mol)
     assert cmol == pytest.approx(0.041, abs=0.002)
+
+
+def test_rescale_lipid_backbone_scales_the_chain_with_it(model):
+    mutated = model.copy()
+    by_name = {r.name: r for r in mutated.reactions}
+    backbone = by_name["lipid backbone pseudoreaction"]
+    chain = by_name["lipid chain pseudoreaction"]
+    before = {r.id: dict(r.metabolites) for r in (backbone, chain)}
+    biomass.rescale_pseudoreaction(mutated, "lipid_backbone", 2.0)
+    for rxn, product in ((backbone, "lipid backbone"), (chain, "lipid chain")):
+        for met, coef in before[rxn.id].items():
+            if met.name == product:
+                # the product keeps its coefficient
+                assert rxn.metabolites[met] == pytest.approx(coef)
+            elif not met.charge:
+                assert rxn.metabolites[met] == pytest.approx(2 * coef)
+        total_charge = sum((m.charge or 0) * c for m, c in rxn.metabolites.items())
+        assert total_charge == pytest.approx(0)
