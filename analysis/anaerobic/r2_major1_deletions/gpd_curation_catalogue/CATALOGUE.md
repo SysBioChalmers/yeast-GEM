@@ -43,21 +43,23 @@ Which model changes make the gpd1 gpd2 double knockout (YDL022W, YOL059W) lethal
 
 ### yeast-GEM 9.1.2: 106 minimal sets (3 single changes, 103 pairs)
 
+Family letters: A stops ethanol formation, B blocks pyruvate decarboxylase, C removes Hom6-NADH, D blocks the pentose phosphate pathway, E stops transport into the ER membrane and lipid particles, F closes glycine and propanol exits. The file names in `research_notes/`, the function names `traceP` and `chk`, and the generated page `explainer/index.html` with its source `scripts/page_template.html` keep the earlier letters: E (now A), Other (B), H (C), P (D), L (E), G (F).
+
 | Family | Sets | Wild type, anaerobic | Aerobic gpd1 gpd2 viable | What the changes do in the model |
 |---|---|---|---|---|
-| E | 3 | 39% | 3 of 3 | Stop ethanol formation or export (single changes). |
-| H | 24 | 95–99% | 24 of 24 | Remove the NADH version of homoserine dehydrogenase (r_0546), which is the entry to the threonine → propanol / glycine NADH sink. A second change closes one of the remaining sinks: the 2-hydroxyglutarate / propionate loop, propanol formation, or a smaller one. |
-| P | 60 | 59–84% | 46 of 60 | Block the oxidative or non-oxidative pentose phosphate pathway, plus a partner. Not traced. |
-| L | 9 | 100% | 0 of 9 | Stop NADPH, NADP+ or DHAP entering the ER-membrane and lipid-particle compartments. This cuts the acyl-DHAP route to lipid backbones, so the aerobic double knockout dies too. |
-| G | 9 | 100% | 9 of 9 | Close one glycine exit (Gly1, glycine export or glycine exchange) and one propanol exit (Adh on propanal, propanol transport or propanol exchange). |
-| Other | 1 | 10% | 1 of 1 | Block pyruvate decarboxylase and the maintenance reaction. |
+| A | 3 | 39% | 3 of 3 | Stop ethanol formation or export (single changes). |
+| C | 24 | 95–99% | 24 of 24 | Remove the NADH version of homoserine dehydrogenase (r_0546), which is the entry to the threonine → propanol / glycine NADH sink. A second change closes one of the remaining sinks: the 2-hydroxyglutarate / propionate loop, propanol formation, or a smaller one. |
+| D | 60 | 59–84% | 46 of 60 | Block the oxidative or non-oxidative pentose phosphate pathway, plus a partner. Not traced. |
+| E | 9 | 100% | 0 of 9 | Stop NADPH, NADP+ or DHAP entering the ER-membrane and lipid-particle compartments. This cuts the acyl-DHAP route to lipid backbones, so the aerobic double knockout dies too. |
+| F | 9 | 100% | 9 of 9 | Close one glycine exit (Gly1, glycine export or glycine exchange) and one propanol exit (Adh on propanal, propanol transport or propanol exchange). |
+| B | 1 | 10% | 1 of 1 | Block pyruvate decarboxylase and the maintenance reaction. |
 
 ### 9.1.2 plus T: 50 minimal sets
 
 36 of the 50 sets also work on 9.1.2 alone. The 14 that need T are:
-- **H:** removing Hom6-NADH (r_0546) on its own.
-- **P:** blocking glucose-6-phosphate dehydrogenase (r_0466) or 6-phosphogluconolactonase (r_0091) on its own, plus 8 pentose phosphate pathway pairs that also close 6-phosphogluconate export.
-- **G:** closing a glycine exit together with blocking Pdc on 2-oxobutanoate (r_4651).
+- **C:** removing Hom6-NADH (r_0546) on its own.
+- **D:** blocking glucose-6-phosphate dehydrogenase (r_0466) or 6-phosphogluconolactonase (r_0091) on its own, plus 8 pentose phosphate pathway pairs that also close 6-phosphogluconate export.
+- **F:** closing a glycine exit together with blocking Pdc on 2-oxobutanoate (r_4651).
 
 ### GPR route
 
@@ -84,14 +86,14 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 
 | Family | Sets | Wild type, anaerobic | Aerobic gpd1 gpd2 viable |
 |---|---|---|---|
-| E: Stop ethanol formation | 3 | 39% | 3 of 3 |
-| H: Remove Hom6-NADH (r_0546) | 24 | 95–99% | 24 of 24 |
-| P: Block the pentose phosphate pathway | 60 | 59–84% | 46 of 60 |
-| L: Stop NADPH, NADP+ or DHAP entering the ER-membrane and lipid-particle compartments | 9 | 100% | 0 of 9 |
-| G: Close a glycine sink and a propanol sink | 9 | 100% | 9 of 9 |
-| O: Other | 1 | 10% | 1 of 1 |
+| A: Stop ethanol formation | 3 | 39% | 3 of 3 |
+| C: Remove Hom6-NADH (r_0546) | 24 | 95–99% | 24 of 24 |
+| D: Block the pentose phosphate pathway | 60 | 59–84% | 46 of 60 |
+| E: Stop NADPH, NADP+ or DHAP entering the ER-membrane and lipid-particle compartments | 9 | 100% | 0 of 9 |
+| F: Close a glycine sink and a propanol sink | 9 | 100% | 9 of 9 |
+| B: Other | 1 | 10% | 1 of 1 |
 
-#### E: Stop ethanol formation (3)
+#### A: Stop ethanol formation (3)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|
@@ -99,7 +101,7 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 | r_1762 forbid forward: ethanol transport (transport; no gene) | – | 39% | 100% | 100% |
 | r_2115 block: alcohol dehydrogenase, (acetaldehyde to ethanol) (enzyme; YBR145W or YOL086C) | – | 39% | 100% | 100% |
 
-#### H: Remove Hom6-NADH (r_0546) (24)
+#### C: Remove Hom6-NADH (r_0546) (24)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|
@@ -128,7 +130,7 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 | r_0546 block: homoserine dehydrogenase (NADH) (enzyme; YJR139C) | r_4783 forbid forward: oxaloacetate/sulphate antiport, mitochondrial (transport; YKL120W) | 95% | 100% | 100% |
 | r_0546 block: homoserine dehydrogenase (NADH) (enzyme; YJR139C) | r_4784 forbid reverse: malate/sulphate antiport, mitochondrial (transport; YKL120W) | 95% | 100% | 100% |
 
-#### P: Block the pentose phosphate pathway (60)
+#### D: Block the pentose phosphate pathway (60)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|
@@ -193,7 +195,7 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 | r_0466 block: glucose 6-phosphate dehydrogenase (enzyme; YNL241C) | r_1832 forbid forward: H+ exchange (exchange; no gene) | 59% | 100% | 100% |
 | r_0889 block: phosphogluconate dehydrogenase (enzyme; YGR256W or YHR183W) | r_1832 forbid forward: H+ exchange (exchange; no gene) | 59% | 100% | 100% |
 
-#### L: Stop NADPH, NADP+ or DHAP entering the ER-membrane and lipid-particle compartments (9)
+#### E: Stop NADPH, NADP+ or DHAP entering the ER-membrane and lipid-particle compartments (9)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|
@@ -207,7 +209,7 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 | r_3535 forbid forward: dihydroxyacetone phosphate transport, cytoplasm-ER membrane (transport; no gene) | r_3583 forbid forward: NADPH transport, cytoplasm-lipid particle (transport; no gene) | 100% | 100% | -0% |
 | r_3535 forbid forward: dihydroxyacetone phosphate transport, cytoplasm-ER membrane (transport; no gene) | r_3584 forbid reverse: NADP(+) transport, cytoplasm-lipid particle (transport; no gene) | 100% | 100% | -0% |
 
-#### G: Close a glycine sink and a propanol sink (9)
+#### F: Close a glycine sink and a propanol sink (9)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|
@@ -221,7 +223,7 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 | r_1173 forbid reverse: glycine transport (transport; YCL025C or YKR039W or YOL020W or YOR348C or YPL265W) | r_4659 block: propanol exchange (exchange; no gene) | 100% | 100% | 100% |
 | r_1173 forbid reverse: glycine transport (transport; YCL025C or YKR039W or YOL020W or YOR348C or YPL265W) | r_4652 block: aldehyde dehydrogenase (1-propanol, NAD) (enzyme; YBR145W or YDL168W or YOL086C) | 100% | 100% | 100% |
 
-#### O: Other (1)
+#### B: Other (1)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|
@@ -235,17 +237,17 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 
 | Family | Sets | Wild type, anaerobic | Aerobic gpd1 gpd2 viable |
 |---|---|---|---|
-| H: Remove Hom6-NADH (r_0546) | 1 | 99% | 1 of 1 |
-| P: Block the pentose phosphate pathway | 10 | 84–86% | 10 of 10 |
-| G: Close a glycine sink and a propanol sink | 3 | 100% | 3 of 3 |
+| C: Remove Hom6-NADH (r_0546) | 1 | 99% | 1 of 1 |
+| D: Block the pentose phosphate pathway | 10 | 84–86% | 10 of 10 |
+| F: Close a glycine sink and a propanol sink | 3 | 100% | 3 of 3 |
 
-#### H: Remove Hom6-NADH (r_0546) (1)
+#### C: Remove Hom6-NADH (r_0546) (1)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|
 | r_0546 block: homoserine dehydrogenase (NADH) (enzyme; YJR139C) | – | 99% | 100% | 100% |
 
-#### P: Block the pentose phosphate pathway (10)
+#### D: Block the pentose phosphate pathway (10)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|
@@ -260,7 +262,7 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 | r_0889 block: phosphogluconate dehydrogenase (enzyme; YGR256W or YHR183W) | r_4458 forbid reverse: 6-Phospho-D-gluconate transport in/out via proton symport (transport; no gene) | 84% | 100% | 100% |
 | r_0889 block: phosphogluconate dehydrogenase (enzyme; YGR256W or YHR183W) | r_4538 block: 6-phospho-D-gluconate exchange (exchange; no gene) | 84% | 100% | 100% |
 
-#### G: Close a glycine sink and a propanol sink (3)
+#### F: Close a glycine sink and a propanol sink (3)
 
 | Change 1 | Change 2 | Wild type, anaerobic | gpd2 | Aerobic gpd1 gpd2 |
 |---|---|---|---|---|

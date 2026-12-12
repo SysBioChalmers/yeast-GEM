@@ -78,28 +78,30 @@ The model gpp1 gpp2 double knockout also grows anaerobically (0.89 of wild type 
   - On 9.1.2: 428 such changes, about 120,000 LPs, 619 lethal sets, 106 minimal.
   - On T: 1016 lethal sets, 50 minimal (14 of them need T).
 
+Family letters: A stops ethanol formation, B blocks pyruvate decarboxylase, C removes Hom6-NADH, D blocks the pentose phosphate pathway, E stops transport into the ER membrane and lipid particles, F closes glycine and propanol exits. The file names in `research_notes/`, the function names `traceP` and `chk`, and the generated page `explainer/index.html` with its source `scripts/page_template.html` keep the earlier letters: E (now A), Other (B), H (C), P (D), L (E), G (F).
+
 | Family | Sets (9.1.2 + need T) | Wild type, anaerobic | Aerobic double knockout grows |
 |---|---|---|---|
-| E: stop ethanol formation | 3 | 39% | 3 of 3 |
-| H: remove Hom6-NADH (+ a partner on 9.1.2) | 24 + 1 | 95–99% | 25 of 25 |
-| P: block the pentose phosphate pathway (+ partner) | 60 + 10 | 59–86% | 56 of 70 |
-| L: cut NADPH/DHAP transport into ER membrane and lipid particles | 9 | 100% | 0 of 9 |
-| G: close a glycine exit and a propanol exit | 9 + 3 | 100% | 12 of 12 |
-| Other: Pdc block + maintenance block | 1 + 1 | 10% | 2 of 2 |
+| A: stop ethanol formation | 3 | 39% | 3 of 3 |
+| C: remove Hom6-NADH (+ a partner on 9.1.2) | 24 + 1 | 95–99% | 25 of 25 |
+| D: block the pentose phosphate pathway (+ partner) | 60 + 10 | 59–86% | 56 of 70 |
+| E: cut NADPH/DHAP transport into ER membrane and lipid particles | 9 | 100% | 0 of 9 |
+| F: close a glycine exit and a propanol exit | 9 + 3 | 100% | 12 of 12 |
+| B: Pdc block + maintenance block | 1 + 1 | 10% | 2 of 2 |
 
 - **GPR route:** tying a reaction to GPD1 or GPD2 kills the knockout for 257 reactions on 9.1.2 (263 on T). For all but a few of them the wild type also needs the reaction, so the result is trivial.
-- **Mechanism of family P:** without the oxidative PPP, NADPH comes from Ald6 (acetaldehyde → acetate). Every acetaldehyde that goes this way is one fewer that takes up NADH as ethanol, so the threonine route stops being a net NADH sink (`traceP.m`).
+- **Mechanism of family D:** without the oxidative PPP, NADPH comes from Ald6 (acetaldehyde → acetate). Every acetaldehyde that goes this way is one fewer that takes up NADH as ethanol, so the threonine route stops being a net NADH sink (`traceP.m`).
 
 ### 6. Literature check (`reports/Evidence for gpd1 gpd2 curations.md`)
 
 | Family | Verdict |
 |---|---|
-| E | Contradicted: ethanol is the main fermentation product and leaves by diffusion. In the real double mutant, ethanol formation stops together with growth. |
-| H | Contradicted at the anchor: Hom6 uses NADH. 11 of its 24 partners are supported on their own. |
-| P | Contradicted: zwf1Δ is viable, anaerobic oxidative PPP flux is measured, and the non-oxidative branch runs both ways. |
-| L | Contradicted: the transports are bookkeeping, and the aerobic knockout grows. |
-| G | Propanol side contradicted: n-propanol is a wild-type product of Pdc and Adh. |
-| Other | Contradicted: Pdc is the gateway to fermentation, a Pdc-negative strain with a lactate dehydrogenase still cannot grow anaerobically, and the measured anaerobic maintenance requirement is 1 mmol ATP/gDW/h (model: 0.7). |
+| A | Contradicted: ethanol is the main fermentation product and leaves by diffusion. In the real double mutant, ethanol formation stops together with growth. |
+| C | Contradicted at the anchor: Hom6 uses NADH. 11 of its 24 partners are supported on their own. |
+| D | Contradicted: zwf1Δ is viable, anaerobic oxidative PPP flux is measured, and the non-oxidative branch runs both ways. |
+| E | Contradicted: the transports are bookkeeping, and the aerobic knockout grows. |
+| F | Propanol side contradicted: n-propanol is a wild-type product of Pdc and Adh. |
+| B | Contradicted: Pdc is the gateway to fermentation, a Pdc-negative strain with a lactate dehydrogenase still cannot grow anaerobically, and the measured anaerobic maintenance requirement is 1 mmol ATP/gDW/h (model: 0.7). |
 | T | Supported: aldehyde oxidation has ΔrG'° ≈ −55 kJ/mol, pyrophosphatase pulls the ligases forward, and r_1997 has no gene while cab4Δ is lethal. |
 
 Changes supported on their own:
@@ -113,7 +115,7 @@ Changes supported on their own:
 
 **Symporter caveat:** the import-only symporter change is the change that #435 reverted. With it, 44 metabolites can no longer be secreted, among them pyruvate and 13 amino acids that yeast excretes. It is only defensible together with exporter reactions (Aqr1/Qdr2/Qdr3-type antiporters).
 
-All seven literature tracks are complete. The notes behind the report are in `research_notes/`; the last two are `E_benchmark_ethanol_pdc.md` (benchmark, families E and Other) and `H_hom6_threonine_capacity.md` (Hom6 cofactor use, threonine-pathway capacity and regulation). Results of those two tracks:
+All seven literature tracks are complete. The notes behind the report are in `research_notes/`; the last two are `E_benchmark_ethanol_pdc.md` (benchmark, families A and B) and `H_hom6_threonine_capacity.md` (Hom6 cofactor use, threonine-pathway capacity and regulation). Results of those two tracks:
 - **Benchmark:** the real double mutant does not grow anaerobically at all, in four reports from three laboratories and two strain backgrounds. Its growth stops in YPD as well as in YNB, its NAD(P)H is about 10 times the wild-type level, and the cells stay viable: acetaldehyde or acetoin restarts metabolism hours after the shift. The aerobic growth rate is 0.27 h⁻¹ against 0.51 h⁻¹ for the parent (Björkqvist 1997, full text).
 - **No byproduct data:** no measurement of n-propanol, glycine or threonine exists for any glycerol-negative strain.
 - **frd1Δ:** only the frd1Δ osm1Δ double mutant is reported anaerobically lethal (Arikawa 1998; Camarasa 2007).
@@ -125,7 +127,7 @@ All seven literature tracks are complete. The notes behind the report are in `re
 ### 7. All supported changes together (set S, `supportedSet.m`)
 
 S is T plus every other change the literature check supports:
-- the 23 reversible amino-acid/H+ symporters made import-only, which is the symporter class from family G;
+- the 23 reversible amino-acid/H+ symporters made import-only, which is the symporter class from family F;
 - the 9 reversible phosphoester/H+ symporters made import-only: 6-phosphogluconate (r_4458) and 8 other phosphoesters and nucleotide monophosphates with no excretion evidence in #434. With r_4458 import-only, the 6-phosphogluconate exchange r_4538 can carry no flux, so it needs no block. The full list of both classes is in `results/supported_set.txt`;
 - r_0119, r_0334 and r_1997 blocked (the mitochondrial CoA loop);
 - r_1700 forward forbidden (free CoA out of peroxisomes);
@@ -314,7 +316,7 @@ The workspace path is read from `GPD_WS` in `initGpd.m`, `initGpdWs.m` and `prep
 | `CATALOGUE.md` | Every minimal change set, by family, with criteria and growth ratios |
 | `tables/` | `catalogue_base.tsv`, `catalogue_T.tsv`, `gpr_route_base.tsv`, `gpr_route_T.tsv` |
 | `reports/` | Literature verdict per family and per change |
-| `research_notes/` | Cited notes behind the report: families G, H partners, L, P and T; the benchmark with families E and Other; Hom6 and threonine-pathway capacity |
+| `research_notes/` | Cited notes behind the report: families F, C partners, E, D and T; the benchmark with families A and B; Hom6 and threonine-pathway capacity |
 | `explainer/index.html` | Explainer page with the pathway map, verdicts and all tables |
 | `results/screen_pairs2/`, `results/screen_pairs3/` | Raw screen output (first screen on T with wild type ≥ 90%; complete screens on 9.1.2 and T) |
 | `results/validation/` | `validate` logs for 9.1.2 (`base`), T, C1, C1b, C1c, C2, C3, Badh, Bpdc, Cadh, Cpdc, S, Snooac, the variants of section 8 (`V_*`) and T and S with the r_0215 bound (`T_AK027`, `S_AK027`). Set definitions are in `runCandidate.m`, `runSet.m`, `classMods.m` and `supportedSet.m`. |
@@ -336,7 +338,7 @@ Scripts by purpose:
 | Classes and audits | `classify`, `twins`, `twinEffect`, `testGpdGpp`, `screenKO` |
 | Candidate checks | `strainPanel`, `validate`, `runClass`, `runSet`, `runCandidate`, `supportedSet`, `runSupported`, `compareValidation`, `groupA`, `richTest`, `robust`, `gpdRescues` |
 | Unscreened corrections and capacity | `unscreened`, `unscreenedVariant`, `runUnscreened`, `traceDld3`, `capacityHom3`, `capacityLoo`, `sweepHom3`, `nadhLoad`, `ecModelHom3.py`, `ecModelHom3Yml.py` |
-| Tracing | `traceKO`, `traceP`, `traceWT`, `traceMets`, `chk` (families E and Other), `supportedLoo`, `traceYKL`, `traceYKL2`, `analyseSinks`, `showRxns`, `listRev` |
+| Tracing | `traceKO`, `traceP`, `traceWT`, `traceMets`, `chk` (families A and B), `supportedLoo`, `traceYKL`, `traceYKL2`, `analyseSinks`, `showRxns`, `listRev` |
 | Early exploration | `screenSingles`, `screenPairs` (stricter early thresholds), `testSets`, `autoChain`, `chainStep`, `capSweep` (flux caps, which are not allowed as curation) |
 | Explainer page | `page_data.py`, `page_template.html` |
 
