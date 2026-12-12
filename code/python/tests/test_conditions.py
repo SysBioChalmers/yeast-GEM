@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import cobra
 import pytest
+from raven_toolbox.comparison import diff_models as compare_models
 
-from yeastgem import compare_models, conditions
+from yeastgem import conditions
 
 # --- data-file shape checks (no model load needed) --------------------
 

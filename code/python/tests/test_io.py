@@ -2,12 +2,11 @@
 from __future__ import annotations
 
 import tempfile
-import warnings
 from pathlib import Path
 
 import cobra
 
-from yeastgem import REPO_PATH, YAML_PATH, load_yeast_yaml, read_yeast_model
+from yeastgem import REPO_PATH, YAML_PATH, load_yeast_yaml
 
 
 def test_repo_path_resolves():
@@ -43,7 +42,7 @@ def test_load_yeast_yaml_merges_tsv_annotation(model):
 def test_load_yeast_yaml_never_carries_delta_g(model):
     """ΔG is an estimated, not curator-verified value: load_yeast_yaml
     must never surface it, even though model/yeast-GEM.yml itself still
-    carries it inline for now. Call load_delta_g explicitly for that."""
+    carries it inline for now. Call raven_toolbox.annotation.load_delta_g explicitly for that."""
     assert not any("deltaG" in m.notes for m in model.metabolites)
     assert not any("deltaG" in r.notes for r in model.reactions)
 
@@ -76,17 +75,3 @@ def test_load_yeast_yaml_returns_independent_instances():
     b = load_yeast_yaml()
     assert a is not b
     assert len(a.reactions) == len(b.reactions)
-
-
-def test_read_yeast_model_deprecation_warning():
-    """The shim must warn and still return a usable, fully-annotated
-    model (forwarding to load_yeast_yaml)."""
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        model = read_yeast_model()
-    assert any(
-        issubclass(w.category, DeprecationWarning)
-        and "load_yeast_yaml" in str(w.message)
-        for w in caught
-    )
-    assert len(model.reactions) > 3000

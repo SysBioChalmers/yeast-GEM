@@ -47,6 +47,11 @@ model = loadYeastYaml();
 disp(model.id)
 fprintf('%d %d %d\n', numel(model.rxns), numel(model.mets), numel(model.genes));
 ```
+
+```text
+yeastGEM_...
+4105 2749 1146
+```
 :::
 :::{tab-item} 🐍 Python
 :sync: python
@@ -80,8 +85,15 @@ Reaction `r_1714` is the glucose exchange. The lower bound of -1 limits the gluc
 ```matlab
 idx = getIndexes(model, 'r_1714', 'rxns');
 disp(model.rxnNames{idx})
-disp(constructEquations(model, 'r_1714'))
+equation = constructEquations(model, 'r_1714');
+disp(equation{1})
 disp([model.lb(idx) model.ub(idx)])
+```
+
+```text
+D-glucose exchange
+D-glucose[e] <=> 
+          -1        1000
 ```
 :::
 :::{tab-item} 🐍 Python
@@ -119,6 +131,12 @@ anaerobic = applyYeastCondition(model, 'anaerobic');
 sol = solveLP(anaerobic);
 fprintf('%.4f\n', sol.f);
 fprintf('%.4f\n', sol.x(getIndexes(anaerobic, 'r_1761', 'rxns')));
+```
+
+```text
+0.0828
+0.0109
+1.7086
 ```
 :::
 :::{tab-item} 🐍 Python

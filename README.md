@@ -81,7 +81,7 @@ MEMOTE scores are reported automatically: a fast score on every pull request, an
 
 ## Model usage
 
-Load and save the model with the corresponding functions, in MATLAB `loadYeastYaml` and `saveYeastYaml`, and in Python `load_yeast_yaml` and `save_yeast_yaml` of the [`yeastgem`](code/python/README.md) package. Files that COBRA-native functions such as `writeCbModel` write cannot be committed back to the GitHub repository. `saveYeastYaml(model,true,false,{'xml','txt'})` (MATLAB, its `formats` input) and `commit_yeast_model` (Python) also write a local `.xml`/`.txt` build, for testing against tools that need SBML; most curation never needs it. The [documentation](https://yeast-gem.readthedocs.io/en/latest/guide/getting-started.html) shows examples.
+Load and save the model with the corresponding functions, in MATLAB `loadYeastYaml` and `saveYeastYaml`, and in Python `load_yeast_yaml` and `save_yeast_yaml` of the [`yeastgem`](code/python/README.md) package. Files that COBRA-native functions such as `writeCbModel` write cannot be committed back to the GitHub repository. The `formats` input of `saveYeastYaml` and `save_yeast_yaml` also writes a local `.xml`/`.txt` build, for testing against tools that need SBML; most curation never needs it. The [documentation](https://yeast-gem.readthedocs.io/en/latest/guide/getting-started.html) shows examples.
 
 # Contributing
 

@@ -7,7 +7,7 @@ every text artifact those tests feed -- ``README.md``,
 ``data/testResults/README.md``, ``data/testResults/growth.md`` +
 ``growth.png``, ``data/testResults/essentialGenes.tsv`` -- and writing
 ``model/yeast-GEM.xml``, ``.txt``, ``.xlsx`` and ``.mat`` and
-``model/dependencies.txt`` with ``commit_yeast_model``
+``model/dependencies.txt`` with ``save_yeast_yaml``
 (``raven_toolbox.io.export_for_git``).
 
 ``_stamp_yaml`` below edits the text of ``model/yeast-GEM.yml`` rather
@@ -49,7 +49,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 
-from yeastgem import commit_yeast_model, conditions, load_yeast_yaml, model_tests
+from yeastgem import conditions, load_yeast_yaml, model_tests, save_yeast_yaml
 from yeastgem.io import REPO_PATH
 
 # The model files of a release, all written by raven-toolbox.
@@ -434,7 +434,12 @@ def cmd_build(args: argparse.Namespace) -> int:
     # anaerobic growth (failing the release if either fails), and writes
     # model/dependencies.txt with the four files.
     print("Writing model/yeast-GEM.xml, .txt, .xlsx and .mat")
-    commit_yeast_model(model, formats=_RELEASE_FORMATS, allow_no_growth=False)
+    # save_yeast_yaml also rewrites model/yeast-GEM.yml from the model, with
+    # a different quoting than the stamped file has; the stamped file is the
+    # one that the release commits.
+    stamped_yml = _YEAST_YML.read_bytes()
+    save_yeast_yaml(model, formats=_RELEASE_FORMATS, allow_no_growth=False)
+    _YEAST_YML.write_bytes(stamped_yml)
 
     _check_only_expected_changed()
 
