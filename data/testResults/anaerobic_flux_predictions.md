@@ -14,6 +14,7 @@ The largest fold errors:
 | r_1049 transketolase 1 | 1 | 2.907 | 2.907 |
 | r_0917 phosphoserine phosphatase (L-serine) | 0.5189 | 1.43 | 2.756 |
 | r_2034 pyruvate transport | 8 | 3.333 | 2.400 |
+| r_0658 isocitrate dehydrogenase (NAD+) | 3 | 1.256 | 2.389 |
 | r_2034 pyruvate transport | 1.483 | 3.429 | 2.313 |
 | r_0173 aldehyde dehydrogenase (acetaldehyde, NADP) | 2.4 | 1.163 | 2.063 |
 | r_0984 ribulose 5-phosphate 3-epimerase | 2.817 | 5.436 | 1.930 |
@@ -24,15 +25,13 @@ The largest fold errors:
 | r_0466 glucose 6-phosphate dehydrogenase | 5 | 8.734 | 1.747 |
 | r_0300 citrate synthase | 3 | 1.795 | 1.671 |
 | r_0982 ribose-5-phosphate isomerase | 2.224 | 3.546 | 1.594 |
-| r_2056 succinate exchange | 0.45 | 0.2948 | 1.526 |
 
-Measurements without a comparable prediction (11):
+Measurements without a comparable prediction (10):
 
 | Reaction | Measured | Predicted | Reason |
 | --- | ---: | ---: | --- |
 | r_1634 acetate exchange | 0 | 0 | no flux predicted |
 | r_0113 acetyl-CoA synthetase | 4 | 0 | no flux predicted |
-| r_0658 isocitrate dehydrogenase (NAD+) | 3 | 0 | no flux predicted |
 | r_0113 acetyl-CoA synthetase | 0.3 | 0 | no flux predicted |
 | r_1634 acetate exchange | 2.1 | 0 | no flux predicted |
 | r_1040 threonine aldolase | 1.038 | 0 | no flux predicted |
