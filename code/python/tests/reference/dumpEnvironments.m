@@ -1,6 +1,6 @@
 function dumpEnvironments(outDir)
 % dumpEnvironments  Applies every environment in data/conditions with
-%   applyEnvironment and writes, per environment, <name>.tsv in outDir
+%   applyYeastCondition and writes, per environment, <name>.tsv in outDir
 %   (default: the folder environments next to this file): the reactions whose
 %   bounds changed (kind bounds, id, lb, ub) and the stoichiometric
 %   coefficients that changed (kind coef, metabolite, reaction, new value).
@@ -11,14 +11,14 @@ function dumpEnvironments(outDir)
 %   (lb -1000, ub 1000).
 %
 %   Needs yeast-GEM's code folder and a toolbox that loads model/yeast-GEM.yml
-%   (loadYeastYaml) on the path; applyEnvironment itself needs neither.
+%   (loadYeastYaml) on the path; applyYeastCondition itself needs neither.
 %   Run it again whenever a file in data/conditions changes.
 
 if nargin < 1
     outDir = fullfile(fileparts(mfilename('fullpath')),'environments');
 end
 if ~isfolder(outDir), mkdir(outDir); end
-codeDir = fileparts(which('applyEnvironment'));
+codeDir = fileparts(which('applyYeastCondition'));
 model = loadYeastYaml;
 % Open every exchange reaction first: the model file already holds the minimal
 % medium, so environments that reset the exchanges would change nothing.
@@ -28,7 +28,7 @@ model.ub(isExchange) = 1000;
 files = dir(fullfile(codeDir,'..','data','conditions','*.yml'));
 for i = 1:numel(files)
     name = erase(files(i).name,'.yml');
-    m = applyEnvironment(model,name);
+    m = applyYeastCondition(model,name);
     lines = {};
     for j = find(m.lb ~= model.lb | m.ub ~= model.ub)'
         lines{end+1,1} = sprintf('bounds\t%s\t\t%.12g\t%.12g',m.rxns{j},m.lb(j),m.ub(j)); %#ok<AGROW>

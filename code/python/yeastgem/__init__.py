@@ -1,8 +1,7 @@
 """yeastgem — Python interface to the yeast-GEM consensus model.
 
 Python-side counterpart to the MATLAB functions under
-[code/](../). See [UPSTREAM_CANDIDATES.md](../UPSTREAM_CANDIDATES.md) for
-what may move upstream later.
+[code/](../).
 """
 from __future__ import annotations
 
@@ -20,8 +19,8 @@ _ATTRIBUTES = {
     "derive_annotation_tsvs": "annotate",
     "ComparisonReport": "compare",
     "compare_models": "compare",
-    "YeastIDs": "config",
-    "load_ids": "config",
+    "YeastConfig": "config",
+    "load_config": "config",
     "MODEL_PATH": "io",
     "REPO_PATH": "io",
     "YAML_PATH": "io",
@@ -55,7 +54,7 @@ __all__ = [
     "REPO_PATH",
     "YAML_PATH",
     "ComparisonReport",
-    "YeastIDs",
+    "YeastConfig",
     "add_sbo_terms",
     "annotate",
     "annotate_gem",
@@ -65,8 +64,8 @@ __all__ = [
     "conditions",
     "curation",
     "derive_annotation_tsvs",
+    "load_config",
     "load_delta_g",
-    "load_ids",
     "load_yeast_yaml",
     "model_tests",
     "read_yeast_model",

@@ -25,9 +25,9 @@ saveas(fig1, '..\..\data\testResults\v910_growth.png');
 
 %% Convert to anaerobic
 cd('../otherChanges/')
-modelAn910 = applyEnvironment(model910,'anaerobic');
+modelAn910 = applyYeastCondition(model910,'anaerobic');
 modelAnOld910 = anaerobicModelOld(model910);
-modelAn902 = applyEnvironment(model902,'anaerobic');
+modelAn902 = applyYeastCondition(model902,'anaerobic');
 modelAnOld902 = anaerobicModelOld(model902);
 
 %% Anaerobic flux predictions
@@ -223,7 +223,7 @@ end
 function model = anaerobicModelOld(model)
 % anaerobicModelOld
 %   Anaerobic constraints of yeast-GEM releases before 9.1.0, kept for
-%   comparison with applyEnvironment(model,'anaerobic').
+%   comparison with applyYeastCondition(model,'anaerobic').
 %
 %   Inputs: model           (struct) aerobic model
 %   Output: model           (struct) anaerobic model

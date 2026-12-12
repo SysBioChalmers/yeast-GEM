@@ -7,7 +7,7 @@ Running flux balance analysis on the default medium, and again after applying th
 | MATLAB | Python | |
 | --- | --- | --- |
 | `solveLP` | `Model.optimize` {bdg-link-secondary}`cobrapy <https://cobrapy.readthedocs.io/en/latest/autoapi/cobra/index.html>` | Maximise the objective, which is growth (`r_2111`) |
-| `applyEnvironment` | `yeastgem.conditions.apply` | Apply a file of `data/conditions` to the model |
+| `applyYeastCondition` | `yeastgem.conditions.apply` | Apply a file of `data/conditions` to the model |
 
 ## Setup
 
@@ -71,7 +71,7 @@ The `anaerobic` environment blocks oxygen uptake and adds the supplements that a
 
 <!-- run-examples: skip -->
 ```matlab
-anaerobic = applyEnvironment(model, 'anaerobic');
+anaerobic = applyYeastCondition(model, 'anaerobic');
 sol = solveLP(anaerobic);
 fprintf('%.4f\n', sol.f);
 fprintf('%.4f\n', sol.x(getIndexes(anaerobic, 'r_1761', 'rxns')));
@@ -90,7 +90,7 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 
 ```text
 0.0109
-1.7046
+1.7044
 ```
 :::
 ::::
@@ -102,7 +102,7 @@ The other environments are listed in [Environments](../model/environments.md).
 | Problem | Possible reason | Solution |
 | --- | --- | --- |
 | The growth rate is zero after an edit | A reaction that the biomass needs is blocked | Check the bounds of the exchange reactions of the medium |
-| `applyEnvironment` raises an error and the model is unchanged | The environment file has an invalid value or an identifier that is not in the model | Correct the file; the check runs before any change |
+| `applyYeastCondition` raises an error and the model is unchanged | The environment file has an invalid value or an identifier that is not in the model | Correct the file; the check runs before any change |
 
 ## See also
 

@@ -25,7 +25,7 @@ medium, SBO terms and aerobic/anaerobic growth checks, then writes
 the function every curation script should call after editing a model.
 For a local `.xml`/`.txt`/`.xlsx`/`.mat` build (MATLAB) or `.xml`/`.txt`
 (Python) from the full, unstripped model, use
-`commitYeastModel.m`/`commit_yeast_model` separately — most curation
+the `formats` input of `saveYeastYaml.m` (MATLAB) or `commit_yeast_model` (Python) — most curation
 never needs it, since routine PRs only change `model/yeast-GEM.yml` and
 the annotation tsvs.
 
@@ -103,7 +103,8 @@ ground truth as the rest of the model.
 
 Loading and saving them is fully opt-in and decoupled from routine curation
 — `loadYeastYaml`/`saveYeastYaml` (Python: `load_yeast_yaml`/`save_yeast_yaml`)
-never touch them, and `commitYeastModel`/`commit_yeast_model` strips them from
+never touch them, and the `formats` input of `saveYeastYaml`/`commit_yeast_model` strips them from
 whatever it exports even if the model happens to carry them in memory. Call
-`loadDeltaG.m`/`load_delta_g` to add them to a model, and
-`saveDeltaG.m`/`save_delta_g` to persist any changes back to these files.
+RAVEN's `loadDeltaG`/`load_delta_g` to add them to a model, and
+`saveDeltaG`/`save_delta_g` to persist any changes back to these files
+(MATLAB: `loadDeltaG(model,'metFile',...,'rxnFile',...)`).

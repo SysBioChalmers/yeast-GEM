@@ -4,9 +4,7 @@ function checkGrowth(model,condition,allowNoGrowth)
 %   anaerobic) using RAVEN. Will either return warnings or errors
 %   depending on allowNoGrowth.
 %
-%   Extracted from saveYeastModel.m so that saveYeastYaml.m and
-%   commitYeastModel.m can both run the same aerobic/anaerobic gate
-%   without duplicating it.
+%   Used by saveYeastYaml.m as the aerobic/anaerobic growth gate.
 %
 % Input:
 %   model           model structure to check.
@@ -17,7 +15,7 @@ function checkGrowth(model,condition,allowNoGrowth)
 % Usage: checkGrowth(model,condition,allowNoGrowth)
 
 if strcmp(condition,'anaerobic')
-    model = applyEnvironment(model,'anaerobic');
+    model = applyYeastCondition(model,'anaerobic');
 end
 try
     xPos = strcmp(model.rxnNames,'growth');

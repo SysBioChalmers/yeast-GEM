@@ -6,4 +6,4 @@ A curation script records a change to the model that is computed rather than typ
 
 Until release 9.1.1, the curations between two releases were collected in one script per release, such as `v9_1_1.m`, which converts release 9.1.0 into release 9.1.1. These scripts start from an earlier release with `getEarlierModelVersion` and are kept as a record; they are not maintained to run on the current model. Earlier releases themselves are best downloaded from [GitHub](https://github.com/SysBioChalmers/yeast-GEM/releases).
 
-The functions in this folder, such as `curateMetsRxnsGenes`, are written to be reused in later curations.
+The functions in this folder are written to be reused in later curations. To add or update metabolites, reactions and genes from tables, use RAVEN's `curateModelFromTables` with `'metPrefix','s_','rxnPrefix','r_'`.
