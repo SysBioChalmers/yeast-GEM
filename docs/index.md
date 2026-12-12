@@ -109,8 +109,6 @@ Questions and ideas are welcome in [GitHub Discussions](https://github.com/SysBi
 
 Mention the precise version that was used. The references to cite for earlier yeast-GEM releases are in [Releases and versions](model/releases.md).
 
-The model and the repository are released under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) licence.
-
 ```{toctree}
 :hidden:
 
