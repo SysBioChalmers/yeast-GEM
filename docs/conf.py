@@ -23,16 +23,17 @@ def documented_version() -> str:
 
 
 def repository_ref() -> str:
-    """The branch or tag of the repository that links to files point to.
+    """The branch, tag or commit of the repository that links to files point to.
 
-    Read the Docs builds a tag or a branch from the revision it names. Pull
-    request builds and local builds point to `develop`, which holds the
-    development version of the files.
+    Read the Docs builds a tag or a branch from the revision it names. A pull
+    request build points to the commit that it builds, so that links to files
+    that the pull request adds resolve. Local builds point to `develop`, which
+    holds the development version of the files.
     """
     ref = os.environ.get("READTHEDOCS_GIT_IDENTIFIER", "")
-    if os.environ.get("READTHEDOCS_VERSION_TYPE") == "external" or not ref:
-        return "develop"
-    return ref
+    if os.environ.get("READTHEDOCS_VERSION_TYPE") == "external":
+        return os.environ.get("READTHEDOCS_GIT_COMMIT_HASH") or "develop"
+    return ref or "develop"
 
 
 def copy_validation_figures() -> None:
