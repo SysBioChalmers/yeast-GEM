@@ -65,8 +65,7 @@ code/python/
     curation.py            # batch curation wrapper
     model_tests/           # Tier-3 benchmarks (growth, essential genes, …)
   tests/                   # pytest suite (65 tests across the package)
-    reference/             # MATLAB-produced verification artefacts +
-                           #   the runPhase*.m drivers
+    reference/             # MATLAB-produced fixtures (environments)
   pyproject.toml
 ```
 
