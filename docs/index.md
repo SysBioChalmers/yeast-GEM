@@ -6,10 +6,9 @@
     <img class="site-logo-dark" src="_static/yeast-logo-white.png" alt="yeast-GEM logo, a smiling yeast cell">
     <p class="site-title">yeast-GEM</p>
   </div>
-  <p class="site-tagline">The community-curated consensus genome-scale metabolic model of Saccharomyces cerevisiae, with MATLAB and Python tools to load, simulate and curate it.</p>
 </div>
 
-yeast-GEM is a genome-scale model of the metabolism of the yeast *Saccharomyces cerevisiae* (strain S288C), for constraint-based modelling and other approaches that need a stoichiometric description of the metabolic network. It continues the yeastnet project (2008-2018).
+yeast-GEM is the community-curated consensus genome-scale metabolic model of the yeast *Saccharomyces cerevisiae* (strain S288C), for constraint-based modelling and other approaches that need a stoichiometric description of the metabolic network. It continues the yeastnet project (2008-2018), and provides MATLAB and Python tools to load, simulate and curate it.
 
 The repository provides:
 
