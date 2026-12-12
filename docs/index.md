@@ -24,7 +24,7 @@ This site documents the model and both sets of functions.
 ::::{tab-set}
 :::{tab-item} SBML only
 
-Download [yeast-GEM.xml](https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/main/model/yeast-GEM.xml) of the latest release. It loads in any tool that reads SBML Level 3 Version 1 with the FBC package, for example `cobra.io.read_sbml_model` in cobrapy.
+Download [yeast-GEM.xml](https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/main/model/yeast-GEM.xml) of the latest release. It loads in any tool that reads SBML Level 3 Version 1 with the FBC package, for example `cobra.io.read_sbml_model` in cobrapy. The release notes and the earlier releases are on [GitHub](https://github.com/SysBioChalmers/yeast-GEM/releases/latest).
 :::
 :::{tab-item} Full release (download)
 
