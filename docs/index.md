@@ -28,7 +28,7 @@ Download [yeast-GEM.xml](https://raw.githubusercontent.com/SysBioChalmers/yeast-
 :::
 :::{tab-item} Full release (download)
 
-Download the [latest release](https://github.com/SysBioChalmers/yeast-GEM/releases/latest) from GitHub. It holds the model in every format (SBML, YAML, text, Excel and MAT) and the annotation tables.
+Download the [latest release](https://github.com/SysBioChalmers/yeast-GEM/archive/refs/heads/main.zip) as a ZIP file. It holds the model in every format (SBML, YAML, text, Excel and MAT) and the annotation tables. The release notes and the earlier releases are on [GitHub](https://github.com/SysBioChalmers/yeast-GEM/releases/latest).
 :::
 :::{tab-item} Repository (git)
 
