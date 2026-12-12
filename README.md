@@ -64,12 +64,12 @@ You can obtain the model by any of the following methods:
 
 ## Required software
 
-To use the model in your own simulations, **any software** that accepts SBML L3V1 FBCv3 formatted model files is sufficient, for example the [COBRA Toolbox](https://github.com/opencobra/cobratoolbox), [cobrapy](https://github.com/opencobra/cobrapy) or [RAVEN](https://github.com/CompMetEng/RAVEN). Nothing from this repository needs to be installed for that.
+To use the model in your own simulations, **any software** that accepts SBML L3V1 FBCv3 formatted model files is sufficient, for example the [COBRA Toolbox](https://github.com/opencobra/cobratoolbox), [cobrapy](https://github.com/opencobra/cobrapy) or [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html). Nothing from this repository needs to be installed for that.
 
 The functions of this repository load and save `model/yeast-GEM.yml`, apply environments and support curation. They need:
 
-* MATLAB: [RAVEN](https://github.com/CompMetEng/RAVEN) version 3.0.0b3 or later, a pre-release until RAVEN 3.0.0 is released. Add the `code` folder to the MATLAB path.
-* Python: the `yeastgem` package in `code/python/`, which is built on cobrapy and [raven-toolbox](https://github.com/CompMetEng/raven-toolbox). See [code/python/README.md](code/python/README.md) for the API map.
+* MATLAB: [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html) version 3.0.0b4 or later, a pre-release until RAVEN 3.0.0 is released. Run `setupYeastGEM` in the root folder of the repository to add the yeast-GEM functions to the MATLAB path (`setupYeastGEM(true)` keeps the path for later sessions).
+* Python: the `yeastgem` package in `code/python/`, which is built on cobrapy and [raven-toolbox](https://raven-docs.readthedocs.io/en/latest/installation/python.html). See [code/python/README.md](code/python/README.md) for the API map.
   ```bash
   pip install -e code/python/
   touch .env # create a .env file for locating the root
@@ -81,7 +81,7 @@ MEMOTE scores are reported automatically: a fast score on every pull request, an
 
 ## Model usage
 
-Load and save the model with the corresponding functions, in MATLAB `loadYeastYaml` and `saveYeastYaml`, and in Python `load_yeast_yaml` and `save_yeast_yaml` of the [`yeastgem`](code/python/README.md) package. Files that COBRA-native functions such as `writeCbModel` write cannot be committed back to the GitHub repository. `commitYeastModel` (MATLAB) and `commit_yeast_model` (Python) write a local `.xml`/`.txt` build instead, for testing against tools that need SBML; most curation never needs it. The [documentation](https://yeast-gem.readthedocs.io/en/latest/guide/getting-started.html) shows examples.
+Load and save the model with the corresponding functions, in MATLAB `loadYeastYaml` and `saveYeastYaml`, and in Python `load_yeast_yaml` and `save_yeast_yaml` of the [`yeastgem`](code/python/README.md) package. Files that COBRA-native functions such as `writeCbModel` write cannot be committed back to the GitHub repository. `saveYeastYaml(model,true,false,{'xml','txt'})` (MATLAB, its `formats` input) and `commit_yeast_model` (Python) also write a local `.xml`/`.txt` build, for testing against tools that need SBML; most curation never needs it. The [documentation](https://yeast-gem.readthedocs.io/en/latest/guide/getting-started.html) shows examples.
 
 # Contributing
 

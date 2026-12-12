@@ -1,13 +1,12 @@
 function model = saveYeastModel(model,upDATE,allowNoGrowth,binaryFiles)
 % saveYeastModel
 %   DEPRECATED. Use saveYeastYaml for a routine curation save (writes
-%   model/yeast-GEM.yml only), or commitYeastModel for a local binary
-%   build or release (writes .xml/.txt/.xlsx/.mat).
+%   model/yeast-GEM.yml only), or saveYeastYaml with its formats input for
+%   a local build (also writes .xml/.txt/.xlsx/.mat).
 %
 %   Kept as a shim for external code that still calls this name. Forwards
-%   to commitYeastModel, the closest behavioural match: unlike
-%   saveYeastYaml, the original saveYeastModel always wrote .xml/.txt (and
-%   .xlsx/.mat when binaryFiles was true), never just the .yml.
+%   to saveYeastYaml with the formats that the original saveYeastModel
+%   wrote: .xml and .txt, and .xlsx and .mat when binaryFiles is true.
 %
 % Inputs:
 %   model           (struct) model to save. Preferably RAVEN format,
@@ -23,7 +22,7 @@ function model = saveYeastModel(model,upDATE,allowNoGrowth,binaryFiles)
 % Usage: model = saveYeastModel(model,upDATE,allowNoGrowth,binaryFiles)
 
 warning(['saveYeastModel is deprecated; use saveYeastYaml for a routine '...
-    'curation save, or commitYeastModel to write .xml/.txt/.xlsx/.mat.'])
+    'curation save, or saveYeastYaml with its formats input to write .xml/.txt/.xlsx/.mat.'])
 
 if nargin < 3 || isempty(allowNoGrowth)
     allowNoGrowth = true;
@@ -38,5 +37,5 @@ else
     formats = {'xml','txt'};
 end
 
-model = commitYeastModel(model,formats,allowNoGrowth);
+model = saveYeastYaml(model,allowNoGrowth,false,formats);
 end

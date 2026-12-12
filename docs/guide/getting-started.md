@@ -16,17 +16,13 @@ git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 :::{tab-item} Ⓜ️ MATLAB
 :sync: matlab
 
-1. Install [RAVEN](https://github.com/CompMetEng/RAVEN), version 3.0.0b3 or later (a pre-release, see its releases page). Its documentation describes the installation and the choice of solver, and `checkInstallation` confirms that RAVEN and its solver work.
-2. Add the `code` folder to the path:
-
-```matlab
-addpath(fullfile('yeast-GEM', 'code'))
-```
+1. Install [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html), version 3.0.0b4 or later (a pre-release). Its documentation describes the installation and the choice of solver, and `checkInstallation` confirms that RAVEN and its solver work.
+2. Run `setupYeastGEM` in the `yeast-GEM` folder. It adds the `code` folder and its function subfolders to the path and checks that RAVEN is found. `setupYeastGEM(true)` also saves the path for later MATLAB sessions.
 :::
 :::{tab-item} 🐍 Python
 :sync: python
 
-1. Install [raven-toolbox](https://github.com/CompMetEng/raven-toolbox) and, with it, a solver. Its documentation describes both. Python 3.11 or later is needed.
+1. Install [raven-toolbox](https://raven-docs.readthedocs.io/en/latest/installation/python.html) and, with it, a solver. Its documentation describes both. Python 3.11 or later is needed.
 2. Install the `yeastgem` package from the clone. It is not on PyPI.
 
 ```bash
@@ -119,7 +115,7 @@ The default medium is aerobic with glucose as the carbon source and an uptake li
 sol = solveLP(model);
 fprintf('%.4f\n', sol.f);
 
-anaerobic = applyEnvironment(model, 'anaerobic');
+anaerobic = applyYeastCondition(model, 'anaerobic');
 sol = solveLP(anaerobic);
 fprintf('%.4f\n', sol.f);
 fprintf('%.4f\n', sol.x(getIndexes(anaerobic, 'r_1761', 'rxns')));
@@ -142,7 +138,7 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 ```text
 0.0811
 0.0109
-1.7046
+1.7044
 ```
 :::
 ::::
@@ -152,10 +148,10 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 | Problem | Possible reason | Solution |
 | --- | --- | --- |
 | The growth rate is zero after an edit | A reaction that the biomass needs is blocked | Check the bounds of the exchange reactions of the medium |
-| `readYAMLmodel` is undefined, or the YAML does not read | RAVEN 2.x is on the MATLAB path | Install RAVEN 3.0.0b3 or later |
+| `readYAMLmodel` is undefined, or the YAML does not read | RAVEN 2.x is on the MATLAB path | Install RAVEN 3.0.0b4 or later |
 | `loadYeastModel` warns that it is deprecated | The function is a shim | Call `loadYeastYaml` |
 | The Python package cannot find the repository | It was installed without `-e` | Install with `pip install -e`, or set `YEAST_GEM_PATH` |
-| `applyEnvironment` raises an error and the model is unchanged | The environment file has an invalid value or an identifier that is not in the model | Correct the file; the check runs before any change |
+| `applyYeastCondition` raises an error and the model is unchanged | The environment file has an invalid value or an identifier that is not in the model | Correct the file; the check runs before any change |
 
 ## See also
 

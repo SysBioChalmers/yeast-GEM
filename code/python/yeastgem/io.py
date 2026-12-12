@@ -4,7 +4,7 @@ Ports `code/io.py` into the `yeastgem` package. Implements the three
 curation entry points that mirror their MATLAB counterparts
 (yeast-GEM#379): `load_yeast_yaml` / `code/loadYeastYaml.m`,
 `save_yeast_yaml` / `code/saveYeastYaml.m`, and `commit_yeast_model` /
-`code/commitYeastModel.m` (renamed from `saveYeastModel`).
+`saveYeastYaml.m` with its formats input.
 """
 from __future__ import annotations
 
@@ -305,7 +305,7 @@ def commit_yeast_model(
     ``git commit``; it does not perform the commit itself. Use this for a
     local build or a release; for a routine curation save, use
     :func:`save_yeast_yaml` instead, which is faster and does not require
-    SBML validation. Mirrors `code/commitYeastModel.m`; the release
+    SBML validation. Mirrors the formats input of `code/saveYeastYaml.m`; the release
     (``code/python/release/increase_version.py``) writes all four formats
     with it.
 
@@ -433,7 +433,7 @@ def _check_growth_anaerobic(model: cobra.Model, allow_no_growth: bool) -> None:
     """Apply the anaerobic condition on a copy and confirm FBA growth.
 
     Mirrors the MATLAB ``checkGrowth(model, 'anaerobic', ...)`` step in
-    ``commitYeastModel.m``. The copy keeps the input model intact for
+    ``saveYeastYaml.m``. The copy keeps the input model intact for
     the SBML write that follows.
     """
     from yeastgem import conditions
