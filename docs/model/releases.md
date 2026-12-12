@@ -10,7 +10,7 @@ Cite the publication of the major version that was used. The most recent is firs
 
 | Versions | Publication |
 | --- | --- |
-| yeast9 (9.x) | Zhang C et al. (2024). **Yeast9: a consensus genome-scale metabolic model for *S. cerevisiae* curated by the community.** Molecular Systems Biology. <https://doi.org/10.1038/s44320-024-00060-7> |
+| Yeast9 (9.x) | Zhang C et al. (2024). **Yeast9: a consensus genome-scale metabolic model for *S. cerevisiae* curated by the community.** Molecular Systems Biology. <https://doi.org/10.1038/s44320-024-00060-7> |
 | Yeast8 (8.x) | Lu H et al. (2019). **A consensus *S. cerevisiae* metabolic model Yeast8 and its ecosystem for comprehensively probing cellular metabolism.** Nature Communications 10: 3586. <https://doi.org/10.1038/s41467-019-11581-3> |
 | First consensus network | Herrgård MJ et al. (2008). **A consensus yeast metabolic network reconstruction obtained from a community approach to systems biology.** Nature Biotechnology 26: 1155-1160. <https://doi.org/10.1038/nbt1492> |
 

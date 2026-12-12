@@ -16,7 +16,7 @@ The exported formats are tracked on the `main` branch and attached to releases. 
 
 ## Loading
 
-`loadYeastYaml` (MATLAB) and `load_yeast_yaml` (Python) read the YAML file and merge the annotation tables into the model, so the loaded model carries the complete annotation. A generic SBML reader such as `importModel`, `readCbModel` or `cobra.io.read_sbml_model` reads the exported XML file.
+`loadYeastYaml` (MATLAB) and `load_yeast_yaml` (Python), which are provided with yeast-GEM, read the YAML file and merge the annotation tables into the model, so the loaded model carries the complete annotation. A generic SBML reader such as `importModel`, `readCbModel` or `cobra.io.read_sbml_model` can read the exported XML file.
 
 ## Free energy estimates
 

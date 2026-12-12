@@ -6,34 +6,31 @@
     <img class="site-logo-dark" src="_static/yeast-logo-white.png" alt="yeast-GEM logo, a smiling yeast cell">
     <p class="site-title">yeast-GEM</p>
   </div>
-  <p class="site-tagline">The consensus genome-scale metabolic model of Saccharomyces cerevisiae, curated by the community, with MATLAB and Python tools to load, simulate and curate it.</p>
+  <p class="site-tagline">The community-curated consensus genome-scale metabolic model of Saccharomyces cerevisiae, with MATLAB and Python tools to load, simulate and curate it.</p>
 </div>
 
-yeast-GEM is a stoichiometric model of the metabolism of the yeast *Saccharomyces cerevisiae* (strain S288C). It continues the yeastnet project and is released in versions that are archived on Zenodo. The repository provides MATLAB functions, which build on RAVEN, and the Python package `yeastgem`, which builds on cobrapy. This site documents the model and both sets of tools.
+yeast-GEM is a genome-scale model of the metabolism of the yeast *Saccharomyces cerevisiae* (strain S288C), for use in constraint-based modelling simulations or other approaches that require a stoichiometric description of the metabolic network. It continues the yeastnet project (2008-2018). Its development is open and tracked on GitHub, and contributions from the user community are welcome. Besides the model (in SBML format), the yeast-GEM repository provides MATLAB and Python functions that apply condition-specific constraints, aid in curation, and more. This site documents the model and both sets of functions.
 
 ## Get the model
 
 ::::{tab-set}
-:::{tab-item} Release (SBML, YAML)
+:::{tab-item} SBML only
 
-Download the [latest release](https://github.com/SysBioChalmers/yeast-GEM/releases/latest). The SBML file loads in any tool that reads SBML Level 3 Version 1 with the FBC package, for example `cobra.io.read_sbml_model` in cobrapy.
+Download [yeast-GEM.xml](https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/main/model/yeast-GEM.xml) of the latest release. It loads in any tool that reads SBML Level 3 Version 1 with the FBC package, for example `cobra.io.read_sbml_model` in cobrapy.
 :::
-:::{tab-item} Python (git)
+:::{tab-item} Full release (download)
 
-```bash
-git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
-pip install -e yeast-GEM/code/python
-```
+Download the [latest release](https://github.com/SysBioChalmers/yeast-GEM/releases/latest) from GitHub. It holds the model in every format (SBML, YAML, text, Excel and MAT) and the annotation tables.
 :::
-:::{tab-item} MATLAB (git)
+:::{tab-item} Repository (git)
 
 ```bash
 git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 ```
-
-Add the `code` folder to the MATLAB path. [Getting started](guide/getting-started.md#set-up) lists what the functions need.
 :::
 ::::
+
+To use the functions that load the model, apply environments and support curation, see [Getting started](guide/getting-started.md).
 
 ## Quick start
 
@@ -48,6 +45,10 @@ model = loadYeastYaml();
 sol = solveLP(model);
 fprintf('Growth rate: %.4f h-1\n', sol.f);
 ```
+
+```text
+Growth rate: 0.0811 h-1
+```
 :::
 :::{tab-item} 🐍 Python
 :sync: python
@@ -58,6 +59,10 @@ from yeastgem import load_yeast_yaml
 model = load_yeast_yaml()
 sol = model.optimize()
 print(f"Growth rate: {sol.objective_value:.4f} h-1")
+```
+
+```text
+Growth rate: 0.0811 h-1
 ```
 :::
 ::::
@@ -93,7 +98,7 @@ ecYeastGEM, the enzyme-constrained version of yeast-GEM, and the software around
 
 > Zhang C et al. (2024). **Yeast9: a consensus genome-scale metabolic model for *S. cerevisiae* curated by the community.** Molecular Systems Biology. <https://doi.org/10.1038/s44320-024-00060-7>
 
-Cite the version that was used as well. [Releases and versions](model/releases.md) lists the earlier publications and explains how.
+Mention the precise version that was used. The references to cite for earlier yeast-GEM releases are in [Releases and versions](model/releases.md).
 
 The model and the repository are released under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) licence.
 

@@ -23,7 +23,7 @@ The numbers of reactions, metabolites and genes, and the validation results of a
 
 ## Environments
 
-An environment is a YAML file in {repodir}`data/conditions <data/conditions>` that changes the medium and a few reactions of the model. `applyEnvironment` (MATLAB) and `yeastgem.conditions.apply` (Python) read the same files, so both languages apply identical constraints.
+By default, the model is constrained to represent growth in a minimal defined medium with glucose, see `minimal_Y6` below. To constrain the model in agreement with other environmental conditions, a collection of YAML files in {repodir}`data/conditions <data/conditions>` defines what changes are applied to the model. `applyEnvironment` (MATLAB) and `yeastgem.conditions.apply` (Python) apply these environment files to the model, and both languages apply identical constraints.
 
 | Environment | Use when | Effect |
 | --- | --- | --- |

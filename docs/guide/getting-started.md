@@ -37,16 +37,6 @@ The package finds the repository root from its install location, from the enviro
 :::
 ::::
 
-## Functions
-
-| MATLAB | Python | |
-| --- | --- | --- |
-| `loadYeastYaml` | `load_yeast_yaml` | Load `model/yeast-GEM.yml` with the annotation tables |
-| `getIndexes` | `model.reactions.get_by_id` {bdg-link-secondary}`cobrapy <https://cobrapy.readthedocs.io/en/latest/autoapi/cobra/index.html>` | Find a reaction by identifier |
-| `constructEquations` | `Reaction.reaction` {bdg-link-secondary}`cobrapy <https://cobrapy.readthedocs.io/en/latest/autoapi/cobra/index.html>` | The reaction equation as text |
-| `solveLP` | `Model.optimize` {bdg-link-secondary}`cobrapy <https://cobrapy.readthedocs.io/en/latest/autoapi/cobra/index.html>` | Maximise the objective, which is growth (`r_2111`) |
-| `applyEnvironment` | `yeastgem.conditions.apply` | Apply a file of `data/conditions` to the model |
-
 ## Load the model
 
 Loading reads the YAML file and merges the annotation tables, which takes about a minute. The model identifier carries the version: `yeastGEM_v9.1.1` for release 9.1.1, and `yeastGEM_develop` on the `develop` branch, between releases.
