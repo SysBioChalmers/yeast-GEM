@@ -73,7 +73,7 @@ save_yeast_yaml(model)
 
 Loading merges the annotation tables into the model. Saving applies the canonical medium, adds SBO terms, checks aerobic and anaerobic growth, and writes `model/yeast-GEM.yml`. Do not edit `model/yeast-GEM.yml` by hand.
 
-`commitYeastModel` and `commit_yeast_model` write `.xml`, `.txt`, `.xlsx` and `.mat` files for testing with other software. Do not commit these files: a release creates them on `main`.
+`saveYeastYaml(model,true,false,{'xml','txt'})` (its `formats` input) and `commit_yeast_model` write `.xml`, `.txt`, `.xlsx` and `.mat` files for testing with other software. Do not commit these files: a release creates them on `main`.
 
 ### Identifiers and annotations
 

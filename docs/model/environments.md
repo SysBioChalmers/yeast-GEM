@@ -2,7 +2,7 @@
 
 <!-- docs-site: concept-page -->
 
-An environment is a YAML file in `data/conditions` that changes the medium and a few reactions of the model. `applyEnvironment` (MATLAB) and `yeastgem.conditions.apply` (Python) read the same files, so both languages apply identical constraints.
+An environment is a YAML file in `data/conditions` that changes the medium and a few reactions of the model. `applyYeastCondition` (MATLAB) and `yeastgem.conditions.apply` (Python) read the same files, so both languages apply identical constraints.
 
 | Environment | Effect |
 | --- | --- |

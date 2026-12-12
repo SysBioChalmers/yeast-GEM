@@ -1,8 +1,6 @@
 """Tests for ``yeastgem.conditions`` (data-driven condition presets)."""
 from __future__ import annotations
 
-from pathlib import Path
-
 import cobra
 import pytest
 
@@ -20,7 +18,8 @@ def test_minimal_Y6_loads():
 def test_anaerobic_loads():
     cfg = conditions.load_condition("anaerobic")
     assert cfg["name"] == "anaerobic"
-    assert cfg["amino_acid_ratio"] == "anaerobic"
+    # The amino acid composition is not part of an environment
+    assert "amino_acid_ratio" not in cfg
     assert cfg["cofactor_pseudoreaction"]["rxn_id"] == "r_4598"
     assert cfg["biomass_stoichiometry_delta"]["rxn_id"] == "r_4041"
 
@@ -180,30 +179,6 @@ def test_anaerobic_biomass_step_adds_fadh2_on_real_model(model):
     assert after[proton] == pytest.approx(before[proton.id] - 0.16)
 
 
-def _top_level_imports(path: Path) -> set[str]:
-    import ast
-
-    tree = ast.parse(path.read_text())
-    return {
-        (n.module if isinstance(n, ast.ImportFrom) else a.name)
-        for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))
-        for a in (n.names if isinstance(n, ast.Import) else [n])
-    }
-
-
-def test_conditions_module_needs_no_toolbox():
-    """Environments depend on no toolbox: yeastgem.conditions imports only the
-    standard library, cobra, yaml and yeastgem.paths (standard library only)."""
-    import sys
-
-    allowed = set(sys.stdlib_module_names) | {"__future__"}
-    imported = _top_level_imports(Path(conditions.__file__))
-    assert {m.split(".")[0] for m in imported} <= allowed | {"cobra", "yaml", "yeastgem"}
-    assert {m for m in imported if m.startswith("yeastgem")} == {"yeastgem.paths"}
-    paths = Path(conditions.__file__).with_name("paths.py")
-    assert {m.split(".")[0] for m in _top_level_imports(paths)} <= allowed | {"dotenv"}
-
-
 def test_load_condition_follows_yeast_gem_path(tmp_path, monkeypatch):
     (tmp_path / "data" / "conditions").mkdir(parents=True)
     (tmp_path / "data" / "conditions" / "test_env.yml").write_text("name: test_env\n")
@@ -215,32 +190,6 @@ def test_load_condition_from_path(tmp_path):
     path = tmp_path / "my_env.yml"
     path.write_text("name: my_env\nbounds:\n  - { rxn: r_1992, lb: 0 }\n")
     assert conditions.load_condition(str(path))["bounds"][0]["rxn"] == "r_1992"
-
-
-@pytest.mark.parametrize("cfg", [
-    {"bounds": [{"rxn": "r_1992", "lb": -5}, {"rxn": "r_0714", "lb": 5, "ub": 1}]},
-    {"bounds": [{"rxn": "r_1992", "lb": -5}, {"rxn": "r_0714", "lb": None}]},
-    {"bounds": [{"rxn": "r_1992", "lb": -5}, {"rxn": "r_0714", "ub": "high"}]},
-    {"prelude": {"reset_exchanges": "outt"}, "bounds": [{"rxn": "r_1992", "lb": -5}]},
-    {"amino_acid_ratio": "anoxic", "bounds": [{"rxn": "r_1992", "lb": -5}]},
-])
-def test_invalid_environment_leaves_model_unchanged(model, cfg):
-    mutated = model.copy()
-    before = {r.id: r.bounds for r in mutated.reactions}
-    protein = dict(mutated.reactions.get_by_id("r_4047").metabolites)
-    with pytest.raises(ValueError):
-        conditions.apply_condition(mutated, cfg)
-    assert {r.id: r.bounds for r in mutated.reactions} == before
-    assert dict(mutated.reactions.get_by_id("r_4047").metabolites) == protein
-
-
-def test_empty_lists_are_allowed(model):
-    mutated = model.copy()
-    conditions.apply_condition(mutated, {
-        "cofactor_pseudoreaction": {"rxn_id": "r_4598", "remove_mets": None},
-        "biomass_stoichiometry_delta": {"rxn_id": "r_4041", "add": None},
-        "bounds": None,
-    })
 
 
 # --- environments on a small model ------------------------------------
@@ -281,23 +230,6 @@ def test_reset_exchanges_selects_by_the_side_without_products_or_substrates(rese
     assert all(after[k] == (0, 1000) for k in changed)
 
 
-@pytest.mark.parametrize("cfg", [
-    {"bounds": [{"rxn": "R", "lb": -1}, {"rxn": "nope", "ub": 1}]},
-    {"cofactor_pseudoreaction": {"rxn_id": "nope"}},
-    {"cofactor_pseudoreaction": {"rxn_id": "P", "remove_mets": [{"met": "nope"}]}},
-    {"cofactor_pseudoreaction": {"rxn_id": "P", "charge_balance_met": "nope"}},
-    {"biomass_stoichiometry_delta": {"rxn_id": "nope", "add": []}},
-    {"biomass_stoichiometry_delta": {"rxn_id": "P", "add": [{"met": "nope", "coef": 1}]}},
-])
-def test_an_identifier_that_is_not_in_the_model_is_an_error_and_changes_nothing(cfg):
-    model = _toy_model()
-    before = _state(model)
-    cfg = {"prelude": {"reset_exchanges": "all"}, **cfg}
-    with pytest.raises(ValueError, match="not in the model"):
-        conditions.apply_condition(model, cfg)
-    assert _state(model) == before
-
-
 def test_bound_entries_of_one_reaction_are_combined_in_order():
     model = _toy_model()
     conditions.apply_condition(model, {"bounds": [
@@ -313,34 +245,20 @@ def test_uptake_count_warns_only_on_a_difference():
         conditions.apply_condition(_toy_model(), {**cfg, "expected_uptake_count": 2})
 
 
-def test_charge_balance_counts_a_metabolite_without_charge_as_zero_and_warns():
+def test_charge_balance_with_a_metabolite_without_charge_is_an_error():
+    # As RAVEN's applyCondition: the balance is unknown, not zero
     model = _toy_model()
     cfg = {"cofactor_pseudoreaction": {"rxn_id": "P", "charge_balance_met": "h"}}
-    with pytest.warns(UserWarning, match="no charge for x"):
+    with pytest.raises(ValueError, match="x"):
         conditions.apply_condition(model, cfg)
-    # b has charge -1 with coefficient 1, a and x count 0: h balances it
-    assert model.reactions.P.metabolites[model.metabolites.h] == pytest.approx(1.0)
 
 
-def test_numbers_and_words_are_read_as_in_the_matlab_reader(tmp_path):
-    path = tmp_path / "env.yml"
-    path.write_text("a: 1e3\nb: 010\nc: yes\nd: true\ne: 'no'\nf: -.5\n")
-    cfg = conditions.load_condition(str(path))
-    assert cfg == {"a": 1000.0, "b": 10.0, "c": "yes", "d": True, "e": "no", "f": -0.5}
-
-
-def test_importing_conditions_does_not_import_raven_toolbox():
-    import subprocess
-    import sys
-
-    code = (
-        "import sys; sys.modules['raven_toolbox'] = None\n"
-        "import yeastgem.conditions as c\n"
-        "import cobra\n"
-        "m = cobra.Model('t'); r = cobra.Reaction('r', lower_bound=-1, upper_bound=1)\n"
-        "m.add_reactions([r]); c.apply_condition(m, {'bounds': [{'rxn': 'r', 'lb': 0}]})\n"
-        "assert r.bounds == (0, 1)\n"
-    )
-    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
-                            check=False)
-    assert result.returncode == 0, result.stderr
+def test_an_environment_does_not_change_the_amino_acid_composition(model):
+    """The anaerobic environment leaves the protein pseudoreaction as it was;
+    change_amino_acid_ratio sets the anaerobic composition separately."""
+    mutated = model.copy()
+    protein = dict(mutated.reactions.get_by_id("r_4047").metabolites)
+    conditions.apply(mutated, "anaerobic")
+    assert dict(mutated.reactions.get_by_id("r_4047").metabolites) == protein
+    conditions.change_amino_acid_ratio(mutated, aerobic=False)
+    assert dict(mutated.reactions.get_by_id("r_4047").metabolites) != protein

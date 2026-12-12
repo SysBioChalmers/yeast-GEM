@@ -16,6 +16,10 @@ solveLP
 importModel
 readCbModel
 checkInstallation
+loadDeltaG
+
+# -- function at the repository root (code/ holds the other functions) -------
+setupYeastGEM
 
 # -- cobrapy -----------------------------------------------------------------
 read_sbml_model

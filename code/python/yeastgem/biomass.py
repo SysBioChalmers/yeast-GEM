@@ -1,7 +1,7 @@
 """Yeast-specific biomass helpers — wrappers over raven_toolbox.biomass.
 
 The generic mechanism (sum / scale / rescale / set_gam) lives upstream.
-This module configures it with the yeast layout (``data/yeastgem/ids.yml``)
+This module configures it with the yeast layout (``data/yeastgem/config.yml``)
 and adds the one yeast-only operation: :func:`change_amino_acid_ratio`,
 which rewrites the protein pseudoreaction from
 ``data/physiology/aminoAcid_Bjorkeroth2020.tsv``.
@@ -19,6 +19,7 @@ import cobra
 from raven_toolbox.biomass import (
     BiomassComponent,
     BiomassConfig,
+    LinkedPseudoreaction,
 )
 from raven_toolbox.biomass import (
     rescale_pseudoreaction as _ra_rescale_pseudoreaction,
@@ -34,18 +35,20 @@ from raven_toolbox.biomass import (
 )
 
 from yeastgem.conditions import change_amino_acid_ratio as _change_amino_acid_ratio
-from yeastgem.config import load_ids
+from yeastgem.config import load_config
 
 
 @lru_cache(maxsize=1)
 def yeast_biomass_config() -> BiomassConfig:
-    """Build a :class:`BiomassConfig` from ``data/yeastgem/ids.yml``."""
-    ids = load_ids()
+    """Build a :class:`BiomassConfig` from ``data/yeastgem/config.yml``."""
+    ids = load_config()
     components = tuple(
         BiomassComponent(
             name=c.name,
             pseudoreaction_name=ids.pseudoreaction_names[c.name],
             mass_strategy=c.mass_strategy,  # type: ignore[arg-type]
+            metabolite_name=c.metabolite_name,
+            scale_with=tuple(LinkedPseudoreaction(r, m) for r, m in c.scale_with),
         )
         for c in ids.biomass_components
     )
@@ -85,20 +88,9 @@ def rescale_pseudoreaction(
     factor: float,
 ) -> None:
     """Multiply the substrate coefficients of a component pseudoreaction
-    by ``factor`` and rebalance H+.
-
-    Yeast-specific aggregation: ``component='lipid'`` rescales both
-    ``lipid_backbone`` and ``lipid_chain`` together (mirroring the
-    legacy MATLAB ``rescalePseudoReaction``).
-    """
-    cfg = yeast_biomass_config()
-    if component == "lipid":
-        _ra_rescale_pseudoreaction(model, cfg, "lipid_backbone", factor)
-        # lipid_chain is not in the default config (it doesn't contribute
-        # to the mass total). Look it up from ids.yml + apply by name.
-        _rescale_named_pseudoreaction(model, "lipid chain pseudoreaction", factor)
-    else:
-        _ra_rescale_pseudoreaction(model, cfg, component, factor)
+    by ``factor`` and rebalance H+. The lipid chain pseudoreaction is rescaled together with
+    ``lipid_backbone`` (``scale_with`` in ``config.yml``)."""
+    _ra_rescale_pseudoreaction(model, yeast_biomass_config(), component, factor)
 
 
 def set_gam(
@@ -109,29 +101,16 @@ def set_gam(
 ) -> None:
     """Set GAM (and optionally NGAM) on the yeast-GEM biomass pseudoreaction.
 
-    NGAM is the reaction whose name is "non-growth associated maintenance
-    reaction" (yeast-GEM convention); pass ``ngam`` to fix its bounds at
+    NGAM is the reaction ``config.yml::ngam_rxn``; pass ``ngam`` to fix its bounds at
     ``(ngam, ngam)``. The cofactor metabolite set comes from
-    ``ids.yml::gam_cofactors``.
+    ``config.yml::gam_cofactors``.
     """
-    ids = load_ids()
-    ngam_rxn = None
-    if ngam is not None:
-        # NGAM rxn is looked up by name to mirror the legacy MATLAB.
-        for rxn in model.reactions:
-            if rxn.name == "non-growth associated maintenance reaction":
-                ngam_rxn = rxn.id
-                break
-        if ngam_rxn is None:
-            raise ValueError(
-                "Could not find a reaction named "
-                "'non-growth associated maintenance reaction' in the model."
-            )
+    ids = load_config()
     _ra_set_gam(
         model, value,
         biomass_rxn=ids.biomass_rxn,
         cofactor_met_names=tuple(ids.gam_cofactors),
-        ngam_rxn=ngam_rxn,
+        ngam_rxn=ids.ngam_rxn if ngam is not None else None,
         ngam_value=ngam,
     )
 
@@ -147,51 +126,3 @@ def change_amino_acid_ratio(
     :func:`yeastgem.conditions.change_amino_acid_ratio`, which the
     environments use."""
     return _change_amino_acid_ratio(model, aerobic=aerobic, aa_tsv=aa_tsv)
-
-
-# --- helpers ----------------------------------------------------------
-
-def _rescale_named_pseudoreaction(
-    model: cobra.Model,
-    pseudoreaction_name: str,
-    factor: float,
-) -> None:
-    """Rescale a pseudoreaction located by ``model.reactions[*].name``.
-
-    Used for the yeast lipid_chain aggregation case where the
-    component isn't in the BiomassConfig (lipid_chain doesn't
-    contribute mass) but still needs to be rescaled in lock-step with
-    lipid_backbone. Mirrors :func:`raven_toolbox.biomass.rescale_pseudoreaction`
-    in shape, but identifies the rxn by name and treats every
-    metabolite as a "substrate" (the matching product check is
-    elided because the lipid-chain product is unique to the rxn).
-    """
-    cfg = yeast_biomass_config()
-    proton_met = model.metabolites.get_by_id(cfg.proton_met)
-
-    rxn = next((r for r in model.reactions if r.name == pseudoreaction_name), None)
-    if rxn is None:
-        return  # no-op if the pseudoreaction is absent
-
-    # Treat "the metabolite whose name appears after 'lipid '" as the
-    # product to mirror rescale_pseudoreaction's logic; for any other
-    # use case the caller would go through the BiomassConfig path.
-    product_name = pseudoreaction_name.removesuffix(" pseudoreaction")
-    deltas = {}
-    for met, coef in rxn.metabolites.items():
-        if met.name == product_name:
-            continue
-        deltas[met] = (factor - 1.0) * coef
-    if deltas:
-        rxn.add_metabolites(deltas, combine=True)
-
-    _set_coefficient(rxn, proton_met, 0.0)
-    total_charge = sum((m.charge or 0) * c for m, c in rxn.metabolites.items())
-    _set_coefficient(rxn, proton_met, -total_charge)
-
-
-def _set_coefficient(rxn: cobra.Reaction, met: cobra.Metabolite, value: float) -> None:
-    current = rxn.metabolites.get(met, 0.0)
-    delta = float(value) - current
-    if delta != 0:
-        rxn.add_metabolites({met: delta}, combine=True)

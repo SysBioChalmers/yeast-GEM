@@ -2,7 +2,7 @@ function model = anaerobicModel(model)
 % anaerobicModel
 %   Deprecated, do not use. Applies the anaerobic constraints of yeast-GEM
 %   releases before 9.1.0 and warns. The anaerobic constraints curated since
-%   yeast-GEM 9.1.0 are applied by applyEnvironment(model,'anaerobic').
+%   yeast-GEM 9.1.0 are applied by applyYeastCondition(model,'anaerobic').
 %
 %   Inputs: model           (struct) aerobic model
 %   Output: model           (struct) anaerobic model
@@ -13,7 +13,7 @@ function model = anaerobicModel(model)
 warning('yeastGEM:anaerobicModel:deprecated', ...
     ['anaerobicModel is deprecated and should not be used: it applies the ' ...
      'anaerobic constraints of yeast-GEM releases before 9.1.0. Use ' ...
-     'applyEnvironment(model,''anaerobic'') for the constraints curated since ' ...
+     'applyYeastCondition(model,''anaerobic'') for the constraints curated since ' ...
      'yeast-GEM 9.1.0.']);
 
 %1st change: Refit GAM and NGAM to exp. data, change biomass composition
@@ -21,7 +21,10 @@ GAM   = 30.49;  %Data from Nissen et al. 1997
 P     = 0.461;  %Data from Nissen et al. 1997
 NGAM  = 0;      %Refit done in Jouthen et al. 2012
 
-model = changeGAM(model,GAM,NGAM);
+cfg   = yeastConfig();
+model = setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors, ...
+    'ngamRxn',model.rxns(strcmp(model.rxnNames,'non-growth associated maintenance reaction')), ...
+    'ngamValue',NGAM);
 model = scaleBioMassOld(model,'protein',P,'carbohydrate',false);
 
 %2nd change: Removes the requirement of heme a, NAD(PH), coenzyme A in the biomass equation
