@@ -7,9 +7,6 @@ latter hosts the generic GEM utilities (model diffing, SBO term
 assignment, biomass / curation engines) that `yeastgem` configures with
 the yeast-specific data files under [../../data/](../../data/).
 
-See [UPSTREAM_CANDIDATES.md](UPSTREAM_CANDIDATES.md) for the
-function-level upstream tracking.
-
 ## Install (development)
 
 ```bash
@@ -71,7 +68,6 @@ code/python/
     reference/             # MATLAB-produced verification artefacts +
                            #   the runPhase*.m drivers
   pyproject.toml
-  UPSTREAM_CANDIDATES.md
 ```
 
 ## Running the tests
@@ -100,5 +96,3 @@ Code under [`yeastgem/`](yeastgem/) is *only* yeast-specific
 configuration and orchestration. Anything generic — model diff,
 biomass scaling, curation, annotation — lives in
 [raven-toolbox](https://github.com/SysBioChalmers/raven-toolbox).
-Functions tracked for future upstreaming are in
-[UPSTREAM_CANDIDATES.md](UPSTREAM_CANDIDATES.md).
