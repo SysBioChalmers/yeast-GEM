@@ -37,11 +37,9 @@ git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 :::
 ::::
 
-To use the functions that load the model, apply environments and support curation, see [Getting started](guide/getting-started.md).
-
 ## Quick start
 
-The example loads the model and runs flux balance analysis (FBA) with the objective growth (`r_2111`) and glucose uptake limited to 1 mmol/gDW/h.
+The example loads the model and runs flux balance analysis (FBA) with the objective growth (`r_2111`) and glucose uptake limited to 1 mmol/gDW/h. It needs the repository and the set-up of the functions, which [Getting started](guide/getting-started.md#set-up) describes.
 
 ::::{tab-set}
 :::{tab-item} Ⓜ️ MATLAB
