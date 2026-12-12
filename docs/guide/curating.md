@@ -44,7 +44,7 @@ save_yeast_yaml(model)
 
 ## The record of a change
 
-The pull request is the record of a change: its description lists the changes and their evidence, and its diff shows them in `model/yeast-GEM.yml` and the annotation tables. A curation script, written in MATLAB or Python from `TEMPLATEcuration.m` or `TEMPLATEcuration.py`, lets reviewers repeat a computed change: run on the model of the target branch, it gives the model of the pull request.
+The pull request is the record of a change: its description lists the changes and their evidence, and its diff shows them in `model/yeast-GEM.yml` and the annotation tables. A curation script, written in MATLAB or Python, lets reviewers repeat a computed change: run on the model of the target branch, it gives the model of the pull request.
 
 ## Checks on a pull request
 

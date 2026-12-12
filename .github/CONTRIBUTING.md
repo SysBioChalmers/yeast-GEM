@@ -88,7 +88,7 @@ The pull request is the record of the change: its description says what changed 
 
 **A curation script**, when the change is computed rather than typed: derived from a data file or a database, or one rule applied to many reactions, metabolites or genes. The script lets a reviewer and later curators repeat the change.
 
-- Write it in MATLAB or Python, starting from [TEMPLATEcuration.m](../code/modelCuration/TEMPLATEcuration.m) or [TEMPLATEcuration.py](../code/modelCuration/TEMPLATEcuration.py).
+- Write it in MATLAB or Python.
 - Name it after the issue that it resolves, or the pull request if there is no issue, for example `code/modelCuration/issue434_proton_symport_bounds.m`.
 - Keep the data that only this script reads in a folder of the same name in `data/modelCuration`. Data that can be reused belong in `data/physiology` or `data/databases`.
 - The script loads the model with `loadYeastYaml` or `load_yeast_yaml`, and ends with `saveYeastYaml` or `save_yeast_yaml`. Run on `model/yeast-GEM.yml` of the target branch, it gives the `model/yeast-GEM.yml` of the pull request.
