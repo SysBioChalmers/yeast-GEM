@@ -123,7 +123,6 @@ html_show_sourcelink = False
 # right sidebar.
 html_sidebars = {
     "index": [],
-    "installation": [],
     "ecosystem": [],
     "guide/*": [],
 }

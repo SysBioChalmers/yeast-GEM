@@ -42,7 +42,7 @@ Home; Installation; The model (overview with environments and validation, conten
 | `check_site.py`, `project.py`, `run_examples.py` and `check_names.py` differ from the plugin copies in their root paths and required files | In-repo layout |
 | The logo is a mascot without wordmark; the home page and navbar add the name as text, and a dark-mode variant has a light border | The logo file has no text |
 | Only Python examples are executed | The MATLAB functions are being revised; the MATLAB blocks are marked as not run |
-| One `installation.md` with MATLAB and Python tabs, no `guide/index.md`, and no `references.md` (the citations are on the home page and the releases page) | The site is kept lean; the pages would each hold under 40 lines |
+| No installation page (set-up is a section of Getting started), no `guide/index.md`, and no `references.md` (the citations are on the home page and the releases page) | The site is kept lean; the pages would each hold under 40 lines |
 | The environments and validation sections are in `model/index.md` | Each was a page of under 20 lines |
 | Only the pages of "The model" have a left sidebar (`html_sidebars` in `conf.py`) | The other pages have no pages below them, so their section navigation is empty; the headings are in the right sidebar |
 
@@ -62,3 +62,4 @@ Home; Installation; The model (overview with environments and validation, conten
 - 2026-12-11: pages merged to keep the site lean: one Installation page, environments and validation in the model overview, and one Getting started page that includes the simulation. The citations page is removed.
 - 2026-12-12: links to files of the repository use the roles `repo` and `repodir` (`extlinks` in `conf.py`). They point to the branch or tag that Read the Docs builds, and to `develop` for pull request and local builds, so a release of the site links to the files of that release.
 - 2026-12-12: the Validation section shows the figures that the validation code writes to `data/testResults` (`yeastgem.model_tests.report`). `conf.py` copies them into `_static/validation/` at build time, so the site never holds its own copy.
+- 2026-12-12: the Installation page is removed. The model files need no installation; set-up is only needed for the functions, which need RAVEN or raven-toolbox, so it is a section of Getting started that links to their documentation for the solver.

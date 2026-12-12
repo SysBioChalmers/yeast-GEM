@@ -31,7 +31,7 @@ pip install -e yeast-GEM/code/python
 git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 ```
 
-Add the `code` folder to the MATLAB path. [Installation](installation.md) lists the RAVEN version that each function needs.
+Add the `code` folder to the MATLAB path. [Getting started](guide/getting-started.md#set-up) lists what the functions need.
 :::
 ::::
 
@@ -64,14 +64,7 @@ print(f"Growth rate: {sol.objective_value:.4f} h-1")
 
 ## Where to go next
 
-::::{grid} 1 2 2 2
-
-:::{grid-item-card} Installation
-:link: installation
-:link-type: doc
-
-Software for the model, the MATLAB functions and the Python package.
-:::
+::::{grid} 1 1 3 3
 
 :::{grid-item-card} The model
 :link: model/index
@@ -107,7 +100,6 @@ The model and the repository are released under the [Creative Commons Attributio
 ```{toctree}
 :hidden:
 
-installation
 model/index
 guide/getting-started
 guide/curating

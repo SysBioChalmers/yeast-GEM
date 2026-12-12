@@ -1,6 +1,41 @@
 # Getting started
 
-Loading yeast-GEM, reading a reaction and its bounds, and running flux balance analysis on the default medium and with the anaerobic environment.
+Setting up the yeast-GEM functions, loading the model, reading a reaction and its bounds, and running flux balance analysis on the default medium and with the anaerobic environment.
+
+## Set up
+
+The model files need no set-up. The SBML file (`model/yeast-GEM.xml`, in every release and on the `main` branch) is read by any tool that supports SBML Level 3 Version 1 with the FBC package, for example `readCbModel` in the COBRA Toolbox or `cobra.io.read_sbml_model` in cobrapy. [Files and formats](../model/files.md) lists the other formats.
+
+Set-up is needed to use the functions of the repository, which load the YAML source, apply environments and support curation. They need RAVEN (MATLAB) or raven-toolbox (Python), and the solver is chosen as part of installing those. Clone the repository first:
+
+```bash
+git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
+```
+
+::::{tab-set}
+:::{tab-item} Ⓜ️ MATLAB
+:sync: matlab
+
+1. Install [RAVEN](https://github.com/CompMetEng/RAVEN), version 3.0.0b3 or later (a pre-release, see its releases page). Its documentation describes the installation and the choice of solver, and `checkInstallation` confirms that RAVEN and its solver work.
+2. Add the `code` folder to the path:
+
+```matlab
+addpath(fullfile('yeast-GEM', 'code'))
+```
+:::
+:::{tab-item} 🐍 Python
+:sync: python
+
+1. Install [raven-toolbox](https://github.com/CompMetEng/raven-toolbox) and, with it, a solver. Its documentation describes both. Python 3.11 or later is needed.
+2. Install the `yeastgem` package from the clone. It is not on PyPI.
+
+```bash
+pip install -e yeast-GEM/code/python
+```
+
+The package finds the repository root from its install location, from the environment variable `YEAST_GEM_PATH`, or from a `.env` file in the root, in that order.
+:::
+::::
 
 ## Functions
 
@@ -11,10 +46,6 @@ Loading yeast-GEM, reading a reaction and its bounds, and running flux balance a
 | `constructEquations` | `Reaction.reaction` {bdg-link-secondary}`cobrapy <https://cobrapy.readthedocs.io/en/latest/autoapi/cobra/index.html>` | The reaction equation as text |
 | `solveLP` | `Model.optimize` {bdg-link-secondary}`cobrapy <https://cobrapy.readthedocs.io/en/latest/autoapi/cobra/index.html>` | Maximise the objective, which is growth (`r_2111`) |
 | `applyEnvironment` | `yeastgem.conditions.apply` | Apply a file of `data/conditions` to the model |
-
-## Setup
-
-[Installation](../installation.md) lists the software. The examples run in a clone of the repository, and the loaders find the model from the install location of the code.
 
 ## Load the model
 
@@ -134,9 +165,10 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 | Problem | Possible reason | Solution |
 | --- | --- | --- |
 | The growth rate is zero after an edit | A reaction that the biomass needs is blocked | Check the bounds of the exchange reactions of the medium |
+| `readYAMLmodel` is undefined, or the YAML does not read | RAVEN 2.x is on the MATLAB path | Install RAVEN 3.0.0b3 or later |
+| `loadYeastModel` warns that it is deprecated | The function is a shim | Call `loadYeastYaml` |
+| The Python package cannot find the repository | It was installed without `-e` | Install with `pip install -e`, or set `YEAST_GEM_PATH` |
 | `applyEnvironment` raises an error and the model is unchanged | The environment file has an invalid value or an identifier that is not in the model | Correct the file; the check runs before any change |
-
-Problems with loading are listed under [Installation](../installation.md).
 
 ## See also
 

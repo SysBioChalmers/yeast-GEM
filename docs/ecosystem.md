@@ -27,7 +27,7 @@ pcSecYeast extends yeast-GEM with protein translation, post-translational modifi
 
 | Software | Use with yeast-GEM |
 | --- | --- |
-| [raven-toolbox](https://github.com/CompMetEng/raven-toolbox) | Reads and writes the model in Python, and is the base of the `yeastgem` package, see [Python installation](installation.md) |
-| [RAVEN Toolbox](https://github.com/CompMetEng/RAVEN) | The MATLAB counterpart of raven-toolbox, which reads and writes the model in MATLAB, see [MATLAB installation](installation.md) |
+| [raven-toolbox](https://github.com/CompMetEng/raven-toolbox) | Reads and writes the model in Python, and is the base of the `yeastgem` package, see [Set up](guide/getting-started.md#set-up) |
+| [RAVEN Toolbox](https://github.com/CompMetEng/RAVEN) | The MATLAB counterpart of raven-toolbox, which reads and writes the model in MATLAB, see [Set up](guide/getting-started.md#set-up) |
 | [geckopy](https://github.com/CompMetEng/geckopy) | Adds enzyme constraints to a model in Python, as used for ecYeastGEM |
 | [GECKO](https://github.com/CompMetEng/GECKO) | The MATLAB alternative to geckopy for adding enzyme constraints to a model |
