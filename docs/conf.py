@@ -103,6 +103,10 @@ linkcheck_ignore: list[str] = [
     r"https://www\.sciencedirect\.com/",
     # A path in a link of history.md that GitHub rate-limits and that predates this site.
     r"https://github\.com/SysBioChalmers/yeast-GEM/blob/(main|master)/ComplementaryScripts",
+    # Links of the repo and repodir roles to files of this repository. A pull request build
+    # links to develop, which does not hold the files of the pull request yet, and GitHub
+    # answers the many requests of one build with 429.
+    r"https://github\.com/SysBioChalmers/yeast-GEM/(blob|tree)/develop/",
 ]
 linkcheck_timeout = 20
 linkcheck_retries = 2
