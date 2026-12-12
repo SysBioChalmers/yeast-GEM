@@ -127,15 +127,12 @@ The default medium is aerobic with glucose as the carbon source and an uptake li
 <!-- run-examples: skip -->
 ```matlab
 sol = solveLP(model);
-fprintf('%.4f
-', sol.f);
+fprintf('%.4f\n', sol.f);
 
 anaerobic = applyEnvironment(model, 'anaerobic');
 sol = solveLP(anaerobic);
-fprintf('%.4f
-', sol.f);
-fprintf('%.4f
-', sol.x(getIndexes(anaerobic, 'r_1761', 'rxns')));
+fprintf('%.4f\n', sol.f);
+fprintf('%.4f\n', sol.x(getIndexes(anaerobic, 'r_1761', 'rxns')));
 ```
 :::
 :::{tab-item} 🐍 Python
