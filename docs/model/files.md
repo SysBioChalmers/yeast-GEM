@@ -16,19 +16,26 @@ The exported formats are tracked on the `main` branch and attached to releases. 
 
 ## Loading
 
-`loadYeastYaml` (MATLAB) and `load_yeast_yaml` (Python) read the YAML file and merge the annotation tables into the model, so the loaded model carries the complete annotation. A generic SBML reader such as `importModel`, `readCbModel` or `cobra.io.read_sbml_model` reads the exported XML file.
+`loadYeastYaml` (MATLAB) and `load_yeast_yaml` (Python), which are provided with yeast-GEM, read the YAML file and merge the annotation tables into the model, so the loaded model carries the complete annotation. A generic SBML reader such as `importModel`, `readCbModel` or `cobra.io.read_sbml_model` can read the exported XML file.
 
 ## Free energy estimates
 
-Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `model_metDeltaG.tsv`. They are group-contribution estimates and are not part of the YAML file. The functions `loadDeltaG` and `load_delta_g` add them to a loaded model.
+Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `model_metDeltaG.tsv`. They are group-contribution estimates and are not part of the YAML file. The functions `loadDeltaG` (RAVEN) and `load_delta_g` (raven-toolbox) add them to a loaded model.
 
 ## Other data
 
 | Folder | Content |
 | --- | --- |
-| `data/conditions` | The [environment](environments.md) files |
+| `data/conditions` | The [environment](index.md#environments) files |
 | `data/physiology` | Measured growth, flux and biomass composition data used for validation and for biomass settings |
 | `data/essentialGenes` | Lists of essential and verified genes from the yeast deletion collection |
 | `data/databases` | Database dictionaries and the free energy tables |
 | `data/testResults` | Validation results of the latest release |
 | `data/deprecatedIdentifiers` | Retired reaction and metabolite identifiers |
+| `data/annotation` | Report on the consistency of the cross-references |
+| `data/modelCuration` | Data files of past curation scripts |
+| `data/yeastgem` | `config.yml`, the identifiers and layouts of the biomass, GAM and NGAM that the functions read |
+
+## Code
+
+The `code` folder holds the MATLAB functions, in the folders `code/modelCuration`, `code/modelTests`, `code/missingFields` and `code/otherChanges`, and the Python package `yeastgem` in `code/python`. The folder `code/deprecated` holds wrappers that will be removed in a future version. The functions are listed in [Functions](../guide/functions.md).

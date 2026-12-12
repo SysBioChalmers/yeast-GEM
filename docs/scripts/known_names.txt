@@ -17,9 +17,32 @@ importModel
 readCbModel
 checkInstallation
 loadDeltaG
+saveDeltaG
+getBiomassFractions
+scaleBiomassFraction
+scaleBiomassPseudoreaction
+setGAM
+assignSBOterms
+findDuplicateRxns
+curateModelFromTables
 
 # -- function at the repository root (code/ holds the other functions) -------
 setupYeastGEM
+
+# -- raven-toolbox (external to this repository) ------------------------------
+load_delta_g
+save_delta_g
+add_sbo_terms
+sum_biomass
+scale_biomass
+rescale_pseudoreaction
+set_gam
+batch_curate
+batch_curate_from_tsv
+find_duplicate_reactions
+diff_models
+met_id_prefix
+rxn_id_prefix
 
 # -- cobrapy -----------------------------------------------------------------
 read_sbml_model

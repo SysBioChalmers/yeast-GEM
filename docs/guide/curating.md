@@ -36,7 +36,7 @@ save_yeast_yaml(model)
 ::::
 
 4. Add a row to `reactions.tsv`, `metabolites.tsv` or `genes.tsv` for each new entity, and an entry in `data/deprecatedIdentifiers` for each removed reaction or metabolite.
-5. If the change is computed, from a data file or as one rule applied to many entities, save the code as a curation script in `code/modelCuration`, named after the issue.
+5. If the change is computed, from a data file or as one rule applied to many entities, save the code as a curation script in `code/modelCuration`, named after the issue. Call the functions of RAVEN and `yeastgem` for the biomass, maintenance and SBO terms, not the functions in `code/deprecated`, see [Functions](functions.md).
 6. Add a line that describes the change under the heading `Unreleased` of `history.md`.
 7. Open a pull request against `develop`, and describe what changed and the evidence for it.
 
@@ -44,11 +44,11 @@ save_yeast_yaml(model)
 
 ## The record of a change
 
-The pull request is the record of a change: its description lists the changes and their evidence, and its diff shows them in `model/yeast-GEM.yml` and the annotation tables. A curation script, written in MATLAB or Python from `TEMPLATEcuration.m` or `TEMPLATEcuration.py`, lets reviewers repeat a computed change: run on the model of the target branch, it gives the model of the pull request.
+The pull request is the record of a change: its description lists the changes and their evidence, and its diff shows them in `model/yeast-GEM.yml` and the annotation tables. A curation script, written in MATLAB or Python, lets reviewers repeat a computed change: run on the model of the target branch, it gives the model of the pull request.
 
 ## Checks on a pull request
 
-The workflow `model-qc.yml` compares the branch with `develop` and reports in a comment, as described in [Validation](../model/validation.md). A pull request fails when the model cannot grow, when the tables and the YAML file disagree about the identifiers or names, when a retired identifier is reused, or when the YAML file is malformed. The workflow commits its results to the branch of the pull request.
+The workflow `model-qc.yml` compares the branch with `develop` and reports in a comment, as described in [Validation](../model/index.md#validation). A pull request fails when the model cannot grow, when the tables and the YAML file disagree about the identifiers or names, when a retired identifier is reused, or when the YAML file is malformed. The workflow commits its results to the branch of the pull request.
 
 ## Conventions
 

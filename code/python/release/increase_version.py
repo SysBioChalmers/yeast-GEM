@@ -7,7 +7,7 @@ every text artifact those tests feed -- ``README.md``,
 ``data/testResults/README.md``, ``data/testResults/growth.md`` +
 ``growth.png``, ``data/testResults/essentialGenes.tsv`` -- and writing
 ``model/yeast-GEM.xml``, ``.txt``, ``.xlsx`` and ``.mat`` and
-``model/dependencies.txt`` with ``commit_yeast_model``
+``model/dependencies.txt`` with ``save_yeast_yaml``
 (``raven_toolbox.io.export_for_git``).
 
 ``_stamp_yaml`` below edits the text of ``model/yeast-GEM.yml`` rather
@@ -49,7 +49,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 
-from yeastgem import commit_yeast_model, conditions, load_yeast_yaml, model_tests
+from yeastgem import conditions, load_yeast_yaml, model_tests, save_yeast_yaml
 from yeastgem.io import REPO_PATH
 
 # The model files of a release, all written by raven-toolbox.
@@ -83,6 +83,11 @@ _EXPECTED_CHANGED = {
     "data/testResults/growth.md",
     "data/testResults/growth.png",
     "data/testResults/essentialGenes.tsv",
+    "data/testResults/essentialGenes.md",
+    "data/testResults/essentialGenes.png",
+    "data/testResults/anaerobic_flux_predictions.md",
+    "data/testResults/anaerobic_flux_predictions.png",
+    "data/testResults/anaerobic_products.png",
 }
 
 
@@ -404,6 +409,14 @@ def cmd_build(args: argparse.Namespace) -> int:
     print("Running anaerobic exchange rate analysis")
     exchange = model_tests.plot_anaerobic(anaerobic, plot=False)
 
+    print("Writing the figures and pages of the validation results")
+    model_tests.write_essential_genes_report(
+        essential, {g.id: g.name for g in model.genes}
+    )
+    model_tests.write_anaerobic_report(
+        flux, exchange, {r.id: r.name for r in model.reactions}
+    )
+
     print("Updating README.md")
     _populate_root_readme_overview(
         args.version, len(model.reactions), len(model.metabolites),
@@ -421,7 +434,12 @@ def cmd_build(args: argparse.Namespace) -> int:
     # anaerobic growth (failing the release if either fails), and writes
     # model/dependencies.txt with the four files.
     print("Writing model/yeast-GEM.xml, .txt, .xlsx and .mat")
-    commit_yeast_model(model, formats=_RELEASE_FORMATS, allow_no_growth=False)
+    # save_yeast_yaml also rewrites model/yeast-GEM.yml from the model, with
+    # a different quoting than the stamped file has; the stamped file is the
+    # one that the release commits.
+    stamped_yml = _YEAST_YML.read_bytes()
+    save_yeast_yaml(model, formats=_RELEASE_FORMATS, allow_no_growth=False)
+    _YEAST_YML.write_bytes(stamped_yml)
 
     _check_only_expected_changed()
 

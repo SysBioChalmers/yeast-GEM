@@ -35,7 +35,7 @@ Check that a similar [issue](https://github.com/SysBioChalmers/yeast-GEM/issues)
 
 ## Setting up
 
-1. Install the software listed for developers in the [README](../README.md#developer): RAVEN 3 for MATLAB, or the `yeastgem` package for Python.
+1. Set up the functions as described in [Getting started](../docs/guide/getting-started.md#set-up): RAVEN 3 for MATLAB, or the `yeastgem` package for Python.
 2. Fork the repository on GitHub and clone your fork:
    ```
    git clone https://github.com/<your GitHub name>/yeast-GEM.git
@@ -73,7 +73,7 @@ save_yeast_yaml(model)
 
 Loading merges the annotation tables into the model. Saving applies the canonical medium, adds SBO terms, checks aerobic and anaerobic growth, and writes `model/yeast-GEM.yml`. Do not edit `model/yeast-GEM.yml` by hand.
 
-`saveYeastYaml(model,true,false,{'xml','txt'})` (its `formats` input) and `commit_yeast_model` write `.xml`, `.txt`, `.xlsx` and `.mat` files for testing with other software. Do not commit these files: a release creates them on `main`.
+The `formats` input of `saveYeastYaml` and `save_yeast_yaml` writes `.xml`, `.txt`, `.xlsx` and `.mat` files for testing with other software. Do not commit these files: a release creates them on `main`.
 
 ### Identifiers and annotations
 
@@ -88,7 +88,7 @@ The pull request is the record of the change: its description says what changed 
 
 **A curation script**, when the change is computed rather than typed: derived from a data file or a database, or one rule applied to many reactions, metabolites or genes. The script lets a reviewer and later curators repeat the change.
 
-- Write it in MATLAB or Python, starting from [TEMPLATEcuration.m](../code/modelCuration/TEMPLATEcuration.m) or [TEMPLATEcuration.py](../code/modelCuration/TEMPLATEcuration.py).
+- Write it in MATLAB or Python.
 - Name it after the issue that it resolves, or the pull request if there is no issue, for example `code/modelCuration/issue434_proton_symport_bounds.m`.
 - Keep the data that only this script reads in a folder of the same name in `data/modelCuration`. Data that can be reused belong in `data/physiology` or `data/databases`.
 - The script loads the model with `loadYeastYaml` or `load_yeast_yaml`, and ends with `saveYeastYaml` or `save_yeast_yaml`. Run on `model/yeast-GEM.yml` of the target branch, it gives the `model/yeast-GEM.yml` of the pull request.

@@ -3,8 +3,9 @@
 ### Unreleased:
 - Features:
   - Documentation website, built from `docs/` and published on Read the Docs. (PR #436)
-  - `commit_yeast_model` writes `.xlsx` and `.mat` as well as `.xml` and `.txt`, and the release writes all four in Python, without MATLAB. `yeastgem` requires `raven-toolbox` 3.0.0b3 or later. (PR #441)
+  - `save_yeast_yaml` takes a `formats` input that writes `.xml`, `.txt`, `.xlsx` and `.mat` files, as `saveYeastYaml` does, and the release writes all four in Python, without MATLAB. The Python wrappers of raven-toolbox functions (`commit_yeast_model`, `add_sbo_terms`, `load_delta_g`, `save_delta_g`, `compare_models`, the biomass functions, `curate_mets_rxns_genes` and `find_duplicated_rxns`) and the deprecated `read_yeast_model` and `write_yeast_model` are removed. `yeastgem` requires `raven-toolbox` 3.0.0b3 or later. (PR #441)
 - Chore:
+  - Documentation: a page lists the MATLAB and Python functions, the deprecated functions and their replacements, and the model pages describe `code/deprecated`, `setupYeastGEM` and `data/yeastgem/config.yml`. (PR #442)
   - Revised contributing guidelines, and a separate guide for maintainers: a pull request records its own change, with a curation script in MATLAB or Python when the change is computed, and a line in `history.md` under `### Unreleased:`, which the release workflow names. (PR #436)
   - The release workflow publishes the release from the push to `main`, closes the issues labelled `fixed in develop` whose fix the release contains, keeps the `README.md` and model of `develop` in the sync-back pull request, and takes its notes from the `### Unreleased:` section of `history.md`, which it renames. (PR #441)
 

@@ -6,38 +6,40 @@
     <img class="site-logo-dark" src="_static/yeast-logo-white.png" alt="yeast-GEM logo, a smiling yeast cell">
     <p class="site-title">yeast-GEM</p>
   </div>
-  <p class="site-tagline">The consensus genome-scale metabolic model of Saccharomyces cerevisiae, curated by the community, with MATLAB and Python tools to load, simulate and curate it.</p>
 </div>
 
-yeast-GEM is a stoichiometric model of the metabolism of the yeast *Saccharomyces cerevisiae* (strain S288C). It continues the yeastnet project and is released in versions that are archived on Zenodo. The repository provides MATLAB functions, which build on RAVEN, and the Python package `yeastgem`, which builds on cobrapy. This site documents the model and both sets of tools.
+yeast-GEM is the community-curated consensus genome-scale metabolic model of the yeast *Saccharomyces cerevisiae* (strain S288C), for constraint-based modelling and other approaches that need a stoichiometric description of the metabolic network. It continues the yeastnet project (2008-2018), and provides MATLAB and Python tools to load, simulate and curate it.
+
+The repository provides:
+
+- **The model**, in SBML and other formats.
+- **MATLAB and Python functions** that apply condition-specific constraints and aid in curation.
+- **Open development** on GitHub, where contributions from the user community are welcome.
+
+This site documents the model and both sets of functions.
 
 ## Get the model
 
 ::::{tab-set}
-:::{tab-item} Release (SBML, YAML)
+:::{tab-item} SBML only
 
-Download the [latest release](https://github.com/SysBioChalmers/yeast-GEM/releases/latest). The SBML file loads in any tool that reads SBML Level 3 Version 1 with the FBC package, for example `cobra.io.read_sbml_model` in cobrapy.
+Download [yeast-GEM.xml](https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/main/model/yeast-GEM.xml) of the latest release. It loads in any tool that reads SBML Level 3 Version 1 with the FBC package, for example `cobra.io.read_sbml_model` in cobrapy. The release notes and the earlier releases are on [GitHub](https://github.com/SysBioChalmers/yeast-GEM/releases/latest).
 :::
-:::{tab-item} Python (git)
+:::{tab-item} Full release (download)
 
-```bash
-git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
-pip install -e yeast-GEM/code/python
-```
+Download the [latest release](https://github.com/SysBioChalmers/yeast-GEM/archive/refs/heads/main.zip) as a ZIP file. It holds the model in every format (SBML, YAML, text, Excel and MAT) and the annotation tables. The release notes and the earlier releases are on [GitHub](https://github.com/SysBioChalmers/yeast-GEM/releases/latest).
 :::
-:::{tab-item} MATLAB (git)
+:::{tab-item} Repository (git)
 
 ```bash
 git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 ```
-
-Add the `code` folder to the MATLAB path. [Installation](installation/index.md) lists the RAVEN version that each function needs.
 :::
 ::::
 
 ## Quick start
 
-The example loads the model and runs flux balance analysis (FBA) with the objective growth (`r_2111`) and glucose uptake limited to 1 mmol/gDW/h.
+The example loads the model and runs flux balance analysis (FBA) with the objective growth (`r_2111`) and glucose uptake limited to 1 mmol/gDW/h. It needs the repository and the set-up of the functions, which [Getting started](guide/getting-started.md#set-up) describes.
 
 ::::{tab-set}
 :::{tab-item} Ⓜ️ MATLAB
@@ -47,6 +49,10 @@ The example loads the model and runs flux balance analysis (FBA) with the object
 model = loadYeastYaml();
 sol = solveLP(model);
 fprintf('Growth rate: %.4f h-1\n', sol.f);
+```
+
+```text
+Growth rate: 0.0828 h-1
 ```
 :::
 :::{tab-item} 🐍 Python
@@ -59,19 +65,16 @@ model = load_yeast_yaml()
 sol = model.optimize()
 print(f"Growth rate: {sol.objective_value:.4f} h-1")
 ```
+
+```text
+Growth rate: 0.0828 h-1
+```
 :::
 ::::
 
 ## Where to go next
 
-::::{grid} 1 2 2 2
-
-:::{grid-item-card} Installation
-:link: installation/index
-:link-type: doc
-
-Software for the model, the MATLAB functions and the Python package.
-:::
+::::{grid} 1 1 3 3
 
 :::{grid-item-card} The model
 :link: model/index
@@ -80,32 +83,36 @@ Software for the model, the MATLAB functions and the Python package.
 Content, files, environments, validation and releases.
 :::
 
-:::{grid-item-card} Guide
-:link: guide/index
+:::{grid-item-card} Getting started
+:link: guide/getting-started
 :link-type: doc
 
-Loading, simulating and curating, with MATLAB and Python side by side.
+Loading and simulating the model, with MATLAB and Python side by side.
 :::
 
-:::{grid-item-card} ecYeastGEM
-:link: https://github.com/CompMetEng/ecModels/tree/main/ecYeastGEM
+:::{grid-item-card} GitHub Issues
+:link: https://github.com/SysBioChalmers/yeast-GEM/issues
+:link-type: url
 
-The enzyme-constrained version of yeast-GEM, built with geckopy from each release.
+Report a problem, leave a comment, or propose a change to the model.
 :::
 
 ::::
+
+Questions and ideas are welcome in [GitHub Discussions](https://github.com/SysBioChalmers/yeast-GEM/discussions).
 
 ## Citing yeast-GEM
 
 > Zhang C et al. (2024). **Yeast9: a consensus genome-scale metabolic model for *S. cerevisiae* curated by the community.** Molecular Systems Biology. <https://doi.org/10.1038/s44320-024-00060-7>
 
-Cite the version that was used as well. [Releases and versions](model/releases.md) explains how.
+Mention the precise version that was used. The references to cite for earlier yeast-GEM releases are in [Releases and versions](model/releases.md).
 
 ```{toctree}
 :hidden:
 
-installation/index
 model/index
-guide/index
-references
+guide/getting-started
+guide/functions
+guide/curating
+ecosystem
 ```
