@@ -239,24 +239,24 @@ The aerobic wild type is unchanged down to a bound of 0.36 and falls to 0.89 at 
 
 With the Hom6 NADH step (r_0546) blocked and an artificial cytosolic NADH sink added, the knockout needs 10.28 mmol NADH per g dry weight of biomass, linear in growth (3.4 mmol/gDW/h at the wild-type rate of 0.33 h⁻¹; the model wild type exports 3.79 mmol/gDW/h of glycerol). A sink of X mmol/gDW/h supports a growth rate of X/10.28 h⁻¹. At zero growth with the escape closed, wild type and knockout both run full fermentation (20 glucose, 40 ethanol, 40 ATP maintenance), because ethanol fermentation is redox-neutral. Björkqvist 1997 observed that ethanol formation and CO2 evolution stopped in the real mutant, and Ansell 1997 measured NAD(P)H at about 10 times the wild-type level. A flux model has no mechanism for this; a stall would need a constraint that links glycolytic flux to the NAD⁺/NADH ratio. That constraint has not been tested.
 
-#### Enzyme-constrained model (`ecModelHom3.py`, `results/ecmodel_hom3.txt`)
+#### Enzyme-constrained model (`ecModelHom3Yml.py`, `ecModelHom3.py`, `results/ecmodel_hom3_yml.txt`, `results/ecmodel_hom3.txt`)
 
-ecYeastGEM 9.1.1 from CompMetEng/ecModels, loaded with geckopy and switched to anaerobic growth with `ecYeastGEM/anaerobic.py` (glucose uptake 20 mmol/gDW/h). The wild type grows at 0.329 h⁻¹, as in 9.1.2. Knockout growth is a fraction of the wild type of the same variant.
+ecYeastGEM 9.1.1 from CompMetEng/ecModels, loaded with geckopy, glucose uptake 20 mmol/gDW/h. The anaerobic condition is `data/conditions/anaerobic.yml` of yeast-GEM (with `copies: true` on r_0714 and r_0659), applied with raven-toolbox `apply_condition` and the amino-acid step of `yeastgem.conditions`. The wild type grows at 0.329 h⁻¹. Knockout growth is a fraction of the wild type of the same variant.
 
 | Variant | gpd1 gpd2 / wild type | r_0215 flux | n-propanol | succinate export |
 |---|---|---|---|---|
-| as published | 0.911 | 0.17 | 0.00 | 3.52 |
-| T | 0.911 | 0.17 | 0.00 | 3.52 |
-| T + fumarate reductase route closed (r_0441) | 0.525 | 2.10 | 2.00 | 0.03 |
-| T + Mdh2 closed in both directions (r_0714) | 0.565 | 1.91 | 1.80 | 0.42 |
-| same, Hom3 kcat 38 to 55 s⁻¹ | 0.562 to 0.563 | 1.90 | 1.79 | 0.41 |
-| same, Hom3 protein capped at 0.227 mg/gDW, kcat 55 / 47 / 38 | 0.229 / 0.196 / 0.158 | 0.77 / 0.66 / 0.53 | 0.73 / 0.62 / 0.50 | 0.15 / 0.13 / 0.11 |
-| same, kcat 47, cap 0.14 / 0.36 | 0.121 / 0.310 | 0.41 / 1.05 | 0.38 / 0.99 | 0.08 / 0.21 |
+| `anaerobic.py` of ecModels (forward half of r_0714 closed only) | 0.911 | 0.17 | 0.00 | 3.52 |
+| `anaerobic.yml` | 0.565 | 1.91 | 1.80 | 0.41 |
+| `anaerobic.yml`, Hom3 protein capped at 0.227 mg/gDW, kcat 55 / 47 / 38 | 0.254 / 0.223 / 0.188 | 0.77 / 0.66 / 0.53 | 0.81 / 0.71 / 0.60 | 0.35 / 0.35 / 0.34 |
+| same with T | 0.229 / 0.196 / 0.158 | 0.77 / 0.66 / 0.53 | 0.73 / 0.62 / 0.50 | 0.15 / 0.13 / 0.11 |
+| same with T, kcat 47, cap 0.14 / 0.36 | 0.121 / 0.310 | 0.41 / 1.05 | 0.38 / 0.99 | 0.08 / 0.21 |
 
-- **The published ecModel knockout grows at 91% through a different route.** The anaerobic switch closes only the forward half of the split reaction r_0714 (cytosolic malate dehydrogenase, Mdh2), so its NADH-consuming reverse half stays open. Oxaloacetate is reduced to malate, cytosolic fumarase runs in reverse (r_0452_REV), and Frd1 with the Lot6 FMN reductase (r_1000, r_0441) reduces fumarate to succinate, which leaves the cell at 3.5 mmol/gDW/h (wild type 0.06). Hom3 carries only the biosynthetic 0.17. In 9.1.2, `applyEnvironment` closes the whole of r_0714, so this route does not appear there. Closing r_0441, r_1000, r_0452 or r_0714 in both directions each returns the threonine route.
-- **The enzyme constraint on its own leaves the knockout at 52 to 57%.** The threonine route then carries 1.9 to 2.1 mmol/gDW/h through Hom3 (3.0 in 9.1.2) and 1.8 to 2.0 as n-propanol, and the total protein pool limits the growth. The ecModel assigns Hom3 a kcat of 227 s⁻¹ (BRENDA, no tuning), which is the hexamer value of Marina 2004 applied to the 58.1 kDa subunit. With 38 to 55 s⁻¹ per subunit, Hom3 uses 0.56 to 0.81 mg/gDW of the pool and the knockout stays at 56%.
-- **A cap on the Hom3 protein at the anaerobic abundance gives 16 to 23%.** 0.227 mg/gDW is 505 µg/g protein (Sjöberg 2024) times 0.45 g protein per gDW. This agrees with the flux bound of section 9 (0.54 to 0.77 mmol/gDW/h gives 16 to 22%). Threonine inhibition is not in the ecModel, and it would lower the capacity further (0.2 to 0.6).
-- **T has little effect in the ecModel** (0.196 with T, 0.223 without), and 14 of its 51 direction rules have no reversible reaction pair in 9.1.1.
+- **The ecModel does not reproduce a lethal knockout.** The most constrained variant (T, kcat 38, cap 0.227 mg/gDW, no threonine inhibition) keeps 16% of wild-type growth. The real double mutant does not grow.
+- **The `anaerobic.py` of ecModels leaves the knockout at 91% through a different route.** It closes only the forward half of the split reaction r_0714 (cytosolic malate dehydrogenase, Mdh2), so the NADH-consuming reverse half stays open. Oxaloacetate is reduced to malate, cytosolic fumarase runs in reverse (r_0452_REV), and Frd1 with the Lot6 FMN reductase (r_1000, r_0441) reduces fumarate to succinate, which leaves the cell at 3.5 mmol/gDW/h (wild type 0.06). Yeast-GEM 9.1.2 closes the whole of r_0714 in `applyEnvironment`. The `copies: true` key in `anaerobic.yml` closes `<id>_REV`, `<id>_EXP_<n>` and `<id>_REV_EXP_<n>`; it is read by `applyCondition` (RAVEN) and `apply_condition` (raven-toolbox) on the branches `feat/condition-copies`, and the ecModels branch that replaces `anaerobic.py` by the yml is prepared in a separate session.
+- **The enzyme constraint alone leaves the knockout at 56%.** The threonine route carries 1.9 mmol/gDW/h through Hom3 (3.0 in 9.1.2) and 1.8 as n-propanol, and the total protein pool limits the growth. The ecModel assigns Hom3 a kcat of 227 s⁻¹ (BRENDA, no tuning), which is the hexamer value of Marina 2004 applied to the 58.1 kDa subunit; with 38 to 55 s⁻¹ per subunit the result is the same.
+- **A cap on the Hom3 protein at the anaerobic abundance gives 16 to 25%.** 0.227 mg/gDW is 505 µg/g protein (Sjöberg 2024) times 0.45 g protein per gDW. This agrees with the flux bound of section 9 (0.54 to 0.77 mmol/gDW/h gives 16 to 22%). Threonine inhibition is not in the ecModel; it would lower the capacity further (0.2 to 0.6), which gives 6 to 18% in the flux model.
+- **Neither model gives zero growth.** The capacity explains why the escape is small, not why growth stops. The stall seen in the mutant (Björkqvist 1997: CO2 and ethanol formation stop; Ansell 1997: NAD(P)H about 10 times the wild type) needs a constraint that links glycolytic flux to the NAD⁺/NADH ratio, which has not been tested.
+- **T has little effect in the ecModel** (0.196 with T, 0.223 without), and 14 of its 52 rules have no reversible reaction pair in 9.1.1.
 
 ## Open decisions
 
@@ -272,7 +272,7 @@ ecYeastGEM 9.1.1 from CompMetEng/ecModels, loaded with geckopy and switched to a
    - a decision on hydrolysis-only peptidases.
 2. **Corrections that were not screened: done** (section 8). None changes the knockout. The FRD1-only rule of r_1000 and the Faa and YPR011C rules can be adopted for their own sake. Dld3 in the cytosol needs a Ser3/Ser33 rate first.
 3. **Literature tracks: done** (section 6). Before a decision rests on them, the papers read only as abstracts need their full texts (listed in section 6).
-4. **Decide on the capacity bound** (open decision 2). If it is adopted, check the rich-medium result, where the model wild type needs no glycerol. The ecModel run (section 9) agrees with the flux bound once the Hom3 protein is capped at the anaerobic abundance; its anaerobic switch leaves the reverse half of r_0714 open, and its Hom3 kcat of 227 s⁻¹ is a hexamer value, both worth reporting to CompMetEng/ecModels.
+4. **Decide on the capacity bound** (open decision 2). If it is adopted, check the rich-medium result, where the model wild type needs no glycerol. The ecModel run (section 9) agrees with the flux bound once the Hom3 protein is capped at the anaerobic abundance, and it does not reproduce a lethal knockout (16 to 25%). Its anaerobic switch leaves the reverse half of r_0714 open, and its Hom3 kcat of 227 s⁻¹ is a hexamer value.
 5. **Cytochrome c proton defect** (issue #12): refit complex III/IV, or move the proton terms to the reactions that reduce and oxidise cytochrome c.
 6. **Upstream the RAVEN 3.0.0b3 fix to `code/modelTests/essentialGenes.m`** (see below).
 7. **Experiment that would settle it:** measure n-propanol, glycine and threonine in gpd1Δ gpd2Δ after a shift to anaerobic conditions. No such data were found.
@@ -322,7 +322,7 @@ The workspace path is read from `GPD_WS` in `initGpd.m`, `initGpdWs.m` and `prep
 | `results/twins.tsv`, `results/classify.txt`, `results/screen_gpp12.txt` | Twin audit, class listing, gpp1 gpp2 screen |
 | `results/unscreened.txt` | Output of `unscreened` on 9.1.2, T and S (section 8) |
 | `results/capacity_hom3.txt` | Output of `capacityHom3` and `capacityLoo` (section 9) |
-| `results/hom3_bound_sweep.txt`, `results/nadh_load.txt`, `results/ecmodel_hom3.txt` | Output of `sweepHom3`, `nadhLoad` and `ecModelHom3.py` (section 9) |
+| `results/hom3_bound_sweep.txt`, `results/nadh_load.txt`, `results/ecmodel_hom3.txt`, `results/ecmodel_hom3_yml.txt` | Output of `sweepHom3`, `nadhLoad`, `ecModelHom3.py` (`anaerobic.py` switch) and `ecModelHom3Yml.py` (`anaerobic.yml`) (section 9) |
 | `results/classMods_T.txt` | The 52 reaction rules of `classMods('T')`, read by `ecModelHom3.py` |
 
 Logs are saved as `.txt` because the repository ignores `*.log`.
@@ -335,7 +335,7 @@ Scripts by purpose:
 | Complete screens | `pairScreen2` + `mergePairs` (T, wild type ≥ 90%), `pairScreen3` + `annotate3` (9.1.2 and T, wild type ≥ 10%), `catalogue.py` |
 | Classes and audits | `classify`, `twins`, `twinEffect`, `testGpdGpp`, `screenKO` |
 | Candidate checks | `strainPanel`, `validate`, `runClass`, `runSet`, `runCandidate`, `supportedSet`, `runSupported`, `compareValidation`, `groupA`, `richTest`, `robust`, `gpdRescues` |
-| Unscreened corrections and capacity | `unscreened`, `unscreenedVariant`, `runUnscreened`, `traceDld3`, `capacityHom3`, `capacityLoo`, `sweepHom3`, `nadhLoad`, `ecModelHom3.py` |
+| Unscreened corrections and capacity | `unscreened`, `unscreenedVariant`, `runUnscreened`, `traceDld3`, `capacityHom3`, `capacityLoo`, `sweepHom3`, `nadhLoad`, `ecModelHom3.py`, `ecModelHom3Yml.py` |
 | Tracing | `traceKO`, `traceP`, `traceWT`, `traceMets`, `chk` (families E and Other), `supportedLoo`, `traceYKL`, `traceYKL2`, `analyseSinks`, `showRxns`, `listRev` |
 | Early exploration | `screenSingles`, `screenPairs` (stricter early thresholds), `testSets`, `autoChain`, `chainStep`, `capSweep` (flux caps, which are not allowed as curation) |
 | Explainer page | `page_data.py`, `page_template.html` |

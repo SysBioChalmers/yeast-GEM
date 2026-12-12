@@ -1,0 +1,10 @@
+anaerobic.yml                                  wt 0.3288  dko 0.1858  ratio 0.565 | r_0215 1.91  propanol 1.80  succinate 0.41
+anaerobic.yml + T                              wt 0.3288  dko 0.1858  ratio 0.565 | r_0215 1.91  propanol 1.80  succinate 0.41
+yml, Hom3 kcat 55, cap 0.227                   wt 0.3288  dko 0.0834  ratio 0.254 | r_0215 0.77  propanol 0.81  succinate 0.35
+yml, Hom3 kcat 47, cap 0.227                   wt 0.3288  dko 0.0733  ratio 0.223 | r_0215 0.66  propanol 0.71  succinate 0.35
+yml, Hom3 kcat 38, cap 0.227                   wt 0.3288  dko 0.0619  ratio 0.188 | r_0215 0.53  propanol 0.60  succinate 0.34
+yml + T, Hom3 kcat 55, cap 0.227               wt 0.3288  dko 0.0753  ratio 0.229 | r_0215 0.77  propanol 0.73  succinate 0.15
+yml + T, Hom3 kcat 47, cap 0.227               wt 0.3288  dko 0.0643  ratio 0.196 | r_0215 0.66  propanol 0.62  succinate 0.13
+yml + T, Hom3 kcat 38, cap 0.227               wt 0.3288  dko 0.0520  ratio 0.158 | r_0215 0.53  propanol 0.50  succinate 0.11
+yml + T, Hom3 kcat 47, cap 0.14                wt 0.3288  dko 0.0397  ratio 0.121 | r_0215 0.41  propanol 0.38  succinate 0.08
+yml + T, Hom3 kcat 47, cap 0.36                wt 0.3288  dko 0.1020  ratio 0.310 | r_0215 1.05  propanol 0.99  succinate 0.21
