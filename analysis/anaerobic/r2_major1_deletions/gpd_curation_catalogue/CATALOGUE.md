@@ -27,7 +27,7 @@ Which model changes make the gpd1 gpd2 double knockout (YDL022W, YOL059W) lethal
 - **Minimal sets only:** a pair is dropped if one of its two changes is a hit on its own.
 - **Backgrounds:**
   - yeast-GEM 9.1.2, meaning develop plus PR #438.
-  - 9.1.2 plus the thermodynamic class curation T. T makes 19 hydrolytic aldehyde dehydrogenases and 32 AMP-forming acyl-CoA ligases irreversible in their written direction, and removes the gene-less reaction r_4571 (`scripts/classMods.m`).
+  - 9.1.2 plus the thermodynamic class curation T. T makes 19 hydrolytic aldehyde dehydrogenases and 32 AMP-forming acyl-CoA ligases irreversible in their written direction, and blocks the gene-less mitochondrial reaction r_1997 (`scripts/classMods.m`).
 
 ## What this implies for other kinds of curation
 
@@ -52,9 +52,9 @@ Which model changes make the gpd1 gpd2 double knockout (YDL022W, YOL059W) lethal
 | G | 9 | 100% | 9 of 9 | Close one glycine exit (Gly1, glycine export or glycine exchange) and one propanol exit (Adh on propanal, propanol transport or propanol exchange). |
 | Other | 1 | 10% | 1 of 1 | Block pyruvate decarboxylase and the maintenance reaction. |
 
-### 9.1.2 plus T: 49 minimal sets
+### 9.1.2 plus T: 50 minimal sets
 
-35 of the 49 sets also work on 9.1.2 alone. The 14 that need T are:
+36 of the 50 sets also work on 9.1.2 alone. The 14 that need T are:
 - **H:** removing Hom6-NADH (r_0546) on its own.
 - **P:** blocking glucose-6-phosphate dehydrogenase (r_0466) or 6-phosphogluconolactonase (r_0091) on its own, plus 8 pentose phosphate pathway pairs that also close 6-phosphogluconate export.
 - **G:** closing a glycine exit together with blocking Pdc on 2-oxobutanoate (r_4651).
@@ -66,7 +66,7 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 | Background | Reactions | Essential for the wild type (trivial) | The rest |
 |---|---|---|---|
 | 9.1.2 | 257 | 254 | The 3 ethanol single changes |
-| 9.1.2 plus T | 264 | 258 | r_0091, r_0466, r_0546 and the 3 ethanol single changes |
+| 9.1.2 plus T | 263 | 257 | r_0091, r_0466, r_0546 and the 3 ethanol single changes |
 
 ## Files
 
@@ -231,7 +231,7 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 
 ### On 9.1.2 plus the thermodynamic class curation T
 
-49 minimal change sets; 35 of them also work on 9.1.2 alone and are listed above. The 14 below work only once T is applied.
+50 minimal change sets; 36 of them also work on 9.1.2 alone and are listed above. The 14 below work only once T is applied.
 
 | Family | Sets | Wild type, anaerobic | Aerobic gpd1 gpd2 viable |
 |---|---|---|---|
@@ -268,5 +268,5 @@ A reaction is on the GPR route if making its GPR require GPD1 or GPD2 kills the 
 | r_1810 block: L-glycine exchange (exchange; no gene) | r_4651 block: pyruvate decarboxylase (aldedyde-forming) (enzyme; YGR087C or YLR044C or YLR134W) | 100% | 100% | 100% |
 | r_1173 forbid reverse: glycine transport (transport; YCL025C or YKR039W or YOL020W or YOR348C or YPL265W) | r_4651 block: pyruvate decarboxylase (aldedyde-forming) (enzyme; YGR087C or YLR044C or YLR134W) | 100% | 100% | 100% |
 
-**GPR route (9.1.2 plus the thermodynamic class curation T).** 264 reactions kill gpd1 gpd2 if their GPR is made to require GPD1 or GPD2; 258 of them are essential for the wild type, so the result is trivial. The rest: r_0091 (6-phosphogluconolactonase), r_0466 (glucose 6-phosphate dehydrogenase), r_0546 (homoserine dehydrogenase (NADH)), r_1761 (ethanol exchange), r_1762 (ethanol transport), r_2115 (alcohol dehydrogenase, (acetaldehyde to ethanol)).
+**GPR route (9.1.2 plus the thermodynamic class curation T).** 263 reactions kill gpd1 gpd2 if their GPR is made to require GPD1 or GPD2; 257 of them are essential for the wild type, so the result is trivial. The rest: r_0091 (6-phosphogluconolactonase), r_0466 (glucose 6-phosphate dehydrogenase), r_0546 (homoserine dehydrogenase (NADH)), r_1761 (ethanol exchange), r_1762 (ethanol transport), r_2115 (alcohol dehydrogenase, (acetaldehyde to ethanol)).
 

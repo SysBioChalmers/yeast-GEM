@@ -4,13 +4,13 @@ Status on 2026-12-12. Branch `handover/gpd-dko-curation-2026-12-11`, based on `0
 
 ## Where it stands
 
-No structural curation makes the anaerobic gpd1 gpd2 double knockout lethal without contradicting known biology. An exhaustive screen of single changes and pairs found 106 minimal change sets on 9.1.2 and 49 on 9.1.2 plus the thermodynamic class curation T. A literature check found at least one contradicted change in every set.
+No structural curation makes the anaerobic gpd1 gpd2 double knockout lethal without contradicting known biology. An exhaustive screen of single changes and pairs found 106 minimal change sets on 9.1.2 and 50 on 9.1.2 plus the thermodynamic class curation T. A literature check found at least one contradicted change in every set.
 
 The double knockout escapes through real biology at the wrong scale. Hom6 reduces aspartate semialdehyde with NADH. Threonine then leaves as n-propanol or as glycine plus acetaldehyde. Every step of this route is a real enzyme with the right cofactor and direction. But the model runs Hom6 at 16 times the wild-type flux and secretes 60–300 times the n-propanol that yeast makes. The real mutant dies with all of these genes present. That makes it a capacity problem, which blocks, reversibility, cofactors and GPRs cannot express.
 
 Curation T and a handful of other changes are supported on their own. All of them together (set S, section 7) do not make the knockout lethal either: it keeps 87.5% of wild-type growth, and its escape through Hom6 and n-propanol grows rather than shrinks. The supported corrections that the screen did not test (section 8) leave the knockout unchanged.
 
-The capacity limit is located and sized (section 9). Aspartate kinase (Hom3, r_0215) is the only entry into the pathway, and its measured turnover number and abundance give a ceiling of about 0.27 mmol/gDW/h, against 3.0 in the model. With r_0215 bounded at 0.27, T alone makes the anaerobic knockout lethal (8% of wild type) and keeps the aerobic knockout and the acetaldehyde, acetoin and mhpF rescues viable. A flux bound is not a structural curation, so adopting it is open decision 2.
+The capacity limit is located and sized (section 9). Aspartate kinase (Hom3, r_0215) is the only entry into the pathway. Its turnover number (38 to 55 s⁻¹ per subunit in three papers) and its anaerobic absolute abundance (505 µg/g protein, Sjöberg 2024) give a ceiling of 0.54 to 0.77 mmol/gDW/h at full activity and 0.2 to 0.6 with threonine inhibition at the wild-type pool, against 3.0 in the model. With r_0215 bounded at 0.2 to 0.6, T leaves the anaerobic knockout at 6 to 18% of wild type; the 10% lethal threshold lies at a bound of about 0.33. The abundance in aerobic chemostats (Lahtvee 2017) is about twice as high and leaves 11 to 41%. A flux bound is not a structural curation, so adopting it is open decision 2.
 
 ## The question and the rules
 
@@ -35,14 +35,16 @@ At glucose uptake 20 mmol/gDW/h (pFBA):
 - 2.8 mmol/gDW/h of n-propanol is secreted.
 - The oxidative pentose phosphate pathway supplies 8.1 mmol/gDW/h of NADPH, against 2.7 in the wild type. Hom2 and Gdh need that NADPH for the threonine route.
 
-On 9.1.2 there is a second, smaller sink: a gene-less loop in which 2-oxoglutarate → 2-hydroxyglutarate → propionyl-CoA → propionate → propanal (r_4570, r_4571, r_4679 reversed, r_4678 reversed).
+On 9.1.2 there is a second, smaller sink: a gene-less loop in which 2-oxoglutarate → 2-hydroxyglutarate → propionyl-CoA → propionate → propanal (r_4570, r_4571, r_4679 reversed, r_4678 reversed). It is the exit that the model uses when Hom6-NADH is blocked (knockout at 52% of wild type).
 
 ### 2. Thermodynamic class curation T (`classMods('T')`)
 
 T makes 52 changes:
 - 19 hydrolytic NAD(P)+ aldehyde dehydrogenases forward-only;
 - 32 AMP-forming acyl-CoA ligases forward-only;
-- gene-less r_4571 (seed:rxn00681) removed.
+- gene-less mitochondrial r_1997 (pantetheine-phosphate adenylyltransferase) blocked.
+
+r_4571 (seed:rxn00681) stays in the model. It was added as a gap-fill in PR #156, and the gap-fill needs its uphill cleavage direction: with r_4571 removed, or restricted to synthesis, 12 reactions can no longer carry flux with every exchange open (r_4570, r_4571, r_4581, r_4582, r_4608, r_0334, r_0966, r_1790, r_1997, r_2039, r_1151, r_0455). Blocking r_1997 removes flux from two reactions (r_1997 and r_0334) and closes the loop together with the two direction rules. The gene-less r_1997 has a cytosolic copy (r_0841, CAB4), and cab4Δ is lethal. With r_4571 kept, the aerobic wild type carries 0.195 mmol/gDW/h from 2-oxoglutarate to 2-oxobutanoate through r_4570, r_4571, r_4582 and r_4581, which does not use Hom3.
 
 T on its own leaves the double knockout at 89%. T plus removing Hom6-NADH (set C1c) kills it. That combination is rejected, because Hom6 uses NADH (point 3).
 
@@ -51,12 +53,12 @@ Validation with the repository tests, from `compareValidation`:
 | Set | Growth R² | Essentiality accuracy | TP/TN/FN/FP | Flux MFE | Exchange MRE | NH4/ATPase |
 |---|---|---|---|---|---|---|
 | 9.1.2 | 0.9014 | 0.9027 | 937/65/14/94 | 1.0618 | 0.0631 | 1.072 |
-| T | 0.9008 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0631 | 1.072 |
+| T | 0.9014 | 0.9036 | 937/66/14/93 | 1.0618 | 0.0631 | 1.072 |
 | C1 = r_0546 + r_4678 forward-only | 0.9113 | 0.9027 | 937/65/14/94 | 1.0678 | 0.0540 | 1.072 |
-| C1c = r_0546 + T | 0.9106 | 0.9036 | 937/66/14/93 | 1.0672 | 0.0540 | 1.072 |
+| C1c = r_0546 + T | 0.9113 | 0.9036 | 937/66/14/93 | 1.0666 | 0.0540 | 1.072 |
 
-- **Essentiality:** with T, YGR277C (CAB4) becomes essential in all four conditions, which is correct.
-- **C1c strain panel:** anaerobic double knockout 0; aerobic double knockout 0.854; gpp1 gpp2 0.74; acetaldehyde rescue 0.409.
+- **Essentiality:** with T, YGR277C (CAB4) becomes essential in all four conditions, which is correct. The r_1997 block makes this change.
+- **C1c strain panel:** see `results/validation/validate_C1c.txt`.
 
 ### 3. Hom6 cofactor and the NADH/NADPH twin audit
 
@@ -74,7 +76,7 @@ The model gpp1 gpp2 double knockout also grows anaerobically (0.89 of wild type 
 - **Screens:** `pairScreen3('base' | 'T', nw, w)`.
   - Every change considered blocks a reaction or forbids one direction. Only changes that remove flux used by the current optimum can lower growth, so only those were tested.
   - On 9.1.2: 428 such changes, about 120,000 LPs, 619 lethal sets, 106 minimal.
-  - On T: 425 such changes, 1015 lethal sets, 49 minimal (14 of them need T).
+  - On T: 1016 lethal sets, 50 minimal (14 of them need T).
 
 | Family | Sets (9.1.2 + need T) | Wild type, anaerobic | Aerobic double knockout grows |
 |---|---|---|---|
@@ -83,9 +85,9 @@ The model gpp1 gpp2 double knockout also grows anaerobically (0.89 of wild type 
 | P: block the pentose phosphate pathway (+ partner) | 60 + 10 | 59–86% | 56 of 70 |
 | L: cut NADPH/DHAP transport into ER membrane and lipid particles | 9 | 100% | 0 of 9 |
 | G: close a glycine exit and a propanol exit | 9 + 3 | 100% | 12 of 12 |
-| Other: Pdc block + maintenance block | 1 | 10% | 1 of 1 |
+| Other: Pdc block + maintenance block | 1 + 1 | 10% | 2 of 2 |
 
-- **GPR route:** tying a reaction to GPD1 or GPD2 kills the knockout for 257 reactions on 9.1.2 (264 on T). For all but a few of them the wild type also needs the reaction, so the result is trivial.
+- **GPR route:** tying a reaction to GPD1 or GPD2 kills the knockout for 257 reactions on 9.1.2 (263 on T). For all but a few of them the wild type also needs the reaction, so the result is trivial.
 - **Mechanism of family P:** without the oxidative PPP, NADPH comes from Ald6 (acetaldehyde → acetate). Every acetaldehyde that goes this way is one fewer that takes up NADH as ethanol, so the threonine route stops being a net NADH sink (`traceP.m`).
 
 ### 6. Literature check (`reports/Evidence for gpd1 gpd2 curations.md`)
@@ -98,12 +100,12 @@ The model gpp1 gpp2 double knockout also grows anaerobically (0.89 of wild type 
 | L | Contradicted: the transports are bookkeeping, and the aerobic knockout grows. |
 | G | Propanol side contradicted: n-propanol is a wild-type product of Pdc and Adh. |
 | Other | Contradicted: Pdc is the gateway to fermentation, a Pdc-negative strain with a lactate dehydrogenase still cannot grow anaerobically, and the measured anaerobic maintenance requirement is 1 mmol ATP/gDW/h (model: 0.7). |
-| T | Supported: aldehyde oxidation has ΔrG'° ≈ −55 kJ/mol, pyrophosphatase pulls the ligases forward, and r_4571 is known only in E. coli. |
+| T | Supported: aldehyde oxidation has ΔrG'° ≈ −55 kJ/mol, pyrophosphatase pulls the ligases forward, and r_1997 has no gene while cab4Δ is lethal. |
 
 Changes supported on their own:
 - T;
 - closing 6-phosphogluconate export (r_4458 / r_4538; weak support);
-- blocking the mitochondrial CoA loop (r_0119, r_0334, r_1997);
+- blocking the mitochondrial CoA loop (r_0119, r_0334; r_1997 is part of T);
 - forbidding CoA export from peroxisomes (r_1700);
 - forbidding malate export through Oac1 (r_4784);
 - limiting the gene-less propionate transports (r_4608, r_4681, r_4686);
@@ -115,9 +117,10 @@ All seven literature tracks are complete. The notes behind the report are in `re
 - **Benchmark:** the real double mutant does not grow anaerobically at all, in four reports from three laboratories and two strain backgrounds. Its growth stops in YPD as well as in YNB, its NAD(P)H is about 10 times the wild-type level, and the cells stay viable: acetaldehyde or acetoin restarts metabolism hours after the shift. The aerobic growth rate is 0.27 h⁻¹ against 0.51 h⁻¹ for the parent (Björkqvist 1997, full text).
 - **No byproduct data:** no measurement of n-propanol, glycine or threonine exists for any glycerol-negative strain.
 - **frd1Δ:** only the frd1Δ osm1Δ double mutant is reported anaerobically lethal (Arikawa 1998; Camarasa 2007).
-- **Capacity:** Hom6 has enough capacity (about 5 mmol/gDW/h). Aspartate kinase (Hom3) is the limit: kcat 55 s⁻¹ (Isogai 2024) and a median of about 16,000 molecules per cell give about 0.27 mmol/gDW/h, and 1.06 at the highest reported abundance. Threonine inhibits Hom3 with an IC50 of 5.4 mM against a pool of 4 to 6 mM.
+- **Capacity:** Hom6 has enough capacity (about 5 mmol/gDW/h). Aspartate kinase (Hom3) is the limit. Turnover per subunit is 38 s⁻¹ (Marina 2004, who report 228 s⁻¹ per hexamer), 47 to 49 s⁻¹ (Bareich 2003) and 55 s⁻¹ (Isogai 2024). Threonine inhibition is hyperbolic (Hill coefficient 1.0, Ki 1.4 mM; Marina 2004), mixed (Ki 1.9 mM against aspartate, IC50 2.7 mM; Bareich 2003) or IC50 5.4 mM (Isogai 2024). Hom3 abundance is 505 µg/g protein in anaerobic batch cultures (Sjöberg 2024, Supplement S3, 0.45 g protein per gDW) and 4,691 molecules per pg dry weight in aerobic glucose chemostats (Lahtvee 2017, Table S3). The ceiling at full activity is 0.54 to 0.77 mmol/gDW/h anaerobically and 1.1 to 1.5 aerobically. The parental strain holds 3.8 µmol/gDW of total threonine (Isogai 2024), about 1.5 to 2 mM if evenly distributed (arithmetic with 29 to 35 fL per cell and 13 pg dry weight), which leaves 40 to 78% of the activity. Cytosolic aspartate is about 16 mM in rich medium (calculated from Kitamoto 1988, Table 1), above Km (1.1 to 4.6 mM). Fujiwara 2025 fits 0.25 mmol/gDW/h from oxaloacetate to threonine in aerobic wild-type cells, against 0.19 in the model's anaerobic wild type.
 - **Biosynthetic need:** the model's biomass needs 0.58 mmol per gram of threonine, methionine and isoleucine from this route, 0.19 mmol/gDW/h at the anaerobic wild-type growth rate.
-- **Paper status:** several sources were read only as abstracts or database records: Jacques 2001 (Hom6 kinetics), Ho 2018 (abundances, read through SGD), Nissen 2000, Arikawa 1998, Camarasa 2007 and Guijarro & Lagunas 1984.
+- **Paper status:** read in full: Marina 2004, Bareich 2003, Kitamoto 1988, de Groot 2007, Guadalupe Medina 2010 and 2013, Sjöberg 2024 (with supplement), Lahtvee 2017 (supplement), Isogai 2024 (with supplement), Fujiwara 2025 (with supplement), Nissen 2000, Ansell 1997, Björkqvist 1997 and Romagnoli 2012. Read only as abstracts or database records: Jacques 2001 (Hom6 kinetics), Ho 2018 (abundances, read through SGD), Arikawa 1998, Camarasa 2007 and Guijarro & Lagunas 1984.
+- **Phenotype details:** Nissen 2000 found no anaerobic growth in mineral medium with vitamins only. Björkqvist 1997 found none with yeast extract and amino acids, and CO2 evolution and ethanol formation stopped completely; acetoin restored activity and was reduced to butanediol. Ansell 1997 found NAD(P)H at about 10 times the wild-type level and no relief in YPD. In the evolved acetate-reducing strain of Guadalupe Medina 2013, growth stopped and glucose consumption slowed when the acetate was used up, in cultures of up to 182 h. None of the papers reports threonine, glycine or n-propanol for the unrescued mutant.
 
 ### 7. All supported changes together (set S, `supportedSet.m`)
 
@@ -156,9 +159,9 @@ Validation (`runSupported`, `compareValidation`):
 | Set | Growth R² | Essentiality accuracy | TP/TN/FN/FP | Flux MFE | Exchange MRE | NH4/ATPase |
 |---|---|---|---|---|---|---|
 | 9.1.2 | 0.9014 | 0.9027 | 937/65/14/94 | 1.0618 | 0.0631 | 1.072 |
-| T | 0.9008 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0631 | 1.072 |
-| S | 0.9080 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0585 | 1.071 |
-| S without the Oac1 change | 0.9029 | 0.9036 | 937/66/14/93 | 1.0622 | 0.0609 | 1.071 |
+| T | 0.9014 | 0.9036 | 937/66/14/93 | 1.0618 | 0.0631 | 1.072 |
+| S | 0.9086 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0585 | 1.071 |
+| S without the Oac1 change | 0.9035 | 0.9036 | 937/66/14/93 | 1.0659 | 0.0609 | 1.071 |
 
 Compared with 9.1.2:
 - **CAB4 (YGR277C):** essential in all four conditions, which comes from T and is correct.
@@ -193,34 +196,74 @@ r_0215 bounded at the ceilings from the track 2 note. Mutant and rescue values a
 |---|---|---|---|---|---|---|---|
 | 9.1.2 | none | 0.330 | 0.888 | 0.890 | 0.857 | 1.00 | 1.25, 1.25, 0.91, 1.18 |
 | 9.1.2 | 0.27 | 0.330 | 0.551 | 0.753 | 0.762 | 1.00 | 1.25, 1.25, 0.71, 1.18 |
-| T | 1.06 | 0.330 | 0.312 | 0.793 | 0.855 | 1.00 | 1.25, 1.25, 0.34, 1.18 |
-| T | 0.27 | 0.330 | 0.080 | 0.753 | 0.464 | 1.00 | 1.25, 1.25, 0.085, 1.18 |
-| T | 0.14 | 0.242 | 0.056 | 1.000 | 0.241 | 1.00 | 1.00, 1.00, 0.060, 1.00 |
-| S | 0.27 | 0.317 | 0.062 | 0.709 | 0.464 | 1.00 | 1.21, 1.21, 0.073, 1.19 |
+| T | 1.06 | 0.330 | 0.312 | 0.793 | 0.857 | 1.00 | 1.25, 1.25, 0.34, 1.18 |
+| T | 0.27 | 0.330 | 0.080 | 0.753 | 0.762 | 1.00 | 1.25, 1.25, 0.085, 1.18 |
+| T | 0.14 | 0.328 | 0.042 | 0.751 | 0.395 | 1.00 | 1.22, 1.22, 0.045, 1.18 |
+| S | 0.27 | 0.317 | 0.062 | 0.709 | 0.762 | 1.00 | 1.21, 1.21, 0.073, 1.19 |
 
 - **At 0.27, T and S make the anaerobic knockout lethal** and keep the rest of the benchmark: anaerobic wild type unchanged, aerobic knockout viable, acetaldehyde, acetoin and mhpF-plus-acetate rescues viable. Acetate without mhpF no longer rescues (it did at 0.91 without the bound), which matches Guadalupe Medina et al. 2010.
 - **On 9.1.2 the bound is not enough** (0.551): the 2-hydroxyglutarate/propionate loop takes over. With the bound, any one loop-breaking change suffices: T, r_0119, r_0334, r_1997, r_1700, r_4608, r_4681, r_4686 or r_4784 each give 6 to 8% (`capacityLoo`). The symporter classes and r_4570 are not needed.
-- **Sensitivity:** at 1.06 (highest reported abundance) the knockout keeps 24 to 31%. At 0.14 (half-inhibited) the anaerobic wild type falls to 73 to 77%.
-- **Aerobic wild type:** falls from 0.855 to 0.464 h⁻¹ at glucose uptake 10. The unbounded value is above the measured 0.51 h⁻¹ for W303-1A.
+- **Sensitivity:** see the sweep below. The growth rate of the knockout falls steadily with the bound (0.29 h⁻¹ unbounded, 0.10 at 1.06, 0.039 at 0.4, 0.026 at 0.27). At 0.14 (half-inhibited, aerobic abundance) the anaerobic wild type keeps 99% and the aerobic wild type falls to 0.395 h⁻¹.
+- **Aerobic wild type:** falls from 0.857 to 0.762 h⁻¹ at glucose uptake 10 (measured: 0.51 h⁻¹ for W303-1A). The wild type is held up by the gene-less r_4571 route from 2-oxoglutarate to 2-oxobutanoate, which does not use Hom3 (0.195 mmol/gDW/h). With r_4571 removed, the same bound gives 0.464.
 - **Not matched:** gpp1 gpp2 stays at 71 to 75%. In completeY7 medium the knockout keeps full growth in every background and at every bound, because the model's wild type makes no glycerol in that medium (Ansell found the block in YPD too).
 
 Validation with the bound at 0.27 (`validate('T_AK027', ...)`, `validate('S_AK027', ...)`):
 
 | Set | Growth R² | Essentiality accuracy | TP/TN/FN/FP | Flux MFE | Exchange MRE | NH4/ATPase |
 |---|---|---|---|---|---|---|
-| T | 0.9008 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0631 | 1.072 |
-| T + r_0215 ≤ 0.27 | 0.9059 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0631 | 1.072 |
-| S | 0.9080 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0585 | 1.071 |
-| S + r_0215 ≤ 0.27 | 0.9136 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0585 | 1.071 |
+| T | 0.9014 | 0.9036 | 937/66/14/93 | 1.0618 | 0.0631 | 1.072 |
+| T + r_0215 ≤ 0.27 | 0.9065 | 0.9036 | 937/66/14/93 | 1.0623 | 0.0631 | 1.072 |
+| S | 0.9086 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0585 | 1.071 |
+| S + r_0215 ≤ 0.27 | 0.9142 | 0.9036 | 937/66/14/93 | 1.0628 | 0.0585 | 1.071 |
 
-The essential genes are those of T and S without the bound (CAB4; with S also APE1 in anaerobic minimal medium). In aerobic minimal medium the growth ratios of 32 respiratory-chain and ATP-synthase knockouts move by more than 0.05, because the bound, not respiration, then limits the wild type's growth.
+The essential genes are those of T and S without the bound (CAB4; with S also APE1 in anaerobic minimal medium). With the bound, the growth ratio of one knockout (PGK1, YCR012W, aerobic minimal medium) moves by more than 0.05 on T; on S the anaerobic ratios of IPP1 (YBR011C) and FUM1 (YPL262W) move as well.
+
+#### Bound sweep with the kinetic estimates (`sweepHom3.m`, `results/hom3_bound_sweep.txt`)
+
+Anaerobic gpd1 gpd2 on T against the r_0215 bound; the anaerobic wild type is unchanged down to 0.2 (0.993 at 0.14).
+
+| r_0215 bound | gpd1 gpd2 / wild type | gpd1 gpd2 (h⁻¹) | Basis |
+|---|---|---|---|
+| none (3.1) | 0.888 | 0.2935 | |
+| 1.8 to 1.07 | 0.53 to 0.32 | 0.175 to 0.104 | aerobic chemostat abundance (Lahtvee), 38 to 55 s⁻¹, up to 1.8 |
+| 0.77 to 0.54 | about 0.22 to 0.16 | about 0.07 to 0.05 | anaerobic abundance (Sjöberg), no inhibition |
+| 0.6 | 0.177 | 0.058 | anaerobic abundance, inhibition leaves 78% |
+| 0.4 | 0.118 | 0.039 | central estimate |
+| 0.33 | about 0.10 | about 0.033 | lethal threshold |
+| 0.27 | 0.080 | 0.026 | |
+| 0.2 | 0.059 | 0.020 | anaerobic abundance, inhibition leaves 40% |
+
+The aerobic wild type is unchanged down to a bound of 0.36 and falls to 0.89 at 0.27 and 0.66 at 0.2 (fraction of its unbounded growth). The anaerobic estimate of 0.2 to 0.6 therefore leaves the knockout at 6 to 18% of wild type, around the lethal threshold. The abundance comes from one reference strain in batch culture; the engineered 2,3-butanediol strain in the same study has 806 µg/g (1.6 times higher), so the knockout's own level is unknown.
+
+#### Redox load (`nadhLoad.m`, `results/nadh_load.txt`)
+
+With the Hom6 NADH step (r_0546) blocked and an artificial cytosolic NADH sink added, the knockout needs 10.28 mmol NADH per g dry weight of biomass, linear in growth (3.4 mmol/gDW/h at the wild-type rate of 0.33 h⁻¹; the model wild type exports 3.79 mmol/gDW/h of glycerol). A sink of X mmol/gDW/h supports a growth rate of X/10.28 h⁻¹. At zero growth with the escape closed, wild type and knockout both run full fermentation (20 glucose, 40 ethanol, 40 ATP maintenance), because ethanol fermentation is redox-neutral. Björkqvist 1997 observed that ethanol formation and CO2 evolution stopped in the real mutant, and Ansell 1997 measured NAD(P)H at about 10 times the wild-type level. A flux model has no mechanism for this; a stall would need a constraint that links glycolytic flux to the NAD⁺/NADH ratio. That constraint has not been tested.
+
+#### Enzyme-constrained model (`ecModelHom3.py`, `results/ecmodel_hom3.txt`)
+
+ecYeastGEM 9.1.1 from CompMetEng/ecModels, loaded with geckopy and switched to anaerobic growth with `ecYeastGEM/anaerobic.py` (glucose uptake 20 mmol/gDW/h). The wild type grows at 0.329 h⁻¹, as in 9.1.2. Knockout growth is a fraction of the wild type of the same variant.
+
+| Variant | gpd1 gpd2 / wild type | r_0215 flux | n-propanol | succinate export |
+|---|---|---|---|---|
+| as published | 0.911 | 0.17 | 0.00 | 3.52 |
+| T | 0.911 | 0.17 | 0.00 | 3.52 |
+| T + fumarate reductase route closed (r_0441) | 0.525 | 2.10 | 2.00 | 0.03 |
+| T + Mdh2 closed in both directions (r_0714) | 0.565 | 1.91 | 1.80 | 0.42 |
+| same, Hom3 kcat 38 to 55 s⁻¹ | 0.562 to 0.563 | 1.90 | 1.79 | 0.41 |
+| same, Hom3 protein capped at 0.227 mg/gDW, kcat 55 / 47 / 38 | 0.229 / 0.196 / 0.158 | 0.77 / 0.66 / 0.53 | 0.73 / 0.62 / 0.50 | 0.15 / 0.13 / 0.11 |
+| same, kcat 47, cap 0.14 / 0.36 | 0.121 / 0.310 | 0.41 / 1.05 | 0.38 / 0.99 | 0.08 / 0.21 |
+
+- **The published ecModel knockout grows at 91% through a different route.** The anaerobic switch closes only the forward half of the split reaction r_0714 (cytosolic malate dehydrogenase, Mdh2), so its NADH-consuming reverse half stays open. Oxaloacetate is reduced to malate, cytosolic fumarase runs in reverse (r_0452_REV), and Frd1 with the Lot6 FMN reductase (r_1000, r_0441) reduces fumarate to succinate, which leaves the cell at 3.5 mmol/gDW/h (wild type 0.06). Hom3 carries only the biosynthetic 0.17. In 9.1.2, `applyEnvironment` closes the whole of r_0714, so this route does not appear there. Closing r_0441, r_1000, r_0452 or r_0714 in both directions each returns the threonine route.
+- **The enzyme constraint on its own leaves the knockout at 52 to 57%.** The threonine route then carries 1.9 to 2.1 mmol/gDW/h through Hom3 (3.0 in 9.1.2) and 1.8 to 2.0 as n-propanol, and the total protein pool limits the growth. The ecModel assigns Hom3 a kcat of 227 s⁻¹ (BRENDA, no tuning), which is the hexamer value of Marina 2004 applied to the 58.1 kDa subunit. With 38 to 55 s⁻¹ per subunit, Hom3 uses 0.56 to 0.81 mg/gDW of the pool and the knockout stays at 56%.
+- **A cap on the Hom3 protein at the anaerobic abundance gives 16 to 23%.** 0.227 mg/gDW is 505 µg/g protein (Sjöberg 2024) times 0.45 g protein per gDW. This agrees with the flux bound of section 9 (0.54 to 0.77 mmol/gDW/h gives 16 to 22%). Threonine inhibition is not in the ecModel, and it would lower the capacity further (0.2 to 0.6).
+- **T has little effect in the ecModel** (0.196 with T, 0.223 without), and 14 of its 51 direction rules have no reversible reaction pair in 9.1.1.
 
 ## Open decisions
 
 1. **Export as a cap.** Does closing the export or exchange of a product yeast makes count as a cap at zero? The report treats it as one, but this has not been confirmed.
-2. **Capacity.** Either document the double knockout as a known false positive, with its mechanism, or bound aspartate kinase (r_0215) at its measured capacity of about 0.27 mmol/gDW/h, from kcat and abundance. With T, the bound reproduces the benchmark except in rich medium (section 9). It is a new kind of constraint under the no-cap rule, and the result holds only for abundance values near the median.
+2. **Capacity.** Either document the double knockout as a known false positive, with its mechanism, or bound aspartate kinase (r_0215) at its estimated capacity of 0.2 to 0.6 mmol/gDW/h, from kcat, anaerobic abundance and threonine inhibition. With T, a bound of 0.27 reproduces the benchmark except in rich medium (section 9). It is a new kind of constraint under the no-cap rule. The anaerobic estimate (0.2 to 0.6) leaves the knockout at 6 to 18%, and it is lethal at bounds of about 0.33 or lower.
 3. **Symporters:** whether to revisit #435 by making the amino-acid/H+ symporters import-only and adding exporters.
-4. **T on its own merits:** whether to adopt T and the other supported fixes regardless of the knockout. T barely changes validation. S raises growth R² from 0.901 to 0.908, but it brings the ape1 false lethal unless a glycine exit is added (section 7).
+4. **T on its own merits:** whether to adopt T and the other supported fixes regardless of the knockout. T barely changes validation. S raises growth R² from 0.901 to 0.909, but it brings the ape1 false lethal unless a glycine exit is added (section 7).
 
 ## Next steps
 
@@ -229,7 +272,7 @@ The essential genes are those of T and S without the bound (CAB4; with S also AP
    - a decision on hydrolysis-only peptidases.
 2. **Corrections that were not screened: done** (section 8). None changes the knockout. The FRD1-only rule of r_1000 and the Faa and YPR011C rules can be adopted for their own sake. Dld3 in the cytosol needs a Ser3/Ser33 rate first.
 3. **Literature tracks: done** (section 6). Before a decision rests on them, the papers read only as abstracts need their full texts (listed in section 6).
-4. **Decide on the capacity bound** (open decision 2). If it is adopted, compare it with the Hom3 kcat and abundance that GECKO would assign, and check the rich-medium result, where the model wild type needs no glycerol.
+4. **Decide on the capacity bound** (open decision 2). If it is adopted, check the rich-medium result, where the model wild type needs no glycerol. The ecModel run (section 9) agrees with the flux bound once the Hom3 protein is capped at the anaerobic abundance; its anaerobic switch leaves the reverse half of r_0714 open, and its Hom3 kcat of 227 s⁻¹ is a hexamer value, both worth reporting to CompMetEng/ecModels.
 5. **Cytochrome c proton defect** (issue #12): refit complex III/IV, or move the proton terms to the reactions that reduce and oxidise cytochrome c.
 6. **Upstream the RAVEN 3.0.0b3 fix to `code/modelTests/essentialGenes.m`** (see below).
 7. **Experiment that would settle it:** measure n-propanol, glycine and threonine in gpd1Δ gpd2Δ after a shift to anaerobic conditions. No such data were found.
@@ -259,7 +302,7 @@ The scripts expect a workspace folder, named in the environment variable `GPD_WS
    - Then `runSupported('S')` and `runSupported('Snooac')` run `validate`, and `supportedLoo` attributes the wild-type change to single changes.
    - `compareValidation({...})` prints the validation tables.
    - `unscreened(bgs, vars)` prints the benchmark for the corrections of section 8 (`unscreenedVariant` defines them), and `runUnscreened(names)` runs `validate` on them. `validate(tag, mods, fn)` takes a function handle as third argument for changes that `applyMods` cannot express.
-   - `capacityHom3(bgs)` and `capacityLoo(cap)` print the tables of section 9.
+   - `capacityHom3(bgs)` and `capacityLoo(cap)` print the tables of section 9. `sweepHom3` prints the bound sweep and `nadhLoad` the redox load.
 4. **Explainer page:** `python page_data.py <folder with catalogue_*.tsv> > page_data.json`, then replace `__DATA__` in `page_template.html`.
 
 The workspace path is read from `GPD_WS` in `initGpd.m`, `initGpdWs.m` and `prepModel.m`.
@@ -279,6 +322,8 @@ The workspace path is read from `GPD_WS` in `initGpd.m`, `initGpdWs.m` and `prep
 | `results/twins.tsv`, `results/classify.txt`, `results/screen_gpp12.txt` | Twin audit, class listing, gpp1 gpp2 screen |
 | `results/unscreened.txt` | Output of `unscreened` on 9.1.2, T and S (section 8) |
 | `results/capacity_hom3.txt` | Output of `capacityHom3` and `capacityLoo` (section 9) |
+| `results/hom3_bound_sweep.txt`, `results/nadh_load.txt`, `results/ecmodel_hom3.txt` | Output of `sweepHom3`, `nadhLoad` and `ecModelHom3.py` (section 9) |
+| `results/classMods_T.txt` | The 52 reaction rules of `classMods('T')`, read by `ecModelHom3.py` |
 
 Logs are saved as `.txt` because the repository ignores `*.log`.
 
@@ -290,7 +335,7 @@ Scripts by purpose:
 | Complete screens | `pairScreen2` + `mergePairs` (T, wild type ≥ 90%), `pairScreen3` + `annotate3` (9.1.2 and T, wild type ≥ 10%), `catalogue.py` |
 | Classes and audits | `classify`, `twins`, `twinEffect`, `testGpdGpp`, `screenKO` |
 | Candidate checks | `strainPanel`, `validate`, `runClass`, `runSet`, `runCandidate`, `supportedSet`, `runSupported`, `compareValidation`, `groupA`, `richTest`, `robust`, `gpdRescues` |
-| Unscreened corrections and capacity | `unscreened`, `unscreenedVariant`, `runUnscreened`, `traceDld3`, `capacityHom3`, `capacityLoo` |
+| Unscreened corrections and capacity | `unscreened`, `unscreenedVariant`, `runUnscreened`, `traceDld3`, `capacityHom3`, `capacityLoo`, `sweepHom3`, `nadhLoad`, `ecModelHom3.py` |
 | Tracing | `traceKO`, `traceP`, `traceWT`, `traceMets`, `chk` (families E and Other), `supportedLoo`, `traceYKL`, `traceYKL2`, `analyseSinks`, `showRxns`, `listRev` |
 | Early exploration | `screenSingles`, `screenPairs` (stricter early thresholds), `testSets`, `autoChain`, `chainStep`, `capSweep` (flux caps, which are not allowed as curation) |
 | Explainer page | `page_data.py`, `page_template.html` |

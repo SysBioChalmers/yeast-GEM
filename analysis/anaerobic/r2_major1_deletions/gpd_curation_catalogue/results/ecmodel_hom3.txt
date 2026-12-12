@@ -1,0 +1,15 @@
+Hom3 protein coefficient 0.07111 mg per mmol/gDW/h, kcat 227.0 1/s
+as published                                         wt 0.3287  dko 0.2994  ratio 0.911 | r_0215 0.17  propanol 0.00  succinate 3.52  Hom3 usage 0.012
+T                                                    wt 0.3287  dko 0.2994  ratio 0.911 | r_0215 0.17  propanol 0.00  succinate 3.52  Hom3 usage 0.012
+T + fumarate reductase route closed (r_0441)         wt 0.3287  dko 0.1725  ratio 0.525 | r_0215 2.10  propanol 2.00  succinate 0.03  Hom3 usage 0.149
+Mdh2 closed in both directions (r_0714)              wt 0.3287  dko 0.1856  ratio 0.565 | r_0215 1.91  propanol 1.80  succinate 0.42  Hom3 usage 0.136
+T + Mdh2 closed                                      wt 0.3287  dko 0.1856  ratio 0.565 | r_0215 1.91  propanol 1.80  succinate 0.42  Hom3 usage 0.136
+T + Mdh2 closed, Hom3 kcat 55                        wt 0.3287  dko 0.1850  ratio 0.563 | r_0215 1.90  propanol 1.80  succinate 0.41  Hom3 usage 0.558
+T + Mdh2 closed, Hom3 kcat 47                        wt 0.3287  dko 0.1848  ratio 0.562 | r_0215 1.90  propanol 1.79  succinate 0.41  Hom3 usage 0.653
+T + Mdh2 closed, Hom3 kcat 38                        wt 0.3287  dko 0.1846  ratio 0.562 | r_0215 1.90  propanol 1.79  succinate 0.41  Hom3 usage 0.807
+T + Mdh2 closed, Hom3 kcat 55, Hom3 cap 0.227        wt 0.3287  dko 0.0752  ratio 0.229 | r_0215 0.77  propanol 0.73  succinate 0.15  Hom3 usage 0.227
+T + Mdh2 closed, Hom3 kcat 47, Hom3 cap 0.227        wt 0.3287  dko 0.0643  ratio 0.196 | r_0215 0.66  propanol 0.62  succinate 0.13  Hom3 usage 0.227
+T + Mdh2 closed, Hom3 kcat 38, Hom3 cap 0.227        wt 0.3287  dko 0.0520  ratio 0.158 | r_0215 0.53  propanol 0.50  succinate 0.11  Hom3 usage 0.227
+T + Mdh2 closed, Hom3 kcat 47, Hom3 cap 0.14         wt 0.3287  dko 0.0396  ratio 0.121 | r_0215 0.41  propanol 0.38  succinate 0.08  Hom3 usage 0.140
+T + Mdh2 closed, Hom3 kcat 47, Hom3 cap 0.36         wt 0.3287  dko 0.1019  ratio 0.310 | r_0215 1.05  propanol 0.99  succinate 0.21  Hom3 usage 0.360
+Mdh2 closed, Hom3 kcat 47, Hom3 cap 0.227, no T      wt 0.3287  dko 0.0732  ratio 0.223 | r_0215 0.66  propanol 0.71  succinate 0.35  Hom3 usage 0.227

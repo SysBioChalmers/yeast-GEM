@@ -7,9 +7,9 @@ fwd = @(c) cellfun(@(r) [r ':fwd'], c, 'uni', 0);
 switch name
   case 'ALD',  mods = fwd(ald);
   case 'ACS',  mods = fwd(acs);
-  case 'T',    mods = [fwd(ald) fwd(acs) {'r_4571'}];
-  case 'T+',   mods = [fwd(ald) fwd(acs) fwd(other) {'r_4571'}];
-  case 'C1c',  mods = [{'r_0546'} fwd(ald) fwd(acs) {'r_4571'}];
-  case 'C1c+', mods = [{'r_0546'} fwd(ald) fwd(acs) fwd(other) {'r_4571'}];
+  case 'T',    mods = [fwd(ald) fwd(acs) {'r_1997'}];
+  case 'T+',   mods = [fwd(ald) fwd(acs) fwd(other) {'r_1997'}];
+  case 'C1c',  mods = [{'r_0546'} fwd(ald) fwd(acs) {'r_1997'}];
+  case 'C1c+', mods = [{'r_0546'} fwd(ald) fwd(acs) fwd(other) {'r_1997'}];
 end
 end

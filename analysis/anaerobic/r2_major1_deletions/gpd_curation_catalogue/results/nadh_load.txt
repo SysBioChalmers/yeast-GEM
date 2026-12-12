@@ -1,0 +1,20 @@
+% nadhLoad: redox load of the knockout and zero-growth maintenance (scripts/nadhLoad.m)
+anaerobic wild type: growth 0.3303, glycerol exchange 3.792, ethanol exchange 31.198
+dko, escape closed, free sink: maximal growth / wild type 0.988
+  growth/wt   sink flux needed   sink per growth rate (mmol/gDW per 1/h)
+   0.05     0.170     10.28
+   0.10     0.339     10.28
+   0.25     0.849     10.28
+   0.50     1.697     10.28
+   0.75     2.546     10.28
+   0.95     3.225     10.28
+wt, escape closed, free sink: maximal growth / wild type 0.990
+  growth/wt   sink flux needed   sink per growth rate (mmol/gDW per 1/h)
+   0.05     0.000      0.00
+   0.10     0.000      0.00
+   0.25     0.000      0.00
+   0.50     0.000      0.00
+   0.75     0.000      0.00
+   0.95     0.000      0.00
+wt, zero growth, escape closed: maximal ATP maintenance flux 40.00, ethanol 40.00, glucose uptake 20.00
+dko, zero growth, escape closed: maximal ATP maintenance flux 40.00, ethanol 40.00, glucose uptake 20.00

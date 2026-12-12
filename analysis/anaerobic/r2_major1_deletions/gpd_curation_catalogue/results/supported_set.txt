@@ -32,14 +32,13 @@ Phosphoester/H+ symporters made import-only (9):
   r_4459 D-mannose 1-phosphate ()
   r_4463 AMP ()
   r_4466 CMP ()
-
 set                                                    wt_an wt/ref   gpd1   gpd2   gpd12   gpp12 |  wt_aer  gpd12a | +acald +acoin  +acet  +mhpF |   Hom6   prop    gly
 9.1.2                                                 0.3303   1.00   1.00   1.00   0.888   0.890 |  0.8567   1.000 |  1.248  1.248  0.909  1.180 |   3.02   2.85   0.02
-T                                                     0.3303   1.00   1.00   1.00   0.888   0.890 |  0.8552   1.000 |  1.248  1.248  0.909  1.180 |   3.02   2.85   0.02
-T + amino-acid symporters                             0.3296   1.00   1.00   1.00   0.888   0.890 |  0.8547   1.000 |  1.248  1.248  0.908  1.181 |   3.03   2.86   0.00
-S: all supported, no exporters                        0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8547   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.66   0.00
-S + exporters (#434 amino acids)                      0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8547   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.66   0.00
-S + exporters + glycine exporter                      0.3169   0.96   1.00   1.00   0.875   0.877 |  0.8547   1.000 |  1.246  1.246  0.891  1.187 |   3.81   3.65   0.02
-S + exporters + Cha1 off (expression, not structural)  0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8547   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.36   0.00
+T                                                     0.3303   1.00   1.00   1.00   0.888   0.890 |  0.8566   1.000 |  1.248  1.248  0.909  1.180 |   3.02   2.85   0.02
+T + amino-acid symporters                             0.3296   1.00   1.00   1.00   0.888   0.890 |  0.8562   1.000 |  1.248  1.248  0.908  1.181 |   3.03   2.86   0.00
+S: all supported, no exporters                        0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8562   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.66   0.00
+S + exporters (#434 amino acids)                      0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8562   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.66   0.00
+S + exporters + glycine exporter                      0.3169   0.96   1.00   1.00   0.875   0.877 |  0.8562   1.000 |  1.246  1.246  0.891  1.187 |   3.81   3.65   0.02
+S + exporters + Cha1 off (expression, not structural)  0.3167   0.96   1.00   1.00   0.875   0.876 |  0.8562   1.000 |  1.246  1.246  0.891  1.187 |   3.82   3.36   0.00
 Ratios: mutants and rescues relative to the same set's anaerobic wild type; wt/ref relative to 9.1.2.
 Fluxes of the anaerobic gpd1 gpd2 (pFBA, mmol/gDW/h): Hom6-NADH r_0546, propanol r_4659, glycine r_1810.
