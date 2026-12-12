@@ -232,7 +232,7 @@ def _plot(
     from matplotlib import colormaps
 
     cmap = colormaps.get_cmap("tab10")
-    fig, ax = plt.subplots()
+    _fig, ax = plt.subplots()
     for i, (name, data, sim) in enumerate(per_dataset):
         ax.plot(data, sim, "^", color=cmap(i % cmap.N), label=name)
     ax.plot([0, threshold], [0, threshold], "--",

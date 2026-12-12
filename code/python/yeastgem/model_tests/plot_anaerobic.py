@@ -130,7 +130,7 @@ def _plot(results: pd.DataFrame) -> None:
 
     measured = results["measured"].to_numpy()
     x = np.arange(len(results))
-    fig, ax = plt.subplots()
+    _fig, ax = plt.subplots()
     ax.bar(x, measured / measured, alpha=0.5, label="data")
     ax.bar(x, results["predicted"].to_numpy() / measured, alpha=0.5,
            label="simulation")
