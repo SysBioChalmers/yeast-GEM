@@ -65,7 +65,7 @@ You can obtain the model by any of the following methods:
 
 If you want to use the model for your own model simulations, you can use **any software** that accepts SBML L3V1 FBCv3 formatted model files. This includes any of the following:
 * MATLAB-based
-  * [RAVEN Toolbox](https://github.com/SysBioChalmers/RAVEN) version 2.8.3 or later (recommended) — except for loading `model/yeast-GEM.yml` itself, which `loadYeastYaml` does by default; see the developer note below  
+  * [RAVEN Toolbox](https://raven-docs.readthedocs.io/en/latest/installation/raven.html) version 2.8.3 or later (recommended) — except for loading `model/yeast-GEM.yml` itself, which `loadYeastYaml` does by default; see the developer note below  
   * [COBRA Toolbox](https://github.com/opencobra/cobratoolbox)
 
 * Python-based
@@ -78,12 +78,12 @@ Please see the installation instructions for each software package.
 * MATLAB-based  
   If you want to contribute to the development of yeast-GEM, or otherwise want to run any of the [provided](https://github.com/SysBioChalmers/yeast-GEM/tree/main/code) MATLAB functions, then the following software is required:
   * Run `setupYeastGEM` in the root folder of the repository to add the yeast-GEM functions to the MATLAB path (`setupYeastGEM(true)` keeps the path for later sessions).
-  * [RAVEN Toolbox](https://github.com/SysBioChalmers/RAVEN) version `3.0.0b4` or later. It is needed for reading or writing `model/yeast-GEM.yml` (what `loadYeastYaml`/`saveYeastYaml` do by default) and for the functions that call RAVEN's own implementations (`applyYeastCondition` and the biomass, GAM, SBO and deltaG functions)
+  * [RAVEN Toolbox](https://raven-docs.readthedocs.io/en/latest/installation/raven.html) version `3.0.0b4` or later. It is needed for reading or writing `model/yeast-GEM.yml` (what `loadYeastYaml`/`saveYeastYaml` do by default) and for the functions that call RAVEN's own implementations (`applyYeastCondition` and the biomass, GAM, SBO and deltaG functions)
 
 * Python-based  
   The `yeastgem` package (`code/python/`) is the actively maintained Python
   interface to the model: a cobrapy-based API built on
-  [raven-toolbox](https://github.com/SysBioChalmers/raven-python) for the generic,
+  [raven-toolbox](https://raven-docs.readthedocs.io/en/latest/installation/python.html) for the generic,
   organism-agnostic parts. It covers loading and committing the model, applying
   growth conditions, biomass composition, and the validation test suite. See
   [code/python/README.md](code/python/README.md) for the API map.
