@@ -55,7 +55,7 @@ Merge a contribution when it has an approving review from a member with write ac
 - The `yeastgem` package declares its dependencies in `code/python/pyproject.toml`.
 - The older Python code in `code` and the MEMOTE workflows install `code/requirements/requirements.txt`, compiled from `requirements.in` with [pip-tools](https://github.com/jazzband/pip-tools): edit `requirements.in`, then run `pip-compile requirements.in` in `code/requirements`.
 - The documentation site installs `docs/requirements.txt`.
-- The release writes the model files with `raven-toolbox`, in the version that `code/python/pyproject.toml` requires. The MATLAB code needs RAVEN 3; [docs/installation/matlab.md](../docs/installation/matlab.md) and the [README](../README.md#developer) name its version.
+- The release writes the model files with `raven-toolbox`, in the version that `code/python/pyproject.toml` requires. The MATLAB code needs RAVEN 3; [Getting started](../docs/guide/getting-started.md#set-up) and the [README](../README.md#installation--usage) name its version.
 
 Update dependencies on a separate branch, and check the results of `model-qc.yml` before merging.
 
