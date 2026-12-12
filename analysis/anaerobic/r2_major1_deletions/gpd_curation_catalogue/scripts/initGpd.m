@@ -8,7 +8,9 @@ raven = fullfile(ws,'raven_b3');
 p = strsplit(genpath(raven), pathsep);
 p = p(~contains(p,[filesep '.git']) & ~cellfun(@isempty,p));
 addpath(strjoin(p,pathsep));
-addpath('C:/gurobi1301/win64/matlab');
+grb = getenv('GUROBI_MATLAB');  % folder with gurobi.m and the mex files
+if isempty(grb), grb = 'C:/gurobi1301/win64/matlab'; end
+addpath(grb);
 addpath(fullfile(yg,'code')); addpath(fullfile(yg,'code','otherChanges'));
 addpath(fullfile(ws,'gpd'));
 setRavenSolver('gurobi');

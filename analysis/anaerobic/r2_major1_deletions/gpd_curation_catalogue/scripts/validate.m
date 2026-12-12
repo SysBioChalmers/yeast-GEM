@@ -1,9 +1,12 @@
-function validate(tag, mods)
+function validate(tag, mods, fn)
 % Repository growth/essentiality tests plus deletion checks for one curation set.
+% fn (optional): function handle model -> model, applied after mods (for changes that
+% applyMods cannot express, such as gene rules and new reactions).
 ws = initGpd(); yg = fullfile(ws,'ygem912');
 f = fullfile(ws,'gpd','m912aer.mat');
 if isfile(f), s = load(f); m0 = s.model; else, m0 = loadYeastYaml(fullfile(yg,'model','yeast-GEM.yml')); model = m0; save(f,'model'); end
 m = applyMods(m0, mods);
+if nargin > 2, m = fn(m); end
 R.tag = tag; R.mods = mods;
 here = pwd; cd(fullfile(yg,'code','modelTests'));
 set(0,'DefaultFigureVisible','off');

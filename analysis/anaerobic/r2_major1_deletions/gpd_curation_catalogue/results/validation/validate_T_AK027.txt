@@ -1,0 +1,14 @@
+[T_AK027] growth R2 0.9059 | essentiality acc 0.9036 (TP 937 TN 66 FN 14 FP 93) | anaerobic flux MFE 1.0628 (unpredicted 11) | exchange MRE 0.0631 | NH4/ATPase 1.072
+[T_AK027] wt         aerobic 0.4638 | anaerobic 0.3303 | +acetoin 0.3303 | +acetaldehyde 0.4124
+[T_AK027] gpd1       aerobic 0.4638 | anaerobic 0.3303 | +acetoin 0.3303 | +acetaldehyde 0.4124
+[T_AK027] gpd2       aerobic 0.4638 | anaerobic 0.3303 | +acetoin 0.3303 | +acetaldehyde 0.4124
+[T_AK027] gpd1 gpd2  aerobic 0.4638 | anaerobic 0.0263 | +acetoin 0.0263 | +acetaldehyde 0.4121
+[T_AK027] gpp1 gpp2  aerobic 0.4638 | anaerobic 0.2488 | +acetoin 0.2488 | +acetaldehyde 0.4124
+[T_AK027] frd1 osm1  aerobic 0.4638 | anaerobic 0.0000 | +acetoin 0.0000 | +acetaldehyde 0.0000
+[T_AK027] adh3 gpd2  aerobic 0.4638 | anaerobic 0.3303 | +acetoin 0.3303 | +acetaldehyde 0.4124
+[T_AK027] acetoin exchange , acetaldehyde exchange r_1631
+[T_AK027] wt anaerobic pFBA: r_1808 glycerol exchange 3.792; r_1761 ethanol exchange 31.198; r_2056 succinate exchange 0.062; r_1634 acetate exchange 0.000; r_4659 propanol exchange 0.000; r_1810 L-glycine exchange 0.026; r_2033 pyruvate exchange 0.000; r_1654 ammonium exchange -2.171
+[T_AK027] aer_minimal: 194 lethal genes (ratio < 1e-6), 225 with ratio < 0.5
+[T_AK027] an_minimal: 158 lethal genes (ratio < 1e-6), 160 with ratio < 0.5
+[T_AK027] aer_complete: 80 lethal genes (ratio < 1e-6), 114 with ratio < 0.5
+[T_AK027] an_complete: 68 lethal genes (ratio < 1e-6), 74 with ratio < 0.5
