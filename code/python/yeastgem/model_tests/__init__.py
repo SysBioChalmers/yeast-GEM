@@ -10,6 +10,7 @@ plus standalone benchmarks):
   + Frick & Wittmann 2005.
 * :mod:`plot_anaerobic` — relative fermentation product bar plot.
 * :mod:`find_duplicated_rxns` — print duplicate stoichiometry pairs.
+* :mod:`report` — figures and markdown pages of the results above.
 
 They reuse the yeast-specific bits from :mod:`yeastgem.conditions` and
 :mod:`yeastgem.biomass`, and delegate generic FBA / deletion / duplicate
@@ -20,6 +21,7 @@ from yeastgem.model_tests.essential_genes import EssentialGeneResult, essential_
 from yeastgem.model_tests.find_duplicated_rxns import find_duplicated_rxns
 from yeastgem.model_tests.growth import growth
 from yeastgem.model_tests.plot_anaerobic import plot_anaerobic
+from yeastgem.model_tests.report import write_anaerobic_report, write_essential_genes_report
 
 __all__ = [
     "EssentialGeneResult",
@@ -28,4 +30,6 @@ __all__ = [
     "find_duplicated_rxns",
     "growth",
     "plot_anaerobic",
+    "write_anaerobic_report",
+    "write_essential_genes_report",
 ]

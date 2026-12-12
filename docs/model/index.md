@@ -43,13 +43,35 @@ The model is compared with experimental data on every pull request that changes 
 
 | Check | Data | Reports |
 | --- | --- | --- |
-| Growth prediction | Chemostat growth rates under four conditions (nitrogen-limited and carbon-limited, aerobic and anaerobic), Tobias 2013 | {repo}`Coefficient of determination <data/testResults/growth.md>` |
-| Gene essentiality | Essential and viable genes of the Stanford yeast deletion collection | {repo}`Accuracy and the counts of true and false predictions <data/testResults/essentialGenes.tsv>` |
-| Anaerobic fluxes | Fermentation products and intracellular fluxes of anaerobic cultures | {repo}`Fold errors and relative error of exchange rates <data/testResults/validation_metrics.tsv>` |
-| MEMOTE | The MEMOTE test suite | {repo}`Score <data/testResults/memote_score.md>` |
-| Annotation | MetaNetX reference tables | {repo}`Wrong, missing and outdated identifiers <data/testResults/annotation_report.md>` |
+| Growth prediction | Chemostat growth rates under four conditions (nitrogen-limited and carbon-limited, aerobic and anaerobic), Tobias 2013 | Coefficient of determination, {repo}`results <data/testResults/growth.md>` |
+| Gene essentiality | Essential and viable genes of the Stanford yeast deletion collection | Share of the essential genes that the model finds, share of the viable genes that it keeps viable, and the genes that it gets wrong, {repo}`results <data/testResults/essentialGenes.md>` |
+| Anaerobic fluxes | Intracellular fluxes of anaerobic cultures and the rates of the fermentation products | Median fold error of the fluxes, and relative error of the product rates, {repo}`results <data/testResults/anaerobic_flux_predictions.md>` |
+| MEMOTE | The MEMOTE test suite | Score, {repo}`results <data/testResults/memote_score.md>` |
+| Annotation | MetaNetX reference tables | Wrong, missing and outdated identifiers, {repo}`results <data/testResults/annotation_report.md>` |
 
 The results are in {repodir}`data/testResults <data/testResults>` of the repository, where the README describes each metric. The [MEMOTE report](https://sysbiochalmers.github.io/yeast-GEM/release_report.html) of the latest release is on GitHub Pages.
+
+### Growth
+
+Each marker is one chemostat condition. A marker on the dashed line is a growth rate that the model predicts exactly.
+
+![Predicted against measured growth rates](/_static/validation/growth.png)
+
+### Gene essentiality
+
+The matrix compares the model with the deletion collection. A row is what the collection found, a column is what the model predicts, and the percentage is the share of the row. The model is correct for the cells on the diagonal. The accuracy over all genes is high because most genes are viable, so the share of essential genes that the model finds is the number to read.
+
+![Gene essentiality of the model against the deletion collection](/_static/validation/essentialGenes.png)
+
+### Anaerobic fluxes
+
+Each marker is a measured flux of an anaerobic culture against the flux that the model predicts at the same glucose uptake rate, scaled to the glucose uptake. Both axes are logarithmic, and the grey band marks predictions within a factor of two of the measurement. Open markers at the lower edge are measured fluxes for which the model predicts none.
+
+![Predicted against measured anaerobic fluxes](/_static/validation/anaerobic_flux_predictions.png)
+
+The product rates compare the predicted rate of growth and of each fermentation product with the measured rate, which is set to 1.
+
+![Predicted against measured anaerobic product rates](/_static/validation/anaerobic_products.png)
 
 The checks are available as functions in both languages: `growth`, `essentialGenes` and `anaerobic_flux_predictions` in MATLAB, and `yeastgem.model_tests` in Python.
 

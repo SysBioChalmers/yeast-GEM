@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -33,6 +34,28 @@ def repository_ref() -> str:
         return "develop"
     return ref
 
+
+def copy_validation_figures() -> None:
+    """Copy the figures of the validation results into the static folder.
+
+    The figures are written by the validation checks into data/testResults, so
+    the site shows those of the revision that it documents. The copies are not
+    committed.
+    """
+    source = REPOSITORY / "data" / "testResults"
+    target = Path(__file__).resolve().parent / "_static" / "validation"
+    target.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "growth.png",
+        "essentialGenes.png",
+        "anaerobic_flux_predictions.png",
+        "anaerobic_products.png",
+    ):
+        if (source / name).is_file():
+            shutil.copy2(source / name, target / name)
+
+
+copy_validation_figures()
 
 project = "yeast-GEM"
 copyright = "SysBioChalmers"

@@ -56,7 +56,6 @@ def plot_anaerobic(
     model_anaerobic: cobra.Model,
     *,
     plot: bool = True,
-    write_output: bool = False,
 ) -> AnaerobicExchangeResult:
     """Compare predicted anaerobic exchange rates against measurements.
 
@@ -65,10 +64,9 @@ def plot_anaerobic(
     model_anaerobic
         Model with the anaerobic condition already applied.
     plot
-        Draw the bar plot. Set False to use this as a metric alone.
-    write_output
-        When True, save the figure under ``data/testResults/``. Implies
-        ``plot``.
+        Draw the bar plot. Set False to use this as a metric alone. The
+        figure of a release comes from
+        :func:`yeastgem.model_tests.report.write_anaerobic_report`.
     """
     measurements = pd.read_csv(_MEASUREMENTS, sep="\t")
 
@@ -106,8 +104,8 @@ def plot_anaerobic(
         (results["predicted"] - results["measured"]).abs() <= results["stdev"]
     )
 
-    if plot or write_output:
-        _plot(results, write_output=write_output)
+    if plot:
+        _plot(results)
 
     return AnaerobicExchangeResult(
         mean_relative_error=float(results["relativeError"].abs().mean()),
@@ -121,16 +119,12 @@ def plot_anaerobic(
     )
 
 
-def _plot(results: pd.DataFrame, *, write_output: bool) -> None:
+def _plot(results: pd.DataFrame) -> None:
     """Bar plot of each prediction relative to its measured value.
 
     Takes the computed table, so the plot shows exactly the numbers that
     were reported rather than solving again.
     """
-    import matplotlib
-
-    if write_output:
-        matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
 
@@ -148,9 +142,3 @@ def _plot(results: pd.DataFrame, *, write_output: bool) -> None:
                                                       regex=False))
     ax.set_ylabel("Relative value")
     ax.legend()
-
-    if write_output:
-        out_dir = REPO_PATH / "data" / "testResults"
-        out_dir.mkdir(parents=True, exist_ok=True)
-        fig.savefig(out_dir / "anaerobic_products.png", bbox_inches="tight")
-        plt.close(fig)

@@ -83,6 +83,11 @@ _EXPECTED_CHANGED = {
     "data/testResults/growth.md",
     "data/testResults/growth.png",
     "data/testResults/essentialGenes.tsv",
+    "data/testResults/essentialGenes.md",
+    "data/testResults/essentialGenes.png",
+    "data/testResults/anaerobic_flux_predictions.md",
+    "data/testResults/anaerobic_flux_predictions.png",
+    "data/testResults/anaerobic_products.png",
 }
 
 
@@ -403,6 +408,14 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     print("Running anaerobic exchange rate analysis")
     exchange = model_tests.plot_anaerobic(anaerobic, plot=False)
+
+    print("Writing the figures and pages of the validation results")
+    model_tests.write_essential_genes_report(
+        essential, {g.id: g.name for g in model.genes}
+    )
+    model_tests.write_anaerobic_report(
+        flux, exchange, {r.id: r.name for r in model.reactions}
+    )
 
     print("Updating README.md")
     _populate_root_readme_overview(

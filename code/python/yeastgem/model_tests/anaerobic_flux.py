@@ -47,6 +47,9 @@ class AnaerobicFluxResult:
     # or the reason there is none). Carried out so the pull-request report
     # can show what the median is a summary of.
     measurements: list[tuple]
+    # One row per measurement: (dataset, reaction, measured, predicted) in
+    # 100 * v_i / v_glucose units, for the figure.
+    points: list[tuple]
     # Retained for comparison with earlier releases; see the note in the
     # function body for why it is not the headline number.
     r2: float
@@ -58,7 +61,6 @@ def anaerobic_flux_predictions(
     *,
     threshold: float = 30.0,
     plot: bool = False,
-    write_output: bool = False,
 ) -> AnaerobicFluxResult:
     """Compare predicted against measured intracellular fluxes.
 
@@ -73,10 +75,9 @@ def anaerobic_flux_predictions(
         Default 30, matching the MATLAB script. It no longer filters
         the data entering the R² and MRE.
     plot
-        Draw a scatter plot into the active matplotlib axes.
-    write_output
-        Save the plot + a markdown summary under
-        ``data/testResults/``. Implies ``plot=True``.
+        Draw a scatter plot into the active matplotlib axes. The figure and
+        page of a release come from
+        :func:`yeastgem.model_tests.report.write_anaerobic_report`.
     """
     flux_df = _load_flux_data()
     glc_rxn_id = "r_1714"
@@ -84,6 +85,7 @@ def anaerobic_flux_predictions(
     merged_data: list[float] = []
     merged_sim: list[float] = []
     merged_names: list[str] = []
+    merged_datasets: list[str] = []
     per_dataset: list[tuple[str, np.ndarray, np.ndarray]] = []
 
     for dataset_name, sub in flux_df.groupby("dataset", sort=False):
@@ -115,6 +117,7 @@ def anaerobic_flux_predictions(
             merged_data.extend(data_for_set)
             merged_sim.extend(sim_for_set)
             merged_names.extend(names_for_set)
+            merged_datasets.extend([str(dataset_name)] * len(names_for_set))
             per_dataset.append((
                 str(dataset_name),
                 np.array(data_for_set),
@@ -190,10 +193,16 @@ def anaerobic_flux_predictions(
         r2=r2,
         mean_relative_error=mre,
         measurements=rows,
+        points=[
+            (dataset, name, float(measured), float(predicted))
+            for dataset, name, measured, predicted in zip(
+                merged_datasets, merged_names, data, sim, strict=True
+            )
+        ],
     )
 
-    if plot or write_output:
-        _plot(per_dataset, r2, mre, threshold, write_output=write_output)
+    if plot:
+        _plot(per_dataset, r2, mre, threshold)
     return result
 
 
@@ -218,13 +227,7 @@ def _plot(
     r2: float,
     mre: float,
     threshold: float,
-    *,
-    write_output: bool,
 ) -> None:
-    import matplotlib
-
-    if write_output:
-        matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib import colormaps
 
@@ -242,14 +245,3 @@ def _plot(
     ax.set_xlabel("Experimental 100 · v_i / v_glc")
     ax.set_ylabel("In silico 100 · v_i / v_glc")
     ax.legend(loc="upper left", fontsize="small")
-    if write_output:
-        out_dir = REPO_PATH / "data" / "testResults"
-        out_dir.mkdir(parents=True, exist_ok=True)
-        fig.savefig(out_dir / "anaerobic_flux_predictions.png",
-                    bbox_inches="tight")
-        (out_dir / "anaerobic_flux_predictions.md").write_text(
-            f"## Anaerobic flux R²\n{r2:.4g}\n\n"
-            f"Mean relative error: {mre:.4g}\n\n"
-            "![Anaerobic fluxes](anaerobic_flux_predictions.png)\n"
-        )
-        plt.close(fig)
