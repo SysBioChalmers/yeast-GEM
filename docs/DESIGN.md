@@ -65,3 +65,4 @@ Home; Installation; The model (overview with environments and validation, conten
 - 2026-12-12: the Validation section shows the figures that the validation code writes to `data/testResults` (`yeastgem.model_tests.report`). `conf.py` copies them into `_static/validation/` at build time, so the site never holds its own copy.
 - 2026-12-12: the Installation page is removed. The model files need no installation; set-up is only needed for the functions, which need RAVEN or raven-toolbox, so it is a section of Getting started that links to their documentation for the solver.
 - 2026-12-12: the footer of every page links to the lab and to the documentation of RAVEN and GECKO (`_templates/site-footer.html`), as the sibling sites do.
+- 2026-12-12: page views are counted with GoatCounter (`yeast-gem.goatcounter.com`), which sets no cookies.

@@ -121,7 +121,14 @@ html_static_path = ["_static"]
 templates_path = ["_templates"]
 html_css_files = ["custom.css"]
 # Remembers the language of the code tabs across pages, browser tabs and visits.
-html_js_files = ["language-sync.js"]
+html_js_files = [
+    "language-sync.js",
+    # Page-view statistics of GoatCounter, which sets no cookies.
+    (
+        "https://gc.zgo.at/count.js",
+        {"async": "async", "data-goatcounter": "https://yeast-gem.goatcounter.com/count"},
+    ),
+]
 html_show_sourcelink = False
 
 # Only "The model" has pages below it, so only its pages have a left sidebar.
