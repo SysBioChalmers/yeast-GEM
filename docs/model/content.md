@@ -38,16 +38,17 @@ Each metabolite exists once per compartment, so one compound has several `s_` id
 | Identifier | Name | Role |
 | --- | --- | --- |
 | `r_2111` | growth | Objective of the model; consumes the biomass metabolite |
-| `r_4041` | biomass pseudoreaction | Produces biomass from the component pseudoreactions (protein, carbohydrate, RNA, DNA, lipid, ions and cofactors) |
+| `r_4041` | biomass pseudoreaction | Consumes the component metabolites (protein, carbohydrate, RNA, DNA, lipid, ions and cofactors) and produces the biomass metabolite |
 | `r_4046` | non-growth associated maintenance reaction | ATP maintenance with the bounds fixed at 0.7 |
 | `r_1714` | D-glucose exchange | Glucose uptake; the lower bound is -1 in the default medium |
 
 ## Reactions that are blocked by default
 
-Four groups of reactions have both bounds at zero, because the enzymes are repressed or the substrate is absent in a defined medium. An [environment](environments.md) opens them.
+Five groups of reactions have both bounds at zero, because the enzymes are repressed during cultivation with the default environment, the reaction substrate is absent in a defined medium, or the reaction has no gene association and bypasses the cost of energy conservation. An [environment](index.md#environments) opens the first three groups, and the upper bound of the proton leaks can be set to 1000 to simulate a leak.
 
 | Reactions | Reason | Environment |
 | --- | --- | --- |
 | `r_0252` carnitine O-acetyltransferase | Defined medium has no carnitine | `carnitine` |
 | `r_0472` glutamate synthase | Repressed when nitrogen is in excess | `nitrogen_limitation` |
-| `r_0501`, `r_0507`, `r_0509` glycine cleavage | Repressed unless glycine is the nitrogen source or nitrogen is limiting | `glycine_nitrogen`, `nitrogen_limitation` |
+| `r_0501`, `r_0507`, `r_0509` glycine cleavage | Repressed unless glycine is the nitrogen source or nitrogen is limiting | `glycine_nitrogen` opens all three; `nitrogen_limitation` opens `r_0501` and `r_0507` |
+| `r_1824` H+ diffusion, `r_2129` proton leak | Proton leaks without gene association; they return protons without the ATP cost of restoring the gradient | none |

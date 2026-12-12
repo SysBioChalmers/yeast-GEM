@@ -24,7 +24,7 @@ An introduction to the yeast-GEM model and to the MATLAB and Python tools of thi
 
 ## 4. Site structure
 
-Home; Installation (MATLAB, Python); The model (content, files, environments, validation, releases); Guide (getting started, simulating growth, curating); Citations.
+Home; Installation; The model (overview with environments and validation, content, files, releases); Getting started; Curating the model; Ecosystem. The site stays lean: a page is added only when its content does not fit an existing one. The citations are on the home page and, with the earlier publications, on the releases page.
 
 ## 5. Conventions
 
@@ -42,17 +42,25 @@ Home; Installation (MATLAB, Python); The model (content, files, environments, va
 | `check_site.py`, `project.py`, `run_examples.py` and `check_names.py` differ from the plugin copies in their root paths and required files | In-repo layout |
 | The logo is a mascot without wordmark; the home page and navbar add the name as text, and a dark-mode variant has a light border | The logo file has no text |
 | Only Python examples are executed | The MATLAB functions are being revised; the MATLAB blocks are marked as not run |
+| No installation page (set-up is a section of Getting started), no `guide/index.md`, and no `references.md` (the citations are on the home page and the releases page) | The site is kept lean; the pages would each hold under 40 lines |
+| The environments and validation sections are in `model/index.md` | Each was a page of under 20 lines |
+| Getting started has no Functions section, and `check_site.py` does not require one | The functions are named in the examples that use them |
+| Only the pages of "The model" have a left sidebar (`html_sidebars` in `conf.py`) | The other pages have no pages below them, so their section navigation is empty; the headings are in the right sidebar |
 
 ## 7. Open questions
 
 - Execute the MATLAB blocks in CI with `matlab-actions` and a RAVEN 3 checkout, after the functions settle.
-- Ecosystem page (ecYeastGEM and other derived models).
 - Function reference pages (biomass, gene essentiality, model tests).
-- Whether the README should point to this site.
 
 ## 8. Decisions log
 
 - 2026-12-05: site created in `docs/` of the repository, hosted on the existing Read the Docs project `yeast-gem`.
 - 2026-12-05: no upgrade page; ecosystem page deferred.
-- 2026-12-11: contributing guidelines settled, and [Curating the model](guide/curating.md) revised to match. A pull request is the record of its change; a curation script in MATLAB or Python, named after the issue, is needed only for a computed change, and the scripts per release end with 9.1.1. Each pull request adds its line to `history.md` under `### Unreleased:`, which the release workflow renames. Commit messages follow Conventional Commits. `CONTRIBUTING.md` addresses contributors, organised after the CNCF template; reviews, merge methods and releases moved to `.github/MAINTAINING.md`. Contributions are squash-merged into `develop`; the release and sync pull requests get merge commits.
-- 2026-12-11: the release workflow (PR #441) writes the model files in Python with raven-toolbox, is finalized from the push to `main`, keeps `develop`'s README and model in the sync-back, and closes the issues labelled `fixed in develop` at release. The release notes stay in `history.md`.
+- 2026-12-11: contributing guidelines settled, and [Curating the model](guide/curating.md) revised to match them. `CONTRIBUTING.md` and `MAINTAINING.md` hold the details.
+- 2026-12-11: the release workflow (PR #441) writes the model files in Python with raven-toolbox. The release notes stay in `history.md`.
+- 2026-12-11: the README links to the site with a badge and a sentence in the description.
+- 2026-12-11: ecosystem page added, with ecYeastGEM (distributed from CompMetEng/ecModels) and the software around the model.
+- 2026-12-11: pages merged to keep the site lean: one Installation page, environments and validation in the model overview, and one Getting started page that includes the simulation. The citations page is removed.
+- 2026-12-12: links to files of the repository use the roles `repo` and `repodir` (`extlinks` in `conf.py`). They point to the branch or tag that Read the Docs builds, and to `develop` for pull request and local builds, so a release of the site links to the files of that release.
+- 2026-12-12: the Validation section shows the figures that the validation code writes to `data/testResults` (`yeastgem.model_tests.report`). `conf.py` copies them into `_static/validation/` at build time, so the site never holds its own copy.
+- 2026-12-12: the Installation page is removed. The model files need no installation; set-up is only needed for the functions, which need RAVEN or raven-toolbox, so it is a section of Getting started that links to their documentation for the solver.

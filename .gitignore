@@ -88,3 +88,4 @@ __pycache__/
 
 # Documentation build
 docs/_build/
+docs/_static/validation/

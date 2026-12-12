@@ -160,7 +160,9 @@ def _findings(flux, exchange, essential) -> str:
         "",
         f"{len(flux.measurements)} measurements, of which "
         f"{flux.n_unpredicted} have no comparable ratio and are excluded "
-        "from the median. Fluxes are scaled to 100 &middot; v/v_glucose.",
+        "from the median. Fluxes are scaled to 100 &middot; v/v_glucose. "
+        "The figure and the largest errors with reaction names are in "
+        "[anaerobic_flux_predictions.md](anaerobic_flux_predictions.md).",
         "",
         "| Reaction | Measured | Predicted | Fold error |",
         "|---|---:|---:|---:|",
@@ -200,7 +202,8 @@ def _findings(flux, exchange, essential) -> str:
         "",
         f"{len(essential.tp) + len(essential.tn) + len(essential.fp) + len(essential.fn)}"
         " genes compared. The per-gene calls are in "
-        "[essentialGenes.tsv](essentialGenes.tsv).",
+        "[essentialGenes.tsv](essentialGenes.tsv), and the figure and the genes "
+        "that are wrong, with their names, in [essentialGenes.md](essentialGenes.md).",
         "",
         "| Call | Count |",
         "|---|---:|",
@@ -213,10 +216,13 @@ def _findings(flux, exchange, essential) -> str:
 
 
 def compute(model, findings_path: Path | None = None,
-            genes_path: Path | None = None) -> dict[str, float]:
+            genes_path: Path | None = None,
+            figures_dir: Path | None = None) -> dict[str, float]:
     """Every validation metric for one model, keyed by test.
 
-    ``genes_path`` receives the per-gene essentiality calls (essentialGenes.tsv)."""
+    ``genes_path`` receives the per-gene essentiality calls (essentialGenes.tsv).
+    ``figures_dir`` receives the figures and pages of the essentiality and the
+    anaerobic checks."""
     growth_r2 = model_tests.growth(model.copy())
     essential = model_tests.essential_genes(model.copy())
 
@@ -236,6 +242,15 @@ def compute(model, findings_path: Path | None = None,
             _findings(flux, exchange, essential), encoding="utf-8"
         )
         print(f"Wrote {findings_path}")
+
+    if figures_dir is not None:
+        model_tests.write_essential_genes_report(
+            essential, {g.id: g.name for g in model.genes}, figures_dir
+        )
+        model_tests.write_anaerobic_report(
+            flux, exchange, {r.id: r.name for r in model.reactions}, figures_dir
+        )
+        print(f"Wrote the figures and pages to {figures_dir}")
 
     return {
         "growthPredictionR2": float(growth_r2),
@@ -398,6 +413,9 @@ def main() -> int:
     parser.add_argument("--genes", type=Path, default=None,
                         help="write the per-gene essentiality calls here "
                              "(essentialGenes.tsv)")
+    parser.add_argument("--figures", type=Path, default=None,
+                        help="write the figures and pages of the essentiality "
+                             "and anaerobic checks into this folder")
     parser.add_argument("--emit", type=Path, default=None,
                         help="write the measured values as key<TAB>value, for "
                              "build_qc_report.py to compare and render")
@@ -411,7 +429,7 @@ def main() -> int:
     model = _load(args.model)
 
     print("Measuring this branch ...")
-    current = compute(model, args.findings, args.genes)
+    current = compute(model, args.findings, args.genes, args.figures)
 
     if args.emit is not None:
         args.emit.parent.mkdir(parents=True, exist_ok=True)

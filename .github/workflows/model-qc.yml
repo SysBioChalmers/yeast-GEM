@@ -192,7 +192,8 @@ jobs:
           python code/python/tests/ci/check_metrics.py \
             --emit results/head/validation_metrics.tsv \
             --genes results/head/essentialGenes.tsv \
-            --findings results/head/validation_findings.md
+            --findings results/head/validation_findings.md \
+            --figures results/head
 
       - name: Measure the target branch
         continue-on-error: true

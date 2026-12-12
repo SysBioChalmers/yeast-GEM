@@ -7,7 +7,9 @@ CompMetEng/skills; a difference from the template is listed in DESIGN.md.
 
 from __future__ import annotations
 
+import os
 import re
+import shutil
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -20,6 +22,41 @@ def documented_version() -> str:
     return match.group(1) if match else ""
 
 
+def repository_ref() -> str:
+    """The branch or tag of the repository that links to files point to.
+
+    Read the Docs builds a tag or a branch from the revision it names. Pull
+    request builds and local builds point to `develop`, which holds the
+    development version of the files.
+    """
+    ref = os.environ.get("READTHEDOCS_GIT_IDENTIFIER", "")
+    if os.environ.get("READTHEDOCS_VERSION_TYPE") == "external" or not ref:
+        return "develop"
+    return ref
+
+
+def copy_validation_figures() -> None:
+    """Copy the figures of the validation results into the static folder.
+
+    The figures are written by the validation checks into data/testResults, so
+    the site shows those of the revision that it documents. The copies are not
+    committed.
+    """
+    source = REPOSITORY / "data" / "testResults"
+    target = Path(__file__).resolve().parent / "_static" / "validation"
+    target.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "growth.png",
+        "essentialGenes.png",
+        "anaerobic_flux_predictions.png",
+        "anaerobic_products.png",
+    ):
+        if (source / name).is_file():
+            shutil.copy2(source / name, target / name)
+
+
+copy_validation_figures()
+
 project = "yeast-GEM"
 copyright = "SysBioChalmers"
 author = "The yeast-GEM community"
@@ -29,7 +66,15 @@ extensions = [
     "myst_parser",
     "sphinx_design",
     "sphinx_copybutton",
+    "sphinx.ext.extlinks",
 ]
+
+# {repo}`text <path>` links to a file of the repository in the revision that
+# the site documents.
+extlinks = {
+    "repo": (f"https://github.com/SysBioChalmers/yeast-GEM/blob/{repository_ref()}/%s", "%s"),
+    "repodir": (f"https://github.com/SysBioChalmers/yeast-GEM/tree/{repository_ref()}/%s", "%s"),
+}
 
 source_suffix = {".md": "markdown"}
 root_doc = "index"
@@ -58,6 +103,10 @@ linkcheck_ignore: list[str] = [
     r"https://www\.sciencedirect\.com/",
     # A path in a link of history.md that GitHub rate-limits and that predates this site.
     r"https://github\.com/SysBioChalmers/yeast-GEM/blob/(main|master)/ComplementaryScripts",
+    # Links of the repo and repodir roles to files of this repository. A pull request build
+    # links to develop, which does not hold the files of the pull request yet, and GitHub
+    # answers the many requests of one build with 429.
+    r"https://github\.com/SysBioChalmers/yeast-GEM/(blob|tree)/develop/",
 ]
 linkcheck_timeout = 20
 linkcheck_retries = 2
@@ -72,6 +121,15 @@ html_css_files = ["custom.css"]
 # Remembers the language of the code tabs across pages, browser tabs and visits.
 html_js_files = ["language-sync.js"]
 html_show_sourcelink = False
+
+# Only "The model" has pages below it, so only its pages have a left sidebar.
+# The other pages are reached from the top bar, and their headings are in the
+# right sidebar.
+html_sidebars = {
+    "index": [],
+    "ecosystem": [],
+    "guide/*": [],
+}
 
 html_theme_options = {
     "show_nav_level": 1,
@@ -89,16 +147,13 @@ html_theme_options = {
         },
     ],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
-    # The logo is a mascot without a wordmark, so the navbar adds the name as text.
+    # The logo is a mascot without a wordmark, so the navbar adds the name and the
+    # documented version as text.
     "logo": {
         "image_light": "_static/yeast-logo.png",
         "image_dark": "_static/yeast-logo-white.png",
-        "text": "yeast-GEM",
+        "text": f"yeast-GEM {version}".strip(),
     },
-    "announcement": (
-        f"This site documents yeast-GEM <strong>{version}</strong>, "
-        "the consensus genome-scale metabolic model of <em>Saccharomyces cerevisiae</em>."
-    ),
 }
 
 html_context = {

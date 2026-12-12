@@ -10,7 +10,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 
 ## Anaerobic flux median fold error
 
-90 measurements, of which 10 have no comparable ratio and are excluded from the median. Fluxes are scaled to 100 &middot; v/v_glucose.
+90 measurements, of which 10 have no comparable ratio and are excluded from the median. Fluxes are scaled to 100 &middot; v/v_glucose. The figure and the largest errors with reaction names are in [anaerobic_flux_predictions.md](anaerobic_flux_predictions.md).
 
 | Reaction | Measured | Predicted | Fold error |
 |---|---:|---:|---:|
@@ -120,7 +120,7 @@ A single ratio of two fluxes; there is nothing behind it to list.
 
 ## Gene essentiality accuracy
 
-1110 genes compared. The per-gene calls are in [essentialGenes.tsv](essentialGenes.tsv).
+1110 genes compared. The per-gene calls are in [essentialGenes.tsv](essentialGenes.tsv), and the figure and the genes that are wrong, with their names, in [essentialGenes.md](essentialGenes.md).
 
 | Call | Count |
 |---|---:|

@@ -1,8 +1,10 @@
-# Minimal media (Y6 / Sánchez et al. 2017): ammonium, glucose, oxygen,
-# phosphate, sulphate, plus trace elements. Bicarbonate exchange is
-# blocked to avoid CO2/bicarbonate equivalence conflicts; lipid backbone
-# and lipid chain exchanges are blocked as they are biomass internals,
-# not media. Reference: doi:10.1371/journal.pcbi.1004530.
+# Glucose minimal medium of Heavner and Price (2015): ammonium, glucose,
+# oxygen, phosphate and sulphate. Trace elements (iron, chloride,
+# manganese, zinc, magnesium, copper, calcium, sodium and potassium) are
+# added to it. Bicarbonate exchange is blocked to avoid CO2/bicarbonate
+# equivalence conflicts; lipid backbone and lipid chain exchanges are
+# blocked as they are biomass internals, not media.
+# Reference: doi:10.1371/journal.pcbi.1004530.
 #
 # Applied by applyEnvironment (MATLAB) and yeastgem.conditions.apply (Python).
 
