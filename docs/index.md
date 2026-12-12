@@ -102,6 +102,8 @@ Report a problem, leave a comment, or propose a change to the model.
 
 ::::
 
+Questions and ideas are welcome in [GitHub Discussions](https://github.com/SysBioChalmers/yeast-GEM/discussions).
+
 ## Citing yeast-GEM
 
 > Zhang C et al. (2024). **Yeast9: a consensus genome-scale metabolic model for *S. cerevisiae* curated by the community.** Molecular Systems Biology. <https://doi.org/10.1038/s44320-024-00060-7>
