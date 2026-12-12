@@ -78014,11 +78014,9 @@
       - s_0394: 55.3
       - s_0434: -55.3
       - s_0450: 1.0
-      - s_0794: 52.3
+      - s_0794: 55.3
       - s_0803: -55.3
       - s_1096: -1.0
-      - s_1207: 3.0
-      - s_1212: -3.0
       - s_1322: 55.3
       - s_3717: -1.0
       - s_3718: -1.0
@@ -78033,6 +78031,7 @@
     - annotation: !!omap
       - sbo: SBO:0000629
     - confidence_score: 1.0
+    - notes: "The degree of reduction of the biomass is 4.2 per C-mol, as measured (Lange and Heijnen 2001, 10.1002/bit.10054); calculated from the exchange fluxes by yeastgem.biomass.degree_of_reduction"
   - !!omap
     - id: r_4042
     - name: raffinose invertase
