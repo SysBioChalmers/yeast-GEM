@@ -54,7 +54,10 @@ bounds:
   # THI5-family HMP-P synthase (r_1603) requires O2 (Lai et al 2012,
   # 10.1021/ja302474a; Mondal et al 2023, 10.1021/jacs.2c08560)
   - { rxn: r_2067, lb: -1000, comment: "thiamine(1+) exchange" }
+  # `copies: true` applies the bounds also to <id>_REV, <id>_EXP_<n> and
+  # <id>_REV_EXP_<n>, the copies of a reaction in an enzyme-constrained
+  # model (none exist in yeast-GEM).
   # Block MDH2 — repressed under anaerobic growth on glucose
-  - { rxn: r_0714, lb: 0, ub: 0, comment: MDH2 (malate dehydrogenase) }
+  - { rxn: r_0714, lb: 0, ub: 0, copies: true, comment: MDH2 (malate dehydrogenase) }
   # Block IDP2 — repressed in transcriptome and not detected in proteome
-  - { rxn: r_0659, lb: 0, ub: 0, comment: "IDP2 (isocitrate dehydrogenase, cytosolic)" }
+  - { rxn: r_0659, lb: 0, ub: 0, copies: true, comment: "IDP2 (isocitrate dehydrogenase, cytosolic)" }

@@ -33,9 +33,9 @@ bounds:
   - { rxn: r_4600, lb: -1000, comment: "Ca(2+) exchange" }
   - { rxn: r_2020, lb: -1000, comment: potassium exchange }
   - { rxn: r_1714, lb: -1,    comment: D-glucose exchange (growth-limiting) }
-  - { rxn: r_1663, lb: 0, ub: 0, comment: bicarbonate exchange blocked }
-  - { rxn: r_4062, lb: 0, ub: 0, comment: lipid backbone exchange blocked }
-  - { rxn: r_4064, lb: 0, ub: 0, comment: lipid chain exchange blocked }
+  - { rxn: r_1663, lb: 0, ub: 0, copies: true, comment: bicarbonate exchange blocked }
+  - { rxn: r_4062, lb: 0, ub: 0, copies: true, comment: lipid backbone exchange blocked }
+  - { rxn: r_4064, lb: 0, ub: 0, copies: true, comment: lipid chain exchange blocked }
 
 # Warn if not all 15 uptake reactions (lb -1000) were found.
 expected_uptake_count: 15
