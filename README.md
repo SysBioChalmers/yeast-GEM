@@ -77,6 +77,7 @@ Please see the installation instructions for each software package.
 
 * MATLAB-based  
   If you want to contribute to the development of yeast-GEM, or otherwise want to run any of the [provided](https://github.com/SysBioChalmers/yeast-GEM/tree/main/code) MATLAB functions, then the following software is required:
+  * Run `setup` in the root folder of the repository to add the yeast-GEM functions to the MATLAB path (`setup(true)` keeps the path for later sessions).
   * [RAVEN Toolbox](https://github.com/SysBioChalmers/RAVEN) version `3.0.0b4` or later. It is needed for reading or writing `model/yeast-GEM.yml` (what `loadYeastYaml`/`saveYeastYaml` do by default) and for the functions that call RAVEN's own implementations (`applyYeastCondition` and the biomass, GAM, SBO and deltaG functions)
 
 * Python-based  
@@ -109,7 +110,7 @@ To run MEMOTE locally instead, see [`memote_snapshot.py`](code/python/tests/ci/m
 Make sure to load/save the model with the corresponding wrapper functions:
 * In Matlab:
   ```matlab
-  cd ./code
+  setup                    % once per MATLAB session, in the yeast-GEM root folder
   model = loadYeastYaml(); % loading
   saveYeastYaml(model);    % saving, after editing model
   ```

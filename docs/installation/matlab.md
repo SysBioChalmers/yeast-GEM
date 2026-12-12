@@ -14,7 +14,7 @@ The functions in the `code` folder of the repository need the RAVEN Toolbox. The
 
 1. Clone the repository with `git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git`, or download a release.
 2. Install RAVEN, and run `checkInstallation` to confirm that RAVEN and its solver work.
-3. Add the `code` folder of yeast-GEM to the path with `addpath(fullfile('yeast-GEM', 'code'))`.
+3. Run `setup` in the `yeast-GEM` folder. It adds the `code` folder and its function subfolders to the path and checks that RAVEN is found. `setup(true)` also saves the path for later MATLAB sessions.
 
 ## Verify
 
