@@ -93,11 +93,11 @@ Content, files, environments, validation and releases.
 Loading and simulating the model, with MATLAB and Python side by side.
 :::
 
-:::{grid-item-card} Ecosystem
-:link: ecosystem
-:link-type: doc
+:::{grid-item-card} GitHub Issues
+:link: https://github.com/SysBioChalmers/yeast-GEM/issues
+:link-type: url
 
-ecYeastGEM, the enzyme-constrained version of yeast-GEM, and the software around the model.
+Report a problem, leave a comment, or propose a change to the model.
 :::
 
 ::::
