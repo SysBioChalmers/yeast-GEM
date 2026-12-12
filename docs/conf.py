@@ -117,6 +117,8 @@ html_theme = "pydata_sphinx_theme"
 html_title = "yeast-GEM documentation"
 html_favicon = "_static/yeast-icon.png"
 html_static_path = ["_static"]
+# site-footer.html is the footer of every page.
+templates_path = ["_templates"]
 html_css_files = ["custom.css"]
 # Remembers the language of the code tabs across pages, browser tabs and visits.
 html_js_files = ["language-sync.js"]
@@ -147,6 +149,11 @@ html_theme_options = {
         },
     ],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
+    # One footer: the lab and the documentation of RAVEN and GECKO. The theme's
+    # copyright and Sphinx version lines are left out.
+    "footer_start": ["site-footer"],
+    "footer_center": [],
+    "footer_end": [],
     # The logo is a mascot without a wordmark, so the navbar adds the name and the
     # documented version as text.
     "logo": {
