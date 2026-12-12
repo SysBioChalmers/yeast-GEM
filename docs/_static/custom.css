@@ -120,13 +120,6 @@ html[data-theme="dark"] .site-logo-dark { display: inline; }
 .bd-header .bd-header__inner { padding-block: 0; min-height: 0; }
 .bd-header { --pst-header-height: 2.8rem; }
 
-/* ===== Layout: a wider page and article column ======================== */
-.bd-page-width { max-width: 104rem; }
-.bd-main .bd-content .bd-article-container { max-width: 80em; }
-@media (min-width: 960px) {
-  .bd-sidebar-primary { --pst-sidebar-primary-width: 18%; }
-}
-
 /* ===== Footer: the lab and the sibling sites ========================= */
 .site-footer {
   display: flex;
