@@ -147,16 +147,13 @@ html_theme_options = {
         },
     ],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
-    # The logo is a mascot without a wordmark, so the navbar adds the name as text.
+    # The logo is a mascot without a wordmark, so the navbar adds the name and the
+    # documented version as text.
     "logo": {
         "image_light": "_static/yeast-logo.png",
         "image_dark": "_static/yeast-logo-white.png",
-        "text": "yeast-GEM",
+        "text": f"yeast-GEM {version}".strip(),
     },
-    "announcement": (
-        f"This site documents yeast-GEM <strong>{version}</strong>, "
-        "the consensus genome-scale metabolic model of <em>Saccharomyces cerevisiae</em>."
-    ),
 }
 
 html_context = {
