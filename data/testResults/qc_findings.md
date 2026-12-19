@@ -1978,7 +1978,9 @@ _None._
 | r_0104 | acetyl-CoA C-acetyltransferase | only when going backwards |
 | r_0117 | aconitase | only when going backwards |
 | r_0126 | acyl-CoA:sterol acyltransferase (oleoyl-CoA:episterol), ER membrane | only when going backwards |
+| r_0127 | acyl-CoA:sterol acyltransferase (oleoyl-CoA:ergosterol), ER membrane | only when going backwards |
 | r_0128 | acyl-CoA:sterol acyltransferase (oleoyl-CoA:fecosterol), ER membrane | only when going backwards |
+| r_0129 | acyl-CoA:sterol acyltransferase (oleoyl-CoA:lanosterol), ER membrane | only when going backwards |
 | r_0130 | acyl-CoA:sterol acyltransferase (oleoyl-CoA:zymosterol), ER membrane | only when going backwards |
 | r_0131 | acyl-CoA:sterol acyltransferase (palmitoleoyl-CoA:episterol), ER membrane | only when going backwards |
 | r_0132 | acyl-CoA:sterol acyltransferase (palmitoleoyl-CoA:ergosterol), ER membrane | only when going backwards |
