@@ -5,7 +5,7 @@
   - Documentation website, built from `docs/` and published on Read the Docs. (PR #436)
   - `save_yeast_yaml` takes a `formats` input that writes `.xml`, `.txt`, `.xlsx` and `.mat` files, as `saveYeastYaml` does, and the release writes all four in Python, without MATLAB. The Python wrappers of raven-toolbox functions (`commit_yeast_model`, `add_sbo_terms`, `load_delta_g`, `save_delta_g`, `compare_models`, the biomass functions, `curate_mets_rxns_genes` and `find_duplicated_rxns`) and the deprecated `read_yeast_model` and `write_yeast_model` are removed. `yeastgem` requires `raven-toolbox` 3.0.0b3 or later. (PR #441)
 - Fixes:
-  - The sterol acyltransferase reactions of oleoyl-CoA with ergosterol (`r_0127`) and with lanosterol (`r_0129`) are reversible, as the other eight sterol acyltransferase reactions are; the note "rxnDirection curated (PR #227)" on 20 reactions cites PR #228.
+  - The sterol acyltransferase reactions of oleoyl-CoA with ergosterol (`r_0127`) and with lanosterol (`r_0129`) are reversible, as the other eight sterol acyltransferase reactions are; the note "rxnDirection curated (PR #227)" on 20 reactions cites PR #228. (PR #448)
 - Chore:
   - Documentation: a page lists the MATLAB and Python functions, the deprecated functions and their replacements, and the model pages describe `code/deprecated`, `setupYeastGEM` and `data/yeastgem/config.yml`. (PR #442)
   - Revised contributing guidelines, and a separate guide for maintainers: a pull request records its own change, with a curation script in MATLAB or Python when the change is computed, and a line in `history.md` under `### Unreleased:`, which the release workflow names. (PR #436)

@@ -11,14 +11,14 @@ Two changes to ``model/yeast-GEM.yml``:
   that changed their direction as #227, which is an issue about authorship. The pull request
   is #228.
 
-The changes are written to ``data/modelCuration/ergosterol_ester_direction/changes.tsv``. The
+The changes are written to ``data/modelCuration/pr448_ergosterol_ester_direction/changes.tsv``. The
 file ``model/yeast-GEM.yml`` is edited line by line inside the block of each reaction, so that
 no other line of the file changes.
 
 Usage, from any directory::
 
-    python code/modelCuration/ergosterol_ester_direction.py --dry-run   # table only
-    python code/modelCuration/ergosterol_ester_direction.py             # validate and apply
+    python code/modelCuration/pr448_ergosterol_ester_direction.py --dry-run   # table only
+    python code/modelCuration/pr448_ergosterol_ester_direction.py             # validate and apply
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 MODEL = REPO / "model" / "yeast-GEM.yml"
-TABLE = REPO / "data" / "modelCuration" / "ergosterol_ester_direction" / "changes.tsv"
+TABLE = REPO / "data" / "modelCuration" / "pr448_ergosterol_ester_direction" / "changes.tsv"
 
 OLD_NOTE = "rxnDirection curated (PR #227)"
 NEW_NOTE = "rxnDirection curated (PR #228)"
