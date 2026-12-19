@@ -7,14 +7,14 @@ coefficient equal to the molar mass of the formula of the species. This script s
 coefficient of the other 30 to that molar mass, with the atomic masses that reproduce the 150
 (for example H 1.00794, N 14.00674, O 15.9994, P 30.973762).
 
-The changes are written to ``data/modelCuration/slime_backbone_coefficients/changes.tsv``. The file
+The changes are written to ``data/modelCuration/pr449_slime_backbone_coefficients/changes.tsv``. The file
 ``model/yeast-GEM.yml`` is edited line by line inside the block of each reaction, so that no other
 line of the file changes.
 
 Usage, from any directory::
 
-    python code/modelCuration/slime_backbone_coefficients.py --dry-run   # table only
-    python code/modelCuration/slime_backbone_coefficients.py             # validate and apply
+    python code/modelCuration/pr449_slime_backbone_coefficients.py --dry-run   # table only
+    python code/modelCuration/pr449_slime_backbone_coefficients.py             # validate and apply
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 MODEL = REPO / "model" / "yeast-GEM.yml"
-TABLE = REPO / "data" / "modelCuration" / "slime_backbone_coefficients" / "changes.tsv"
+TABLE = REPO / "data" / "modelCuration" / "pr449_slime_backbone_coefficients" / "changes.tsv"
 
 ELEMENT_MASS = {
     "C": 12.011, "H": 1.00794, "N": 14.00674, "O": 15.9994, "P": 30.973762,
