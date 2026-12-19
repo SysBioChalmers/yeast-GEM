@@ -3,11 +3,25 @@
 ### Unreleased:
 - Features:
   - Documentation website, built from `docs/` and published on Read the Docs. (PR #436)
-  - `save_yeast_yaml` takes a `formats` input that writes `.xml`, `.txt`, `.xlsx` and `.mat` files, as `saveYeastYaml` does, and the release writes all four in Python, without MATLAB. The Python wrappers of raven-toolbox functions (`commit_yeast_model`, `add_sbo_terms`, `load_delta_g`, `save_delta_g`, `compare_models`, the biomass functions, `curate_mets_rxns_genes` and `find_duplicated_rxns`) and the deprecated `read_yeast_model` and `write_yeast_model` are removed. `yeastgem` requires `raven-toolbox` 3.0.0b3 or later. (PR #441)
+  - `save_yeast_yaml` writes `.xml`, `.txt`, `.xlsx` and `.mat` files with a `formats` input, so that the release is built in Python without MATLAB. The Python wrappers of raven-toolbox functions and the deprecated `read_yeast_model` and `write_yeast_model` are removed, and `yeastgem` requires `raven-toolbox` 3.0.0b3 or later. (PR #441)
+  - Environments are applied from the files in `data/conditions` in MATLAB and Python, with a new `carnitine` environment. `anaerobicModel` warns that it is deprecated; `anaerobicModelOld`, `glycineNitrogenSource` and `nitrogenLimitation` are removed. (PR #422, closes #431)
+  - Reaction, metabolite and gene annotations are kept in `model/reactions.tsv`, `metabolites.tsv` and `genes.tsv`. (PR #402, #405)
+- Fixes:
+  - Restore the bounds of 89 proton symport and antiport reactions that 9.1.0 made import-only, so that 44 exchanged metabolites can be secreted again. (PR #435, closes #434)
+  - HMP-P synthase (`r_1603`) uses pyridoxal 5'-phosphate and histidine, thiamine uptake is open anaerobically, and the fumarate reductases have corrected genes. (PR #423, closes #424, closes #430)
+  - Block the proton leaks `r_1824` and `r_2129` by default. (PR #437, closes #418)
+  - Remove the NADPH term from the biomass reaction, which lowers its degree of reduction from 4.36 to 4.22 per C-mol. (PR #438)
+  - Correct the amino acid file name case, the glycine nitrogen and nitrogen limitation bounds, and use pFBA in `plot_anaerobic`. (PR #421)
+  - Stamp the version into `model/yeast-GEM.yml` when the line is missing. (PR #403)
 - Chore:
-  - Documentation: a page lists the MATLAB and Python functions, the deprecated functions and their replacements, and the model pages describe `code/deprecated`, `setupYeastGEM` and `data/yeastgem/config.yml`. (PR #442)
-  - Revised contributing guidelines, and a separate guide for maintainers: a pull request records its own change, with a curation script in MATLAB or Python when the change is computed, and a line in `history.md` under `### Unreleased:`, which the release workflow names. (PR #436)
-  - The release workflow publishes the release from the push to `main`, closes the issues labelled `fixed in develop` whose fix the release contains, keeps the `README.md` and model of `develop` in the sync-back pull request, and takes its notes from the `### Unreleased:` section of `history.md`, which it renames. (PR #441)
+  - Documentation of the MATLAB and Python functions, the deprecated functions and the model pages. (PR #442)
+  - Revised contributing guidelines and a separate guide for maintainers. (PR #436)
+  - The release workflow publishes the release from the push to `main`, closes the issues labelled `fixed in develop` that it contains, and takes its notes from `### Unreleased:` in `history.md`. (PR #441)
+  - Use the functions of RAVEN and raven-toolbox instead of yeast-GEM's own, which remain as deprecated wrappers; RAVEN and raven-toolbox 3.0.0b4 or later are required. (PR #440)
+  - Model QC compares each pull request with its base, comments the result and checks the annotation tables, duplicate keys and file round trips. (PR #405, #410, #429)
+  - Round deltaG values to 4 significant figures. (PR #414)
+  - Mention the enzyme-constrained model ecYeastGEM in the README. (PR #417)
+  - Remove the `memote-docker` image from the YAML validation workflow. (PR #404)
 
 ### yeast 9.1.1:
 - Features:
