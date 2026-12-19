@@ -7,13 +7,13 @@
   - Environments are applied from the files in `data/conditions` in MATLAB and Python, with a new `carnitine` environment. `anaerobicModel` warns that it is deprecated; `anaerobicModelOld`, `glycineNitrogenSource` and `nitrogenLimitation` are removed. (PR #422, closes #431)
   - Reaction, metabolite and gene annotations are kept in `model/reactions.tsv`, `metabolites.tsv` and `genes.tsv`. (PR #402, #405)
 - Fixes:
+  - The backbone coefficients of 30 SLIME reactions (4 phosphatidylcholine, 21 cardiolipin, 2 lysophosphatidylinositol, 1 phytosphingosine, 1 phosphatidate and 1 diglyceride reaction) are the molar mass of the lipid species in g/mmol, as in the other 150 SLIME reactions; growth changes by +0.003 %. (PR #449)
   - Restore the bounds of 89 proton symport and antiport reactions that 9.1.0 made import-only, so that 44 exchanged metabolites can be secreted again. (PR #435, closes #434)
   - HMP-P synthase (`r_1603`) uses pyridoxal 5'-phosphate and histidine, thiamine uptake is open anaerobically, and the fumarate reductases have corrected genes. (PR #423, closes #424, closes #430)
   - Block the proton leaks `r_1824` and `r_2129` by default. (PR #437, closes #418)
   - Remove the NADPH term from the biomass reaction, which lowers its degree of reduction from 4.36 to 4.22 per C-mol. (PR #438)
   - Correct the amino acid file name case, the glycine nitrogen and nitrogen limitation bounds, and use pFBA in `plot_anaerobic`. (PR #421)
   - Stamp the version into `model/yeast-GEM.yml` when the line is missing. (PR #403)
-  - The backbone coefficients of 30 SLIME reactions (4 phosphatidylcholine, 21 cardiolipin, 2 lysophosphatidylinositol, 1 phytosphingosine, 1 phosphatidate and 1 diglyceride reaction) are the molar mass of the lipid species in g/mmol, as in the other 150 SLIME reactions; growth changes by +0.003 %. (PR #449)
 - Chore:
   - Documentation of the MATLAB and Python functions, the deprecated functions and the model pages. (PR #442)
   - Revised contributing guidelines and a separate guide for maintainers. (PR #436)
