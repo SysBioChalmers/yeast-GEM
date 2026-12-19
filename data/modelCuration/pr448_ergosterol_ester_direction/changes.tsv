@@ -1,0 +1,25 @@
+reaction	field	old	new
+r_0012	notes	rxnDirection curated (PR #227)	rxnDirection curated (PR #228)
+r_0073	notes	model.S(601,56) curated (PR #222) | rxnDirection curated (PR #227)	model.S(601,56) curated (PR #222) | rxnDirection curated (PR #228)
+r_0092	notes	model.S(601,75) curated (PR #222) | rxnDirection curated (PR #227)	model.S(601,75) curated (PR #222) | rxnDirection curated (PR #228)
+r_0127	lower_bound	0.0	-1000.0
+r_0127	notes	rxnDirection curated (PR #227)	reversible; the irreversible direction set in PR #228 is reverted, the computed standard free energy change is -3.61 kcal/mol
+r_0129	lower_bound	0.0	-1000.0
+r_0129	notes	rxnDirection curated (PR #227)	reversible; the irreversible direction set in PR #228 is reverted, the computed standard free energy change is -3.61 kcal/mol
+r_0249	notes	model.S(601,221) curated (PR #222) | rxnDirection curated (PR #227)	model.S(601,221) curated (PR #222) | rxnDirection curated (PR #228)
+r_0319	notes	model.S(601,283) curated (PR #222) | rxnDirection curated (PR #227)	model.S(601,283) curated (PR #222) | rxnDirection curated (PR #228)
+r_0483	notes	rxnDirection curated (PR #227)	rxnDirection curated (PR #228)
+r_0484	notes	rxnDirection curated (PR #227)	rxnDirection curated (PR #228)
+r_0760	notes	alternative MetaNetX ID MNXR124394 (PR #220) | rxnDirection curated (PR #227)	alternative MetaNetX ID MNXR124394 (PR #220) | rxnDirection curated (PR #228)
+r_0955	notes	rxnDirection curated (PR #227)	rxnDirection curated (PR #228)
+r_0987	notes	rxnDirection curated (PR #227)	rxnDirection curated (PR #228)
+r_2173	notes	MetaNetX ID curated (PR #220) | rxnDirection curated (PR #227)	MetaNetX ID curated (PR #220) | rxnDirection curated (PR #228)
+r_4153	notes	added after new annotation (PR #142) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | rxnDirection curated (PR #228)
+r_4190	notes	added after new annotation (PR #142) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | rxnDirection curated (PR #228)
+r_4223	notes	added after new annotation (PR #142) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | rxnDirection curated (PR #228)
+r_4228	notes	added after new annotation (PR #142) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | rxnDirection curated (PR #228)
+r_4248	notes	added after new annotation (PR #142) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | rxnDirection curated (PR #228)
+r_4270	notes	added after new annotation (PR #142) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | rxnDirection curated (PR #228)
+r_4274	notes	added after new annotation (PR #142) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | rxnDirection curated (PR #228)
+r_4279	notes	added after new annotation (PR #142) | model.S(608,3642) curated (PR #222) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | model.S(608,3642) curated (PR #222) | rxnDirection curated (PR #228)
+r_4296	notes	added after new annotation (PR #142) | rxnDirection curated (PR #227)	added after new annotation (PR #142) | rxnDirection curated (PR #228)
