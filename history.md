@@ -13,6 +13,8 @@
   - Remove the NADPH term from the biomass reaction, which lowers its degree of reduction from 4.36 to 4.22 per C-mol. (PR #438)
   - Correct the amino acid file name case, the glycine nitrogen and nitrogen limitation bounds, and use pFBA in `plot_anaerobic`. (PR #421)
   - Stamp the version into `model/yeast-GEM.yml` when the line is missing. (PR #403)
+  - Scale the RNA fraction to 0.0368 in the growth test, as RAVEN and raven-toolbox 3.0.0 leave `proton_met` out of the biomass fractions (was: 0.0329). (PR #455)
+  - `essentialGenes` and `saveYeastYaml` work with RAVEN 3.0.0: `findGeneDeletions` is called without an analysis method, and the SBML check calls `raven_sbml.TranslateSBML` (was: `TranslateSBML_RAVEN` and `TranslateSBML`). (PR #455)
 - Chore:
   - Documentation of the MATLAB and Python functions, the deprecated functions and the model pages. (PR #442)
   - Revised contributing guidelines and a separate guide for maintainers. (PR #436)
