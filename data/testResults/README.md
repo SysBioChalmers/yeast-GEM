@@ -58,11 +58,11 @@ The pull request in each row is the one whose run last wrote those files.
 
 | Result files | Produced by | Last updated by |
 |---|---|---|
-| `qc_findings.md`, `qc_metrics.tsv`, `model_qc_summary.md` | `model_qc.py`, `build_qc_report.py` | <!-- last:qc -->**PR #448** |
-| `qc_status.tsv` (YAML lint, YAML and SBML round-trip) | `model_file_checks.py` | <!-- last:qc -->**PR #448** |
-| `validation_findings.md`, `validation_metrics.tsv`, `essentialGenes.tsv`, `essentialGenes.md`, `essentialGenes.png`, `anaerobic_flux_predictions.md`, `anaerobic_flux_predictions.png`, `anaerobic_products.png` | `check_metrics.py` | <!-- last:qc -->**PR #448** |
-| `annotation_report.md`, `annotation_metrics.tsv` | `verify_annotations.py` | <!-- last:qc -->**PR #448** |
-| `memote_score.md` | `memote_snapshot.py` (fast subset on every pull request, full suite on demand) | <!-- last:memote -->**PR #448** |
+| `qc_findings.md`, `qc_metrics.tsv`, `model_qc_summary.md` | `model_qc.py`, `build_qc_report.py` | <!-- last:qc -->**PR #454** |
+| `qc_status.tsv` (YAML lint, YAML and SBML round-trip) | `model_file_checks.py` | <!-- last:qc -->**PR #454** |
+| `validation_findings.md`, `validation_metrics.tsv`, `essentialGenes.tsv`, `essentialGenes.md`, `essentialGenes.png`, `anaerobic_flux_predictions.md`, `anaerobic_flux_predictions.png`, `anaerobic_products.png` | `check_metrics.py` | <!-- last:qc -->**PR #454** |
+| `annotation_report.md`, `annotation_metrics.tsv` | `verify_annotations.py` | <!-- last:qc -->**PR #454** |
+| `memote_score.md` | `memote_snapshot.py` (fast subset on every pull request, full suite on demand) | <!-- last:memote -->**PR #454** |
 
 ## 2. Latest release results
 
