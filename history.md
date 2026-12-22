@@ -7,6 +7,7 @@
   - Environments are applied from the files in `data/conditions` in MATLAB and Python, with a new `carnitine` environment. `anaerobicModel` warns that it is deprecated; `anaerobicModelOld`, `glycineNitrogenSource` and `nitrogenLimitation` are removed. (PR #422, closes #431)
   - Reaction, metabolite and gene annotations are kept in `model/reactions.tsv`, `metabolites.tsv` and `genes.tsv`. (PR #402, #405)
 - Fixes:
+  - The biomass config lists the molar mass of ergosterol, so that the mass fractions count it in g/gDW: the lipid fraction is 0.0713 instead of 0.0873 g/gDW and the biomass total 0.9908 instead of 1.0068 g/gDW. raven-toolbox is installed from its `develop` branch. (PR #454)
   - Restore the bounds of 89 proton symport and antiport reactions that 9.1.0 made import-only, so that 44 exchanged metabolites can be secreted again. (PR #435, closes #434)
   - HMP-P synthase (`r_1603`) uses pyridoxal 5'-phosphate and histidine, thiamine uptake is open anaerobically, and the fumarate reductases have corrected genes. (PR #423, closes #424, closes #430)
   - Block the proton leaks `r_1824` and `r_2129` by default. (PR #437, closes #418)
