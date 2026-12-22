@@ -94,7 +94,7 @@ if strcmp(mode2,'N')
     cfg = yeastConfig();
     model_origin = scaleBiomassFraction(model_origin,cfg,'protein',0.28);
     % Assume that RNA decreased by the same amount (40%)
-    model_origin = scaleBiomassFraction(model_origin,cfg,'RNA',0.0329,'balanceOut','carbohydrate');
+    model_origin = scaleBiomassFraction(model_origin,cfg,'RNA',0.0368,'balanceOut','carbohydrate');
     % Glutamate synthase derepressed under nitrogen limitation
     model_origin = setParam(model_origin,'ub','r_0472',1000);
     % Glycine cleavage system is derepressed under nitrogen limitation
