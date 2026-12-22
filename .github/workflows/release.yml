@@ -1,6 +1,7 @@
 name: Release
 
-# Cuts a release branch from develop, and builds the release in Python with
+# Cuts a release branch from develop (or from the commit of develop given as
+# `ref`), and builds the release in Python with
 # code/python/release/increase_version.py: it names the release in history.md,
 # stamps the version, runs the model tests, refreshes the derived docs, and
 # writes the model files (.xml, .txt, .xlsx, .mat) with raven-toolbox. Takes a
@@ -19,6 +20,9 @@ on:
     inputs:
       version:
         description: "New version to cut, e.g. 9.1.2 (run the workflow from develop)"
+        required: false
+      ref:
+        description: "Commit of develop to release, default the tip of develop (only with a version)"
         required: false
       finalize_version:
         description: "Version already merged into main, to tag and publish"
@@ -60,7 +64,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: develop
+          ref: ${{ inputs.ref || 'develop' }}
+          fetch-depth: 0
+
+      # A commit given as `ref` has to be on develop, so that the release
+      # branch contains no work that has not been reviewed into develop.
+      - name: Check that the commit is on develop
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          git fetch origin develop
+          git merge-base --is-ancestor HEAD origin/develop || {
+            echo "::error::$REF is not a commit of develop"
+            exit 1
+          }
 
       - uses: actions/setup-python@v6
         with:
