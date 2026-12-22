@@ -20,10 +20,10 @@ dependencies = [
     # 3.0.0b3 is the first that writes .mat as a RAVEN struct and .xlsx/.txt
     # in RAVEN's layout, which the release needs (see save_yeast_yaml);
     # the excel extra brings openpyxl, which .xlsx needs.
-    # TEMPORARY: the branch that combines the open raven-toolbox pull requests (load_delta_g,
-    # gene SBO, linked pseudoreactions), until 3.0.0b4 is released; then require
+    # TEMPORARY: the develop branch of raven-toolbox, which has BiomassConfig.metabolite_mass and the
+    # lipid and biomass fixes, until 3.0.0b4 is released; then require
     # "raven-toolbox[excel]>=3.0.0b4" again.
-    "raven-toolbox[excel] @ git+https://github.com/CompMetEng/raven-toolbox.git@ci/yeast-gem-440",
+    "raven-toolbox[excel] @ git+https://github.com/CompMetEng/raven-toolbox.git@develop",
     "cobra>=0.29",
     "pandas>=2.0",
     "pyyaml>=6.0",
