@@ -173,18 +173,13 @@ jobs:
 
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.9"
+          python-version: '3.12'
 
       - name: Create .env
         run: touch .env
 
       - name: Install memote
-        run: |
-          # code/requirements/requirements.txt is a 2022 pip-compile freeze;
-          # bleach==5.0.0's metadata is malformed and pip>=24.1 rejects it
-          # outright instead of tolerating it as older pip did.
-          python -m pip install "pip<24.1"
-          pip install -r code/requirements/requirements.txt
+        run: pip install memote==0.17.0
 
       # Visible before approval rather than discovered after merge.
       # memote-release.yml still takes a snapshot when a release is published
