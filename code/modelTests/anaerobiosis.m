@@ -25,9 +25,9 @@ saveas(fig1, '..\..\data\testResults\v910_growth.png');
 
 %% Convert to anaerobic
 cd('../otherChanges/')
-modelAn910 = anaerobicModel(model910);
+modelAn910 = applyYeastCondition(model910,'anaerobic');
 modelAnOld910 = anaerobicModelOld(model910);
-modelAn902 = anaerobicModel(model902);
+modelAn902 = applyYeastCondition(model902,'anaerobic');
 modelAnOld902 = anaerobicModelOld(model902);
 
 %% Anaerobic flux predictions
@@ -113,7 +113,7 @@ function R2 = growthOld(model_origin,writeOutput)
 funcDir = fileparts(mfilename('fullpath'));
 
 if nargin<1
-    model_origin = loadYeastModel;
+    model_origin = loadYeastYaml;
 end
 if nargin<2
     writeOutput = false;
@@ -222,13 +222,13 @@ end
 
 function model = anaerobicModelOld(model)
 % anaerobicModelOld
-%   This file has been replaced with anaerobicModel since yeast-GEM 9.1.0.
-%   This function is kept just for comparison purposes.
+%   Anaerobic constraints of yeast-GEM releases before 9.1.0, kept for
+%   comparison with applyYeastCondition(model,'anaerobic').
 %
 %   Inputs: model           (struct) aerobic model
 %   Output: model           (struct) anaerobic model
 %   
-%   Usage: model = anaerobicModel(model)
+%   Usage: model = anaerobicModelOld(model)
 %
 
 %1st change: Refit GAM and NGAM to exp. data, change biomass composition

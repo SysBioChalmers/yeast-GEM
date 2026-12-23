@@ -14,7 +14,7 @@ function [accuracy,tp,tn,fn,fp] = essentialGenes(model,writeOutput)
 
 if nargin<1 | isempty(model)
     cd ..
-    model = loadYeastModel;
+    model = loadYeastYaml;
     cd modelTests
 end
 if nargin<2
@@ -45,7 +45,7 @@ exp_viable = setdiff(model.genes,inviableORFsAll);
 exp_viable = intersect(exp_viable,verifiedORFs);
 
 %calculate the growth rate after the single gene deletion using the original model and update model
-[genes, fluxes, originalGenes, details, grRatioMuts]=findGeneDeletions(model,'sgd','fba');
+[genes, fluxes, originalGenes, details, grRatioMuts]=findGeneDeletions(model,'sgd');
 grRatio=ones(1,numel(model.genes));
 grRatio(genes)=grRatioMuts;
 

@@ -13,9 +13,11 @@ from __future__ import annotations
 import cobra
 import numpy as np
 import pandas as pd
+from raven_toolbox.biomass import scale_biomass
 
-from yeastgem import biomass, conditions
-from yeastgem.io import REPO_PATH, read_yeast_model
+from yeastgem import conditions
+from yeastgem.biomass import yeast_biomass_config
+from yeastgem.io import REPO_PATH, load_yeast_yaml
 
 # Yeast-GEM reaction ids the chemostat sweep needs to drive.
 _GLC_EX_ID = "r_1714"
@@ -48,7 +50,7 @@ def growth(
     Parameters
     ----------
     model
-        Model to test. Defaults to a fresh :func:`read_yeast_model` load.
+        Model to test. Defaults to a fresh :func:`load_yeast_yaml` load.
     write_output
         When True, save the scatter plot to
         ``data/testResults/growth.png`` and a markdown report to
@@ -57,7 +59,7 @@ def growth(
         Draw the figure into the active matplotlib axes (does not save).
     """
     if model is None:
-        model = read_yeast_model()
+        model = load_yeast_yaml()
 
     exp = _load_tobias_chemostat_data()
     predicted = np.zeros(len(exp))
@@ -104,9 +106,11 @@ def _simulate_chemostat(
     if lim_mode == "N":
         # Protein content under NH3-lim 0.1/h chemostat (Lahtvee et al.
         # 2017, doi:10.1016/j.femsyr.2005.04.003).
-        biomass.scale_biomass(model, "protein", 0.28)
+        scale_biomass(model, yeast_biomass_config(), "protein", 0.28)
         # RNA decreased by the same ~40%, balanced into carbohydrate.
-        biomass.scale_biomass(model, "RNA", 0.0329, balance_out="carbohydrate")
+        scale_biomass(
+            model, yeast_biomass_config(), "RNA", 0.0368, balance_out="carbohydrate"
+        )
         # Derepress glutamate synthase + glycine cleavage system.
         for rxn_id in _N_DEREPRESS_UB_RXNS:
             model.reactions.get_by_id(rxn_id).upper_bound = 1000

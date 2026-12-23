@@ -1,184 +1,278 @@
-"""Read and write the yeast-GEM SBML model.
+"""Read and write the yeast-GEM model.
 
-Ports `code/io.py` into the `yeastgem` package and implements
-`commit_yeast_model` — the release pipeline that mirrors the MATLAB
-`commitYeastModel` (renamed from `saveYeastModel` in phase 3 of the
-port; see [PORTING_PLAN.md](../PORTING_PLAN.md)).
+Implements the two curation entry points that mirror their MATLAB
+counterparts (yeast-GEM#379): `load_yeast_yaml` / `code/loadYeastYaml.m` and
+`save_yeast_yaml` / `code/saveYeastYaml.m`, whose ``formats`` input writes the
+files for testing with other software.
 """
 from __future__ import annotations
 
 import csv
-import os
-import re
 import warnings
 from copy import copy
-from datetime import datetime
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 import cobra
-from cobra.io import read_sbml_model, validate_sbml_model, write_sbml_model
+from cobra.io import validate_sbml_model, write_sbml_model
+from raven_toolbox.annotation import add_sbo_terms
+from raven_toolbox.io import export_for_git, read_yaml_model, write_yaml_model
 
-try:
-    from dotenv import find_dotenv  # optional, kept for backwards compat
-except ImportError:  # pragma: no cover - dotenv is a soft dependency
-    find_dotenv = None  # type: ignore[assignment]
-
-
-def _find_repo_root() -> Path:
-    """Locate the yeast-GEM repo root.
-
-    Resolution order:
-    1. The ``YEAST_GEM_PATH`` environment variable, if set.
-    2. Walk up from this file looking for ``model/yeast-GEM.xml``.
-    3. ``find_dotenv`` (historical convention; .env at repo root).
-    4. Walk up from CWD looking for ``model/yeast-GEM.xml``.
-    """
-    override = os.environ.get("YEAST_GEM_PATH")
-    if override:
-        return Path(override).resolve()
-
-    here = Path(__file__).resolve()
-    for parent in here.parents:
-        if (parent / "model" / "yeast-GEM.xml").exists():
-            return parent
-
-    if find_dotenv is not None:
-        env = find_dotenv(usecwd=True)
-        if env:
-            return Path(env).parent.resolve()
-
-    cwd = Path.cwd().resolve()
-    for parent in (cwd, *cwd.parents):
-        if (parent / "model" / "yeast-GEM.xml").exists():
-            return parent
-
-    raise FileNotFoundError(
-        "Cannot locate the yeast-GEM repository root. "
-        "Set the YEAST_GEM_PATH environment variable to the repo root, "
-        "or place a .env file there."
-    )
-
+from yeastgem.paths import find_repo_root as _find_repo_root
 
 REPO_PATH: Path = _find_repo_root()
 MODEL_PATH: Path = REPO_PATH / "model" / "yeast-GEM.xml"
+YAML_PATH: Path = REPO_PATH / "model" / "yeast-GEM.yml"
+
+# Key under which ΔG is stored in cobra ``notes`` (the default of
+# raven_toolbox.annotation.load_delta_g).
+_DELTA_G_NOTE_KEY = "deltaG"
 
 
-def read_yeast_model(make_bigg_compliant: bool = False) -> cobra.Model:
-    """Read the yeast-GEM SBML file via cobrapy.
+# --- load / save for curation --------------------------------------------
+
+
+def load_yeast_yaml(*, make_bigg_compliant: bool = False) -> cobra.Model:
+    """Load model/yeast-GEM.yml for curation.
+
+    Reads via :func:`raven_toolbox.io.read_yaml_model` — not
+    ``cobra.io.load_yaml_model``, which silently drops RAVEN-only fields
+    (``model.id``/``name``/``version``, ``confidence_score``, ``notes``,
+    ``inchis``) — and merges in the reaction/metabolite/gene
+    cross-reference annotation from
+    ``model/{reactions,metabolites,genes}.tsv`` (yeast-GEM#379) via
+    :func:`yeastgem.annotate.annotate_gem`. Mirrors `code/loadYeastYaml.m`.
+
+    Never carries ΔG: those are estimated, not curator-verified values,
+    so any ``deltaG`` note is stripped, whether it came from the yml
+    itself or anywhere else. Call :func:`raven_toolbox.annotation.load_delta_g`
+    explicitly if you want it.
+
+    Loading ``model/yeast-GEM.xml`` does not need a yeast-GEM wrapper: a
+    generic loader (``cobra.io.read_sbml_model``) already returns the
+    complete model.
 
     Parameters
     ----------
     make_bigg_compliant
         If ``True``, rewrite metabolite/reaction ids using the BiGG
-        dictionaries under ``data/databases/``. Preserved from the
-        legacy ``code/io.py`` for backwards compatibility; default
-        ``False``.
+        dictionaries under ``data/databases/``. Default ``False``.
     """
-    model = read_sbml_model(str(MODEL_PATH))
+    from yeastgem.annotate import annotate_gem
+
+    model = read_yaml_model(str(YAML_PATH))
+    _collapse_single_value_annotations(model)
+    _normalize_metabolite_charges(model)
+    _strip_delta_g(model)
+    # Pass YAML_PATH's own directory explicitly, for the same reason as in
+    # save_yeast_yaml: annotate_gem's REPO_PATH-derived default is a
+    # separate binding from annotate.py's own module load time.
+    annotate_gem(model, YAML_PATH.parent)
+    _escape_notes_for_sbml(model)
+
     if make_bigg_compliant and "x" not in model.compartments:
         _make_bigg_compliant(model)
     return model
 
 
-def write_yeast_model(model: cobra.Model) -> None:
-    """DEPRECATED — use :func:`commit_yeast_model` instead.
+def _strip_delta_g(model: cobra.Model) -> None:
+    """Remove the ``deltaG`` notes key from every entity, in place.
 
-    ``write_yeast_model`` implied a casual write, but the release path
-    needs the full pipeline (canonical state, validation gates, ΔG
-    CSVs, README update). This shim forwards to ``commit_yeast_model``
-    with its default arguments and emits a DeprecationWarning. It will
-    be removed at the next minor version bump after the rename ships.
+    ΔG is an estimated, not curator-verified value, so it never survives
+    into ``model/yeast-GEM.yml`` or an exported ``.xml``/``.txt`` --
+    call :func:`raven_toolbox.annotation.load_delta_g`/``save_delta_g``
+    explicitly if you want it.
+
+    Safe to call on a model obtained via ``.copy()``: reassigns
+    ``.notes`` to a new dict rather than popping the key from the
+    existing one, so it never mutates a *different* model that happens
+    to share the same underlying notes dict (``cobra.Model.copy()`` does
+    not deep-copy per-entity ``.notes``, mirroring the ``.annotation``
+    behaviour ``_strip_tsv_annotation`` already accounts for).
     """
-    warnings.warn(
-        "write_yeast_model is deprecated; use commit_yeast_model instead. "
-        "See code/python/PORTING_PLAN.md (phase 3) for the rename rationale.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    commit_yeast_model(model)
+    for collection in (model.reactions, model.metabolites, model.genes):
+        for entity in collection:
+            if _DELTA_G_NOTE_KEY in entity.notes:
+                entity.notes = {
+                    k: v for k, v in entity.notes.items() if k != _DELTA_G_NOTE_KEY
+                }
 
 
-# --- the release pipeline ------------------------------------------------
+def _normalize_metabolite_charges(model: cobra.Model) -> None:
+    """Convert every metabolite's ``.charge`` to ``int``, in place.
 
-# Regex matching the model-stats table row in README.md, mirroring the
-# legacy MATLAB regex used by saveYeastModel.m. Captures the species
-# label so the rewrite preserves it.
-_README_STATS_RE = re.compile(
-    r"^\| (\_Saccharomyces cerevisiae\_) \| "
-    r"\d{2}-\D+-\d{4} \| (\d+\.\d+\.\d+|develop) \| \d+ \| \d+ \| \d+ \|",
-    re.MULTILINE,
-)
+    ``model/yeast-GEM.yml`` stores charge as a float (``charge: -3.0``,
+    matching RAVEN's ``metCharges`` double-precision array), and
+    ``raven_toolbox.io.read_yaml_model`` reads it faithfully as a Python
+    ``float``. ``cobra.io.write_sbml_model`` silently writes ``0`` for a
+    float charge instead of raising -- SBML's ``fbc:charge`` is an
+    integer attribute, and cobrapy's FBC writer does not coerce it.
+    Confirmed directly: writing a yml-loaded model and reading it back
+    zeroed every nonzero charge, with no error; converting to ``int``
+    first (chemically always a whole number) round-trips correctly.
+    """
+    for met in model.metabolites:
+        if met.charge is not None:
+            met.charge = int(met.charge)
 
 
-def commit_yeast_model(
+def _escape_notes_for_sbml(model: cobra.Model) -> None:
+    """XML-escape every ``.notes`` string value, in place.
+
+    ``model/yeast-GEM.yml`` stores each entity's free-text notes/
+    references as plain YAML scalars, so a value containing a literal
+    ``<``/``>``/``&`` (e.g. a DOI like
+    ``...15:13<1377::AID-YEA473>3.0.CO;2-0``) reaches cobra unescaped.
+    cobra's SBML writer embeds ``.notes`` values directly into an XHTML
+    fragment without escaping them itself, so an unescaped ``<...>`` that
+    happens to look like a tag corrupts the notes body for that entity --
+    confirmed directly: writing such a reaction's notes throws a libSBML
+    error, and cobra's writer silently drops all metabolite/reaction data
+    serialized afterwards rather than failing loudly.
+    """
+    for collection in (model.reactions, model.metabolites, model.genes):
+        for entity in collection:
+            if not entity.notes:
+                continue
+            entity.notes = {
+                key: escape(value) if isinstance(value, str) else value
+                for key, value in entity.notes.items()
+            }
+
+
+def _collapse_single_value_annotations(model: cobra.Model) -> None:
+    """Collapse single-element list annotation values to scalars, in place.
+
+    ``raven_toolbox.io.read_yaml_model`` represents every MIRIAM-style
+    annotation value as a list, even single-valued ones (e.g. ``sbo`` —
+    the only annotation key yeast-GEM's yml carries inline, everything
+    else living in the tsvs, yeast-GEM#379) — unlike ``cobra``'s own SBML
+    reader, which collapses a lone value to a plain string. The rest of
+    this codebase (``add_sbo_terms``, every ``annotation['sbo'] ==
+    '...'`` comparison) is written against the scalar form, so this keeps
+    a yml-loaded model's annotation shape consistent with an xml-loaded
+    one rather than leaking the reader's own representation choice.
+    """
+    for collection in (model.reactions, model.metabolites, model.genes):
+        for entity in collection:
+            for key, value in list(entity.annotation.items()):
+                if isinstance(value, list) and len(value) == 1:
+                    entity.annotation[key] = value[0]
+
+
+_SAVE_FORMATS = ("xml", "txt", "xlsx", "mat")
+
+# The name of the struct in model/yeast-GEM.mat, as RAVEN's exportForGit
+# writes it in every earlier release.
+_MAT_VARNAME = "model"
+
+
+def save_yeast_yaml(
     model: cobra.Model,
     *,
-    update_readme: bool = True,
     allow_no_growth: bool = True,
+    derive_tsvs: bool = False,
+    formats: tuple[str, ...] = (),
 ) -> cobra.Model:
-    """Prepare the yeast-GEM artifacts for a curation PR.
+    """Save a curated model back to model/yeast-GEM.yml.
 
-    NOT a casual save: this is the release pipeline. Run this *before*
-    ``git commit``; it does not perform the commit itself. Mirrors
-    `code/commitYeastModel.m`.
+    Applies ``minimal_Y6`` (canonical medium), adds SBO terms, and checks
+    aerobic and anaerobic growth, then writes ``model/yeast-GEM.yml``,
+    with the tsv-sourced cross-reference annotation (yeast-GEM#379) and
+    any ΔG notes stripped back out -- ΔG is an estimated, not
+    curator-verified value, so it never goes into ``model/yeast-GEM.yml``;
+    call :func:`raven_toolbox.annotation.save_delta_g` explicitly if you
+    want to persist it to its own tsv files. Mirrors
+    `code/saveYeastYaml.m`.
 
-    Pipeline
-    --------
-    1. Apply ``minimal_Y6`` (canonical media) via :mod:`yeastgem.conditions`.
-    2. Apply ``add_sbo_terms`` (canonical SBO annotations) via
-       :mod:`yeastgem.missing_fields`.
-    3. Validate that the model writes as valid SBML (cobrapy's
-       ``validate_sbml_model``).
-    4. Aerobic growth check — fail (or warn) if the model cannot grow.
-    5. Anaerobic growth check — apply the ``anaerobic`` condition on a
-       *copy* and confirm the resulting model still grows. (Phase 4
-       activated this once the biomass / amino-acid-ratio plumbing
-       landed.)
-    6. Write SBML to ``model/yeast-GEM.xml``.
-    7. Persist ΔG annotations via :func:`save_delta_g`.
-    8. Update ``README.md`` with the current date and model size
-       (if ``update_readme`` is True).
-
-    Limitations vs. the MATLAB pipeline (will close as later phases land)
-        - No ``.yml`` / ``.txt`` / ``.xlsx`` / ``.mat`` companion exports
-          (RAVEN's ``exportForGit``). The canonical artifact written by
-          this function is ``model/yeast-GEM.xml`` only; the companions
-          must currently be regenerated by running the MATLAB
-          ``commitYeastModel``.
-        - No ``e-005`` → ``e-05`` exponent normalisation. Python's SBML
-          writer does not produce the legacy MATLAB string; the patch
-          is unnecessary here.
+    This is the function every curation script should call after editing
+    a model. With ``formats`` it also writes the ``.xml``, ``.txt``,
+    ``.xlsx`` and ``.mat`` files, after checking that the model is valid
+    SBML. Those files are for testing with other software and are not
+    committed, except by a release; they never contain ΔG.
 
     Parameters
     ----------
     model
-        Model to commit.
-    update_readme
-        Whether to rewrite the model-stats row in ``README.md``
-        (default True).
+        Model to save. Mutated in place (``minimal_Y6`` + SBO terms).
     allow_no_growth
-        When True (default), an aerobic-growth failure warns rather
-        than raises. When False, it raises ``RuntimeError``.
+        When True (default), a growth failure warns rather than raises.
+    derive_tsvs
+        If ``True``, ``model/{reactions,metabolites,genes}.tsv`` are
+        overwritten from the model's current annotation via
+        :func:`yeastgem.annotate.derive_annotation_tsvs`, so a
+        cross-reference edit made programmatically (not by hand-editing a
+        tsv cell) is not silently dropped. Default ``False``: a curator's
+        hand-edited tsv is never overwritten unless this is explicitly
+        requested.
+    formats
+        File formats to write in addition to the ``.yml``, any of
+        ``'xml'``, ``'txt'``, ``'xlsx'``, ``'mat'`` (default none). The
+        ``.mat`` file holds the model as a RAVEN struct named ``model``.
     """
-    # Import locally to keep the io module free of circular imports —
-    # these submodules depend on REPO_PATH from this module.
     from yeastgem import conditions
-    from yeastgem.missing_fields import add_sbo_terms, save_delta_g
+    from yeastgem.annotate import derive_annotation_tsvs
+
+    unknown = set(formats) - set(_SAVE_FORMATS)
+    if unknown:
+        raise ValueError(
+            f"save_yeast_yaml cannot write {sorted(unknown)}: only "
+            f"{_SAVE_FORMATS} are available."
+        )
 
     conditions.apply(model, "minimal_Y6")
     add_sbo_terms(model)
 
-    _check_sbml_validity(model)
+    # ΔG never ships in an exported model file; strip a copy rather than
+    # model itself, so the caller's own in-memory model is unaffected.
+    exportable = model.copy()
+    _strip_delta_g(exportable)
+    if formats:
+        _check_sbml_validity(exportable)
+
     _check_growth(model, "aerobic", allow_no_growth)
     _check_growth_anaerobic(model, allow_no_growth)
 
-    write_sbml_model(model, str(MODEL_PATH))
-    save_delta_g(model)
+    if derive_tsvs:
+        # Pass YAML_PATH's own directory explicitly, so the tsvs always
+        # land next to the yml this call is about to write.
+        derive_annotation_tsvs(model, YAML_PATH.parent)
 
-    if update_readme:
-        _update_readme(model)
+    lean_model = _strip_tsv_annotation(model)
+    write_yaml_model(lean_model, str(YAML_PATH))
+
+    if formats:
+        export_for_git(
+            exportable, MODEL_PATH.parent, prefix="yeast-GEM",
+            formats=tuple(formats), sub_dirs=False, varname=_MAT_VARNAME,
+        )
 
     return model
+
+
+def _strip_tsv_annotation(model: cobra.Model) -> cobra.Model:
+    """Copy of ``model`` with the tsv-sourced cross-reference annotation
+    and any ΔG notes removed, so neither is re-embedded in
+    model/yeast-GEM.yml on every save (yeast-GEM#379). Mirrors the MATLAB
+    ``stripTsvAnnotation``.
+
+    Replaces each entity's ``.annotation`` with a new dict rather than
+    popping keys from the existing one in place: ``cobra.Model.copy()``
+    does not deep-copy per-entity ``.annotation`` dicts, so an in-place
+    pop here would silently strip the same keys from the caller's own
+    original model too, not just this copy.
+    """
+    from yeastgem.annotate import GENE_COLUMNS, MET_COLUMNS, RXN_COLUMNS
+
+    stripped = model.copy()
+    for rxn in stripped.reactions:
+        rxn.annotation = {k: v for k, v in rxn.annotation.items() if k not in RXN_COLUMNS}
+    for met in stripped.metabolites:
+        met.annotation = {k: v for k, v in met.annotation.items() if k not in MET_COLUMNS}
+    for gene in stripped.genes:
+        gene.annotation = {k: v for k, v in gene.annotation.items() if k not in GENE_COLUMNS}
+    _strip_delta_g(stripped)
+    return stripped
 
 
 def _check_sbml_validity(model: cobra.Model) -> None:
@@ -226,7 +320,7 @@ def _check_growth_anaerobic(model: cobra.Model, allow_no_growth: bool) -> None:
     """Apply the anaerobic condition on a copy and confirm FBA growth.
 
     Mirrors the MATLAB ``checkGrowth(model, 'anaerobic', ...)`` step in
-    ``commitYeastModel.m``. The copy keeps the input model intact for
+    ``saveYeastYaml.m``. The copy keeps the input model intact for
     the SBML write that follows.
     """
     from yeastgem import conditions
@@ -234,27 +328,6 @@ def _check_growth_anaerobic(model: cobra.Model, allow_no_growth: bool) -> None:
     anaerobic = model.copy()
     conditions.apply(anaerobic, "anaerobic")
     _check_growth(anaerobic, "anaerobic", allow_no_growth)
-
-
-def _update_readme(model: cobra.Model) -> None:
-    """Rewrite the model-stats row in ``README.md``.
-
-    Mirrors the MATLAB regex rewrite. The species label, version
-    placeholder, and column order are preserved; only the date and the
-    three size counters change.
-    """
-    readme = REPO_PATH / "README.md"
-    version = re.sub(r"yeastGEM_v?", "", (model.id or "develop"))
-    date = datetime.now().strftime("%d-%b-%Y")
-    n_rxns = len(model.reactions)
-    n_mets = len(model.metabolites)
-    n_genes = len(model.genes)
-    replacement = (
-        f"| \\1 | {date} | {version} | {n_rxns} | {n_mets} | {n_genes} |"
-    )
-    text = readme.read_text(encoding="utf-8")
-    new_text = _README_STATS_RE.sub(replacement, text)
-    readme.write_text(new_text, encoding="utf-8")
 
 
 # --- BiGG compliance helper (ported verbatim from legacy code/io.py) ---

@@ -31,11 +31,13 @@ from pathlib import Path
 
 import cobra
 import matplotlib
+from raven_toolbox.io import read_yaml_model
 
 matplotlib.use("Agg")
 
-from yeastgem import conditions, model_tests, read_yeast_model
+from yeastgem import conditions, load_yeast_yaml, model_tests
 from yeastgem.io import REPO_PATH
+from yeastgem.model_tests.essential_genes import format_calls
 
 _DEFAULT_RESULTS = REPO_PATH / "data" / "testResults" / "README.md"
 
@@ -158,7 +160,9 @@ def _findings(flux, exchange, essential) -> str:
         "",
         f"{len(flux.measurements)} measurements, of which "
         f"{flux.n_unpredicted} have no comparable ratio and are excluded "
-        "from the median. Fluxes are scaled to 100 &middot; v/v_glucose.",
+        "from the median. Fluxes are scaled to 100 &middot; v/v_glucose. "
+        "The figure and the largest errors with reaction names are in "
+        "[anaerobic_flux_predictions.md](anaerobic_flux_predictions.md).",
         "",
         "| Reaction | Measured | Predicted | Fold error |",
         "|---|---:|---:|---:|",
@@ -198,7 +202,8 @@ def _findings(flux, exchange, essential) -> str:
         "",
         f"{len(essential.tp) + len(essential.tn) + len(essential.fp) + len(essential.fn)}"
         " genes compared. The per-gene calls are in "
-        "[essentialGenes.tsv](essentialGenes.tsv).",
+        "[essentialGenes.tsv](essentialGenes.tsv), and the figure and the genes "
+        "that are wrong, with their names, in [essentialGenes.md](essentialGenes.md).",
         "",
         "| Call | Count |",
         "|---|---:|",
@@ -210,8 +215,14 @@ def _findings(flux, exchange, essential) -> str:
     return "\n".join(lines) + "\n"
 
 
-def compute(model, findings_path: Path | None = None) -> dict[str, float]:
-    """Every validation metric for one model, keyed by test."""
+def compute(model, findings_path: Path | None = None,
+            genes_path: Path | None = None,
+            figures_dir: Path | None = None) -> dict[str, float]:
+    """Every validation metric for one model, keyed by test.
+
+    ``genes_path`` receives the per-gene essentiality calls (essentialGenes.tsv).
+    ``figures_dir`` receives the figures and pages of the essentiality and the
+    anaerobic checks."""
     growth_r2 = model_tests.growth(model.copy())
     essential = model_tests.essential_genes(model.copy())
 
@@ -220,12 +231,26 @@ def compute(model, findings_path: Path | None = None) -> dict[str, float]:
     flux = model_tests.anaerobic_flux_predictions(anaerobic)
     exchange = model_tests.plot_anaerobic(anaerobic, plot=False)
 
+    if genes_path is not None:
+        genes_path.parent.mkdir(parents=True, exist_ok=True)
+        genes_path.write_text(format_calls(essential), encoding="utf-8")
+        print(f"Wrote {genes_path}")
+
     if findings_path is not None:
         findings_path.parent.mkdir(parents=True, exist_ok=True)
         findings_path.write_text(
             _findings(flux, exchange, essential), encoding="utf-8"
         )
         print(f"Wrote {findings_path}")
+
+    if figures_dir is not None:
+        model_tests.write_essential_genes_report(
+            essential, {g.id: g.name for g in model.genes}, figures_dir
+        )
+        model_tests.write_anaerobic_report(
+            flux, exchange, {r.id: r.name for r in model.reactions}, figures_dir
+        )
+        print(f"Wrote the figures and pages to {figures_dir}")
 
     return {
         "growthPredictionR2": float(growth_r2),
@@ -365,9 +390,11 @@ def _select_solver() -> str:
 
 def _load(path: Path | None):
     if path is None:
-        return read_yeast_model()
+        return load_yeast_yaml()
     if path.suffix in {".yml", ".yaml"}:
-        return cobra.io.load_yaml_model(str(path))
+        # raven_toolbox.io.read_yaml_model, not cobra.io.load_yaml_model:
+        # the latter silently drops RAVEN-only fields.
+        return read_yaml_model(str(path))
     return cobra.io.read_sbml_model(str(path))
 
 
@@ -383,6 +410,12 @@ def main() -> int:
                              "--base-model")
     parser.add_argument("--findings", type=Path, default=None,
                         help="write the measurements behind each metric here")
+    parser.add_argument("--genes", type=Path, default=None,
+                        help="write the per-gene essentiality calls here "
+                             "(essentialGenes.tsv)")
+    parser.add_argument("--figures", type=Path, default=None,
+                        help="write the figures and pages of the essentiality "
+                             "and anaerobic checks into this folder")
     parser.add_argument("--emit", type=Path, default=None,
                         help="write the measured values as key<TAB>value, for "
                              "build_qc_report.py to compare and render")
@@ -396,7 +429,7 @@ def main() -> int:
     model = _load(args.model)
 
     print("Measuring this branch ...")
-    current = compute(model, args.findings)
+    current = compute(model, args.findings, args.genes, args.figures)
 
     if args.emit is not None:
         args.emit.parent.mkdir(parents=True, exist_ok=True)
@@ -404,7 +437,9 @@ def main() -> int:
             # In _METRICS order, not sorted: the file should read as a walk
             # through the tests, rather than interleaving unrelated numbers
             # because their names happen to sort together.
-            "".join(f"{k}\t{current[k]}\n"
+            # Rounded to 3 decimals, well below the smallest tolerance (5e-3), so
+            # solver noise does not show up in the diff.
+            "".join(f"{k}\t{round(current[k], 3)}\n"
                     for k, _label, _dir, _tol in _METRICS if k in current),
             encoding="utf-8",
         )

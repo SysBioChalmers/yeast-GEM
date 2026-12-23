@@ -12,7 +12,7 @@ from dataclasses import dataclass
 import cobra
 from cobra.flux_analysis import single_gene_deletion
 
-from yeastgem.io import REPO_PATH, read_yeast_model
+from yeastgem.io import REPO_PATH, load_yeast_yaml
 
 # Kennedy-medium exchange-reaction bound presets, copied from the
 # ``complete_Y7`` local function in essentialGenes.m.
@@ -62,7 +62,7 @@ def essential_genes(
     Parameters
     ----------
     model
-        Model to test. Defaults to a fresh :func:`read_yeast_model` load.
+        Model to test. Defaults to a fresh :func:`load_yeast_yaml` load.
     write_output
         When True, save a sorted per-gene table to
         ``data/testResults/essentialGenes.tsv``.
@@ -75,7 +75,7 @@ def essential_genes(
         verified the combination on your platform.
     """
     if model is None:
-        model = read_yeast_model()
+        model = load_yeast_yaml()
     model = _apply_complete_Y7(model.copy())
 
     inviable_orfs = _load_orfs("inviable_orfs.txt")
@@ -199,14 +199,19 @@ def _write_report(result: EssentialGeneResult) -> None:
     """
     out_dir = REPO_PATH / "data" / "testResults"
     out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "essentialGenes.tsv").write_text(format_calls(result), encoding="utf-8")
+
+
+def format_calls(result: EssentialGeneResult) -> str:
+    """The per-gene calls as ``essentialGenes.tsv``: ``gene<TAB>classification``, sorted.
+
+    TP is a gene that is viable in the collection and in the model, TN one that is
+    essential in both, FP one that is essential in the collection but viable in the
+    model, and FN one that is viable in the collection but essential in the model."""
     rows = sorted(
         [(gene, label)
          for label, genes in (("TP", result.tp), ("TN", result.tn),
                               ("FP", result.fp), ("FN", result.fn))
          for gene in genes]
     )
-    (out_dir / "essentialGenes.tsv").write_text(
-        "gene\tclassification\n"
-        + "".join(f"{gene}\t{label}\n" for gene, label in rows),
-        encoding="utf-8",
-    )
+    return "gene\tclassification\n" + "".join(f"{gene}\t{label}\n" for gene, label in rows)

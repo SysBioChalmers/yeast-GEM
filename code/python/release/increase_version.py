@@ -1,37 +1,36 @@
 """Python port of ``code/increaseVersion.m``, run on a ``release/X.Y.Z``
 branch in CI.
 
-Covers everything MATLAB does that has a Python equivalent: bump
-validation, running the model tests, and refreshing every text artifact
-those tests feed -- ``README.md``, ``data/testResults/README.md``,
-``data/testResults/growth.md`` + ``growth.png``,
-``data/testResults/essentialGenes.tsv``.
+Builds the whole release: bump validation, naming the release in
+``history.md``, stamping the version, running the model tests, refreshing
+every text artifact those tests feed -- ``README.md``,
+``data/testResults/README.md``, ``data/testResults/growth.md`` +
+``growth.png``, ``data/testResults/essentialGenes.tsv`` -- and writing
+``model/yeast-GEM.xml``, ``.txt``, ``.xlsx`` and ``.mat`` and
+``model/dependencies.txt`` with ``save_yeast_yaml``
+(``raven_toolbox.io.export_for_git``).
 
-What this does **not** do: write ``model/yeast-GEM.xml``, ``.txt``,
-``.xlsx`` or ``.mat``. Those four are RAVEN's ``exportForGit`` output,
-derived *from* ``model/yeast-GEM.yml`` -- not from anything Python
-writes -- and there is no Python writer for RAVEN's ``!!omap`` YAML, its
-tab-separated ``.txt``, or its multi-sheet ``.xlsx`` layout. Building one
-was explicitly out of scope here: getting a binary/structured export
-format wrong is a much more expensive mistake than getting a markdown
-table wrong, and there is no way to verify a hand-rolled writer's output
-against RAVEN in this environment. This script stamps the three metadata
-lines RAVEN's export reads (``id``, ``version``, ``date``) and stops; a
-MATLAB step downstream runs ``exportForGit`` against the now-stamped
-``.yml`` to produce the four derived files. See ``.github/workflows/release.yml``.
+``_stamp_yaml`` below edits the text of ``model/yeast-GEM.yml`` rather
+than loading the model and rewriting it whole: a full rewrite would touch
+every line's formatting incidentally, while a release commit should only
+ever change the three metadata lines it is actually stamping. The model is
+loaded after stamping, so the exported files carry the release's id,
+version and date. See ``.github/workflows/release.yml``.
 
 Two subcommands:
 
 ``validate``
     Check that ``--version`` is a legal bump from ``version.txt`` and
-    that ``history.md`` already has a heading for it. No side effects;
-    run before the release branch is cut, so a bad version number fails
-    before anything is written.
+    that ``history.md`` has entries for it: under a ``### yeast X.Y.Z:``
+    heading, or under the ``### Unreleased:`` heading that pull requests
+    add their lines to. No side effects; run before the release branch is
+    cut, so a bad version number fails before anything is written.
 
 ``build``
-    Run on the release branch. Stamps ``model/yeast-GEM.yml``, runs the
-    tests, refreshes every file above, and guards that nothing else
-    changed.
+    Run on the release branch. Renames the ``### Unreleased:`` heading of
+    ``history.md`` to ``### yeast X.Y.Z:``, stamps ``model/yeast-GEM.yml``,
+    runs the tests, refreshes every file above, writes the model files, and
+    guards that nothing else changed.
 
 Run locally:
     python code/python/release/increase_version.py validate --version 9.1.1
@@ -50,8 +49,11 @@ import matplotlib
 
 matplotlib.use("Agg")
 
-from yeastgem import conditions, model_tests
-from yeastgem.io import REPO_PATH, _update_readme, read_yeast_model
+from yeastgem import conditions, load_yeast_yaml, model_tests, save_yeast_yaml
+from yeastgem.io import REPO_PATH
+
+# The model files of a release, all written by raven-toolbox.
+_RELEASE_FORMATS = ("xml", "txt", "xlsx", "mat")
 
 _VERSION_TXT = REPO_PATH / "version.txt"
 _HISTORY_MD = REPO_PATH / "history.md"
@@ -59,21 +61,33 @@ _YEAST_YML = REPO_PATH / "model" / "yeast-GEM.yml"
 _ROOT_README = REPO_PATH / "README.md"
 _RESULTS_README = REPO_PATH / "data" / "testResults" / "README.md"
 
-# Files this step is allowed to change. Anything else in the working tree
-# after it runs means develop and this branch have diverged in a way that
-# was not accounted for -- mirrors the git diff --numstat guard at the end
-# of increaseVersion.m, scoped to what this Python step is responsible
-# for. model/yeast-GEM.xml/.txt/.xlsx/.mat are deliberately absent: they
-# belong to the MATLAB export step that runs after this one, which has
-# its own guard.
+# Matches root README.md's whole "# Model overview" section, from the
+# heading up to (not including) the next top-level heading. On develop
+# this is a static placeholder -- see the section itself -- so unlike
+# the row-only rewrite this used to be, a release has to build the
+# section from scratch rather than edit an existing table in place.
+_MODEL_OVERVIEW_RE = re.compile(r"^# Model overview\n.*?(?=^# )", re.M | re.S)
+
+# Tracked files this step is allowed to change. Anything else in the working
+# tree after it runs means develop and this branch have diverged in a way
+# that was not accounted for -- mirrors the git diff --numstat guard at the
+# end of increaseVersion.m. model/yeast-GEM.xml/.txt/.xlsx/.mat and
+# version.txt are not tracked on develop, so git diff does not list them.
 _EXPECTED_CHANGED = {
     "version.txt",
     "model/yeast-GEM.yml",
+    "model/dependencies.txt",
+    "history.md",
     "README.md",
     "data/testResults/README.md",
     "data/testResults/growth.md",
     "data/testResults/growth.png",
     "data/testResults/essentialGenes.tsv",
+    "data/testResults/essentialGenes.md",
+    "data/testResults/essentialGenes.png",
+    "data/testResults/anaerobic_flux_predictions.md",
+    "data/testResults/anaerobic_flux_predictions.png",
+    "data/testResults/anaerobic_products.png",
 }
 
 
@@ -91,6 +105,58 @@ def _is_legal_bump(old: tuple[int, int, int], new: tuple[int, int, int]) -> bool
         (major, minor + 1, 0),
         (major, minor, patch + 1),
     }
+
+
+# The heading that pull requests add their history.md lines under. A
+# release renames it to the release heading; the next pull request adds a
+# new one above that.
+_UNRELEASED_RE = re.compile(r"^### Unreleased:?[ \t]*$", re.M)
+
+
+def _release_heading(version: str) -> str:
+    return f"### yeast {version}:"
+
+
+def _section_body(text: str, heading: re.Match) -> str:
+    """The lines between a heading and the next ``###`` heading."""
+    rest = text[heading.end():]
+    following = re.search(r"^### ", rest, re.M)
+    return rest[:following.start()] if following else rest
+
+
+def _check_history(text: str, version: str) -> None:
+    """Fail unless history.md has entries for ``version``.
+
+    They are under the release heading, written by hand, or under the
+    Unreleased heading, which the build renames. Both at once is refused:
+    the entries would end up under two headings for one release.
+    """
+    released = re.search(rf"^{re.escape(_release_heading(version))}[ \t]*$",
+                         text, re.M)
+    unreleased = _UNRELEASED_RE.search(text)
+    pending = unreleased is not None and _section_body(text, unreleased).strip()
+    if released and pending:
+        raise SystemExit(
+            f"history.md has both a '{_release_heading(version)}' heading and "
+            "entries under '### Unreleased:'. Move the entries under one of "
+            "the two headings before cutting the release branch."
+        )
+    if not released and not pending:
+        raise SystemExit(
+            f"history.md has no entries for {version}: add them under "
+            "'### Unreleased:' (or a "
+            f"'{_release_heading(version)}' heading) before cutting the "
+            "release branch."
+        )
+
+
+def _name_release(text: str, version: str) -> str:
+    """Rename the Unreleased heading of history.md to the release heading.
+
+    Unchanged if there is no Unreleased heading, which is the case when
+    the release heading was written by hand.
+    """
+    return _UNRELEASED_RE.sub(_release_heading(version), text, count=1)
 
 
 def _current_version_text() -> str:
@@ -125,12 +191,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
             "or patch step)"
         )
 
-    heading = f"### yeast {args.version}:"
-    if heading not in _HISTORY_MD.read_text(encoding="utf-8"):
-        raise SystemExit(
-            f"history.md has no '{heading}' heading. Update history.md "
-            "by hand before cutting the release branch."
-        )
+    _check_history(_HISTORY_MD.read_text(encoding="utf-8"), args.version)
 
     print(f"{args.version} is a legal bump from "
           f"{'.'.join(map(str, old))}, and history.md is ready.")
@@ -143,12 +204,22 @@ def _stamp_yaml(version: str) -> None:
     Everything else in the file -- every reaction, metabolite, gene --
     is untouched text, so this cannot introduce the kind of diff a full
     model rewrite would.
+
+    The version line is a special case, handled separately below: RAVEN's
+    writeYAMLmodel.m (writeMetadata) omits it entirely whenever
+    model.version is empty, which is the normal state on develop -- so a
+    release branch cut straight from develop, or from any commit since
+    the last ordinary save, has no such line to match on. Confirmed
+    directly: round-tripping the current develop yml through
+    readYAMLmodel/writeYAMLmodel with no other change already drops a
+    previously-committed `- version: ""` line. When that's the case,
+    insert the line fresh right after `- name:`, matching writeMetadata's
+    own field order (id, name, version, date).
     """
     text = _YEAST_YML.read_text(encoding="utf-8")
     today = datetime.now(UTC).strftime("%Y-%m-%d")
     substitutions = {
         r'^  - id: .*$': f'  - id: yeastGEM_v{version}',
-        r'^  - version: ".*"$': f'  - version: "{version}"',
         r'^  - date: ".*"$': f'  - date: "{today}"',
     }
     for pattern, replacement in substitutions.items():
@@ -158,34 +229,70 @@ def _stamp_yaml(version: str) -> None:
                 f"expected exactly one match for {pattern!r} in "
                 f"{_YEAST_YML}, found {count}"
             )
+
+    version_line = f'  - version: "{version}"'
+    text, count = re.subn(r'^  - version: ".*"$', version_line, text, count=1, flags=re.M)
+    if count == 0:
+        text, count = re.subn(
+            r'^(  - name: .*)$', rf'\1\n{version_line}', text, count=1, flags=re.M
+        )
+        if count != 1:
+            raise SystemExit(
+                f"expected exactly one '  - name: ...' line to insert the version "
+                f"line after in {_YEAST_YML}, found {count}"
+            )
+
     _YEAST_YML.write_text(text, encoding="utf-8")
 
 
-def _update_root_readme_stats(accuracy, tp, tn, fp, fn, r2) -> None:
-    """The five gene-essentiality/growth lines under '## Model overview'.
-
-    The overview table row itself is handled separately by
-    :func:`yeastgem.io._update_readme`, which already exists for the
-    same purpose on every curation commit.
+def _populate_root_readme_overview(version: str, n_rxns: int, n_mets: int,
+                                    n_genes: int, accuracy, tp, tn, fp, fn,
+                                    r2) -> None:
+    """Replace root README.md's "# Model overview" placeholder with the
+    full, stamped section: main is a specific released version, so
+    unlike develop these numbers do not go stale between curations.
     """
+    date = datetime.now(UTC).strftime("%d-%b-%Y")
+    block = f"""# Model overview
+
+| Taxonomy | Latest update | Version | Reactions | Metabolites | Genes |
+|:-------|:--------------|:------|:------|:----------|:-----|
+| _Saccharomyces cerevisiae_ | {date} | {version} | {n_rxns} | {n_mets} | {n_genes} |
+
+Validated against experimental data on every pull request; see
+[data/testResults/README.md](data/testResults/README.md) for the full
+methodology and additional metrics, including anaerobic flux and
+fermentation-product predictions.
+
+### Gene essentiality prediction
+
+Predicted gene essentiality vs. the Stanford yeast deletion collection
+(1107 genes):
+
+- Accuracy: {accuracy:.3f}
+- True non-essential genes: {len(tp)}
+- True essential genes: {len(tn)}
+- False non-essential genes: {len(fp)}
+- False essential genes: {len(fn)}
+
+### Growth prediction
+
+Predicted vs. measured growth rate across chemostat conditions from
+[Österlund _et al._ (2013)](https://doi.org/10.1186/1752-0509-7-36):
+
+- Correlation coefficient R<sup>2</sup>: {r2:.3f}
+
+![Growth curve](data/testResults/growth.png)
+
+"""
     text = _ROOT_README.read_text(encoding="utf-8")
-    substitutions = [
-        (r"^(- Accuracy: )0\.\d+$", rf"\g<1>{accuracy:.3f}"),
-        (r"^(- True non-essential genes: )\d+$", rf"\g<1>{len(tp)}"),
-        (r"^(- True essential genes: )\d+$", rf"\g<1>{len(tn)}"),
-        (r"^(- False non-essential genes: )\d+$", rf"\g<1>{len(fp)}"),
-        (r"^(- False essential genes: )\d+$", rf"\g<1>{len(fn)}"),
-        (r"^(- Correlation coefficient R<sup>2</sup>: )0\.\d+$",
-         rf"\g<1>{r2:.3f}"),
-    ]
-    for pattern, replacement in substitutions:
-        text, count = re.subn(pattern, replacement, text, count=1, flags=re.M)
-        if count != 1:
-            raise SystemExit(
-                f"expected exactly one match for {pattern!r} in "
-                f"{_ROOT_README}, found {count}"
-            )
-    _ROOT_README.write_text(text, encoding="utf-8")
+    new_text, count = _MODEL_OVERVIEW_RE.subn(block, text, count=1)
+    if count != 1:
+        raise SystemExit(
+            "expected exactly one '# Model overview' section in "
+            f"{_ROOT_README}, found {count}"
+        )
+    _ROOT_README.write_text(new_text, encoding="utf-8")
 
 
 def _update_results_readme(version: str, r2, flux, exchange, accuracy, tp,
@@ -274,12 +381,19 @@ def _check_only_expected_changed() -> None:
 
 
 def cmd_build(args: argparse.Namespace) -> int:
-    print("Loading model")
-    model = read_yeast_model()
-    model.id = f"yeastGEM_v{args.version}"
+    print("Naming the release in history.md")
+    history = _HISTORY_MD.read_text(encoding="utf-8")
+    _check_history(history, args.version)
+    _HISTORY_MD.write_text(_name_release(history, args.version), encoding="utf-8")
 
     print("Stamping model/yeast-GEM.yml")
     _stamp_yaml(args.version)
+
+    # Loaded after stamping, so that the model files written below carry the
+    # id, version and date of the release.
+    print("Loading model")
+    model = load_yeast_yaml()
+    model.id = f"yeastGEM_v{args.version}"
 
     print("Running gene essentiality analysis")
     essential = model_tests.essential_genes(model.copy(), write_output=True)
@@ -295,11 +409,19 @@ def cmd_build(args: argparse.Namespace) -> int:
     print("Running anaerobic exchange rate analysis")
     exchange = model_tests.plot_anaerobic(anaerobic, plot=False)
 
+    print("Writing the figures and pages of the validation results")
+    model_tests.write_essential_genes_report(
+        essential, {g.id: g.name for g in model.genes}
+    )
+    model_tests.write_anaerobic_report(
+        flux, exchange, {r.id: r.name for r in model.reactions}
+    )
+
     print("Updating README.md")
-    _update_readme(model)
-    _update_root_readme_stats(
-        essential.accuracy, essential.tp, essential.tn, essential.fp,
-        essential.fn, r2,
+    _populate_root_readme_overview(
+        args.version, len(model.reactions), len(model.metabolites),
+        len(model.genes), essential.accuracy, essential.tp, essential.tn,
+        essential.fp, essential.fn, r2,
     )
 
     print("Updating data/testResults/README.md")
@@ -308,14 +430,24 @@ def cmd_build(args: argparse.Namespace) -> int:
         essential.tn, essential.fp, essential.fn,
     )
 
+    # Applies the canonical medium and SBO terms, checks aerobic and
+    # anaerobic growth (failing the release if either fails), and writes
+    # model/dependencies.txt with the four files.
+    print("Writing model/yeast-GEM.xml, .txt, .xlsx and .mat")
+    # save_yeast_yaml also rewrites model/yeast-GEM.yml from the model, with
+    # a different quoting than the stamped file has; the stamped file is the
+    # one that the release commits.
+    stamped_yml = _YEAST_YML.read_bytes()
+    save_yeast_yaml(model, formats=_RELEASE_FORMATS, allow_no_growth=False)
+    _YEAST_YML.write_bytes(stamped_yml)
+
     _check_only_expected_changed()
 
     print(f"Bumping version.txt to {args.version}")
     _VERSION_TXT.write_text(args.version, encoding="utf-8")
 
     print(f"\nBuild complete for {args.version}. Remaining before this can "
-          "be released: RAVEN's exportForGit against model/yeast-GEM.yml "
-          "(writes .xml/.txt/.xlsx/.mat), then a memote snapshot.")
+          "be released: a memote snapshot.")
     return 0
 
 

@@ -1,99 +1,66 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% model = fitGAM(model)
+% [model,GAM] = fitGAM(model,plotFitting)
+%
+% Fit the growth-associated maintenance (GAM) to the glucose, oxygen and
+% carbon dioxide exchange of the aerobic chemostats of van Hoek et al. 1998.
+% At every measured dilution rate the growth rate is fixed and the glucose
+% uptake minimised; GAM is the value that gives the smallest sum of squared
+% relative errors of the three exchange fluxes. The fit is done by RAVEN's
+% fitParameters, with the position of GAM in the biomass reaction taken from
+% yeastConfig (the coefficients of the cofactors of cfg.gam_cofactors).
+%
+%   model        yeast-GEM model with the GAM term in its biomass reaction
+%   plotFitting  true to plot the measured and fitted fluxes (default false)
+%
+%   model        model with the fitted GAM
+%   GAM          fitted GAM (mmol/gDW)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-function model = fitGAM(model)
+function [model,GAM] = fitGAM(model,plotFitting)
 
-funcDir = dbstack('-completenames');
-funcDir = regexprep(funcDir(1).file,[funcDir(1).name '\.m'],'')
-
-%Load chemostat data:
-fid = fopen(fullfile(funcDir,'..','..','data','physiology','chemostatData_VanHoek1998.tsv'),'r');
-exp_data = textscan(fid,'%f32 %f32 %f32 %f32','Delimiter','\t','HeaderLines',1);
-exp_data = [exp_data{1} exp_data{2} exp_data{3} exp_data{4}];
-fclose(fid);
-
-%GAMs to span:
-disp('Estimating GAM:')
-GAM = 30:5:70;
-
-%1st iteration:
-GAM = iteration(model,GAM,exp_data);
-
-%2nd iteration:
-GAM = iteration(model,GAM-10:1:GAM+10,exp_data);
-
-%3rd iteration:
-GAM = iteration(model,GAM-1:0.1:GAM+1,exp_data);
-
-model = changeGAM(model,GAM);
-
-%Plot fit:
-mod_data = simulateChemostat(model,exp_data);
-figure
-hold on
-cols = [0,1,0;0,0,1;1,0,0];
-b    = zeros(1,length(exp_data(1,:))-1);
-for i = 1:length(exp_data(1,:))-1
-    b(i) = plot(mod_data(:,1),mod_data(:,i+1),'Color',cols(i,:),'LineWidth',2);
-    plot(exp_data(:,1),exp_data(:,i+1),'o','Color',cols(i,:),'MarkerFaceColor',cols(i,:))
-end
-title('GAM fitting for growth on glucose minimal media')
-xlabel('Dilution rate [1/h]')
-ylabel('Exchange fluxes [mmol/gDWh]')
-legend(b,'Glucose consumption','O2 consumption','CO2 production','Location','northwest')
-hold off
-
+if nargin<2
+    plotFitting = false;
 end
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+funcDir = fileparts(mfilename('fullpath'));
+cfg = yeastConfig();
 
-function GAM = iteration(model,GAM,exp_data)
+%Load chemostat data: dilution rate, glucose and oxygen uptake, CO2 production.
+expData = readmatrix(fullfile(funcDir,'..','..','data','physiology','chemostatData_VanHoek1998.tsv'), ...
+                     'FileType','text','Delimiter','\t','NumHeaderLines',1);
+D = expData(:,1);
+%Exchange fluxes are negative for uptake: the same sign as in the model.
+measured = expData(:,2:4).*[-1 -1 1];
 
-fitting = ones(size(GAM))*1000;
+%Reactions: the growth rate is fixed to the dilution rate, and the glucose
+%uptake (limited to 10 mmol/gDW/h) is minimised, which makes the uptake the
+%one the model needs for that growth rate.
+growthRxn = model.rxns(strcmp(model.rxnNames,'growth'));
+fitRxns   = [model.rxns(strcmp(model.rxnNames,'D-glucose exchange')); ...
+             model.rxns(strcmp(model.rxnNames,'oxygen exchange')); ...
+             model.rxns(strcmp(model.rxnNames,'carbon dioxide exchange'))];
+model = setParam(model,'lb',fitRxns(1),-10);
+objective = setParam(model,'obj',fitRxns(1),1);
 
-for i = 1:length(GAM)
-    %Modify GAM:
-    model_i = changeGAM(model,GAM(i));
-    
-    %Simulate model and calculate fitting:
-    mod_data   = simulateChemostat(model_i,exp_data);
-    R          = (mod_data - exp_data)./exp_data;
-    fitting(i) = sqrt(sum(sum(R.^2)));
-    disp(['GAM = ' num2str(GAM(i)) ' -> Error = ' num2str(fitting(i))])
+%Position of GAM in the stoichiometric matrix: the coefficients of the GAM
+%cofactors in the biomass reaction, found as setGAM does; the substrates (ATP,
+%water) have a negative coefficient.
+biomassIdx = find(strcmp(model.rxns,cfg.biomass_rxn));
+metIdx = find(model.S(:,biomassIdx) ~= 0 & ismember(model.metNames,cfg.gam_cofactors));
+if isempty(metIdx)
+    error('fitGAM:noGamTerm','%s has none of the GAM cofactors.',cfg.biomass_rxn);
+end
+pos.position   = {sub2ind(size(model.S),metIdx,repmat(biomassIdx,numel(metIdx),1))};
+pos.isNegative = {full(model.S(metIdx,biomassIdx)) < 0};
+
+GAM = fitParameters(objective,growthRxn,D,fitRxns,measured,pos, ...
+                    'initialGuess',50,'plotFitting',plotFitting);
+if plotFitting
+    title('GAM fitting for growth on glucose minimal media')
+    xlabel('Dilution rate [1/h]')
+    ylabel('Exchange fluxes [mmol/gDWh]')
 end
 
-%Choose best:
-[~,best] = min(fitting);
-
-if best == 1 || best == length(GAM)
-    error('GAM found is sub-optimal: please expand GAM search bounds.')
-else
-    GAM = GAM(best);
+disp(['GAM = ' num2str(GAM) ' mmol/gDW'])
+model = setGAM(model,GAM,cfg.biomass_rxn,cfg.gam_cofactors);
 end
-
-end
-
-function mod_data = simulateChemostat(model,exp_data)
-
-%Relevant positions:
-pos(1) = find(strcmp(model.rxnNames,'growth'));
-pos(2) = find(strcmp(model.rxnNames,'D-glucose exchange'));
-pos(3) = find(strcmp(model.rxnNames,'oxygen exchange'));
-pos(4) = find(strcmp(model.rxnNames,'carbon dioxide exchange'));
-
-%Simulate chemostats:
-mod_data = zeros(size(exp_data));
-for i = 1:length(exp_data(:,1))
-    %Fix biomass and minimize glucose:
-    model = setParam(model,'lb',model.rxns(pos(1)),exp_data(i,1));
-    model = setParam(model,'lb',model.rxns(pos(2)),-10);
-    model = setParam(model,'obj',model.rxns(pos(2)),+1);
-    sol   = solveLP(model,1);
-    %Store relevant variables:
-    mod_data(i,:) = abs(sol.x(pos)');
-end
-
-end
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

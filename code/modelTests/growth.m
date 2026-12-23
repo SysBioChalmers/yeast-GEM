@@ -10,7 +10,7 @@ funcDir = dbstack('-completenames');
 funcDir = regexprep(funcDir(1).file,[funcDir(1).name '\.m'],'');
 
 if nargin<1
-    model_origin = loadYeastModel;
+    model_origin = loadYeastYaml;
 end
 if nargin<2
     writeOutput = false;
@@ -86,14 +86,15 @@ mod_data = zeros(size(exp_data));
 solresult = zeros(length(model_origin.rxns),length(exp_data(:,1)));
 
 if mode1 == 2
-    model_origin = anaerobicModel(model_origin);
+    model_origin = applyYeastCondition(model_origin,'anaerobic');
 end
 
 if strcmp(mode2,'N')
     % P content in NH3-lim 0.1/h chemostat, per 10.1016/j.femsyr.2005.04.003
-    model_origin = scaleBioMass(model_origin,'protein',0.28,'',false);
+    cfg = yeastConfig();
+    model_origin = scaleBiomassFraction(model_origin,cfg,'protein',0.28);
     % Assume that RNA decreased by the same amount (40%)
-    model_origin = scaleBioMass(model_origin,'RNA',0.0329,'carbohydrate',false);
+    model_origin = scaleBiomassFraction(model_origin,cfg,'RNA',0.0368,'balanceOut','carbohydrate');
     % Glutamate synthase derepressed under nitrogen limitation
     model_origin = setParam(model_origin,'ub','r_0472',1000);
     % Glycine cleavage system is derepressed under nitrogen limitation
