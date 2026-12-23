@@ -14,7 +14,6 @@ The largest fold errors:
 | r_0917 phosphoserine phosphatase (L-serine) | 0.5189 | 1.438 | 2.770 |
 | r_1049 transketolase 1 | 5.6 | 2.203 | 2.542 |
 | r_2034 pyruvate transport | 8 | 3.365 | 2.378 |
-| r_0658 isocitrate dehydrogenase (NAD+) | 3 | 1.273 | 2.357 |
 | r_2034 pyruvate transport | 1.483 | 3.462 | 2.335 |
 | r_1049 transketolase 1 | 1 | 2.128 | 2.128 |
 | r_0173 aldehyde dehydrogenase (acetaldehyde, NADP) | 2.4 | 1.17 | 2.052 |
@@ -25,20 +24,22 @@ The largest fold errors:
 | r_2056 succinate exchange | 0.45 | 0.296 | 1.520 |
 | r_0502 glycine hydroxymethyltransferase | 0.5189 | 0.7728 | 1.489 |
 | r_2056 succinate exchange | 0.45 | 0.305 | 1.476 |
+| r_2111 growth | 2.247 | 1.647 | 1.364 |
 
-Measurements without a comparable prediction (10):
+Measurements without a comparable prediction (11):
 
 | Reaction | Measured | Predicted | Reason |
 | --- | ---: | ---: | --- |
 | r_1634 acetate exchange | 0 | 0 | no flux predicted |
 | r_0113 acetyl-CoA synthetase | 4 | 0 | no flux predicted |
+| r_0658 isocitrate dehydrogenase (NAD+) | 3 | 0 | no flux predicted |
 | r_0113 acetyl-CoA synthetase | 0.3 | 0 | no flux predicted |
 | r_1634 acetate exchange | 2.1 | 0 | no flux predicted |
 | r_1040 threonine aldolase | 1.038 | 0 | no flux predicted |
 | r_0113 acetyl-CoA synthetase | 3.188 | 0 | no flux predicted |
 | r_1634 acetate exchange | 2.298 | 0 | no flux predicted |
-| r_0718 malic enzyme (NAD) | 1.334 | 0 | no flux predicted |
 | r_0451 fumarase | 0.7413 | 0 | no flux predicted |
+| r_0658 isocitrate dehydrogenase (NAD+) | 1.705 | 0 | no flux predicted |
 | r_0252 carnitine O-acetyltransferase | 2.224 | 0 | no flux predicted |
 
 ### Exchange rates of the products

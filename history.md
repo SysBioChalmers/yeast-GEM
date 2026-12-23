@@ -1,6 +1,6 @@
 # History
 
-### Unreleased:
+### yeast 9.1.2:
 - Features:
   - Documentation website, built from `docs/` and published on Read the Docs. (PR #436)
   - `save_yeast_yaml` writes `.xml`, `.txt`, `.xlsx` and `.mat` files with a `formats` input, so that the release is built in Python without MATLAB. The Python wrappers of raven-toolbox functions and the deprecated `read_yeast_model` and `write_yeast_model` are removed, and `yeastgem` requires `raven-toolbox` 3.0.0 or later. (PR #441)

@@ -37,15 +37,34 @@ This repository contains the current consensus genome-scale metabolic model of _
 
 # Model overview
 
-Model statistics (reaction, metabolite and gene counts) and validation
-results against experimental data (gene-essentiality and growth-rate
-prediction accuracy) are stamped here at release time, since `develop`
-itself is a moving target that would make those numbers stale the moment
-the next curation lands. See the
-[latest release](https://github.com/SysBioChalmers/yeast-GEM/releases/latest)
-for those numbers, or
-[data/testResults/README.md](data/testResults/README.md) for this
-branch's current validation results.
+| Taxonomy | Latest update | Version | Reactions | Metabolites | Genes |
+|:-------|:--------------|:------|:------|:----------|:-----|
+| _Saccharomyces cerevisiae_ | 23-Dec-2026 | 9.1.2 | 4105 | 2749 | 1146 |
+
+Validated against experimental data on every pull request; see
+[data/testResults/README.md](data/testResults/README.md) for the full
+methodology and additional metrics, including anaerobic flux and
+fermentation-product predictions.
+
+### Gene essentiality prediction
+
+Predicted gene essentiality vs. the Stanford yeast deletion collection
+(1107 genes):
+
+- Accuracy: 0.902
+- True non-essential genes: 936
+- True essential genes: 65
+- False non-essential genes: 94
+- False essential genes: 15
+
+### Growth prediction
+
+Predicted vs. measured growth rate across chemostat conditions from
+[Österlund _et al._ (2013)](https://doi.org/10.1186/1752-0509-7-36):
+
+- Correlation coefficient R<sup>2</sup>: 0.901
+
+![Growth curve](data/testResults/growth.png)
 
 # Enzyme-constrained model
 

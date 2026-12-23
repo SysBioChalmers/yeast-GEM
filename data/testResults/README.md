@@ -66,17 +66,17 @@ The pull request in each row is the one whose run last wrote those files.
 
 ## 2. Latest release results
 
-- Model version: 9.1.1
-- Software: Python 3.12.14, cobrapy 0.32.1
+- Model version: 9.1.2
+- Software: Python 3.12.16, cobrapy 0.32.1
 
 | Metric | Value |
 |---|---|
-| Growth prediction R2 | 0.9019063673672041 |
-| Anaerobic flux median fold error | 1.061500419010032 |
-| Anaerobic exchange mean relative error | 0.0645475428321038 |
-| Ammonium per ATPase | 1.07195123970411 |
-| Gene essentiality accuracy | 0.9015356820234869 |
-| True non-essential genes | 933 |
+| Growth prediction R2 | 0.9010492587043069 |
+| Anaerobic flux median fold error | 1.063921994825508 |
+| Anaerobic exchange mean relative error | 0.06249110720031651 |
+| Ammonium per ATPase | 1.074504912578349 |
+| Gene essentiality accuracy | 0.9018018018018018 |
+| True non-essential genes | 936 |
 | True essential genes | 65 |
 | False non-essential genes | 94 |
 | False essential genes | 15 |
@@ -85,10 +85,10 @@ Per measurement, at a glucose uptake rate of 23 mmol/gDW/h:
 
 | Exchange | Measured | Predicted | Within error |
 |---|---|---|---|
-| glycerol | 4.5 +/- 0.4 | 4.3526 | yes |
-| ethanol | 31 +/- 2 | 35.7072 | no |
-| carbon dioxide | 38 +/- 10 | 38.7741 | yes |
-| biomass | 0.36 +/- 0.02 | 0.3792 | yes |
+| glycerol | 4.5 +/- 0.4 | 4.3791 | yes |
+| ethanol | 31 +/- 2 | 35.8465 | no |
+| carbon dioxide | 38 +/- 10 | 38.3609 | yes |
+| biomass | 0.36 +/- 0.02 | 0.3806 | no |
 
 Ethanol is predicted above the measured rate; the other three products fall
 within their experimental error.
