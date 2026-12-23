@@ -245,9 +245,8 @@ jobs:
 
       # memote and gurobipy directly from PyPI, not
       # code/requirements/requirements.txt: that is a 2022 pip-compile
-      # freeze kept for the release routine's own memote report, and
-      # dragging its ~150 pinned packages into a routine pull-request job
-      # for one package would be its own maintenance burden.
+      # freeze, and dragging its ~150 pinned packages into a routine
+      # pull-request job for one package would be its own maintenance burden.
       - name: Install yeastgem and memote
         run: pip install -e "code/python/[gurobi]" memote
 
