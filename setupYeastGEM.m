@@ -36,10 +36,10 @@ if persist
     end
 end
 
-% RAVEN 3.0.0b4 or later provides the functions called by loadYeastYaml,
+% RAVEN 3.0.0 or later provides the functions called by loadYeastYaml,
 % saveYeastYaml and applyYeastCondition.
 if isempty(which('readYAMLmodel')) || isempty(which('curateModelFromTables'))
-    warning('setupYeastGEM:noRaven',['RAVEN 3.0.0b4 or later was not found on the path. ' ...
+    warning('setupYeastGEM:noRaven',['RAVEN 3.0.0 or later was not found on the path. ' ...
         'Follow the instructions at https://raven-docs.readthedocs.io/en/latest/installation/raven.html and run checkInstallation.']);
 else
     disp('RAVEN found.');

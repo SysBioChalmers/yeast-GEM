@@ -3,7 +3,7 @@
 ### Unreleased:
 - Features:
   - Documentation website, built from `docs/` and published on Read the Docs. (PR #436)
-  - `save_yeast_yaml` writes `.xml`, `.txt`, `.xlsx` and `.mat` files with a `formats` input, so that the release is built in Python without MATLAB. The Python wrappers of raven-toolbox functions and the deprecated `read_yeast_model` and `write_yeast_model` are removed, and `yeastgem` requires `raven-toolbox` 3.0.0b3 or later. (PR #441)
+  - `save_yeast_yaml` writes `.xml`, `.txt`, `.xlsx` and `.mat` files with a `formats` input, so that the release is built in Python without MATLAB. The Python wrappers of raven-toolbox functions and the deprecated `read_yeast_model` and `write_yeast_model` are removed, and `yeastgem` requires `raven-toolbox` 3.0.0 or later. (PR #441)
   - Environments are applied from the files in `data/conditions` in MATLAB and Python, with a new `carnitine` environment. `anaerobicModel` warns that it is deprecated; `anaerobicModelOld`, `glycineNitrogenSource` and `nitrogenLimitation` are removed. (PR #422, closes #431)
   - Reaction, metabolite and gene annotations are kept in `model/reactions.tsv`, `metabolites.tsv` and `genes.tsv`. (PR #402, #405)
 - Fixes:
@@ -13,12 +13,14 @@
   - Remove the NADPH term from the biomass reaction, which lowers its degree of reduction from 4.36 to 4.22 per C-mol. (PR #438)
   - Correct the amino acid file name case, the glycine nitrogen and nitrogen limitation bounds, and use pFBA in `plot_anaerobic`. (PR #421)
   - Stamp the version into `model/yeast-GEM.yml` when the line is missing. (PR #403)
+  - Scale the RNA fraction to 0.0368 in the growth test, as RAVEN and raven-toolbox 3.0.0 leave `proton_met` out of the biomass fractions (was: 0.0329). (PR #455)
+  - `essentialGenes` and `saveYeastYaml` work with RAVEN 3.0.0: `findGeneDeletions` is called without an analysis method, and the SBML check calls `raven_sbml.TranslateSBML` (was: `TranslateSBML_RAVEN` and `TranslateSBML`). (PR #455)
   - The sterol acyltransferase reactions of oleoyl-CoA with ergosterol (`r_0127`) and with lanosterol (`r_0129`) are reversible, as the other eight sterol acyltransferase reactions are; the note "rxnDirection curated (PR #227)" on 20 reactions cites PR #228. (PR #448)
 - Chore:
   - Documentation of the MATLAB and Python functions, the deprecated functions and the model pages. (PR #442)
   - Revised contributing guidelines and a separate guide for maintainers. (PR #436)
   - The release workflow publishes the release from the push to `main`, closes the issues labelled `fixed in develop` that it contains, and takes its notes from `### Unreleased:` in `history.md`. (PR #441)
-  - Use the functions of RAVEN and raven-toolbox instead of yeast-GEM's own, which remain as deprecated wrappers; RAVEN and raven-toolbox 3.0.0b4 or later are required. (PR #440)
+  - Use the functions of RAVEN and raven-toolbox instead of yeast-GEM's own, which remain as deprecated wrappers; RAVEN and raven-toolbox 3.0.0 or later are required. (PR #440)
   - Model QC compares each pull request with its base, comments the result and checks the annotation tables, duplicate keys and file round trips. (PR #405, #410, #429)
   - Round deltaG values to 4 significant figures. (PR #414)
   - Mention the enzyme-constrained model ecYeastGEM in the README. (PR #417)
