@@ -36,6 +36,14 @@ def repository_ref() -> str:
     return ref or "develop"
 
 
+def build_label() -> str:
+    """The version for a build of `main` or of a release tag, and `develop` for every other build."""
+    ref = repository_ref()
+    if ref == "main" or re.fullmatch(r"v\d+\.\d+\.\d+\S*", ref):
+        return documented_version()
+    return "develop"
+
+
 def copy_validation_figures() -> None:
     """Copy the figures of the validation results into the static folder.
 
@@ -142,6 +150,8 @@ html_sidebars = {
 }
 
 html_theme_options = {
+    # All pages of the top level are in the header, without a "More" list.
+    "header_links_before_dropdown": 6,
     "show_nav_level": 1,
     "navigation_depth": 4,
     # Only the active path expands.
@@ -163,11 +173,11 @@ html_theme_options = {
     "footer_center": [],
     "footer_end": [],
     # The logo is a mascot without a wordmark, so the navbar adds the name and the
-    # documented version as text.
+    # version or branch of the build as text.
     "logo": {
         "image_light": "_static/yeast-logo.png",
         "image_dark": "_static/yeast-logo-white.png",
-        "text": f"yeast-GEM {version}".strip(),
+        "text": f"yeast-GEM {build_label()}".strip(),
     },
 }
 

@@ -25,6 +25,7 @@ setGAM
 assignSBOterms
 findDuplicateRxns
 curateModelFromTables
+applyCondition
 
 # -- function at the repository root (code/ holds the other functions) -------
 setupYeastGEM
@@ -53,3 +54,7 @@ glycine_nitrogen
 
 # -- prose terms -------------------------------------------------------------
 snake_case
+# Fields of the RAVEN model structure.
+rxnConfidenceScores
+rxnNotes
+rxnReferences

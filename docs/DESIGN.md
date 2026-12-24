@@ -12,7 +12,7 @@ An introduction to the yeast-GEM model and to the MATLAB and Python tools of thi
 
 - **Both languages together.** MATLAB and Python appear side by side in linked tabs.
 - **One place per fact.** The README, `CONTRIBUTING.md`, `MAINTAINING.md`, `model/README.md` and `data/testResults/README.md` stay the detailed references; the site summarises and links.
-- **Executed examples.** Python blocks on guide pages are run in CI and compared with the output shown.
+- **Executed examples.** Python blocks on the home page, the guide pages and the pages of The model are run in CI and compared with the output shown.
 - **Low maintenance.** The site holds no numbers that change with each curation, except in executed examples. The release notes include `history.md`.
 - **Curated content.** A small set of correct pages is preferred to a large set of stale ones.
 
@@ -20,11 +20,11 @@ An introduction to the yeast-GEM model and to the MATLAB and Python tools of thi
 
 - Sphinx, MyST Markdown, PyData theme, `sphinx-design`, `sphinx-copybutton`. Read the Docs builds with warnings as errors (`.readthedocs.yaml` at the repository root).
 - Scripts in `docs/scripts/` are copies of the `docs-site` scripts with the paths adapted to this layout; `project.yml` holds the settings.
-- The documented version is read from the newest release heading of `history.md`; the heading `Unreleased` above it is skipped.
+- The documented version is read from the newest release heading of `history.md`; the heading `Unreleased` above it is skipped. The header shows this version for builds of `main` and of release tags, and `develop` for all other builds.
 
 ## 4. Site structure
 
-Home; Installation; The model (overview with environments and validation, content, files, releases); Getting started; Curating the model; Ecosystem. The site stays lean: a page is added only when its content does not fit an existing one. The citations are on the home page and, with the earlier publications, on the releases page.
+Home; The model (overview with environments and validation, content, files, releases); Getting started; Simulating conditions; Functions; Curating the model; Ecosystem. The site stays lean: a page is added only when its content does not fit an existing one. The citations are on the home page and, with the earlier publications, on the releases page.
 
 ## 5. Conventions
 
@@ -67,3 +67,11 @@ Home; Installation; The model (overview with environments and validation, conten
 - 2026-12-12: the footer of every page links to the lab and to the documentation of RAVEN and GECKO (`_templates/site-footer.html`), as the sibling sites do.
 - 2026-12-12: page views are counted with GoatCounter (`yeast-gem.goatcounter.com`), which sets no cookies.
 - 2026-12-12: a Functions page (`guide/functions.md`) lists the MATLAB and Python function pairs and the deprecated functions, written by hand because the function names come from RAVEN and `yeastgem`; `check_names.py` verifies the `yeastgem` and yeast-GEM names, and the RAVEN names are in `known_names.txt`.
+- 2026-12-24: the home page lists entry points under "Where to start" in place of three cards, as raven-docs and gecko-docs do. The menu, the language tabs and the page structure stay as they are.
+- 2026-12-24: Getting started begins with the SBML file, which needs no set-up. The quick start of the home page uses it as well. `develop` holds no SBML file, so the examples workflow builds it (`scripts/build_example_data.py`).
+- 2026-12-24: the environments table states the purpose and the effect of an environment and links to its file for the reactions.
+- 2026-12-24: a section "Coming from an earlier version" on the releases page revises the decision of 2026-12-05 against an upgrade page: it is a section, and the details are in `data/deprecatedIdentifiers`.
+- 2026-12-24: a section "What the model does not cover" follows Validation, and Simulating conditions shows a simulation with measured uptake rates.
+- 2026-12-24: the page Simulating conditions (`guide/simulating.md`) holds the exchange reactions, the change of carbon source, the measured rates and the laboratory strain, because Getting started would have eleven sections with them.
+- 2026-12-24: Curating the model has one executed example, a past change whose effect a simulation shows. Model content explains the confidence scores.
+- 2026-12-24: running text is limited to 46 rem; tables and code keep the width of the column.

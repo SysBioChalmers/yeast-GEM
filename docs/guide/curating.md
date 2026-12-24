@@ -42,13 +42,71 @@ save_yeast_yaml(model)
 
 `saveYeastYaml` and `save_yeast_yaml` apply the canonical medium, add SBO terms, check aerobic and anaerobic growth, and write `model/yeast-GEM.yml`. The save blocks above change files of the repository, so they are not run by the examples workflow.
 
+## Example: a gene rule
+
+[Pull request 423](https://github.com/SysBioChalmers/yeast-GEM/pull/423) corrected the gene rule of two fumarate reductases, `r_0455` and `r_1000`. The rule held only *FRD1* (`YEL047C`), so the model without *FRD1* did not grow under anaerobic conditions. In experiments the single mutants *frd1* and *osm1* grow, and only the double mutant does not, as [issue 430](https://github.com/SysBioChalmers/yeast-GEM/issues/430) describes with its sources. The new rule adds the isoenzyme *OSM1* (`YJR051W`).
+
+The model already has the new rule, so the example first sets the earlier one. It prints the anaerobic growth rate without *FRD1* for each rule.
+
+::::{tab-set}
+:::{tab-item} Ⓜ️ MATLAB
+:sync: matlab
+
+<!-- run-examples: skip -->
+```matlab
+model = loadYeastYaml();
+rules = {'YEL047C', 'YEL047C or YJR051W'};
+for i = 1:numel(rules)
+    model = changeGrRules(model, {'r_0455', 'r_1000'}, rules{i});
+    mutant = removeGenes(applyYeastCondition(model, 'anaerobic'), {'YEL047C'});
+    sol = solveLP(mutant);
+    fprintf('%s: %.4f\n', rules{i}, abs(sol.f));
+end
+```
+
+```text
+YEL047C: 0.0000
+YEL047C or YJR051W: 0.0109
+```
+:::
+:::{tab-item} 🐍 Python
+:sync: python
+
+```python
+from yeastgem import conditions, load_yeast_yaml
+
+model = load_yeast_yaml()
+for rule in ["YEL047C", "YEL047C or YJR051W"]:
+    for rxn in ["r_0455", "r_1000"]:
+        model.reactions.get_by_id(rxn).gene_reaction_rule = rule
+    mutant = model.copy()
+    conditions.apply(mutant, "anaerobic")
+    mutant.genes.YEL047C.knock_out()
+    print(f"{rule}: {abs(mutant.slim_optimize()):.4f}")
+```
+
+```text
+YEL047C: 0.0000
+YEL047C or YJR051W: 0.0109
+```
+:::
+::::
+
+After the loop, `model` has the new rule. Save `model` with `saveYeastYaml` or `save_yeast_yaml`, not `mutant`, which has the deletion and the anaerobic environment. A pull request for such a change also contains:
+
+- **The annotation:** pull request 423 changed the EC number of these two reactions and of `r_0454` from 1.3.1.6 to 1.3.8.- in the column `ec-code` of `model/reactions.tsv`. Cross-references are edited in the table, not in the model.
+- **The evidence:** the DOIs and the reason are in the references and notes of the reaction, in MATLAB the fields `rxnReferences` and `rxnNotes`.
+- **The history:** a line under `Unreleased` in `history.md` states the change and the number of the pull request.
+
+Gene rules and EC numbers that are set by hand need no curation script. The example shows one part of pull request 423, which also changed other reactions.
+
 ## The record of a change
 
 The pull request is the record of a change: its description lists the changes and their evidence, and its diff shows them in `model/yeast-GEM.yml` and the annotation tables. A curation script, written in MATLAB or Python, lets reviewers repeat a computed change: run on the model of the target branch, it gives the model of the pull request.
 
 ## Checks on a pull request
 
-The workflow `model-qc.yml` compares the branch with `develop` and reports in a comment, as described in [Validation](../model/index.md#validation). A pull request fails when the model cannot grow, when the tables and the YAML file disagree about the identifiers or names, when a retired identifier is reused, or when the YAML file is malformed. The workflow commits its results to the branch of the pull request.
+The workflow `model-qc.yml` compares the branch with `develop` and reports in a comment, as described in [Validation](../model/index.md#validation). A pull request fails when the model cannot grow, when the tables and the YAML file disagree about the identifiers or names, when a retired identifier is reused, or when the YAML file is malformed. The workflow commits its results to the branch of the pull request. For a pull request from a fork it posts no comment and commits nothing; the results are in the workflow run.
 
 ## Conventions
 

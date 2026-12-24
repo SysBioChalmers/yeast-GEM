@@ -1,21 +1,28 @@
 name: Guide examples
 
-# Runs the Python blocks of docs/guide/ and checks that they print what the
-# page shows. See docs/scripts/run_examples.py. The MATLAB blocks are marked as
-# not run. The weekly schedule finds a model change that alters a printed
-# number; refresh the page with `python docs/scripts/run_examples.py --update`.
+# Runs the Python blocks of the home page, docs/guide/ and docs/model/, and
+# checks that they print what the page shows. See docs/scripts/run_examples.py.
+# The MATLAB blocks are marked as not run. The weekly schedule finds a model
+# change that alters a printed number; .github/MAINTAINING.md describes how to
+# refresh the pages.
 
 on:
   push:
     branches: [main, develop]
     paths:
+      - "docs/index.md"
       - "docs/guide/**"
+      - "docs/model/**"
       - "docs/scripts/run_examples.py"
+      - "docs/scripts/build_example_data.py"
       - ".github/workflows/examples.yml"
   pull_request:
     paths:
+      - "docs/index.md"
       - "docs/guide/**"
+      - "docs/model/**"
       - "docs/scripts/run_examples.py"
+      - "docs/scripts/build_example_data.py"
       - ".github/workflows/examples.yml"
   schedule:
     - cron: "0 5 * * 1"
@@ -41,5 +48,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e code/python pyyaml
 
-      - name: Run guide examples
+      - name: Build the SBML file
+        run: python docs/scripts/build_example_data.py
+
+      - name: Run the examples
         run: python docs/scripts/run_examples.py --language python

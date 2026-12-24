@@ -12,7 +12,7 @@ The `model` folder of the repository holds the model and its annotation.
 | `yeast-GEM.xml`, `yeast-GEM.txt` | SBML Level 3 Version 1 with the FBC package, and a text listing |
 | `yeast-GEM.xlsx`, `yeast-GEM.mat` | Excel and MATLAB formats |
 
-The exported formats are tracked on the `main` branch and attached to releases. The `develop` branch holds the YAML file and the tables only, and `model/README.md` in the repository describes the columns.
+The exported formats are tracked on the `main` branch, and are in the source archive of each release. The `develop` branch holds the YAML file and the tables only, and `model/README.md` in the repository describes the columns.
 
 ## Loading
 
@@ -20,7 +20,7 @@ The exported formats are tracked on the `main` branch and attached to releases. 
 
 ## Free energy estimates
 
-Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `model_metDeltaG.tsv`. They are group-contribution estimates and are not part of the YAML file. The functions `loadDeltaG` (RAVEN) and `load_delta_g` (raven-toolbox) add them to a loaded model.
+Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `model_metDeltaG.tsv`. They are group-contribution estimates and are not part of the YAML file. The functions `loadDeltaG` (RAVEN) and `load_delta_g` (raven-toolbox) add them to a loaded model. The value 10000000 marks an entity without an estimate. The functions load it as a number, so remove these entities before a calculation.
 
 ## Other data
 
@@ -30,8 +30,8 @@ Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `
 | `data/physiology` | Measured growth, flux and biomass composition data used for validation and for biomass settings |
 | `data/essentialGenes` | Lists of essential and verified genes from the yeast deletion collection |
 | `data/databases` | Database dictionaries and the free energy tables |
-| `data/testResults` | Validation results of the latest release |
-| `data/deprecatedIdentifiers` | Retired reaction and metabolite identifiers |
+| `data/testResults` | Results of the quality checks and the validation |
+| `data/deprecatedIdentifiers` | Retired reaction and metabolite identifiers since release 8.0.0, with the reason and the replacement |
 | `data/annotation` | Report on the consistency of the cross-references |
 | `data/modelCuration` | Data files of past curation scripts |
 | `data/yeastgem` | `config.yml`, the identifiers and layouts of the biomass, GAM and NGAM that the functions read |

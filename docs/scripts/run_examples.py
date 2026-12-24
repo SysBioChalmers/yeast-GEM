@@ -25,7 +25,7 @@ notice rather than failing -- unless it was asked for explicitly.
 
 Usage::
 
-    python scripts/run_examples.py                     # both languages, docs/guide
+    python scripts/run_examples.py                     # both languages, all pages with examples
     python scripts/run_examples.py --language python   # one language
     python scripts/run_examples.py docs/guide/fba.md
     python scripts/run_examples.py --update            # rewrite output blocks in place
@@ -79,7 +79,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-DEFAULT_TARGET = ROOT / "docs" / "guide"
+DEFAULT_TARGETS = ("docs/index.md", "docs/guide", "docs/model")
 DATA_DIR = ROOT / "docs" / "data"
 
 # Settings of the site: the paths of the toolboxes and the ``examples`` section
@@ -840,10 +840,8 @@ def report(results: list[PageResult]) -> int:
 
 
 def gather_pages(targets: list[str]) -> list[Path]:
-    if not targets:
-        return sorted(DEFAULT_TARGET.rglob("*.md")) if DEFAULT_TARGET.is_dir() else []
     pages: list[Path] = []
-    for target in targets:
+    for target in targets or DEFAULT_TARGETS:
         path = Path(target)
         if not path.is_absolute():
             path = ROOT / path
@@ -853,7 +851,7 @@ def gather_pages(targets: list[str]) -> list[Path]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("targets", nargs="*", help="markdown files or directories (default: docs/guide)")
+    parser.add_argument("targets", nargs="*", help="markdown files or directories (default: docs/index.md, docs/guide and docs/model)")
     parser.add_argument("--update", action="store_true", help="rewrite output blocks to the actual output")
     parser.add_argument("--list", action="store_true", help="list the examples without running them")
     parser.add_argument(

@@ -1,2 +1,123 @@
 id	replaced_by	note
-r_4264		NADH-linked fumarate reduction by Osm1 is not supported; Osm1 and Frd1 reduce fumarate with FADH2 or FMNH2 (r_0454, r_0455, r_1000)
+r_0559	r_0560	hydroxymethylglutaryl CoA synthase. Last in 9.0.1. Cytoplasmic reaction; ERG13 is only mitochondrial
+r_0887		phosphofructokinase (s7p). Last in 9.0.2. No evidence for this side reaction of PFK1 in yeast
+r_1357		isa complex sphingolipid. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1358		isa complex sphingolipid. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1359		isa complex sphingolipid. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1360		isa complex sphingolipid. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1361		isa complex sphingolipid. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1362		isa complex sphingolipid. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1363		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1364		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1365		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1366		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1367		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1368		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1369		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1370		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1371		isa dolichol. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1459		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1460		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1461		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1462		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1463		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1464		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1465		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1466		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1467		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1468		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1469		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1470		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1471		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1472		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1473		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1474		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1475		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1476		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1477		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1478		isa IPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1489		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1490		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1491		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1492		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1493		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1494		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1495		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1496		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1497		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1498		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1499		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1500		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1501		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1502		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1503		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1504		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1505		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1506		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1507		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1508		isa M(IP)2C. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1519		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1520		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1521		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1522		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1523		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1524		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1525		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1526		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1527		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1528		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1529		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1530		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1531		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1532		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1533		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1534		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1535		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1536		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1537		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1538		isa MIPC. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1701		complex sphingolipid transport. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_1760	r_1148	ergosterol transport. Last in 8.3.5. Duplicate reaction
+r_2070	r_4781;r_4782	thiazole phosphate synthesis (ribose 5-phosphate). Last in 9.0.1. Replaced by the reactions of thiazole synthase
+r_2071	r_4781;r_4782	thiazole phosphate synthesis (xylulose 5-phosphate). Last in 9.0.1. Replaced by the reactions of thiazole synthase
+r_3974		isa fatty acid for myristate. Last in 8.0.2. Reaction of a lumped lipid species; SLIME reactions replace the ISA reactions since release 8.1.0
+r_4173		L-cysteine:sulfur-acceptor sulfurtransferase. Last in 9.0.2. Generic reaction, not connected to the rest of the network
+r_4193		S-Adenosyl-L-methionine:histone-L-lysine N6-methyltransferase. Last in 9.0.2. Outside the scope of a metabolic model
+r_4199		Glutathione S-transferase 1 (EC 2.5.1.18) (GST-I). Last in 9.0.2. Unspecific glutathione S-transferase reaction
+r_4200		Glutathione S-transferase 1 (EC 2.5.1.18) (GST-I). Last in 9.0.2. Unspecific glutathione S-transferase reaction
+r_4201		Glutathione S-transferase 1 (EC 2.5.1.18) (GST-I). Last in 9.0.2. Unspecific glutathione S-transferase reaction
+r_4207		Glutathione S-transferase omega-like 2 (EC 2.5.1.18) (Extracellular mutant protein 4) (Glutathione-dependent dehydroascorbate reductase) (EC 1.8.5.1). Last in 9.0.2. Unspecific glutathione S-transferase reaction
+r_4215		Cys-Gly metallodipeptidase DUG1 (EC 3.4.13.-) (Deficient in utilization of glutathione protein 1) (GSH degradosomal complex subunit DUG1). Last in 9.0.2. Unspecific glutathione S-transferase reaction
+r_4225		Broad-range acid phosphatase DET1 (EC 3.1.3.-) (Decreased ergosterol transport protein 1). Last in 9.0.2. Generic sterol transport; its genes have no proven sterol transport activity
+r_4229		Monocarboxylic acid amide amidohydrolase. Last in 8.4.1. Generic reaction
+r_4233		S-Adenosyl-L-methionine:protein-C-terminal-S-farnesyl-L-cysteine O-methyltransferase. Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4235	r_0534	ATP:D-glucose 6-phosphotransferase. Last in 8.3.5. Duplicate reaction
+r_4239		L-arginyl-tRNA(Arg):protein arginyltransferase. Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4240		Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit STT3 (Oligosaccharyl transferase subunit STT3) (EC 2.4.99.18). Last in 8.7.1. Protein modification, outside the scope of a metabolic model
+r_4246		Alpha-mannosidase (EC 3.2.1.24) (Alpha-D-mannoside mannohydrolase). Last in 9.0.2. Generic reaction, not connected to the rest of the network
+r_4251	r_2441;r_2442;r_2443;r_2444;r_2445	CTP:phosphatidate cytidyltransferase. Last in 9.0.2. Generic reaction, replaced by the specific reactions of YGR046W
+r_4252		Thiamine thiazole synthase (Thiazole biosynthetic enzyme). Last in 9.0.2. Generic reaction, not connected to the rest of the network
+r_4256		Putative lipoate-protein ligase A (EC 6.3.1.20) (Altered inheritance rate of mitochondria protein 22). Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4258		[lipoyl-carrier protein]-L-lysine:lipoate ligase (AMP-forming). Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4264		succinate:NAD+ oxidoreductase. Last in 9.1.1. NADH-linked fumarate reduction by Osm1 is not supported; Osm1 and Frd1 reduce fumarate with FADH2 or FMNH2 (r_0454, r_0455, r_1000)
+r_4265	r_0807	nucleoside-triphosphate diphosphohydrolase. Last in 9.0.2. Generic reaction, replaced by the specific reaction of YJR069C
+r_4277	r_2333;r_2335;r_2337	acyl-CoA:sn-glycerol-3-phosphate 1-O-acyltransferase. Last in 9.0.2. Generic reaction, replaced by the specific reactions of YPR139C
+r_4278		diphthine:ammonia ligase (AMP-forming). Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4280		octanoyl-[acp]:protein N6-octanoyltransferase. Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4281		lipoyl-[acp]:protein N6-lipoyltransferase. Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4308		Probable phospholipid-transporting ATPase DNF3 (EC 3.6.3.1) (Aminophospholipid translocase) (APT) (Phospholipid translocase) (PLT). Last in 9.0.2. Generic reaction, not connected to the rest of the network
+r_4323		protein N6-(octanoyl)lysine:sulfur sulfurtransferase. Last in 9.0.2. Less precise half-reaction of r_4324, which is also retired
+r_4324		octanoyl-[acp]:sulfur sulfurtransferase. Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4325		Iron sulfur cluster assembly protein 2, mitochondrial (Iron sulfur cluster scaffold protein 2). Last in 9.0.2. Scaffolding of iron-sulphur cluster synthesis, not a metabolic process
+r_4340		D-amino-acid N-acetyltransferase HPA3 (DNT) (EC 2.3.1.36) (EC 2.3.1.48) (Histone and other protein acetyltransferase 3). Last in 9.0.2. Protein modification, outside the scope of a metabolic model
+r_4566	r_4232	ATP:D-Gluconate 6-phosphotransferase. Last in 8.6.0. Duplicate in the reverse direction
+r_4568		R06790. Last in 9.0.2. Unbalanced dead-end reaction without a gene or a known mechanism
+r_4576	r_0096	(R)-2,3-Dihydroxy-3-methylbutanoate:NADP+ oxidoreductase (isomerizing). Last in 8.6.0. Half-reaction in the cytoplasm of the mitochondrial reaction
+r_4577	r_0352	Dihydroxy-acid dehydratase, mitochondrial. Last in 8.6.0. Duplicate in the cytoplasm of the mitochondrial reaction
+r_4578	r_0096	Ketol-acid reductoisomerase, mitochondrial. Last in 8.6.0. Duplicate in the cytoplasm of the mitochondrial reaction
+r_4579	r_0097	pyruvate:pyruvate acetaldehydetransferase (decarboxylating); (S)-2-acetolactate pyruvate-lyase (carboxylating). Last in 8.6.0. Duplicate in the cytoplasm of the mitochondrial reaction
+r_4580	r_0096	(R)-2,3-dihydroxy-3-methylbutanoate:NADP+ oxidoreductase (isomerizing). Last in 8.6.0. Duplicate in the cytoplasm of the mitochondrial reaction
+r_4704		alkanesulfonate transport. Last in 9.0.2. Reaction of the unspecific metabolite alkanesulfonate
+r_4706		alkanesulfonate dioxygenase. Last in 9.0.2. Reaction of the unspecific metabolite alkanesulfonate
+r_4709		alkanesulfonate exchange. Last in 9.0.2. Reaction of the unspecific metabolite alkanesulfonate
+r_4759		deamino-NAD diphosphatase. Last in 9.0.2. Outside the scope of a metabolic model
