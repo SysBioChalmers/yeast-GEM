@@ -10,7 +10,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 
 ## Anaerobic flux median fold error
 
-90 measurements, of which 10 have no comparable ratio and are excluded from the median. Fluxes are scaled to 100 &middot; v/v_glucose. The figure and the largest errors with reaction names are in [anaerobic_flux_predictions.md](anaerobic_flux_predictions.md).
+90 measurements, of which 11 have no comparable ratio and are excluded from the median. Fluxes are scaled to 100 &middot; v/v_glucose. The figure and the largest errors with reaction names are in [anaerobic_flux_predictions.md](anaerobic_flux_predictions.md).
 
 | Reaction | Measured | Predicted | Fold error |
 |---|---:|---:|---:|
@@ -19,53 +19,53 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_0113 | 3.188 | 0 | no flux predicted |
 | r_0252 | 2.224 | 0 | no flux predicted |
 | r_0451 | 0.7413 | 0 | no flux predicted |
+| r_0658 | 3 | 0 | no flux predicted |
 | r_0658 | 1.705 | 0 | no flux predicted |
 | r_1040 | 1.038 | 0 | no flux predicted |
 | r_1634 | 0 | 0 | no flux predicted |
 | r_1634 | 2.1 | 0 | no flux predicted |
 | r_1634 | 2.298 | 0 | no flux predicted |
 | r_0173 | 5.486 | 1.162 | 4.720 |
-| r_0917 | 0.5189 | 1.44 | 2.775 |
-| r_1049 | 5.6 | 2.204 | 2.541 |
+| r_0917 | 0.5189 | 1.438 | 2.770 |
+| r_1049 | 5.6 | 2.203 | 2.542 |
 | r_2034 | 8 | 3.365 | 2.378 |
-| r_0658 | 3 | 1.273 | 2.357 |
-| r_2034 | 1.483 | 3.461 | 2.335 |
+| r_2034 | 1.483 | 3.462 | 2.335 |
 | r_1049 | 1 | 2.128 | 2.128 |
 | r_0173 | 2.4 | 1.17 | 2.052 |
 | r_0713 | 0.6672 | 1.192 | 1.786 |
 | r_0173 | 2 | 1.13 | 1.770 |
-| r_0466 | 11.4 | 6.63 | 1.719 |
+| r_0466 | 11.4 | 6.628 | 1.720 |
 | r_0300 | 3 | 1.816 | 1.652 |
-| r_2056 | 0.45 | 0.2959 | 1.521 |
-| r_0502 | 0.5189 | 0.7745 | 1.493 |
-| r_2056 | 0.45 | 0.3049 | 1.476 |
+| r_2056 | 0.45 | 0.296 | 1.520 |
+| r_0502 | 0.5189 | 0.7728 | 1.489 |
+| r_2056 | 0.45 | 0.305 | 1.476 |
 | r_2111 | 2.247 | 1.647 | 1.364 |
-| r_0984 | 2.817 | 3.842 | 1.364 |
-| r_0958 | 4.2 | 5.642 | 1.343 |
-| r_0466 | 5.041 | 6.587 | 1.307 |
-| r_4783 | 2.372 | 3.059 | 1.290 |
-| r_0466 | 5 | 6.403 | 1.281 |
-| r_0982 | 2.224 | 2.743 | 1.233 |
+| r_0984 | 2.817 | 3.841 | 1.363 |
+| r_0958 | 4.2 | 5.643 | 1.343 |
+| r_0466 | 5.041 | 6.586 | 1.307 |
+| r_4783 | 2.372 | 3.06 | 1.290 |
+| r_0466 | 5 | 6.402 | 1.280 |
+| r_0982 | 2.224 | 2.742 | 1.233 |
 | r_0489 | 22.09 | 18.83 | 1.173 |
 | r_0491 | 22.16 | 18.95 | 1.170 |
-| r_1808 | 21.8 | 19.03 | 1.145 |
+| r_1808 | 21.8 | 19.03 | 1.146 |
 | r_4783 | 3.4 | 3.079 | 1.104 |
 | r_0300 | 1.705 | 1.868 | 1.096 |
 | r_2111 | 1.804 | 1.654 | 1.091 |
-| r_0958 | 5 | 5.449 | 1.090 |
-| r_0958 | 5 | 5.449 | 1.090 |
+| r_0958 | 5 | 5.45 | 1.090 |
+| r_0958 | 5 | 5.45 | 1.090 |
 | r_2111 | 1.791 | 1.645 | 1.089 |
 | r_2111 | 1.768 | 1.628 | 1.086 |
 | r_0489 | 17 | 18.31 | 1.077 |
 | r_2111 | 1.7 | 1.58 | 1.076 |
 | r_1761 | 147 | 157.6 | 1.072 |
-| r_0467 | 84.7 | 90.69 | 1.071 |
+| r_0467 | 84.7 | 90.7 | 1.071 |
 | r_0959 | 148.5 | 158.7 | 1.069 |
-| r_1808 | 17.8 | 18.96 | 1.065 |
+| r_1808 | 17.8 | 18.95 | 1.065 |
 | r_1672 | 156.6 | 166.8 | 1.065 |
 | r_1048 | 2 | 2.128 | 1.064 |
 | r_1761 | 149.1 | 157.8 | 1.059 |
-| r_1808 | 17.2 | 18.19 | 1.057 |
+| r_1808 | 17.2 | 18.18 | 1.057 |
 | r_1761 | 148.2 | 156.1 | 1.053 |
 | r_2115 | 147 | 154.6 | 1.052 |
 | r_1761 | 148.8 | 156.6 | 1.052 |
@@ -79,7 +79,7 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 | r_0467 | 88 | 91.01 | 1.034 |
 | r_2056 | 0.3 | 0.3097 | 1.032 |
 | r_1672 | 163.2 | 168.3 | 1.031 |
-| r_1808 | 18.2 | 18.74 | 1.030 |
+| r_1808 | 18.2 | 18.74 | 1.029 |
 | r_0450 | 91 | 93.59 | 1.028 |
 | r_2056 | 0.3 | 0.3085 | 1.028 |
 | r_2056 | 0.3 | 0.3081 | 1.027 |
@@ -109,9 +109,9 @@ Per-condition measured against predicted growth is in [growth.md](growth.md), re
 
 | Exchange | Measured | Predicted | Relative error |
 |---|---:|---:|---:|
-| glycerol exchange | 4.5 +/- 0.4 | 4.3797 | -0.027 |
-| ethanol exchange | 31 +/- 2 | 35.8458 | +0.156 |
-| carbon dioxide exchange | 38 +/- 10 | 38.3606 | +0.009 |
+| glycerol exchange | 4.5 +/- 0.4 | 4.3791 | -0.027 |
+| ethanol exchange | 31 +/- 2 | 35.8465 | +0.156 |
+| carbon dioxide exchange | 38 +/- 10 | 38.3609 | +0.009 |
 | biomass pseudoreaction | 0.36 +/- 0.02 | 0.3806 | +0.057 |
 
 ## Ammonium per ATPase

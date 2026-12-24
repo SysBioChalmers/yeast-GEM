@@ -68,7 +68,7 @@ To use the model in your own simulations, **any software** that accepts SBML L3V
 
 The functions of this repository load and save `model/yeast-GEM.yml`, apply environments and support curation. They need:
 
-* MATLAB: [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html) version 3.0.0b4 or later, a pre-release until RAVEN 3.0.0 is released. Run `setupYeastGEM` in the root folder of the repository to add the yeast-GEM functions to the MATLAB path (`setupYeastGEM(true)` keeps the path for later sessions).
+* MATLAB: [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html) version 3.0.0 or later. Run `setupYeastGEM` in the root folder of the repository to add the yeast-GEM functions to the MATLAB path (`setupYeastGEM(true)` keeps the path for later sessions).
 * Python: the `yeastgem` package in `code/python/`, which is built on cobrapy and [raven-toolbox](https://raven-docs.readthedocs.io/en/latest/installation/python.html). See [code/python/README.md](code/python/README.md) for the API map.
   ```bash
   pip install -e code/python/

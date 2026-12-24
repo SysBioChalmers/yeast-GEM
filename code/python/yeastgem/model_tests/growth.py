@@ -109,7 +109,7 @@ def _simulate_chemostat(
         scale_biomass(model, yeast_biomass_config(), "protein", 0.28)
         # RNA decreased by the same ~40%, balanced into carbohydrate.
         scale_biomass(
-            model, yeast_biomass_config(), "RNA", 0.0329, balance_out="carbohydrate"
+            model, yeast_biomass_config(), "RNA", 0.0368, balance_out="carbohydrate"
         )
         # Derepress glutamate synthase + glycine cleavage system.
         for rxn_id in _N_DEREPRESS_UB_RXNS:

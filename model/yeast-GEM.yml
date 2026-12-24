@@ -22186,7 +22186,7 @@
       - pubmed: "387737"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0013
     - name: 2,3-diketo-5-methylthio-1-phosphopentane degradation reaction
@@ -23011,7 +23011,7 @@
       - pubmed: "17412958"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "model.S(601,56) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "model.S(601,56) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0074
     - name: 4PP-IP5 pyrophosphorylation to 4,5-PP2-IP4
@@ -23352,7 +23352,7 @@
       - pubmed: "17412958"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "model.S(601,75) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "model.S(601,75) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0093
     - name: 6PP-IP5 pyrophosphorylation to 5,6-PP2-IP4
@@ -23898,7 +23898,7 @@
       - s_2821: -1.0
       - s_3441: -1.0
       - s_3442: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCR048W or YNR019W
     - subsystem:
@@ -23907,7 +23907,7 @@
       - pubmed: "10672016"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "reversible; the irreversible direction set in PR #228 is reverted, the computed standard free energy change is -3.61 kcal/mol"
   - !!omap
     - id: r_0128
     - name: acyl-CoA:sterol acyltransferase (oleoyl-CoA:fecosterol), ER membrane
@@ -23933,7 +23933,7 @@
       - s_2821: -1.0
       - s_3438: -1.0
       - s_3439: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCR048W
     - subsystem:
@@ -23942,7 +23942,7 @@
       - pubmed: "10672016"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "reversible; the irreversible direction set in PR #228 is reverted, the computed standard free energy change is -3.61 kcal/mol"
   - !!omap
     - id: r_0130
     - name: acyl-CoA:sterol acyltransferase (oleoyl-CoA:zymosterol), ER membrane
@@ -25914,7 +25914,7 @@
       - pubmed: "1763050"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "model.S(601,221) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "model.S(601,221) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0250
     - name: carbamoyl-phosphate synthase (glutamine-hydrolysing)
@@ -27050,7 +27050,7 @@
       - pubmed: "10508108"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "model.S(601,283) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "model.S(601,283) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0320
     - name: D-arabinose 1-dehydrogenase (NAD)
@@ -28708,7 +28708,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0484
     - name: glutathione peroxidase, mitochondria
@@ -28726,7 +28726,7 @@
       - pubmed: "12138088"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0485
     - name: glutathione synthetase
@@ -32940,7 +32940,7 @@
       - pubmed: "9867860"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "alternative MetaNetX ID MNXR124394 (PR #220) | rxnDirection curated (PR #227)"
+    - notes: "alternative MetaNetX ID MNXR124394 (PR #220) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0761
     - name: N-acteylglutamate synthase
@@ -34972,7 +34972,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0956
     - name: pyridoxine oxidase
@@ -35514,7 +35514,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0988
     - name: saccharopine dehydrogenase (NAD, L-lysine forming)
@@ -47068,7 +47068,7 @@
       - pubmed: "22345606"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "MetaNetX ID curated (PR #220) | rxnDirection curated (PR #227)"
+    - notes: "MetaNetX ID curated (PR #220) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_2174
     - name: B-hydroxyacyl-CoA dehydratase (trans-hexacos-2-enoyl-CoA)
@@ -79853,7 +79853,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4154
     - name: Probable diacetyl reductase [(R)-acetoin forming] 2 (EC 1.1.1.303)
@@ -80462,7 +80462,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4191
     - name: 2-Deoxy-D-glucose 6-phosphate phosphohydrolase
@@ -80922,7 +80922,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4224
     - name: Sodium transport ATPase 5 (EC 3.6.3.7)
@@ -80993,7 +80993,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4230
     - name: Probable amidase (EC 3.5.1.4)
@@ -81243,7 +81243,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4249
     - name: O3-acetyl-L-serine:hydrogen-sulfide 2-amino-2-carboxyethyltransferase; O3-acetyl-L-serine acetate-lyase (adding hydrogen sulfide)
@@ -81487,7 +81487,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4271
     - name: Endoplasmic reticulum mannosyl-oligosaccharide 1,2-alpha-mannosidase (EC 3.2.1.113) (ER alpha-1,2-mannosidase) (Man(9)-alpha-mannosidase)
@@ -81561,7 +81561,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4275
     - name: Fe(II):NADP+ oxidoreductase
@@ -81615,7 +81615,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | model.S(608,3642) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | model.S(608,3642) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4282
     - name: ATP:D-fructose-6-phosphate 2-phosphotransferase
@@ -81852,7 +81852,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4297
     - name: 4-Trimethylammoniobutanal:NAD+ 1-oxidoreductase; 4-Trimethylammoniobutanal:NAD+ oxidoreductase

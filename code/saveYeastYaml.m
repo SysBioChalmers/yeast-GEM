@@ -81,11 +81,7 @@ if ~isempty(formats)
     tempFile = fullfile(scriptFolder,'tempModel.xml');
     cleanup = onCleanup(@() deleteTempFile(tempFile));
     exportModel(stripDeltaG(model),tempFile,false,false,true);
-    try
-        [~,~,errors] = evalc('TranslateSBML_RAVEN(tempFile,1,0)');
-    catch
-        [~,~,errors] = evalc('TranslateSBML(tempFile,1,0)');
-    end
+    [~,~,errors] = evalc('raven_sbml.TranslateSBML(tempFile,1,0)');
     if any(strcmp({errors.severity},'Error'))
         error('Model should be a valid SBML structure. Please fix all errors before saving.')
     end
