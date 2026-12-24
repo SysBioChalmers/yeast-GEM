@@ -78,7 +78,7 @@ Growth rate: 0.0828 h-1
 - New to these models: [What is a genome-scale model?](https://raven-docs.readthedocs.io/en/latest/guide/genome-scale-models.html) (RAVEN documentation)
 - Load the SBML file: [Use the SBML file](guide/getting-started.md#use-the-sbml-file)
 - Look up a reaction, metabolite or gene: [Find an identifier](model/content.md#find-an-identifier), or [Metabolic Atlas](https://metabolicatlas.org/explore/Yeast-GEM) in the browser
-- Simulate a condition: [Simulate growth](guide/getting-started.md#simulate-growth), [Use measured rates](guide/getting-started.md#use-measured-rates) and [Environments](model/index.md#environments)
+- Simulate a condition: [Simulate growth](guide/getting-started.md#simulate-growth), [Change the carbon source](guide/simulating.md#change-the-carbon-source), [Use measured rates](guide/simulating.md#use-measured-rates), [Simulate a laboratory strain](guide/simulating.md#simulate-a-laboratory-strain) and [Environments](model/index.md#environments)
 - Decide whether the model suits a study: [What the model does not cover](model/index.md#what-the-model-does-not-cover) and [Validation](model/index.md#validation)
 - Continue from an earlier version: [Coming from an earlier version](model/releases.md#coming-from-an-earlier-version)
 - Use enzyme constraints or related models: [Ecosystem](ecosystem.md)
@@ -98,7 +98,8 @@ Mention the precise version that was used. The references to cite for earlier ye
 
 model/index
 guide/getting-started
+Simulating <guide/simulating>
 guide/functions
-guide/curating
+Curating <guide/curating>
 ecosystem
 ```

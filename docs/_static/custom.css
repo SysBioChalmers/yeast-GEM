@@ -28,6 +28,12 @@ html[data-theme="dark"] {
   text-underline-offset: 2px;
 }
 
+/* ===== Text width ====================================================== */
+/* Running text keeps a readable line length. Tables and code blocks use the
+   width of the column. */
+.bd-article :is(p, ul, ol, blockquote) { max-width: 46rem; }
+.bd-article :is(table, .site-hero) :is(p, ul, ol) { max-width: none; }
+
 /* ===== Home page title ================================================
    The page keeps a real H1 for the document structure, search engines and
    screen readers. The logo beneath it carries the visible title. Sphinx

@@ -150,6 +150,8 @@ html_sidebars = {
 }
 
 html_theme_options = {
+    # All pages of the top level are in the header, without a "More" list.
+    "header_links_before_dropdown": 6,
     "show_nav_level": 1,
     "navigation_depth": 4,
     # Only the active path expands.

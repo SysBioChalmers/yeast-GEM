@@ -5,7 +5,7 @@
   - The sterol acyltransferase reactions of oleoyl-CoA with ergosterol (`r_0127`) and with lanosterol (`r_0129`) are reversible, as the other eight sterol acyltransferase reactions are; the note "rxnDirection curated (PR #227)" on 20 reactions cites PR #228. (PR #448)
 - Documentation:
   - Correct the descriptions of the environments, the blocked reactions and the location of the model statistics on the website. (PR #459)
-  - The website starts from the SBML file, and describes how to find an identifier, how to simulate measured uptake rates, what the model does not cover and what changed since earlier versions. (PR #459)
+  - The website starts from the SBML file, and describes how to find an identifier, how to simulate another carbon source, measured uptake rates and a laboratory strain, what the model does not cover and what changed since earlier versions. (PR #459)
   - The header of the website shows `develop` for builds of the development version (was: the latest release). (PR #459)
 - Chore:
   - `data/deprecatedIdentifiers` lists the 122 reactions and 80 metabolites that were removed since release 8.0.0, with the last release, the reason and the replacement (was: 1 reaction). (PR #459)

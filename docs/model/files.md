@@ -20,7 +20,7 @@ The exported formats are tracked on the `main` branch, and are in the source arc
 
 ## Free energy estimates
 
-Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `model_metDeltaG.tsv`. They are group-contribution estimates and are not part of the YAML file. The functions `loadDeltaG` (RAVEN) and `load_delta_g` (raven-toolbox) add them to a loaded model.
+Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `model_metDeltaG.tsv`. They are group-contribution estimates and are not part of the YAML file. The functions `loadDeltaG` (RAVEN) and `load_delta_g` (raven-toolbox) add them to a loaded model. The value 10000000 marks an entity without an estimate. The functions load it as a number, so remove these entities before a calculation.
 
 ## Other data
 

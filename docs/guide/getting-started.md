@@ -200,53 +200,6 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 :::
 ::::
 
-## Use measured rates
-
-For an aerobic culture, both the glucose uptake (`r_1714`) and the oxygen uptake (`r_1992`) are set. Rates are in mmol/gDW/h, and uptake is negative. The example uses a chemostat with a dilution rate of 0.35 1/h, from {repo}`chemostatData_Tobias2013.tsv <data/physiology/chemostatData_Tobias2013.tsv>`. It prints the growth rate and the ethanol production (`r_1761`), first with only the glucose uptake set, then with both set.
-
-::::{tab-set}
-:::{tab-item} Ⓜ️ MATLAB
-:sync: matlab
-
-<!-- run-examples: skip -->
-```matlab
-chemostat = setParam(model, 'lb', 'r_1714', -7.89);
-sol = solveLP(chemostat);
-fprintf('%.3f %.2f\n', sol.f, sol.x(getIndexes(chemostat, 'r_1761', 'rxns')));
-
-chemostat = setParam(chemostat, 'lb', 'r_1992', -6.5);
-sol = solveLP(chemostat);
-fprintf('%.3f %.2f\n', sol.f, sol.x(getIndexes(chemostat, 'r_1761', 'rxns')));
-```
-
-```text
-0.675 0.00
-0.342 8.66
-```
-:::
-:::{tab-item} 🐍 Python
-:sync: python
-
-```python
-with model:
-    model.reactions.r_1714.lower_bound = -7.89
-    sol = model.optimize()
-    print(f"{sol.objective_value:.3f} {sol.fluxes['r_1761']:.2f}")
-
-    model.reactions.r_1992.lower_bound = -6.5
-    sol = model.optimize()
-    print(f"{sol.objective_value:.3f} {sol.fluxes['r_1761']:.2f}")
-```
-
-```text
-0.675 0.00
-0.342 8.66
-```
-:::
-::::
-
-With only the glucose uptake set, the model respires all glucose, grows almost twice as fast as the culture and produces no ethanol. The default medium does not limit the oxygen uptake, and the model has no limit on the capacity of respiration, so it does not predict at which growth rate ethanol formation starts. The measured oxygen uptake sets this limit. [ecYeastGEM](../ecosystem.md#ecyeastgem) limits the enzymes of respiration instead.
-
 ## Troubleshooting
 
 | Problem | Possible reason | Solution |
@@ -259,6 +212,7 @@ With only the glucose uptake set, the model respires all glucose, grows almost t
 
 ## See also
 
+- [Simulating conditions](simulating.md): exchange reactions, another carbon source, measured rates and a laboratory strain.
 - [Model content](../model/content.md): identifiers and compartments.
 - [Files and formats](../model/files.md): the files that the loaders read.
 - [Environments](../model/index.md#environments): the environment files.

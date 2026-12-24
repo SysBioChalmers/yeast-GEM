@@ -24,7 +24,7 @@ An introduction to the yeast-GEM model and to the MATLAB and Python tools of thi
 
 ## 4. Site structure
 
-Home; Installation; The model (overview with environments and validation, content, files, releases); Getting started; Curating the model; Ecosystem. The site stays lean: a page is added only when its content does not fit an existing one. The citations are on the home page and, with the earlier publications, on the releases page.
+Home; The model (overview with environments and validation, content, files, releases); Getting started; Simulating conditions; Functions; Curating the model; Ecosystem. The site stays lean: a page is added only when its content does not fit an existing one. The citations are on the home page and, with the earlier publications, on the releases page.
 
 ## 5. Conventions
 
@@ -71,4 +71,6 @@ Home; Installation; The model (overview with environments and validation, conten
 - 2026-12-24: Getting started begins with the SBML file, which needs no set-up. The quick start of the home page uses it as well. `develop` holds no SBML file, so the examples workflow builds it (`scripts/build_example_data.py`).
 - 2026-12-24: the environments table states the purpose and the effect of an environment and links to its file for the reactions.
 - 2026-12-24: a section "Coming from an earlier version" on the releases page revises the decision of 2026-12-05 against an upgrade page: it is a section, and the details are in `data/deprecatedIdentifiers`.
-- 2026-12-24: a section "What the model does not cover" follows Validation, and Getting started shows a simulation with measured uptake rates.
+- 2026-12-24: a section "What the model does not cover" follows Validation, and Simulating conditions shows a simulation with measured uptake rates.
+- 2026-12-24: the page Simulating conditions (`guide/simulating.md`) holds the exchange reactions, the change of carbon source, the measured rates and the laboratory strain, because Getting started would have eleven sections with them.
+- 2026-12-24: running text is limited to 46 rem; tables and code keep the width of the column.
