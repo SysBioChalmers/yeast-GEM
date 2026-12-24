@@ -2,7 +2,7 @@
 
 Python counterpart to the MATLAB code under [../](..). Builds on
 [cobrapy](https://github.com/opencobra/cobrapy) and
-[raven-toolbox](https://github.com/SysBioChalmers/raven-toolbox) — the
+[raven-toolbox](https://github.com/CompMetEng/raven-toolbox) — the
 latter hosts the generic GEM utilities (model diffing, SBO term
 assignment, biomass / curation engines) that `yeastgem` configures with
 the yeast-specific data files under [../../data/](../../data/).
@@ -14,8 +14,8 @@ pip install -e code/python/[dev]
 ```
 
 The generic, organism-agnostic helpers live in
-[raven-toolbox](https://github.com/SysBioChalmers/raven-python), which
-is resolved from PyPI via the `raven-toolbox>=0.4.0` constraint in
+[raven-toolbox](https://github.com/CompMetEng/raven-toolbox), which
+is resolved from PyPI via the `raven-toolbox[excel]>=3.0.0` constraint in
 [pyproject.toml](pyproject.toml).
 
 ## Quick start
@@ -24,7 +24,7 @@ is resolved from PyPI via the `raven-toolbox>=0.4.0` constraint in
 from yeastgem import load_yeast_yaml, save_yeast_yaml
 
 model = load_yeast_yaml()
-print(model.optimize().objective_value)        # → ~0.081 / h on the default media
+print(model.optimize().objective_value)        # → ~0.083 / h on the default media
 
 # Make some changes …
 save_yeast_yaml(model)                          # routine curation save
@@ -59,7 +59,7 @@ code/python/
     conditions.py          # apply(model, name)
     biomass.py             # BiomassConfig of yeast-GEM, degree of reduction
     model_tests/           # Tier-3 benchmarks (growth, essential genes, …)
-  tests/                   # pytest suite (65 tests across the package)
+  tests/                   # pytest suite
     reference/             # MATLAB-produced fixtures (environments)
   pyproject.toml
 ```
@@ -80,13 +80,12 @@ ruff check code/python
 
 The CI workflow under
 [`.github/workflows/python.yml`](../../.github/workflows/python.yml)
-runs the same checks across Python 3.10 / 3.11 / 3.12, plus two
-cross-language parity gates (level-1 SBML round-trip vs the committed
-model, level-2 metric parity vs the committed reference values).
+runs the same checks across Python 3.11 / 3.12, plus an SBML round trip
+that has to return an equal model.
 
 ## Where work happens
 
 Code under [`yeastgem/`](yeastgem/) is *only* yeast-specific
 configuration and orchestration. Anything generic — model diff,
 biomass scaling, curation, annotation — lives in
-[raven-toolbox](https://github.com/SysBioChalmers/raven-toolbox).
+[raven-toolbox](https://github.com/CompMetEng/raven-toolbox).

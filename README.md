@@ -64,10 +64,9 @@ The functions of this repository load and save `model/yeast-GEM.yml`, apply envi
 * Python: the `yeastgem` package in `code/python/`, which is built on cobrapy and [raven-toolbox](https://raven-docs.readthedocs.io/en/latest/installation/python.html). See [code/python/README.md](code/python/README.md) for the API map.
   ```bash
   pip install -e code/python/
-  touch .env # create a .env file for locating the root
   ```
 
-The standalone functions in [code/](https://github.com/SysBioChalmers/yeast-GEM/tree/main/code) (`code/io.py` and its neighbours) predate `yeastgem` and are being phased out. If you still need them, run `pip install -r code/requirements/requirements.txt`.
+The standalone functions in [code/](https://github.com/SysBioChalmers/yeast-GEM/tree/main/code) (`code/io.py`) predate `yeastgem` and are being phased out. If you still need them, run `pip install -r code/requirements/requirements.txt`.
 
 MEMOTE scores are reported automatically: a fast score on every pull request, and the full suite at release, published [here](https://sysbiochalmers.github.io/yeast-GEM/release_report.html). To run MEMOTE locally instead, see [`memote_snapshot.py`](code/python/tests/ci/memote_snapshot.py) or run `memote` directly.
 
