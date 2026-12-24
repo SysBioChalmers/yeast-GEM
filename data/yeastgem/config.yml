@@ -53,6 +53,12 @@ biomass_components:
   - { name: ion,            mass_strategy: mw }
   - { name: cofactor,       mass_strategy: mw }
 
+# Molar masses (g/mol) of metabolites whose stoichiometry in a 'grams' component is in mmol/gDW:
+# ergosterol has no chain-specific species and enters the lipid backbone pseudoreaction as a
+# metabolite, while the lipid backbones enter in g/gDW. The mass is that of the formula C28H44O.
+metabolite_mass:
+  - { id: s_0666, mass: 396.65 }   # ergosterol
+
 # Metabolite NAMES scaled by GAM in the biomass pseudoreaction. Matching is
 # by `metNames`.
 gam_cofactors:

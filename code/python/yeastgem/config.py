@@ -1,7 +1,7 @@
 """Load the yeast-GEM biomass layout from data/yeastgem/config.yml."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -36,6 +36,7 @@ class YeastConfig:
     pseudoreaction_names: dict[str, str]
     gam_cofactors: list[str]
     biomass_components: tuple[BiomassComponentConfig, ...]
+    metabolite_mass: dict[str, float] = field(default_factory=dict)  # metabolite id -> g/mol
 
 
 def load_config(path: Path | str | None = None) -> YeastConfig:
@@ -63,4 +64,5 @@ def load_config(path: Path | str | None = None) -> YeastConfig:
         pseudoreaction_names=dict(data["pseudoreaction_names"]),
         gam_cofactors=list(data["gam_cofactors"]),
         biomass_components=components,
+        metabolite_mass={m["id"]: float(m["mass"]) for m in data.get("metabolite_mass", [])},
     )

@@ -3,6 +3,7 @@
 ### Unreleased:
 - Fixes:
   - The sterol acyltransferase reactions of oleoyl-CoA with ergosterol (`r_0127`) and with lanosterol (`r_0129`) are reversible, as the other eight sterol acyltransferase reactions are; the note "rxnDirection curated (PR #227)" on 20 reactions cites PR #228. (PR #448)
+  - The biomass config lists the molar mass of ergosterol, so that the mass fractions count it in g/gDW: the lipid fraction is 0.0713 instead of 0.0873 g/gDW and the biomass total 0.9908 instead of 1.0068 g/gDW. (PR #454)
 
 ### yeast 9.1.2:
 - Features:

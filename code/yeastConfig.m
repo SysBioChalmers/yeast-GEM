@@ -19,6 +19,8 @@ function cfg = yeastConfig()
 %                             pseudoreaction_name, mass_strategy and, where
 %                             config.yml has them, metabolite_name and
 %                             scale_with)
+%             metabolite_mass cell array of structs (id, mass in g/mol) for
+%                             metabolites in mmol/gDW among the lipid backbones
 %             gam_cofactors   names of the metabolites that carry the GAM,
 %                             for setGAM
 %
@@ -50,6 +52,13 @@ for i = 1:numel(ids.biomass_components)
     end
     if isfield(comp,'scale_with')
         cfg.components{i}.scale_with = comp.scale_with;
+    end
+end
+cfg.metabolite_mass = cell(0,1);
+if isfield(ids,'metabolite_mass')
+    given = ids.metabolite_mass;
+    for i = 1:numel(given)
+        cfg.metabolite_mass{i,1} = struct('id',given{i}.id,'mass',given{i}.mass);
     end
 end
 cached = cfg;

@@ -41,6 +41,7 @@ def yeast_biomass_config() -> BiomassConfig:
         biomass_rxn=ids.biomass_rxn,
         proton_met=ids.proton_met,
         components=components,
+        metabolite_mass=ids.metabolite_mass,
     )
 
 
