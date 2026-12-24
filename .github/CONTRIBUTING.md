@@ -35,7 +35,7 @@ Check that a similar [issue](https://github.com/SysBioChalmers/yeast-GEM/issues)
 
 ## Setting up
 
-1. Set up the functions as described in [Getting started](../docs/guide/getting-started.md#set-up): RAVEN 3 for MATLAB, or the `yeastgem` package for Python.
+1. Set up the functions as described in [Getting started](../docs/guide/getting-started.md#set-up-the-functions): RAVEN 3 for MATLAB, or the `yeastgem` package for Python.
 2. Fork the repository on GitHub and clone your fork:
    ```
    git clone https://github.com/<your GitHub name>/yeast-GEM.git

@@ -55,7 +55,7 @@ Merge a contribution when it has an approving review from a member with write ac
 - The `yeastgem` package declares its dependencies in `code/python/pyproject.toml`.
 - The older Python code in `code` and the MEMOTE workflows install `code/requirements/requirements.txt`, compiled from `requirements.in` with [pip-tools](https://github.com/jazzband/pip-tools): edit `requirements.in`, then run `pip-compile requirements.in` in `code/requirements`.
 - The documentation site installs `docs/requirements.txt`.
-- The release writes the model files with `raven-toolbox`, in the version that `code/python/pyproject.toml` requires. The MATLAB code needs RAVEN 3; [Getting started](../docs/guide/getting-started.md#set-up) and the [README](../README.md#installation--usage) name its version.
+- The release writes the model files with `raven-toolbox`, in the version that `code/python/pyproject.toml` requires. The MATLAB code needs RAVEN 3; [Getting started](../docs/guide/getting-started.md#set-up-the-functions) and the [README](../README.md#installation--usage) name its version.
 
 Update dependencies on a separate branch, and check the results of `model-qc.yml` before merging.
 
@@ -69,7 +69,7 @@ Make a release when `develop` has substantial new work, as a rule of thumb after
 
 The workflow [`release.yml`](workflows/release.yml) makes the release; the administrator starts it and reviews what it produces. The release notes come from `history.md`.
 
-1. Read the `### Unreleased:` section of `history.md` on `develop`. If it misses a change or describes one unclearly, correct it in a pull request into `develop`.
+1. Read the `### Unreleased:` section of `history.md` on `develop`. If it misses a change or describes one unclearly, correct it in a pull request into `develop`. Also start the workflow [`examples.yml`](workflows/examples.yml) on `develop`. If it fails because a change of the model altered a printed number, refresh the pages in the same pull request: install the package with `pip install -e code/python pyyaml`, run `python docs/scripts/build_example_data.py` and `python docs/scripts/run_examples.py --language python --update`, and correct the same numbers in the MATLAB tabs by hand.
 2. Start the [release workflow](https://github.com/SysBioChalmers/yeast-GEM/actions/workflows/release.yml) with "Run workflow". Choose **Use workflow from: develop**, so that the workflow of the code being released runs, and give the new version `X.Y.Z`. To release an earlier state of `develop`, give its commit under "Commit of develop to release"; the commit has to be on `develop`, and later commits stay out of the release (add their `history.md` lines to `### Unreleased:` on `develop` afterwards). The workflow:
    - checks that `X.Y.Z` is one step up from the current version and that `history.md` has entries for it, and creates `release/X.Y.Z` from `develop`, or from the given commit;
    - renames the heading `### Unreleased:` to `### yeast X.Y.Z:`, sets the version and date in `model/yeast-GEM.yml`, runs the model tests, and updates `README.md` and `data/testResults`;

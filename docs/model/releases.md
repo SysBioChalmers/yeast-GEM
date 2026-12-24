@@ -18,6 +18,17 @@ Cite the publication of the major version that was used. The most recent is firs
 
 Cite the publication and the version that was used, for example: "The yeast consensus genome-scale model (Zhang et al. 2024), version X.Y.Z, was used." Every release is archived on [Zenodo](https://zenodo.org/records/1494182), and the record of a release gives the citation details of that version.
 
+## Coming from an earlier version
+
+A reaction or metabolite keeps its identifier between releases, and a retired identifier is not used again. The following changes affect scripts and results from an earlier release:
+
+- **Removed reactions and metabolites:** {repo}`deprecatedReactions.tsv <data/deprecatedIdentifiers/deprecatedReactions.tsv>` and {repo}`deprecatedMetabolites.tsv <data/deprecatedIdentifiers/deprecatedMetabolites.tsv>` list those removed since release 8.0.0, with the last release that holds them, the reason and, where there is one, the replacement. Most were removed in 8.1.0 (lumped lipid species) and in 9.1.0 (generic reactions and protein modifications). Removed genes are not listed.
+- **Lipids:** release 8.1.0 replaced the lumped lipid species by lipid backbones and chains. Lipid metabolites such as `s_1346` (phosphatidylcholine) are the backbone since then, with another formula.
+- **Metabolite identifiers in the SBML file:** they include the compartment up to release 8.5.0, for example `s_0001[ce]`. From release 8.6.0, RAVEN and cobrapy read them as `s_0001`.
+- **Default bounds:** release 9.1.0 blocks the carnitine shuttle, glutamate synthase and glycine cleavage, and release 9.1.2 blocks the proton leaks, see [Reactions that are blocked by default](content.md#reactions-that-are-blocked-by-default). Release 9.1.0 also limited 89 proton symport and antiport reactions to import, and release 9.1.2 restored their bounds.
+
+The [release notes](#release-notes) list all changes.
+
 ## Branches
 
 | Branch | Content |

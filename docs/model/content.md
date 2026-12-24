@@ -16,13 +16,16 @@ Each metabolite exists once per compartment, so one compound has several `s_` id
 
 ## Find an identifier
 
-The examples search a loaded model, from the SBML file or from the functions of the repository. The first search finds a metabolite by name and compartment, the second a reaction by its BiGG identifier, and the last one a gene by its standard name.
+The examples load the model with the functions of the repository, see [Set up the functions](../guide/getting-started.md#set-up-the-functions). The searches also work on a model from the SBML file, except the gene search in Python. The first search finds a metabolite by name and compartment, the second a reaction by its BiGG identifier, and the last one a gene by its standard name.
 
 ::::{tab-set}
 :::{tab-item} Ⓜ️ MATLAB
 :sync: matlab
 
+<!-- run-examples: skip -->
 ```matlab
+model = loadYeastYaml();
+
 disp(model.mets(getIndexes(model, 'ethanol[e]', 'metcomps')))
 
 bigg = extractMiriam(model.rxnMiriams, 'bigg.reaction');
@@ -41,6 +44,10 @@ disp(model.genes(strcmp(model.geneShortNames, 'ADH1')))
 :sync: python
 
 ```python
+from yeastgem import load_yeast_yaml
+
+model = load_yeast_yaml()
+
 print([m.id for m in model.metabolites if m.name == "ethanol" and m.compartment == "e"])
 
 print([r.id for r in model.reactions if r.annotation.get("bigg.reaction") == "PGI"])
@@ -54,7 +61,7 @@ print([g.id for g in model.genes if g.name == "ADH1"])
 ['YOL086C']
 ```
 
-The gene search needs a model from `load_yeast_yaml`. The standard gene names are empty when cobrapy reads the SBML file; the *Saccharomyces* Genome Database gives the systematic name.
+The standard gene names are empty when cobrapy reads the SBML file; the *Saccharomyces* Genome Database gives the systematic name.
 :::
 ::::
 

@@ -31,7 +31,7 @@ Estimates of Gibbs free energy are in `data/databases/model_rxnDeltaG.tsv` and `
 | `data/essentialGenes` | Lists of essential and verified genes from the yeast deletion collection |
 | `data/databases` | Database dictionaries and the free energy tables |
 | `data/testResults` | Results of the quality checks and the validation |
-| `data/deprecatedIdentifiers` | Retired reaction and metabolite identifiers |
+| `data/deprecatedIdentifiers` | Retired reaction and metabolite identifiers since release 8.0.0, with the reason and the replacement |
 | `data/annotation` | Report on the consistency of the cross-references |
 | `data/modelCuration` | Data files of past curation scripts |
 | `data/yeastgem` | `config.yml`, the identifiers and layouts of the biomass, GAM and NGAM that the functions read |

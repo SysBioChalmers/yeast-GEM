@@ -39,14 +39,15 @@ git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 
 ## Quick start
 
-The example loads the model and runs flux balance analysis (FBA) with the objective growth (`r_2111`) and glucose uptake limited to 1 mmol/gDW/h. It needs the repository and the set-up of the functions, which [Getting started](guide/getting-started.md#set-up-the-functions) describes. The SBML file loads [without the set-up](guide/getting-started.md#use-the-sbml-file).
+Download [yeast-GEM.xml](https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/main/model/yeast-GEM.xml) to the working folder. The example loads it with [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html) (MATLAB) or [cobrapy](https://cobrapy.readthedocs.io/) (Python), and runs flux balance analysis (FBA) with the objective growth (`r_2111`) and glucose uptake limited to 1 mmol/gDW/h.
 
 ::::{tab-set}
 :::{tab-item} Ⓜ️ MATLAB
 :sync: matlab
 
+<!-- run-examples: skip -->
 ```matlab
-model = loadYeastYaml();
+model = importModel('yeast-GEM.xml');
 sol = solveLP(model);
 fprintf('Growth rate: %.4f h-1\n', sol.f);
 ```
@@ -59,9 +60,9 @@ Growth rate: 0.0828 h-1
 :sync: python
 
 ```python
-from yeastgem import load_yeast_yaml
+from cobra.io import read_sbml_model
 
-model = load_yeast_yaml()
+model = read_sbml_model("yeast-GEM.xml")
 sol = model.optimize()
 print(f"Growth rate: {sol.objective_value:.4f} h-1")
 ```
@@ -77,9 +78,9 @@ Growth rate: 0.0828 h-1
 - New to these models: [What is a genome-scale model?](https://raven-docs.readthedocs.io/en/latest/guide/genome-scale-models.html) (RAVEN documentation)
 - Load the SBML file: [Use the SBML file](guide/getting-started.md#use-the-sbml-file)
 - Look up a reaction, metabolite or gene: [Find an identifier](model/content.md#find-an-identifier), or [Metabolic Atlas](https://metabolicatlas.org/explore/Yeast-GEM) in the browser
-- Simulate a condition: [Simulate growth](guide/getting-started.md#simulate-growth) and [Environments](model/index.md#environments)
-- Compare the predictions with experimental data: [Validation](model/index.md#validation)
-- Compare or cite versions: [Releases and versions](model/releases.md)
+- Simulate a condition: [Simulate growth](guide/getting-started.md#simulate-growth), [Use measured rates](guide/getting-started.md#use-measured-rates) and [Environments](model/index.md#environments)
+- Decide whether the model suits a study: [What the model does not cover](model/index.md#what-the-model-does-not-cover) and [Validation](model/index.md#validation)
+- Continue from an earlier version: [Coming from an earlier version](model/releases.md#coming-from-an-earlier-version)
 - Use enzyme constraints or related models: [Ecosystem](ecosystem.md)
 - Change the model: [Curating the model](guide/curating.md) and [Functions](guide/functions.md)
 - Report a problem or propose a change: [GitHub Issues](https://github.com/SysBioChalmers/yeast-GEM/issues)

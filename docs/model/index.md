@@ -79,6 +79,16 @@ The product rates compare the predicted rate of growth and of each fermentation 
 
 The checks are available as functions in both languages: `growth`, `essentialGenes` and `anaerobic_flux_predictions` in MATLAB, and `yeastgem.model_tests` in Python.
 
+## What the model does not cover
+
+| Question | What the model gives |
+| --- | --- |
+| What is the maximum growth rate? | The growth rate follows from the uptake rates that are set. The model has no kinetic limit on uptake or growth. |
+| At which growth rate does ethanol formation start? | The model needs an added constraint to form ethanol under aerobic conditions, for example a measured oxygen uptake, see [Use measured rates](../guide/getting-started.md#use-measured-rates), or enzyme constraints, see [ecYeastGEM](../ecosystem.md#ecyeastgem). |
+| What are the metabolite concentrations, and how are genes regulated? | Concentrations and regulation are not part of the model. An [environment](#environments) opens or blocks the reactions of a few regulated enzymes. |
+| Is a gene essential? | A prediction for one medium. The model keeps many essential genes viable, see [Gene essentiality](#gene-essentiality). |
+| Does the model describe other strains? | The genes and reactions are those of S288C. The auxotrophies and other mutations of a laboratory strain are set by the user. |
+
 ```{toctree}
 :hidden:
 
