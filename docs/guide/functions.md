@@ -2,7 +2,7 @@
 
 <!-- docs-site: concept-page -->
 
-The repository provides MATLAB functions in `code` and a Python package, `yeastgem`, in `code/python`. Both read the same data files, so a function pair gives the same result. Functions that RAVEN (MATLAB) or raven-toolbox (Python) implement are used directly, with the identifiers of yeast-GEM from `data/yeastgem/config.yml`; `yeastgem` has functions only for what is specific to yeast-GEM.
+The repository provides MATLAB functions in `code` and a Python package, `yeastgem`, in `code/python`. Both read the same data files, so a function pair gives the same result. Functions that RAVEN (MATLAB) or raven-toolbox (Python) implement are used directly, with the identifiers of yeast-GEM from `data/yeastgem/config.yml`; `yeastgem` has functions only for what is specific to yeast-GEM. [Find a function](https://raven-docs.readthedocs.io/en/latest/find-a-function.html) in the RAVEN documentation describes the functions of RAVEN and raven-toolbox.
 
 ## Loading, saving and environments
 

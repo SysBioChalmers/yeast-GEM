@@ -17,7 +17,7 @@ This repository contains the current consensus genome-scale metabolic model of _
 * For pre-yeast9 versions:
   > Lu, H. et al. _A consensus S. cerevisiae metabolic model Yeast8 and its ecosystem for comprehensively probing cellular metabolism._ Nature Communications 10, 3586 (2019). doi:[10.1038/s41467-019-11581-3](https://doi.org/10.1038/s41467-019-11581-3)
 * Additionally, every yeast-GEM release is archived in [Zenodo](https://zenodo.org/badge/latestdoi/52777598). To ensure reproducibility, always cite both the original publication and the specific version you used, for instance:
-  > _The yeast consensus genome-scale model [Zhang et al. 2024], version 9.1.1, was used._
+  > _The yeast consensus genome-scale model [Zhang et al. 2024], version X.Y.Z, was used._
 
   Find the citation details for your specific version [here](https://zenodo.org/search?page=1&size=20&q=conceptrecid:%221494182%22&sort=-publication_date&all_versions=True).
 
@@ -37,15 +37,7 @@ This repository contains the current consensus genome-scale metabolic model of _
 
 # Model overview
 
-Model statistics (reaction, metabolite and gene counts) and validation
-results against experimental data (gene-essentiality and growth-rate
-prediction accuracy) are stamped here at release time, since `develop`
-itself is a moving target that would make those numbers stale the moment
-the next curation lands. See the
-[latest release](https://github.com/SysBioChalmers/yeast-GEM/releases/latest)
-for those numbers, or
-[data/testResults/README.md](data/testResults/README.md) for this
-branch's current validation results.
+The numbers of reactions, metabolites and genes are in the [model QC summary](data/testResults/model_qc_summary.md), and [data/testResults/README.md](data/testResults/README.md) describes the validation results against experimental data (gene essentiality, growth rates and anaerobic fluxes) of this branch.
 
 # Enzyme-constrained model
 

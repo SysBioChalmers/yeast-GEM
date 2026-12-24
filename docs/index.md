@@ -39,7 +39,7 @@ git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 
 ## Quick start
 
-The example loads the model and runs flux balance analysis (FBA) with the objective growth (`r_2111`) and glucose uptake limited to 1 mmol/gDW/h. It needs the repository and the set-up of the functions, which [Getting started](guide/getting-started.md#set-up) describes.
+The example loads the model and runs flux balance analysis (FBA) with the objective growth (`r_2111`) and glucose uptake limited to 1 mmol/gDW/h. It needs the repository and the set-up of the functions, which [Getting started](guide/getting-started.md#set-up-the-functions) describes. The SBML file loads [without the set-up](guide/getting-started.md#use-the-sbml-file).
 
 ::::{tab-set}
 :::{tab-item} Ⓜ️ MATLAB
@@ -72,32 +72,17 @@ Growth rate: 0.0828 h-1
 :::
 ::::
 
-## Where to go next
+## Where to start
 
-::::{grid} 1 1 3 3
-
-:::{grid-item-card} The model
-:link: model/index
-:link-type: doc
-
-Content, files, environments, validation and releases.
-:::
-
-:::{grid-item-card} Getting started
-:link: guide/getting-started
-:link-type: doc
-
-Loading and simulating the model, with MATLAB and Python side by side.
-:::
-
-:::{grid-item-card} GitHub Issues
-:link: https://github.com/SysBioChalmers/yeast-GEM/issues
-:link-type: url
-
-Report a problem, leave a comment, or propose a change to the model.
-:::
-
-::::
+- New to these models: [What is a genome-scale model?](https://raven-docs.readthedocs.io/en/latest/guide/genome-scale-models.html) (RAVEN documentation)
+- Load the SBML file: [Use the SBML file](guide/getting-started.md#use-the-sbml-file)
+- Look up a reaction, metabolite or gene: [Find an identifier](model/content.md#find-an-identifier), or [Metabolic Atlas](https://metabolicatlas.org/explore/Yeast-GEM) in the browser
+- Simulate a condition: [Simulate growth](guide/getting-started.md#simulate-growth) and [Environments](model/index.md#environments)
+- Compare the predictions with experimental data: [Validation](model/index.md#validation)
+- Compare or cite versions: [Releases and versions](model/releases.md)
+- Use enzyme constraints or related models: [Ecosystem](ecosystem.md)
+- Change the model: [Curating the model](guide/curating.md) and [Functions](guide/functions.md)
+- Report a problem or propose a change: [GitHub Issues](https://github.com/SysBioChalmers/yeast-GEM/issues)
 
 Questions and ideas are welcome in [GitHub Discussions](https://github.com/SysBioChalmers/yeast-GEM/discussions).
 

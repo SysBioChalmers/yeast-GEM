@@ -13,11 +13,11 @@ yeast-GEM is the consensus genome-scale metabolic model of *Saccharomyces cerevi
 | Default condition | Aerobic, glucose-limited, defined medium |
 | Model source | [YeastMetabolicNetwork](http://doi.org/10.1038/nbt1492) |
 
-The numbers of reactions, metabolites and genes, and the validation results of a release, are stamped in the [release notes](https://github.com/SysBioChalmers/yeast-GEM/releases/latest) at release time, because the development branch changes with every curation.
+The numbers of reactions, metabolites and genes are in the {repo}`model QC summary <data/testResults/model_qc_summary.md>`, and the validation results are described under [Validation](#validation).
 
 ## Pages
 
-- [Model content](content.md): identifiers, compartments, and the growth and biomass reactions.
+- [Model content](content.md): identifiers and how to find them, compartments, and the growth, biomass and blocked reactions.
 - [Files and formats](files.md): the YAML source, the annotation tables and the exported formats.
 - [Releases and versions](releases.md): versioning, archiving, release notes and citation.
 
@@ -27,19 +27,23 @@ By default, the model is constrained to represent growth in a minimal defined me
 
 | Environment | Use when | Effect |
 | --- | --- | --- |
-| {repo}`minimal_Y6 <data/conditions/minimal_Y6.yml>` | The default case: aerobic growth on glucose in a defined medium. | The glucose minimal medium of Heavner and Price (2015), with ammonium, glucose (uptake limited to 1 mmol/gDW/h), oxygen, phosphate and sulphate. Trace elements (iron, chloride, manganese, zinc, magnesium, copper, calcium, sodium and potassium) are added to it. It closes the uptake of all other exchange reactions, and blocks bicarbonate and the lipid backbone and chain exchanges. It is the canonical medium that `saveYeastYaml` applies. |
-| {repo}`anaerobic <data/conditions/anaerobic.yml>` | The culture has no oxygen. The medium then has to supply sterols and unsaturated fatty acids. | Blocks oxygen uptake, opens the uptake of sterols, fatty acids, nicotinate, pantothenate and thiamine, blocks MDH2 and IDP2, and changes the amino acid ratio and the biomass cofactors (heme a is removed, and an FADH2 term is added to the biomass reaction) |
-| {repo}`nitrogen_limitation <data/conditions/nitrogen_limitation.yml>` | Growth is limited by nitrogen, where glutamate synthase and glycine cleavage are expressed. | Enables glutamate synthase (`r_0472`) and two reactions of the glycine cleavage system (`r_0501`, `r_0507`) |
-| {repo}`glycine_nitrogen <data/conditions/glycine_nitrogen.yml>` | Glycine is the only nitrogen source. | Enables the three reactions of the glycine cleavage system for growth on glycine as the nitrogen source |
-| {repo}`carnitine <data/conditions/carnitine.yml>` | The growth medium contains carnitine, as a supplement or in complex components such as yeast extract or peptone. | Opens the carnitine O-acetyltransferase reaction (`r_0252`) and the carnitine exchange (`r_1545`) |
+| {repo}`minimal_Y6 <data/conditions/minimal_Y6.yml>` | The default case: aerobic growth on glucose in a defined medium. | Opens the uptake of the components of the minimal medium of Heavner and Price (2015) and of trace elements, limits glucose uptake to 1 mmol/gDW/h, and closes all other uptake. `saveYeastYaml` applies it. |
+| {repo}`anaerobic <data/conditions/anaerobic.yml>` | The culture has no oxygen. | Closes oxygen uptake, opens the uptake of sterols, unsaturated fatty acids and three vitamins (nicotinate, pantothenate and thiamine), blocks the reactions of MDH2 and IDP2, removes heme a from the biomass and adds an FADH2 term. The glucose uptake limit does not change. |
+| {repo}`nitrogen_limitation <data/conditions/nitrogen_limitation.yml>` | Growth is limited by nitrogen, where glutamate synthase and glycine cleavage are expressed. | Opens the reactions of these enzymes. The medium does not change, so the limit on ammonium uptake (`r_1654`) is set separately. |
+| {repo}`glycine_nitrogen <data/conditions/glycine_nitrogen.yml>` | Glycine is the only nitrogen source. | Opens the reactions of glycine cleavage. The medium does not change, so ammonium uptake (`r_1654`) is closed and glycine uptake (`r_1810`) is opened separately. |
+| {repo}`carnitine <data/conditions/carnitine.yml>` | The growth medium contains carnitine, as a supplement or in complex components such as yeast extract or peptone. | Opens carnitine uptake and the cytosolic carnitine O-acetyltransferase |
 
-Each file starts with a comment that cites the literature for its settings. The steps that a file can contain are applied in a fixed order: amino acid ratio, reset of exchange reactions, cofactor pseudoreaction, biomass stoichiometry, then bounds. An invalid value or an identifier that is not in the model raises an error before the model changes.
+Each file lists the reactions that it changes and starts with a comment that cites the literature for its settings. The steps that a file can contain are applied in a fixed order: reset of exchange reactions, cofactor pseudoreaction, biomass stoichiometry, then bounds. An invalid value or an identifier that is not in the model raises an error before the model changes.
+
+The amino acid composition of the protein is not part of an environment. `changeAminoAcidRatio` (MATLAB) and `yeastgem.conditions.change_amino_acid_ratio` (Python) set the aerobic or the anaerobic composition.
+
+A file can also be applied to a model that was read from SBML, with `applyCondition` of RAVEN or `raven_toolbox.conditions.apply_condition`. The file and the model have to be from the same release.
 
 [Getting started](../guide/getting-started.md) shows an environment in use.
 
 ## Validation
 
-The model is compared with experimental data on every pull request that changes the model, the physiology data or the Python package. The workflow `model-qc.yml` measures the pull request branch and the branch that it targets in the same run, and reports the difference in one comment on the pull request. A pull request fails when the model cannot grow, or when the model file is malformed or disagrees with the annotation tables. The comparisons with experimental data below are reported for review and never fail a pull request.
+The model is compared with experimental data on every pull request that changes the model, the physiology data or the Python package. The workflow `model-qc.yml` measures the pull request branch and the branch that it targets in the same run, and reports the difference in one comment on the pull request. A pull request fails when the model cannot grow, or when the model file is malformed or disagrees with the annotation tables. The comparisons with experimental data below are reported for review and never fail a pull request. For a pull request from a fork, no comment is posted, and the results are in the workflow run.
 
 | Check | Data | Reports |
 | --- | --- | --- |
@@ -59,7 +63,7 @@ Each marker is one chemostat condition. A marker on the dashed line is a growth 
 
 ### Gene essentiality
 
-The matrix compares the model with the deletion collection. A row is what the collection found, a column is what the model predicts, and the percentage is the share of the row. The model is correct for the cells on the diagonal. The accuracy over all genes is high because most genes are viable, so the share of essential genes that the model finds is the number to read.
+The matrix compares the model with the deletion collection. A row is what the collection found, a column is what the model predicts, and the percentage is the share of the row. The model is correct for the cells on the diagonal. The model is simulated on a synthetic complete medium, while the collection was screened on a complex medium, so part of the differences can come from the medium. The accuracy over all genes is high because most genes are viable, so the share of essential genes that the model finds is the number to read.
 
 ![Gene essentiality of the model against the deletion collection](/_static/validation/essentialGenes.png)
 

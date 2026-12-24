@@ -67,3 +67,6 @@ Home; Installation; The model (overview with environments and validation, conten
 - 2026-12-12: the footer of every page links to the lab and to the documentation of RAVEN and GECKO (`_templates/site-footer.html`), as the sibling sites do.
 - 2026-12-12: page views are counted with GoatCounter (`yeast-gem.goatcounter.com`), which sets no cookies.
 - 2026-12-12: a Functions page (`guide/functions.md`) lists the MATLAB and Python function pairs and the deprecated functions, written by hand because the function names come from RAVEN and `yeastgem`; `check_names.py` verifies the `yeastgem` and yeast-GEM names, and the RAVEN names are in `known_names.txt`.
+- 2026-12-24: the home page lists entry points under "Where to start" in place of three cards, as raven-docs and gecko-docs do. The menu, the language tabs and the page structure stay as they are.
+- 2026-12-24: Getting started begins with the SBML file, which needs no set-up. Its two blocks are not run in CI, because `develop` holds no SBML file.
+- 2026-12-24: the environments table states the purpose and the effect of an environment and links to its file for the reactions.

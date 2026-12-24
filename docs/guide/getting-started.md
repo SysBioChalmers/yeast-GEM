@@ -1,12 +1,52 @@
 # Getting started
 
-Setting up the yeast-GEM functions, loading the model, reading a reaction and its bounds, and running flux balance analysis on the default medium and with the anaerobic environment.
+Loading the SBML file, setting up the yeast-GEM functions, reading a reaction and its bounds, and running flux balance analysis on the default medium and with the anaerobic environment.
 
-## Set up
+## Use the SBML file
 
-The model files need no set-up. The SBML file (`model/yeast-GEM.xml`, in every release and on the `main` branch) is read by any tool that supports SBML Level 3 Version 1 with the FBC package, for example `readCbModel` in the COBRA Toolbox or `cobra.io.read_sbml_model` in cobrapy. [Files and formats](../model/files.md) lists the other formats.
+Download [yeast-GEM.xml](https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/main/model/yeast-GEM.xml) of the latest release to the working folder. It needs only a tool that reads SBML Level 3 Version 1 with the FBC package. The example uses [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html) in MATLAB and [cobrapy](https://cobrapy.readthedocs.io/) in Python. It prints the numbers of reactions, metabolites and genes, and the growth rate in 1/h.
 
-Set-up is needed to use the functions of the repository, which load the YAML source, apply environments and support curation. They need RAVEN (MATLAB) or raven-toolbox (Python), and the solver is chosen as part of installing those. Clone the repository first:
+::::{tab-set}
+:::{tab-item} Ⓜ️ MATLAB
+:sync: matlab
+
+<!-- run-examples: skip -->
+```matlab
+model = importModel('yeast-GEM.xml');
+fprintf('%d %d %d\n', numel(model.rxns), numel(model.mets), numel(model.genes));
+sol = solveLP(model);
+fprintf('%.4f\n', sol.f);
+```
+
+```text
+4105 2749 1146
+0.0828
+```
+:::
+:::{tab-item} 🐍 Python
+:sync: python
+
+<!-- run-examples: skip -->
+```python
+from cobra.io import read_sbml_model
+
+model = read_sbml_model("yeast-GEM.xml")
+print(len(model.reactions), len(model.metabolites), len(model.genes))
+print(f"{model.slim_optimize():.4f}")
+```
+
+```text
+4105 2749 1146
+0.0828
+```
+:::
+::::
+
+The growth rate follows from the glucose uptake limit of 1 mmol/gDW/h in the default medium. It is not the maximum growth rate of yeast. The COBRA Toolbox reads the file with `readCbModel`, and [Files and formats](../model/files.md) lists the other formats.
+
+## Set up the functions
+
+The functions of the repository load the YAML source, apply environments and support curation. They need RAVEN (MATLAB) or raven-toolbox (Python), and the solver is chosen as part of installing those. Clone the repository first:
 
 ```bash
 git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
@@ -35,7 +75,7 @@ The package finds the repository root from its install location, from the enviro
 
 ## Load the model
 
-Loading reads the YAML file and merges the annotation tables, which takes about a minute. The model identifier carries the version: `yeastGEM_v9.1.1` for release 9.1.1, and `yeastGEM_develop` on the `develop` branch, between releases.
+The functions load the YAML source. Loading reads the YAML file and merges the annotation tables, which takes about a minute. The model identifier carries the version: `yeastGEM_vX.Y.Z` for release X.Y.Z, and `yeastGEM_develop` on the `develop` branch, between releases.
 
 ::::{tab-set}
 :::{tab-item} Ⓜ️ MATLAB
@@ -116,7 +156,7 @@ s_0565 <=>
 
 ## Simulate growth
 
-The default medium is aerobic with glucose as the carbon source and an uptake limit of 1 mmol/gDW/h. The objective is the growth reaction, so the optimum is the growth rate in 1/h. The `anaerobic` [environment](../model/index.md#environments) blocks oxygen uptake and adds the supplements that anaerobic growth requires. The example applies it to a copy and prints the growth rate and the ethanol production (`r_1761`).
+The default medium is aerobic with glucose as the carbon source and an uptake limit of 1 mmol/gDW/h. The objective is the growth reaction, so the optimum is the growth rate in 1/h. The `anaerobic` [environment](../model/index.md#environments) blocks oxygen uptake, adds the supplements that anaerobic growth requires and changes the biomass. Without these supplements, a model with oxygen uptake blocked does not grow. The example applies it to a copy and prints the growth rate and the ethanol production (`r_1761`).
 
 ::::{tab-set}
 :::{tab-item} Ⓜ️ MATLAB
@@ -176,3 +216,11 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 - [Model content](../model/content.md): identifiers and compartments.
 - [Files and formats](../model/files.md): the files that the loaders read.
 - [Environments](../model/index.md#environments): the environment files.
+
+These pages of the RAVEN documentation use yeast-GEM in their examples, in MATLAB and Python. The version can be older than the latest release.
+
+- [Flux balance analysis](https://raven-docs.readthedocs.io/en/latest/guide/fba.html) and [following fluxes through the network](https://raven-docs.readthedocs.io/en/latest/guide/following-fluxes.html)
+- [Growth media](https://raven-docs.readthedocs.io/en/latest/guide/media.html) and [experimental data](https://raven-docs.readthedocs.io/en/latest/guide/experiments.html)
+- [Biomass](https://raven-docs.readthedocs.io/en/latest/guide/biomass.html) and [lipids](https://raven-docs.readthedocs.io/en/latest/guide/lipids.html)
+
+The pages on [gene deletions](https://raven-docs.readthedocs.io/en/latest/guide/deletions.html), [flux variability](https://raven-docs.readthedocs.io/en/latest/guide/fva.html), [sampling](https://raven-docs.readthedocs.io/en/latest/guide/sampling.html) and [engineering targets](https://raven-docs.readthedocs.io/en/latest/guide/engineering.html) describe methods that apply to yeast-GEM as well.

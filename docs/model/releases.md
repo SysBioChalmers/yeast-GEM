@@ -16,7 +16,7 @@ Cite the publication of the major version that was used. The most recent is firs
 
 ## Citing a version
 
-Cite the publication and the version that was used, for example: "The yeast consensus genome-scale model (Zhang et al. 2024), version 9.1.1, was used." Every release is archived on [Zenodo](https://zenodo.org/records/1494182), and the record of a release gives the citation details of that version.
+Cite the publication and the version that was used, for example: "The yeast consensus genome-scale model (Zhang et al. 2024), version X.Y.Z, was used." Every release is archived on [Zenodo](https://zenodo.org/records/1494182), and the record of a release gives the citation details of that version.
 
 ## Branches
 
