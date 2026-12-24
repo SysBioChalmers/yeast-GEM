@@ -24,7 +24,7 @@ The largest fold errors:
 | r_2056 succinate exchange | 0.45 | 0.296 | 1.520 |
 | r_0502 glycine hydroxymethyltransferase | 0.5189 | 0.7728 | 1.489 |
 | r_2056 succinate exchange | 0.45 | 0.305 | 1.476 |
-| r_0491 glycerol-3-phosphate dehydrogenase (NAD) | 22.16 | 15.88 | 1.396 |
+| r_2111 growth | 2.247 | 1.647 | 1.364 |
 
 Measurements without a comparable prediction (11):
 

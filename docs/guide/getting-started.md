@@ -16,7 +16,7 @@ git clone --depth=1 https://github.com/SysBioChalmers/yeast-GEM.git
 :::{tab-item} Ⓜ️ MATLAB
 :sync: matlab
 
-1. Install [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html), version 3.0.0b4 or later (a pre-release). Its documentation describes the installation and the choice of solver, and `checkInstallation` confirms that RAVEN and its solver work.
+1. Install [RAVEN](https://raven-docs.readthedocs.io/en/latest/installation/raven.html), version 3.0.0 or later. Its documentation describes the installation and the choice of solver, and `checkInstallation` confirms that RAVEN and its solver work.
 2. Run `setupYeastGEM` in the `yeast-GEM` folder. It adds the `code` folder and its function subfolders to the path and checks that RAVEN is found. `setupYeastGEM(true)` also saves the path for later MATLAB sessions.
 :::
 :::{tab-item} 🐍 Python
@@ -166,7 +166,7 @@ print(f"{sol.fluxes['r_1761']:.4f}")
 | Problem | Possible reason | Solution |
 | --- | --- | --- |
 | The growth rate is zero after an edit | A reaction that the biomass needs is blocked | Check the bounds of the exchange reactions of the medium |
-| `readYAMLmodel` is undefined, or the YAML does not read | RAVEN 2.x is on the MATLAB path | Install RAVEN 3.0.0b4 or later |
+| `readYAMLmodel` is undefined, or the YAML does not read | RAVEN 2.x is on the MATLAB path | Install RAVEN 3.0.0 or later |
 | A function warns that it is deprecated | The function is a wrapper in `code/deprecated` | Call the replacement that the warning names, see [Functions](functions.md#deprecated-functions) |
 | The Python package cannot find the repository | It was installed without `-e` | Install with `pip install -e`, or set `YEAST_GEM_PATH` |
 | `applyYeastCondition` raises an error and the model is unchanged | The environment file has an invalid value or an identifier that is not in the model | Correct the file; the check runs before any change |

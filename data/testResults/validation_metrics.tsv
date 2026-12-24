@@ -1,5 +1,5 @@
-growthPredictionR2	0.9
-anaerobicFluxMedianFoldError	1.064
+growthPredictionR2	0.901
+anaerobicFluxMedianFoldError	1.059
 anaerobicExchangeMeanRelativeError	0.062
 anaerobicAmmoniumPerATPase	1.075
 geneEssentialityAccuracy	0.902

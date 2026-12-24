@@ -28,13 +28,13 @@ jobs:
       - name: Set up Python 3
         uses: actions/setup-python@v6
         with:
-          python-version: "3.9"
+          python-version: '3.12'
 
       - name: Create .env
         run: touch .env
 
       - name: Install memote
-        run: pip install -r code/requirements/requirements.txt
+        run: pip install memote==0.17.0
 
       # Pull before writing the report, not after: the report is generated
       # into the gh-pages checkout, so pulling afterwards merges into a dirty
