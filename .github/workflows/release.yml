@@ -1,7 +1,7 @@
 name: Release
 
-# Cuts a release branch from develop (or from the commit of develop given as
-# `ref`), and builds the release in Python with
+# Cuts a release branch from develop (or from the commit of develop or of a
+# prep/* branch given as `ref`), and builds the release in Python with
 # code/python/release/increase_version.py: it names the release in history.md,
 # stamps the version, runs the model tests, refreshes the derived docs, and
 # writes the model files (.xml, .txt, .xlsx, .mat) with raven-toolbox. Takes a
@@ -22,7 +22,7 @@ on:
         description: "New version to cut, e.g. 9.1.2 (run the workflow from develop)"
         required: false
       ref:
-        description: "Commit of develop to release, default the tip of develop (only with a version)"
+        description: "Commit of develop or of a prep/* branch to release, default the tip of develop (only with a version)"
         required: false
       finalize_version:
         description: "Version already merged into main, to tag and publish"
@@ -67,17 +67,22 @@ jobs:
           ref: ${{ inputs.ref || 'develop' }}
           fetch-depth: 0
 
-      # A commit given as `ref` has to be on develop, so that the release
-      # branch contains no work that has not been reviewed into develop.
-      - name: Check that the commit is on develop
+      # A commit given as `ref` has to be on develop, or on a branch named
+      # prep/*, which collects the changes that a release needs on top of
+      # develop. Any other commit holds work that has not been reviewed.
+      - name: Check that the commit is on develop or on a prep branch
         env:
           REF: ${{ inputs.ref }}
         run: |
-          git fetch origin develop
-          git merge-base --is-ancestor HEAD origin/develop || {
-            echo "::error::$REF is not a commit of develop"
-            exit 1
-          }
+          git fetch origin develop '+refs/heads/prep/*:refs/remotes/origin/prep/*'
+          for branch in origin/develop $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/prep); do
+            if git merge-base --is-ancestor HEAD "$branch"; then
+              echo "$(git rev-parse --short HEAD) is on $branch"
+              exit 0
+            fi
+          done
+          echo "::error::$REF is not a commit of develop or of a prep/* branch"
+          exit 1
 
       - uses: actions/setup-python@v6
         with:
@@ -155,7 +160,7 @@ jobs:
   open-pr:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -168,18 +173,13 @@ jobs:
 
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.9"
+          python-version: '3.12'
 
       - name: Create .env
         run: touch .env
 
       - name: Install memote
-        run: |
-          # code/requirements/requirements.txt is a 2022 pip-compile freeze;
-          # bleach==5.0.0's metadata is malformed and pip>=24.1 rejects it
-          # outright instead of tolerating it as older pip did.
-          python -m pip install "pip<24.1"
-          pip install -r code/requirements/requirements.txt
+        run: pip install memote==0.17.0
 
       # Visible before approval rather than discovered after merge.
       # memote-release.yml still takes a snapshot when a release is published

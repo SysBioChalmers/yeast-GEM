@@ -53,7 +53,8 @@ Merge a contribution when it has an approving review from a member with write ac
 ## Managing dependencies
 
 - The `yeastgem` package declares its dependencies in `code/python/pyproject.toml`.
-- The older Python code in `code` and the MEMOTE workflows install `code/requirements/requirements.txt`, compiled from `requirements.in` with [pip-tools](https://github.com/jazzband/pip-tools): edit `requirements.in`, then run `pip-compile requirements.in` in `code/requirements`.
+- The older Python code in `code` installs `code/requirements/requirements.txt`, compiled from `requirements.in` with [pip-tools](https://github.com/jazzband/pip-tools): edit `requirements.in`, then run `pip-compile requirements.in` in `code/requirements`.
+- The MEMOTE snapshot of a release uses the version that `release.yml` and `memote-release.yml` install. Keep the two the same; `model-qc.yml` and `memote-full.yml` install the latest version.
 - The documentation site installs `docs/requirements.txt`.
 - The release writes the model files with `raven-toolbox`, in the version that `code/python/pyproject.toml` requires. The MATLAB code needs RAVEN 3; [Getting started](../docs/guide/getting-started.md#set-up) and the [README](../README.md#installation--usage) name its version.
 
@@ -70,7 +71,7 @@ Make a release when `develop` has substantial new work, as a rule of thumb after
 The workflow [`release.yml`](workflows/release.yml) makes the release; the administrator starts it and reviews what it produces. The release notes come from `history.md`.
 
 1. Read the `### Unreleased:` section of `history.md` on `develop`. If it misses a change or describes one unclearly, correct it in a pull request into `develop`.
-2. Start the [release workflow](https://github.com/SysBioChalmers/yeast-GEM/actions/workflows/release.yml) with "Run workflow". Choose **Use workflow from: develop**, so that the workflow of the code being released runs, and give the new version `X.Y.Z`. To release an earlier state of `develop`, give its commit under "Commit of develop to release"; the commit has to be on `develop`, and later commits stay out of the release (add their `history.md` lines to `### Unreleased:` on `develop` afterwards). The workflow:
+2. Start the [release workflow](https://github.com/SysBioChalmers/yeast-GEM/actions/workflows/release.yml) with "Run workflow". Choose **Use workflow from: develop**, so that the workflow of the code being released runs, and give the new version `X.Y.Z`. To release an earlier state of `develop`, give its commit under "Commit of develop or of a prep/* branch to release"; the commit has to be on `develop` or on a branch named `prep/*`, which holds the changes that the release needs on top of `develop`, and later commits stay out of the release (add their `history.md` lines to `### Unreleased:` on `develop` afterwards). The workflow:
    - checks that `X.Y.Z` is one step up from the current version and that `history.md` has entries for it, and creates `release/X.Y.Z` from `develop`, or from the given commit;
    - renames the heading `### Unreleased:` to `### yeast X.Y.Z:`, sets the version and date in `model/yeast-GEM.yml`, runs the model tests, and updates `README.md` and `data/testResults`;
    - writes `model/yeast-GEM.xml`, `.txt`, `.xlsx` and `.mat` with `raven-toolbox`, after checking that the model grows aerobically and anaerobically;
