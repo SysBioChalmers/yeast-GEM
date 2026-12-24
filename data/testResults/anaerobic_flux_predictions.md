@@ -11,20 +11,20 @@ The largest fold errors:
 | Reaction | Measured | Predicted | Fold error |
 | --- | ---: | ---: | ---: |
 | r_0173 aldehyde dehydrogenase (acetaldehyde, NADP) | 5.486 | 1.162 | 4.720 |
-| r_0917 phosphoserine phosphatase (L-serine) | 0.5189 | 1.438 | 2.770 |
-| r_1049 transketolase 1 | 5.6 | 2.203 | 2.542 |
+| r_0917 phosphoserine phosphatase (L-serine) | 0.5189 | 1.44 | 2.775 |
+| r_1049 transketolase 1 | 5.6 | 2.204 | 2.541 |
 | r_2034 pyruvate transport | 8 | 3.365 | 2.378 |
-| r_2034 pyruvate transport | 1.483 | 3.462 | 2.335 |
+| r_2034 pyruvate transport | 1.483 | 3.461 | 2.335 |
 | r_1049 transketolase 1 | 1 | 2.128 | 2.128 |
 | r_0173 aldehyde dehydrogenase (acetaldehyde, NADP) | 2.4 | 1.17 | 2.052 |
 | r_0713 malate dehydrogenase | 0.6672 | 1.192 | 1.786 |
 | r_0173 aldehyde dehydrogenase (acetaldehyde, NADP) | 2 | 1.13 | 1.770 |
-| r_0466 glucose 6-phosphate dehydrogenase | 11.4 | 6.628 | 1.720 |
+| r_0466 glucose 6-phosphate dehydrogenase | 11.4 | 6.63 | 1.719 |
 | r_0300 citrate synthase | 3 | 1.816 | 1.652 |
-| r_2056 succinate exchange | 0.45 | 0.296 | 1.520 |
-| r_0502 glycine hydroxymethyltransferase | 0.5189 | 0.7728 | 1.489 |
-| r_2056 succinate exchange | 0.45 | 0.305 | 1.476 |
-| r_2111 growth | 2.247 | 1.647 | 1.364 |
+| r_2056 succinate exchange | 0.45 | 0.2959 | 1.521 |
+| r_0502 glycine hydroxymethyltransferase | 0.5189 | 0.7745 | 1.493 |
+| r_2056 succinate exchange | 0.45 | 0.3049 | 1.476 |
+| r_0491 glycerol-3-phosphate dehydrogenase (NAD) | 22.16 | 15.88 | 1.395 |
 
 Measurements without a comparable prediction (11):
 

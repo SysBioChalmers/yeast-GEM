@@ -77197,7 +77197,7 @@
     - name: phosphatidylcholine (1-18:0, 2-16:1) [endoplasmic reticulum membrane] SLIME rxn
     - metabolites: !!omap
       - s_3209: -1.0
-      - s_3711: 0.744089382
+      - s_3711: 0.760088782
       - s_3741: 0.254413
       - s_3742: 0.28448264
     - lower_bound: 0.0
@@ -77213,7 +77213,7 @@
     - name: phosphatidylcholine (1-18:1, 2-16:1) [endoplasmic reticulum membrane] SLIME rxn
     - metabolites: !!omap
       - s_3210: -1.0
-      - s_3711: 0.742073502
+      - s_3711: 0.758072902
       - s_3741: 0.254413
       - s_3743: 0.28246676
     - lower_bound: 0.0
@@ -77261,7 +77261,7 @@
     - name: phosphatidylcholine (1-18:0, 2-18:1) [endoplasmic reticulum membrane] SLIME rxn
     - metabolites: !!omap
       - s_3213: -1.0
-      - s_3711: 0.772143142
+      - s_3711: 0.788142542
       - s_3742: 0.28448264
       - s_3743: 0.28246676
     - lower_bound: 0.0
@@ -77277,7 +77277,7 @@
     - name: phosphatidylcholine (1-18:1, 2-18:1) [endoplasmic reticulum membrane] SLIME rxn
     - metabolites: !!omap
       - s_3214: -1.0
-      - s_3711: 0.770127262
+      - s_3711: 0.786126662
       - s_3743: 0.56493352
     - lower_bound: 0.0
     - upper_bound: 1000.0
@@ -78592,7 +78592,7 @@
     - metabolites: !!omap
       - s_0794: 1.0
       - s_1366: -1.0
-      - s_3726: 0.3175126
+      - s_3726: 0.31852054
       - s_3742: 0.28448264
     - lower_bound: 0.0
     - upper_bound: 1000.0
@@ -78655,7 +78655,7 @@
     - name: phosphatidate (1-16:0, 2-16:1) [endoplasmic reticulum membrane] SLIME rxn
     - metabolites: !!omap
       - s_2954: -1.0
-      - s_3730: 0.644870062
+      - s_3730: 0.646885942
       - s_3740: 0.25642888
       - s_3741: 0.254413
     - lower_bound: 0.0
@@ -78781,7 +78781,7 @@
     - name: diglyceride (1-16:0, 2-16:1) [endoplasmic reticulum membrane] SLIME rxn
     - metabolites: !!omap
       - s_2967: -1.0
-      - s_3732: 0.56892192
+      - s_3732: 0.56690604
       - s_3740: 0.25642888
       - s_3741: 0.254413
     - lower_bound: 0.0
@@ -78907,7 +78907,7 @@
     - name: sn-2-acyl-1-lysophosphatidylinositol (16:1) [endoplasmic reticulum membrane] SLIME rxn
     - metabolites: !!omap
       - s_3126: -1.0
-      - s_3734: 0.564567102
+      - s_3734: 0.570614742
       - s_3741: 0.254413
     - lower_bound: 0.0
     - upper_bound: 1000.0
@@ -78922,7 +78922,7 @@
     - name: sn-2-acyl-1-lysophosphatidylinositol (18:1) [endoplasmic reticulum membrane] SLIME rxn
     - metabolites: !!omap
       - s_3127: -1.0
-      - s_3734: 0.592620862
+      - s_3734: 0.598668502
       - s_3743: 0.28246676
     - lower_bound: 0.0
     - upper_bound: 1000.0
@@ -79032,7 +79032,7 @@
     - name: cardiolipin (1-16:0, 2-16:1, 3-16:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3234: -1.0
-      - s_3738: 1.351851924
+      - s_3738: 1.349836044
       - s_3740: 0.51285776
       - s_3741: 0.508826
     - lower_bound: 0.0
@@ -79064,7 +79064,7 @@
     - name: cardiolipin (1-16:0, 2-16:1, 3-18:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3236: -1.0
-      - s_3738: 1.379905684
+      - s_3738: 1.377889804
       - s_3740: 0.25642888
       - s_3741: 0.508826
       - s_3742: 0.28448264
@@ -79098,7 +79098,7 @@
     - name: cardiolipin (1-16:0, 2-16:1, 3-16:0, 4-18:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3238: -1.0
-      - s_3738: 1.379905684
+      - s_3738: 1.377889804
       - s_3740: 0.51285776
       - s_3741: 0.254413
       - s_3743: 0.28246676
@@ -79132,7 +79132,7 @@
     - name: cardiolipin (1-16:1, 2-16:1, 3-16:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3240: -1.0
-      - s_3738: 1.349836044
+      - s_3738: 1.347820164
       - s_3740: 0.25642888
       - s_3741: 0.763239
     - lower_bound: 0.0
@@ -79163,7 +79163,7 @@
     - name: cardiolipin (1-16:1, 2-16:1, 3-18:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3242: -1.0
-      - s_3738: 1.377889804
+      - s_3738: 1.375873924
       - s_3741: 0.763239
       - s_3742: 0.28448264
     - lower_bound: 0.0
@@ -79195,7 +79195,7 @@
     - name: cardiolipin (1-16:1, 2-16:1, 3-16:0, 4-18:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3244: -1.0
-      - s_3738: 1.377889804
+      - s_3738: 1.375873924
       - s_3740: 0.25642888
       - s_3741: 0.508826
       - s_3743: 0.28246676
@@ -79228,7 +79228,7 @@
     - name: cardiolipin (1-18:0, 2-16:1, 3-16:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3246: -1.0
-      - s_3738: 1.379905684
+      - s_3738: 1.377889804
       - s_3740: 0.25642888
       - s_3741: 0.508826
       - s_3742: 0.28448264
@@ -79261,7 +79261,7 @@
     - name: cardiolipin (1-18:0, 2-16:1, 3-18:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3248: -1.0
-      - s_3738: 1.407959444
+      - s_3738: 1.405943564
       - s_3741: 0.508826
       - s_3742: 0.56896528
     - lower_bound: 0.0
@@ -79294,7 +79294,7 @@
     - name: cardiolipin (1-18:0, 2-16:1, 3-16:0, 4-18:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3250: -1.0
-      - s_3738: 1.407959444
+      - s_3738: 1.405943564
       - s_3740: 0.25642888
       - s_3741: 0.254413
       - s_3742: 0.28448264
@@ -79329,7 +79329,7 @@
     - name: cardiolipin (1-18:1, 2-16:1, 3-16:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3252: -1.0
-      - s_3738: 1.377889804
+      - s_3738: 1.375873924
       - s_3740: 0.25642888
       - s_3741: 0.508826
       - s_3743: 0.28246676
@@ -79362,7 +79362,7 @@
     - name: cardiolipin (1-18:1, 2-16:1, 3-18:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3254: -1.0
-      - s_3738: 1.405943564
+      - s_3738: 1.403927684
       - s_3741: 0.508826
       - s_3742: 0.28448264
       - s_3743: 0.28246676
@@ -79395,7 +79395,7 @@
     - name: cardiolipin (1-18:1, 2-16:1, 3-16:0, 4-18:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3256: -1.0
-      - s_3738: 1.405943564
+      - s_3738: 1.403927684
       - s_3740: 0.25642888
       - s_3741: 0.254413
       - s_3743: 0.56493352
@@ -79428,7 +79428,7 @@
     - name: cardiolipin (1-16:0, 2-18:1, 3-16:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3258: -1.0
-      - s_3738: 1.379905684
+      - s_3738: 1.377889804
       - s_3740: 0.51285776
       - s_3741: 0.254413
       - s_3743: 0.28246676
@@ -79462,7 +79462,7 @@
     - name: cardiolipin (1-16:0, 2-18:1, 3-18:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3260: -1.0
-      - s_3738: 1.407959444
+      - s_3738: 1.405943564
       - s_3740: 0.25642888
       - s_3741: 0.254413
       - s_3742: 0.28448264
@@ -79497,7 +79497,7 @@
     - name: cardiolipin (1-16:0, 2-18:1, 3-16:0, 4-18:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3262: -1.0
-      - s_3738: 1.407959444
+      - s_3738: 1.405943564
       - s_3740: 0.51285776
       - s_3743: 0.56493352
     - lower_bound: 0.0
@@ -79530,7 +79530,7 @@
     - name: cardiolipin (1-16:1, 2-18:1, 3-16:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3264: -1.0
-      - s_3738: 1.377889804
+      - s_3738: 1.375873924
       - s_3740: 0.25642888
       - s_3741: 0.508826
       - s_3743: 0.28246676
@@ -79563,7 +79563,7 @@
     - name: cardiolipin (1-16:1, 2-18:1, 3-18:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3266: -1.0
-      - s_3738: 1.405943564
+      - s_3738: 1.403927684
       - s_3741: 0.508826
       - s_3742: 0.28448264
       - s_3743: 0.28246676
@@ -79596,7 +79596,7 @@
     - name: cardiolipin (1-16:1, 2-18:1, 3-16:0, 4-18:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3268: -1.0
-      - s_3738: 1.405943564
+      - s_3738: 1.403927684
       - s_3740: 0.25642888
       - s_3741: 0.254413
       - s_3743: 0.56493352
@@ -79629,7 +79629,7 @@
     - name: cardiolipin (1-18:1, 2-18:1, 3-16:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3308: -1.0
-      - s_3738: 1.405943564
+      - s_3738: 1.403927684
       - s_3740: 0.25642888
       - s_3741: 0.254413
       - s_3743: 0.56493352
@@ -79662,7 +79662,7 @@
     - name: cardiolipin (1-18:1, 2-18:1, 3-18:0, 4-16:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3310: -1.0
-      - s_3738: 1.433997324
+      - s_3738: 1.431981444
       - s_3741: 0.254413
       - s_3742: 0.28448264
       - s_3743: 0.56493352
@@ -79695,7 +79695,7 @@
     - name: cardiolipin (1-18:1, 2-18:1, 3-16:0, 4-18:1) [mitochondrial membrane] SLIME rxn
     - metabolites: !!omap
       - s_3312: -1.0
-      - s_3738: 1.433997324
+      - s_3738: 1.431981444
       - s_3740: 0.25642888
       - s_3743: 0.84740028
     - lower_bound: 0.0

@@ -2,6 +2,7 @@
 
 ### Unreleased:
 - Fixes:
+  - The backbone coefficients of 30 SLIME reactions (4 phosphatidylcholine, 21 cardiolipin, 2 lysophosphatidylinositol, 1 phytosphingosine, 1 phosphatidate and 1 diglyceride reaction) are the molar mass of the lipid species in g/mmol, as in the other 150 SLIME reactions; growth changes by +0.003 %. (PR #449)
   - The sterol acyltransferase reactions of oleoyl-CoA with ergosterol (`r_0127`) and with lanosterol (`r_0129`) are reversible, as the other eight sterol acyltransferase reactions are; the note "rxnDirection curated (PR #227)" on 20 reactions cites PR #228. (PR #448)
 
 ### yeast 9.1.2:
