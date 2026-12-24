@@ -67,6 +67,24 @@ The standard gene names are empty when cobrapy reads the SBML file; the *Sacchar
 
 Fewer than half of the reactions have a BiGG identifier, so a search without a result does not show that the reaction is missing. A search by the name of a metabolite or gene, followed by its reactions, does not depend on cross-references. [Metabolic Atlas](https://metabolicatlas.org/explore/Yeast-GEM) searches the model in the browser.
 
+## Confidence scores
+
+A reaction can have a confidence score, which states the kind of evidence for it. The scale is that of the reconstruction protocol of [Thiele and Palsson (2010)](https://doi.org/10.1038/nprot.2009.203).
+
+| Score | Evidence | Example |
+| --- | --- | --- |
+| 4 | Biochemical data | Assay of the purified enzyme |
+| 3 | Genetic data | Characterisation of a deletion or an overexpression |
+| 2 | Physiological data or sequence data | Secretion of a product; genome annotation |
+| 1 | Modelling data | No evidence, but the model needs the reaction |
+| 0 | Not evaluated | |
+
+In the protocol, several types of evidence add up: a reaction with physiological and sequence evidence can have the score 4.
+
+Most scores in yeast-GEM were assigned by a script and not by a review of the evidence. The script gave 3 to a reaction with a gene and a literature reference, 2 to a reaction with a gene and no reference, 1 to pseudoreactions and other reactions that the model needs, and 0 to other reactions without a gene. No reaction has the score 4, and most exchange reactions have no score. A score of 3 therefore shows that a reference is recorded, and the reference itself shows the kind of evidence.
+
+The scores are in the field `rxnConfidenceScores` in MATLAB, and in `reaction.notes["confidence_score"]` in Python when the model is loaded with `load_yeast_yaml`.
+
 ## Compartments
 
 | Identifier | Compartment |

@@ -73,4 +73,5 @@ Home; The model (overview with environments and validation, content, files, rele
 - 2026-12-24: a section "Coming from an earlier version" on the releases page revises the decision of 2026-12-05 against an upgrade page: it is a section, and the details are in `data/deprecatedIdentifiers`.
 - 2026-12-24: a section "What the model does not cover" follows Validation, and Simulating conditions shows a simulation with measured uptake rates.
 - 2026-12-24: the page Simulating conditions (`guide/simulating.md`) holds the exchange reactions, the change of carbon source, the measured rates and the laboratory strain, because Getting started would have eleven sections with them.
+- 2026-12-24: Curating the model has one executed example, a past change whose effect a simulation shows. Model content explains the confidence scores.
 - 2026-12-24: running text is limited to 46 rem; tables and code keep the width of the column.
