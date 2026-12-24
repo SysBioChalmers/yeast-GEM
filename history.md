@@ -3,6 +3,8 @@
 ### Unreleased:
 - Fixes:
   - The sterol acyltransferase reactions of oleoyl-CoA with ergosterol (`r_0127`) and with lanosterol (`r_0129`) are reversible, as the other eight sterol acyltransferase reactions are; the note "rxnDirection curated (PR #227)" on 20 reactions cites PR #228. (PR #448)
+- Documentation:
+  - Correct the descriptions of the environments, the blocked reactions and the location of the model statistics, and add entry points, the use of the SBML file and the search for identifiers to the website. (PR #459)
 
 ### yeast 9.1.2:
 - Features:
