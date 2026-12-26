@@ -852,7 +852,7 @@ def run(model_path: Path, out_dir: Path, base_model_dir: Path | None = None) -> 
 
     with (out_dir / "qc_metrics.tsv").open("w", encoding="utf-8") as handle:
         for key in sorted(metrics):
-            handle.write(f"{key}\t{metrics[key]}\n")
+            handle.write(f"{key}\t{round(metrics[key], 3)}\n")
     return metrics
 
 

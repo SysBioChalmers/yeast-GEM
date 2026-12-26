@@ -1,3 +1,7 @@
-MATLAB	26.1.0.3346908 (R2026a) Update 5
-libSBML	5.20.2
-RAVEN_toolbox	unknown
+python	3.12.16
+cobra	0.32.1
+libSBML	5.22.0
+ruamel.yaml	0.19.1
+scipy	1.18.1
+openpyxl	3.1.5
+raven_toolbox	3.0.0

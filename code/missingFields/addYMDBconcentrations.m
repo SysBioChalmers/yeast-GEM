@@ -1,64 +1,64 @@
 function model = addYMDBconcentrations(model,downloadYMDB)
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% model = addYMDBconcentrations(model)
-% Loads the YMDB metabolite concentrations as available from
-% data/databases/YMDBconcData.csv, and assign them in a model.metConcs
-% structure, which contains three vectors with 'mean', 'max' and 'min'
-% concentrations for each metabolite. Data is matched by KEGG identifier,
-% CHEBI and metabolite name. Note that the .metConcs fields are not kept
-% when the model is exported in any model format.
+% addYMDBconcentrations
+%   Adds the intracellular metabolite concentrations of the Yeast Metabolome
+%   Database (YMDB) to model.metConcs, a structure with the vectors 'mean',
+%   'max' and 'min' (uM, NaN for metabolites without data). The data are read
+%   from data/databases/YMDBconcentrations.csv and matched to the model
+%   metabolites by ChEBI identifier first, then by KEGG compound identifier,
+%   and finally, for the metabolites that remain, by metabolite name (case
+%   insensitive). A metabolite takes the data of its first match. All
+%   compartments of a matched metabolite get the same values. The field
+%   metConcs is not kept when the model is exported in any model format.
 %
-% If downloadYMDB is set as true, the data will be downloaded from YMDB and
-% processed, otherwise the existing file is used.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   model           model structure with metMiriams
+%   downloadYMDB    if true, the data are downloaded from YMDB and processed,
+%                   which takes hours; otherwise the existing file is used
+%                   (opt, default false)
+%
+% Usage: model = addYMDBconcentrations(model,downloadYMDB)
 
 if nargin<2
     downloadYMDB = false;
 end
-if downloadYMDB
-    downloadYMDBdata();
-elseif ~exist('../../data/databases/YMDBconcentrations.csv','file')
+dataFile = ymdbFile();
+if downloadYMDB || ~isfile(dataFile)
     downloadYMDBdata();
 end
 
-% Load YMDB data
-data = readtable('../../data/databases/YMDBconcentrations.csv');
-data = table2cell(data);
-metConcs.mean = nan(length(model.metNames), 1);
-metConcs.max = nan(length(model.metNames), 1);
-metConcs.min = nan(length(model.metNames), 1);
+data = readtable(dataFile,'TextType','char');
+nMets = numel(model.metNames);
+metConcs.mean = nan(nMets,1);
+metConcs.max  = nan(nMets,1);
+metConcs.min  = nan(nMets,1);
 
-met.name = model.metNames;
-met.miriam = extractMiriam(model.metMiriams,{'kegg.compound','chebi'});
-met.kegg = met.miriam(:,1);
-met.kegg(cellfun(@isempty,met.kegg)) = {'###'}; % Prevent matching of empty identifiers
-met.chebi = met.miriam(:,2);
-met.chebi(cellfun(@isempty,met.chebi)) = {'###'};
+miriam = extractMiriam(model.metMiriams,{'chebi','kegg.compound'});
+queries = {miriam(:,1), data.chebi, 'ChEBI'; ...
+           miriam(:,2), data.kegg,  'KEGG'; ...
+           lower(model.metNames), lower(data.metNames), 'name'};
+for i = 1:size(queries,1)
+    query = queries{i,1};
+    query(cellfun(@isempty,query)) = {'###'}; % empty identifiers never match
+    [found,row] = ismember(query,queries{i,2});
+    found = found & isnan(metConcs.mean);
+    metConcs.mean(found) = data.mean(row(found));
+    metConcs.max(found)  = data.max(row(found));
+    metConcs.min(found)  = data.min(row(found));
+    fprintf('%d metabolites matched by %s.\n',nnz(found),queries{i,3});
+end
 
-[lia,locb]=ismember(met.chebi,data(:,3));
-metConcs.mean(lia,1) = data{locb(lia),5};
-metConcs.max(lia,1) = data{locb(lia),6};
-metConcs.min(lia,1) = data{locb(lia),7};
-
-[lia,locb]=ismember(met.kegg,data(:,4));
-metConcs.mean(lia,1) = data{locb(lia),5};
-metConcs.max(lia,1) = data{locb(lia),6};
-metConcs.min(lia,1) = data{locb(lia),7};
-
-[lia,locb]=ismember(lower(met.name),lower(data(:,2)));
-metConcs.mean(lia,1) = data{locb(lia),5};
-metConcs.max(lia,1) = data{locb(lia),6};
-metConcs.min(lia,1) = data{locb(lia),7};
-
-fprintf('In total, %d metabolites have concentration data.\n', length(find(~isnan(metConcs.mean))));
+fprintf('In total, %d metabolites have concentration data.\n',nnz(~isnan(metConcs.mean)));
 model.metConcs = metConcs;
+end
+
+function dataFile = ymdbFile()
+dataFile = fullfile(fileparts(mfilename('fullpath')),'..','..','data','databases','YMDBconcentrations.csv');
 end
 
 function downloadYMDBdata()
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % downloadYMDBdata
 % Downloads metabolite concentrations from YMDB and stores all data in
-% data/databases/YMDBconcData.csv. Uses ProgressBar2 from RAVEN for
+% data/databases/YMDBconcentrations.csv. Uses ProgressBar2 from RAVEN for
 % reporting progress.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -158,5 +158,5 @@ noData = cellfun(@isempty,metName);
 metConcs = [IDs(~noData),metName(~noData),CHEBIid(~noData),KEGGid(~noData),num2cell(YMDBavg(~noData)),num2cell(YMDBmax(~noData)),num2cell(YMDBmin(~noData)),YMDBdat(~noData)];
 metConcs = [{'IDs','metNames','chebi','kegg','mean','max','min','concs'};metConcs];
 metConcs = cell2table(metConcs);
-writetable(metConcs, '../../data/databases/YMDBconcentrations.csv', 'FileType', 'text', 'WriteVariableNames',false);
+writetable(metConcs, ymdbFile(), 'FileType', 'text', 'WriteVariableNames',false);
 end

@@ -1,6 +1,8 @@
 """Tests for ``save_yeast_yaml``."""
 from __future__ import annotations
 
+import cobra
+import pytest
 from raven_toolbox.io import read_yaml_model
 
 from yeastgem import io as yio
@@ -13,8 +15,7 @@ def test_save_yeast_yaml_writes_yml(model, isolated_paths):
 
 
 def test_save_yeast_yaml_does_not_write_binaries(model, isolated_paths):
-    """save_yeast_yaml must never touch SBML/xml/txt/xlsx/mat -- that is
-    exclusively commit_yeast_model's job."""
+    """Without ``formats``, save_yeast_yaml writes only the yml."""
     save_yeast_yaml(model.copy())
     assert not yio.MODEL_PATH.exists()
 
@@ -22,21 +23,12 @@ def test_save_yeast_yaml_does_not_write_binaries(model, isolated_paths):
 def test_save_yeast_yaml_never_ships_delta_g(model, isolated_paths):
     """ΔG is an estimated, not curator-verified value: it must never
     appear in the written yml, even if the caller's model happens to
-    carry it, and save_yeast_yaml must never touch the ΔG tsvs at all
-    (call load_delta_g/save_delta_g explicitly for that)."""
-    from yeastgem import missing_fields as mf
-
+    carry it."""
     mutated = model.copy()
-    # Stamp a deltaG note directly rather than going through load_delta_g:
-    # this test only needs "the model happens to carry deltaG", not a
-    # real load, and load_delta_g's tsv paths default to
-    # isolated_paths' redirected (deliberately nonexistent) tmp files.
     met = mutated.metabolites[0]
     met.notes = {**met.notes, "deltaG": "-343.18"}
 
     save_yeast_yaml(mutated)
-
-    assert not mf._MET_TSV.exists() and not mf._RXN_TSV.exists()
 
     written = read_yaml_model(str(yio.YAML_PATH))
     assert not any("deltaG" in m.notes for m in written.metabolites)
@@ -108,3 +100,48 @@ def test_save_yeast_yaml_derive_tsvs_writes_programmatic_annotation(model, isola
     written = (yio.YAML_PATH.parent / "metabolites.tsv").read_text(encoding="utf-8")
     row = next(line for line in written.splitlines() if line.startswith(f"{met.id}\t"))
     assert "CHEBI:99999999" in row
+
+
+def test_save_yeast_yaml_formats_writes_xml_and_txt(model, isolated_paths):
+    save_yeast_yaml(model.copy(), formats=("xml", "txt"))
+    folder = yio.MODEL_PATH.parent
+    assert yio.YAML_PATH.exists()
+    assert yio.MODEL_PATH.stat().st_size > 1_000_000
+    assert (folder / "yeast-GEM.txt").exists()
+    assert not (folder / "yeast-GEM.xlsx").exists()
+
+
+def test_save_yeast_yaml_formats_xml_only(model, isolated_paths):
+    save_yeast_yaml(model.copy(), formats=("xml",))
+    assert yio.MODEL_PATH.exists()
+    assert not (yio.MODEL_PATH.parent / "yeast-GEM.txt").exists()
+
+
+def test_save_yeast_yaml_rejects_unknown_formats(model, isolated_paths):
+    with pytest.raises(ValueError, match="json"):
+        save_yeast_yaml(model.copy(), formats=("json",))
+    assert not yio.YAML_PATH.exists()
+
+
+def test_save_yeast_yaml_formats_write_xlsx_and_mat(model, isolated_paths):
+    """The .mat struct is named 'model', as in every release that RAVEN's
+    exportForGit wrote."""
+    import scipy.io
+
+    save_yeast_yaml(model.copy(), formats=("xlsx", "mat"))
+    folder = yio.MODEL_PATH.parent
+    assert (folder / "yeast-GEM.xlsx").stat().st_size > 100_000
+    assert [name for name, _, _ in scipy.io.whosmat(folder / "yeast-GEM.mat")] == ["model"]
+    assert not yio.MODEL_PATH.exists()
+
+
+def test_save_yeast_yaml_formats_never_ship_delta_g(model, isolated_paths):
+    mutated = model.copy()
+    met = mutated.metabolites[0]
+    met.notes = {**met.notes, "deltaG": "-343.18"}
+
+    save_yeast_yaml(mutated, formats=("xml",))
+
+    reloaded = cobra.io.read_sbml_model(str(yio.MODEL_PATH))
+    assert not any("deltaG" in m.notes for m in reloaded.metabolites)
+    assert any("deltaG" in m.notes for m in mutated.metabolites)

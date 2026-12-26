@@ -31,9 +31,10 @@ from pathlib import Path
 import cobra
 import memote.suite.api as api
 from memote.suite.reporting import ReportConfiguration, SnapshotReport
+from raven_toolbox.annotation import add_sbo_terms
 from raven_toolbox.io import read_yaml_model
 
-from yeastgem import add_sbo_terms, load_yeast_yaml
+from yeastgem import load_yeast_yaml
 
 # The tests that dominate MEMOTE runtime on a genome-scale model:
 #  * consistency: MILP / flux-variability / per-metabolite optimisation over

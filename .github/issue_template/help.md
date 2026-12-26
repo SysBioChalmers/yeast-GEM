@@ -5,6 +5,8 @@ labels: help
 assignees: ''
 
 ---
+The [documentation](https://yeast-gem.readthedocs.io/) describes the model, its files, and how to load and simulate it.
+
 <!-- Note: Please search to see if an issue already exists for the bug you encountered. -->
 
 <!-- For convenience, when referring to a particular reaction/metabolite/gene identifiers, you can link to Metabolic Atlas for quick reference.

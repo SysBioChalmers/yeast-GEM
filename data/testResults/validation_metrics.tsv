@@ -1,9 +1,9 @@
-growthPredictionR2	0.8597565840462822
-anaerobicFluxMedianFoldError	1.0603845126631186
-anaerobicExchangeMeanRelativeError	0.06296731176072964
-anaerobicAmmoniumPerATPase	1.0719512397041426
-geneEssentialityAccuracy	0.9015356820234869
-geneEssentialityTrueNonEssential	933.0
+growthPredictionR2	0.901
+anaerobicFluxMedianFoldError	1.059
+anaerobicExchangeMeanRelativeError	0.062
+anaerobicAmmoniumPerATPase	1.075
+geneEssentialityAccuracy	0.902
+geneEssentialityTrueNonEssential	935.0
 geneEssentialityTrueEssential	65.0
 geneEssentialityFalseNonEssential	94.0
 geneEssentialityFalseEssential	15.0

@@ -89,7 +89,7 @@ jobs:
       # yeast-GEM#379 stage 2), same version constraint as code/python/pyproject.toml.
       - name: Install dependencies
         run: |
-          pip install cobra numpy==1.26.4 rdkit pyyaml "raven-toolbox>=0.4.0"
+          pip install cobra numpy==1.26.4 rdkit pyyaml "raven-toolbox>=3.0.0"
           pip install "git+https://github.com/Devlin-Moyer/macaw.git@main" \
             || echo "::warning::MACAW is unavailable; its rows will show as not run"
 
@@ -192,7 +192,8 @@ jobs:
           python code/python/tests/ci/check_metrics.py \
             --emit results/head/validation_metrics.tsv \
             --genes results/head/essentialGenes.tsv \
-            --findings results/head/validation_findings.md
+            --findings results/head/validation_findings.md \
+            --figures results/head
 
       - name: Measure the target branch
         continue-on-error: true
@@ -244,9 +245,8 @@ jobs:
 
       # memote and gurobipy directly from PyPI, not
       # code/requirements/requirements.txt: that is a 2022 pip-compile
-      # freeze kept for the release routine's own memote report, and
-      # dragging its ~150 pinned packages into a routine pull-request job
-      # for one package would be its own maintenance burden.
+      # freeze, and dragging its ~150 pinned packages into a routine
+      # pull-request job for one package would be its own maintenance burden.
       - name: Install yeastgem and memote
         run: pip install -e "code/python/[gurobi]" memote
 
