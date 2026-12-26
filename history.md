@@ -2,7 +2,7 @@
 
 ### Unreleased:
 - Features:
-  - GAM and NGAM are fitted to measured data: 47.5 mmol ATP/gDW (was: 55.3) and 0.865 mmol ATP/gDW/h (was: 0.7), from the glucose-limited chemostats of 32 studies and the retentostats of Boender et al 2009 and Vos et al 2016. One value of each holds for aerobic and anaerobic growth, so the anaerobic environment no longer sets them. (PR #433)
+  - GAM and NGAM are fitted to measured data: 47.5 mmol ATP/gDW (was: 55.3) and 0.865 mmol ATP/gDW/h (was: 0.7), from the glucose-limited chemostats of 27 studies and the retentostats of Boender et al 2009 and Vos et al 2016. One value of each holds for aerobic and anaerobic growth, so the anaerobic environment no longer sets them. (PR #433)
   - `data/physiology/maintenanceChemostats.tsv`, `maintenanceRetentostat.tsv` and the fit in `maintenanceFit.tsv`, with `python -m yeastgem.maintenance fit`. (PR #433)
 - Fixes:
   - The sterol acyltransferase reactions of oleoyl-CoA with ergosterol (`r_0127`) and with lanosterol (`r_0129`) are reversible, as the other eight sterol acyltransferase reactions are; the note "rxnDirection curated (PR #227)" on 20 reactions cites PR #228. (PR #448)
