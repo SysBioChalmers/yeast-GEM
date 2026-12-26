@@ -1,4 +1,4 @@
-"""Python ``conditions.apply`` makes the changes that MATLAB ``applyEnvironment`` makes.
+"""Python ``conditions.apply`` makes the changes that MATLAB ``applyYeastCondition`` makes.
 
 ``reference/environments/<name>.tsv`` holds, per environment in
 ``data/conditions``, the bounds and stoichiometric coefficients that MATLAB

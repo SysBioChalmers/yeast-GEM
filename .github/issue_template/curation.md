@@ -5,6 +5,8 @@ labels: curation
 assignees: ''
 
 ---
+The [curation guide](https://yeast-gem.readthedocs.io/en/latest/guide/curating.html) describes how a change to the model is made and checked.
+
 <!-- Note: Please search to see if an issue already exists for the curation you propose. -->
 
 <!-- Make sure you use the latest yeast-GEM version. -->

@@ -32,7 +32,7 @@ jobs:
           # data/essentialGenes/*.txt, both legitimately tracked on develop.
           # Nothing reads or writes model/yeast-GEM.xml/.txt from develop any
           # more (yeast-GEM#379 stage 2) -- they are generated on demand by
-          # commitYeastModel/commit_yeast_model, or produced at release time.
+          # saveYeastYaml/save_yeast_yaml with the formats input, or produced at release time.
           found=$(git ls-files '*.mat' '*.xls' '*.xlsx' '*.xlsm' 'version.txt' \
             'model/yeast-GEM.xml' 'model/yeast-GEM.txt')
           if [ -n "$found" ]; then

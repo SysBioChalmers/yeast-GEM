@@ -1,0 +1,55 @@
+# Settings of this documentation site that the scripts in this folder read.
+# Nothing else in scripts/ names the project. Paths are relative to the
+# repository root, because the site lives inside the repository it documents.
+cobrapy: true
+
+matlab:
+  name: yeast-GEM
+  # The MATLAB functions of the model repository.
+  path: code
+  categories:
+    - {folder: modelCuration, title: Model curation}
+    - {folder: modelTests, title: Model tests}
+    - {folder: otherChanges, title: Model changes}
+    - {folder: missingFields, title: Annotations}
+
+python:
+  name: yeastgem
+  package: yeastgem
+  path: code/python/yeastgem
+  package_titles:
+    model_tests: Model tests
+    _toplevel: Top-level
+
+# Settings for docs/scripts/run_examples.py, which runs the code blocks on the
+# guide pages and compares them with the output shown beneath them.
+examples:
+  solver: glpk
+  # RAVEN is not part of this repository. DOCS_RAVEN is the folder of a RAVEN
+  # checkout; the examples workflow sets it.
+  matlab_preferences:
+    group: RAVEN
+    keys:
+      - solver
+      - progressBar
+  matlab_start: |
+    % The addpath of RAVEN has to come after the addpath of code/ in the driver.
+    docsrun_raven = getenv('DOCS_RAVEN');
+    if ~isempty(docsrun_raven)
+        addpath(genpath(docsrun_raven));
+    end
+    % Progress bars redraw with carriage returns and depend on the terminal
+    % width, so the captured text would differ between machines.
+    try
+        setRavenProgress('none');
+    catch docsrun_err
+        fprintf(2, 'could not silence progress reporting: %s\n', docsrun_err.message);
+    end
+  matlab_page_start: |
+        % setRavenSolver writes a MATLAB preference that outlives the page, so it is
+        % set again for every page.
+        try
+            setRavenSolver('@SOLVER@');
+        catch docsrun_err
+            fprintf(2, 'could not select solver: %s\n', docsrun_err.message);
+        end

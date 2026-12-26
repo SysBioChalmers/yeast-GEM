@@ -82,13 +82,3 @@ def test_plot_anaerobic_infeasible_model_raises(model):
     anaerobic.reactions.get_by_id("r_4041").lower_bound = 1000
     with pytest.raises(RuntimeError, match="pFBA"):
         model_tests.plot_anaerobic(anaerobic, plot=False)
-
-
-def test_find_duplicated_rxns_returns_list(model, capsys):
-    groups = model_tests.find_duplicated_rxns(model.copy())
-    assert isinstance(groups, list)
-    # yeast-GEM has historically had some duplicate-pair survivors;
-    # the function must finish without error regardless of count.
-    captured = capsys.readouterr()
-    if groups:
-        assert "Name:" in captured.out

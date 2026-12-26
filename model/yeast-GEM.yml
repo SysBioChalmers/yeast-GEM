@@ -1,8 +1,7 @@
 !!omap
 - metaData: !!omap
-  - id: yeastGEM_v9.1.1
+  - id: yeastGEM_develop
   - name: The Consensus Genome-Scale Metabolic Model of Yeast
-  - version: "9.1.1"
   - date: "2026-08-28"
   - defaultLB: -1000.0
   - defaultUB: 1000.0
@@ -22042,6 +22041,14 @@
     - formula: C25H36N7O17P3S
     - annotation: !!omap
       - sbo: SBO:0000247
+  - !!omap
+    - id: s_4335
+    - name: (2S)-2-amino-5-hydroxy-4-oxopentanoate
+    - compartment: c
+    - charge: 0.0
+    - formula: C5H9NO4
+    - annotation: !!omap
+      - sbo: SBO:0000247
 - reactions:
   - !!omap
     - id: r_0001
@@ -22179,7 +22186,7 @@
       - pubmed: "387737"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0013
     - name: 2,3-diketo-5-methylthio-1-phosphopentane degradation reaction
@@ -23004,7 +23011,7 @@
       - pubmed: "17412958"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "model.S(601,56) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "model.S(601,56) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0074
     - name: 4PP-IP5 pyrophosphorylation to 4,5-PP2-IP4
@@ -23345,7 +23352,7 @@
       - pubmed: "17412958"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "model.S(601,75) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "model.S(601,75) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0093
     - name: 6PP-IP5 pyrophosphorylation to 5,6-PP2-IP4
@@ -23891,7 +23898,7 @@
       - s_2821: -1.0
       - s_3441: -1.0
       - s_3442: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCR048W or YNR019W
     - subsystem:
@@ -23900,7 +23907,7 @@
       - pubmed: "10672016"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "reversible; the irreversible direction set in PR #228 is reverted, the computed standard free energy change is -3.61 kcal/mol"
   - !!omap
     - id: r_0128
     - name: acyl-CoA:sterol acyltransferase (oleoyl-CoA:fecosterol), ER membrane
@@ -23926,7 +23933,7 @@
       - s_2821: -1.0
       - s_3438: -1.0
       - s_3439: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCR048W
     - subsystem:
@@ -23935,7 +23942,7 @@
       - pubmed: "10672016"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "reversible; the irreversible direction set in PR #228 is reverted, the computed standard free energy change is -3.61 kcal/mol"
   - !!omap
     - id: r_0130
     - name: acyl-CoA:sterol acyltransferase (oleoyl-CoA:zymosterol), ER membrane
@@ -25907,7 +25914,7 @@
       - pubmed: "1763050"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "model.S(601,221) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "model.S(601,221) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0250
     - name: carbamoyl-phosphate synthase (glutamine-hydrolysing)
@@ -27043,7 +27050,7 @@
       - pubmed: "10508108"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "model.S(601,283) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "model.S(601,283) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0320
     - name: D-arabinose 1-dehydrogenase (NAD)
@@ -28223,8 +28230,9 @@
         - "8946166"
         - "9587404"
       - sbo: SBO:0000176
+    - references: 10.1091/mbc.e16-10-0712; 10.1126/science.1257522
     - confidence_score: 3.0
-    - notes: "model.S(606,350) curated (PR #222)"
+    - notes: "model.S(606,350) curated (PR #222) | The mitochondrial form of Osm1 faces the intermembrane space (Neal et al 2017) and does not support anaerobic growth alone (Williams et al 2014), so OSM1 is not assigned here"
   - !!omap
     - id: r_0455
     - name: soluble fumarate reductase
@@ -28236,14 +28244,15 @@
       - s_1458: 1.0
     - lower_bound: -1000.0
     - upper_bound: 1000.0
-    - gene_reaction_rule: YEL047C
+    - gene_reaction_rule: YEL047C or YJR051W
     - subsystem:
       - Cellular response to anaerobic conditions
     - annotation: !!omap
       - pubmed: "22672422"
       - sbo: SBO:0000176
+    - references: 10.1111/j.1574-6968.1998.tb13134.x; 10.1002/yea.1467; 10.1126/science.1257522
     - confidence_score: 3.0
-    - notes: "model.S(601,351) curated (PR #222)"
+    - notes: "model.S(601,351) curated (PR #222) | Frd1 is cytosolic and the ER form of Osm1 supports anaerobic growth (Williams et al 2014); the model has no ER FAD pool, so this reaction stands for both"
   - !!omap
     - id: r_0457
     - name: g-glutamyltransferase
@@ -28699,7 +28708,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0484
     - name: glutathione peroxidase, mitochondria
@@ -28717,7 +28726,7 @@
       - pubmed: "12138088"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0485
     - name: glutathione synthetase
@@ -32931,7 +32940,7 @@
       - pubmed: "9867860"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "alternative MetaNetX ID MNXR124394 (PR #220) | rxnDirection curated (PR #227)"
+    - notes: "alternative MetaNetX ID MNXR124394 (PR #220) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0761
     - name: N-acteylglutamate synthase
@@ -34965,7 +34974,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0956
     - name: pyridoxine oxidase
@@ -35507,7 +35516,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "rxnDirection curated (PR #227)"
+    - notes: "rxnDirection curated (PR #228)"
   - !!omap
     - id: r_0988
     - name: saccharopine dehydrogenase (NAD, L-lysine forming)
@@ -35707,7 +35716,7 @@
       - s_1458: 1.0
     - lower_bound: -1000.0
     - upper_bound: 1000.0
-    - gene_reaction_rule: YEL047C
+    - gene_reaction_rule: YEL047C or YJR051W
     - subsystem:
       - Cellular response to anaerobic conditions
     - annotation: !!omap
@@ -35715,8 +35724,9 @@
         - "22672422"
         - "12393208"
       - sbo: SBO:0000176
+    - references: 10.1038/s41467-018-07285-9
     - confidence_score: 3.0
-    - notes: "MetaNetX ID curated (PR #220) | alternative MetaNetX ID MNXR99636 (PR #220) | model.S(601,767) curated (PR #222)"
+    - notes: "MetaNetX ID curated (PR #220) | alternative MetaNetX ID MNXR99636 (PR #220) | model.S(601,767) curated (PR #222) | Flavin donors shown in vitro (Kim et al 2018)"
   - !!omap
     - id: r_1001
     - name: spermidine synthase
@@ -37244,7 +37254,7 @@
       - s_0354: -1.0
       - s_0794: 1.0
       - s_0796: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YNR056C
     - subsystem:
@@ -37725,7 +37735,7 @@
       - s_0026: -1.0
       - s_0794: 1.0
       - s_0796: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKL217W
     - subsystem:
@@ -38083,7 +38093,7 @@
       - s_0788: -1.0
       - s_0794: 1.0
       - s_0796: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YER056C or YER060W or YER060W-A
     - subsystem:
@@ -38187,7 +38197,7 @@
       - s_0796: -1.0
       - s_0955: 1.0
       - s_0956: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YKR039W or YOR348C or YPL265W
     - subsystem:
@@ -38206,7 +38216,7 @@
       - s_0796: -1.0
       - s_0965: 1.0
       - s_0966: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YEL063C or YKR039W or YNL270C
     - subsystem:
@@ -38239,7 +38249,7 @@
       - s_0796: -1.0
       - s_0969: 1.0
       - s_0970: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YDR508C or YKR039W or YPL265W
     - subsystem:
@@ -38307,7 +38317,7 @@
       - s_0796: -1.0
       - s_0973: 1.0
       - s_0974: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YFL055W or YKR039W or YPL265W
     - subsystem:
@@ -38339,7 +38349,7 @@
       - s_0796: -1.0
       - s_0981: 1.0
       - s_0982: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YDR508C or YKR039W or YOL020W
     - subsystem:
@@ -38405,7 +38415,7 @@
       - s_0796: -1.0
       - s_0991: 1.0
       - s_0992: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YFL055W or YKR039W or YPL265W
     - subsystem:
@@ -38455,7 +38465,7 @@
       - s_0796: -1.0
       - s_0999: 1.0
       - s_1000: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YDR508C or YKR039W or YPL265W
     - subsystem:
@@ -38488,7 +38498,7 @@
       - s_0796: -1.0
       - s_1006: 1.0
       - s_1007: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR069C or YGR191W or YKR039W
     - subsystem:
@@ -38553,7 +38563,7 @@
       - s_0796: -1.0
       - s_1016: 1.0
       - s_1017: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YKR039W
     - subsystem:
@@ -38650,7 +38660,7 @@
       - s_0796: -1.0
       - s_1021: 1.0
       - s_1022: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YDR508C or YKR039W
     - subsystem:
@@ -38683,7 +38693,7 @@
       - s_0796: -1.0
       - s_1025: 1.0
       - s_1026: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKR039W or YNL268W
     - subsystem:
@@ -38699,7 +38709,7 @@
       - s_0796: -1.0
       - s_1029: 1.0
       - s_1030: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YCL025C or YDR046C or YDR508C or YGR055W or YHL036W or YKR039W
     - subsystem:
@@ -38715,7 +38725,7 @@
       - s_0796: -1.0
       - s_1032: 1.0
       - s_1033: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YCL025C or YDR046C or YKR039W or YOL020W
     - subsystem:
@@ -38731,7 +38741,7 @@
       - s_0796: -1.0
       - s_1035: 1.0
       - s_1036: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKR039W or YOR348C
     - subsystem:
@@ -38747,7 +38757,7 @@
       - s_0796: -1.0
       - s_1039: 1.0
       - s_1041: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YDR508C or YFL055W or YKR039W or YPL265W or YDR105C
     - subsystem:
@@ -38763,7 +38773,7 @@
       - s_0796: -1.0
       - s_1045: 1.0
       - s_1046: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCL025C or YDR508C or YKR039W
     - subsystem:
@@ -38780,7 +38790,7 @@
       - s_0796: -1.0
       - s_1048: 1.0
       - s_1049: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YDR046C or YKR039W or YOL020W
     - subsystem:
@@ -38846,7 +38856,7 @@
       - s_0796: -1.0
       - s_1051: 1.0
       - s_1052: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YKR039W or YOL020W
     - subsystem:
@@ -38862,7 +38872,7 @@
       - s_0796: -1.0
       - s_1056: 1.0
       - s_1057: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR068C or YBR069C or YCL025C or YDR046C or YKR039W
     - subsystem:
@@ -39056,7 +39066,7 @@
       - s_0796: -1.0
       - s_1266: 1.0
       - s_1267: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKR039W
     - subsystem:
@@ -39088,7 +39098,7 @@
       - s_0032: -1.0
       - s_0794: 1.0
       - s_0796: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YCR028C
     - subsystem:
@@ -39132,7 +39142,7 @@
       - s_0796: -1.0
       - s_1322: 1.0
       - s_1324: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YBR296C or YCR037C or YJL198W or YML123C or YNR013C
     - subsystem:
@@ -39164,7 +39174,7 @@
       - s_0796: -1.0
       - s_1373: 1.0
       - s_1374: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YDR456W or YJL129C
     - subsystem:
@@ -39197,7 +39207,7 @@
       - s_1389: 1.0
       - s_1390: -1.0
     - lower_bound: -1000.0
-    - upper_bound: 0.0
+    - upper_bound: 1000.0
     - gene_reaction_rule: YLL028W or YOR273C
     - subsystem:
       - Transport [c, e]
@@ -39230,7 +39240,7 @@
       - s_0796: -1.0
       - s_1396: 1.0
       - s_1397: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YGL186C
     - subsystem:
@@ -39247,7 +39257,7 @@
       - s_0796: -1.0
       - s_1399: 1.0
       - s_1400: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKL217W
     - subsystem:
@@ -39342,7 +39352,7 @@
       - s_1439: 1.0
       - s_1440: -1.0
     - lower_bound: -1000.0
-    - upper_bound: 0.0
+    - upper_bound: 1000.0
     - gene_reaction_rule: YHL016C or YLL028W or YOR273C or YPL274W
     - subsystem:
       - Transport [c, e]
@@ -39380,7 +39390,7 @@
       - s_1442: 1.0
       - s_1443: -1.0
     - lower_bound: -1000.0
-    - upper_bound: 0.0
+    - upper_bound: 1000.0
     - gene_reaction_rule: YGR138C or YLL028W or YOR273C or YPR156C
     - subsystem:
       - Transport [c, e]
@@ -39552,7 +39562,7 @@
       - s_0796: -2.0
       - s_1552: 1.0
       - s_1553: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YHL016C
     - subsystem:
@@ -40690,22 +40700,26 @@
     - confidence_score: 0.0
   - !!omap
     - id: r_1603
-    - name: 4-amino-5-hydroxymethyl-2-methylpyrimidine synthetase
+    - name: 4-amino-5-hydroxymethyl-2-methylpyrimidine phosphate synthase
     - metabolites: !!omap
-      - s_0270: 1.0
-      - s_0300: -1.0
-      - s_0775: 1.0
-      - s_0794: -1.0
-      - s_1322: 1.0
+      - s_0268: 1.0
+      - s_0794: 1.0
+      - s_0803: -2.0
+      - s_1006: -1.0
+      - s_1275: -0.5
+      - s_1393: -1.0
+      - s_4184: 1.0
+      - s_4335: 1.0
     - lower_bound: 0.0
     - upper_bound: 1000.0
-    - gene_reaction_rule: YFL058W
+    - gene_reaction_rule: YDL244W or YFL058W or YJR156C or YNL332W
     - subsystem:
       - Thiamine metabolism
     - annotation: !!omap
       - sbo: SBO:0000176
+    - references: 10.1021/ja302474a; 10.1021/jacs.2c08560
     - confidence_score: 2.0
-    - notes: "model.S(601,2491) curated (PR #222)"
+    - notes: "RHEA:65756 with free metabolites; single-turnover enzyme whose active-site histidine and bound PLP form HMP-P; requires Fe(II) and O2 (O2 as electron acceptor instead of the Fe(3+) of RHEA:65756); the histidine remnant leaves via r_4788"
   - !!omap
     - id: r_1604
     - name: 4-aminobenzoate exchange
@@ -43167,12 +43181,13 @@
       - s_0794: 1.0
       - s_0796: -1.0
     - lower_bound: 0.0
-    - upper_bound: 1000.0
+    - upper_bound: 0.0
     - subsystem:
       - Transport [c, e]
     - annotation: !!omap
       - sbo: SBO:0000655
     - confidence_score: 0.0
+    - notes: Blocked by default (LB=UB=0), as a free proton leak would otherwise bypass the ATP cost of restoring the gradient. Set UB to 1000 to simulate a proton leak
   - !!omap
     - id: r_1825
     - name: H+ diffusion
@@ -45798,7 +45813,7 @@
       - s_1520: -1.0
       - s_1521: 1.0
     - lower_bound: -1000.0
-    - upper_bound: 0.0
+    - upper_bound: 1000.0
     - gene_reaction_rule: YGR289C
     - subsystem:
       - Transport [c, e]
@@ -46354,13 +46369,14 @@
       - s_0794: -1.0
       - s_0799: 1.0
     - lower_bound: 0.0
-    - upper_bound: 1000.0
+    - upper_bound: 0.0
     - subsystem:
       - Transport [c, m]
     - annotation: !!omap
       - pubmed: "22672422"
       - sbo: SBO:0000655
     - confidence_score: 0.0
+    - notes: Blocked by default (LB=UB=0), as a free proton leak would otherwise bypass the ATP cost of restoring the gradient. Set UB to 1000 to simulate a proton leak
   - !!omap
     - id: r_2131
     - name: isocitrate dehydrogenase
@@ -47058,7 +47074,7 @@
       - pubmed: "22345606"
       - sbo: SBO:0000176
     - confidence_score: 3.0
-    - notes: "MetaNetX ID curated (PR #220) | rxnDirection curated (PR #227)"
+    - notes: "MetaNetX ID curated (PR #220) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_2174
     - name: B-hydroxyacyl-CoA dehydratase (trans-hexacos-2-enoyl-CoA)
@@ -78004,11 +78020,9 @@
       - s_0394: 55.3
       - s_0434: -55.3
       - s_0450: 1.0
-      - s_0794: 52.3
+      - s_0794: 55.3
       - s_0803: -55.3
       - s_1096: -1.0
-      - s_1207: 3.0
-      - s_1212: -3.0
       - s_1322: 55.3
       - s_3717: -1.0
       - s_3718: -1.0
@@ -78023,6 +78037,7 @@
     - annotation: !!omap
       - sbo: SBO:0000629
     - confidence_score: 1.0
+    - notes: "The degree of reduction of the biomass is 4.2 per C-mol, as measured (Lange and Heijnen 2001, 10.1002/bit.10054); calculated from the exchange fluxes by yeastgem.biomass.degree_of_reduction"
   - !!omap
     - id: r_4042
     - name: raffinose invertase
@@ -79844,7 +79859,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4154
     - name: Probable diacetyl reductase [(R)-acetoin forming] 2 (EC 1.1.1.303)
@@ -80453,7 +80468,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4191
     - name: 2-Deoxy-D-glucose 6-phosphate phosphohydrolase
@@ -80913,7 +80928,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4224
     - name: Sodium transport ATPase 5 (EC 3.6.3.7)
@@ -80984,7 +80999,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4230
     - name: Probable amidase (EC 3.5.1.4)
@@ -81234,7 +81249,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4249
     - name: O3-acetyl-L-serine:hydrogen-sulfide 2-amino-2-carboxyethyltransferase; O3-acetyl-L-serine acetate-lyase (adding hydrogen sulfide)
@@ -81391,24 +81406,6 @@
     - confidence_score: 2.0
     - notes: "added after new annotation (PR #142)"
   - !!omap
-    - id: r_4264
-    - name: succinate:NAD+ oxidoreductase
-    - metabolites: !!omap
-      - s_0727: -1.0
-      - s_0799: -1.0
-      - s_1200: 1.0
-      - s_1205: -1.0
-      - s_1460: 1.0
-    - lower_bound: 0.0
-    - upper_bound: 1000.0
-    - gene_reaction_rule: YJR051W
-    - subsystem:
-      - Cellular response to anaerobic conditions
-    - annotation: !!omap
-      - sbo: SBO:0000176
-    - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
-  - !!omap
     - id: r_4266
     - name: Inosine triphosphate pyrophosphatase (ITPase) (Inosine triphosphatase) (EC 3.6.1.9) (Hydroxylaminopurine sensitivity protein 1) (Non-canonical purine NTP pyrophosphatase) (Non-standard purine NTP pyrophosphatase) (Nucleoside-triphosphate diphosphatase) (Nucleoside-triphosphate pyrophosphatase) (NTPase)
     - metabolites: !!omap
@@ -81496,7 +81493,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4271
     - name: Endoplasmic reticulum mannosyl-oligosaccharide 1,2-alpha-mannosidase (EC 3.2.1.113) (ER alpha-1,2-mannosidase) (Man(9)-alpha-mannosidase)
@@ -81570,7 +81567,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4275
     - name: Fe(II):NADP+ oxidoreductase
@@ -81624,7 +81621,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | model.S(608,3642) curated (PR #222) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | model.S(608,3642) curated (PR #222) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4282
     - name: ATP:D-fructose-6-phosphate 2-phosphotransferase
@@ -81861,7 +81858,7 @@
     - annotation: !!omap
       - sbo: SBO:0000176
     - confidence_score: 2.0
-    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #227)"
+    - notes: "added after new annotation (PR #142) | rxnDirection curated (PR #228)"
   - !!omap
     - id: r_4297
     - name: 4-Trimethylammoniobutanal:NAD+ 1-oxidoreductase; 4-Trimethylammoniobutanal:NAD+ oxidoreductase
@@ -82591,7 +82588,7 @@
       - s_0796: -1.0
       - s_4064: 1.0
       - s_4065: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82639,7 +82636,7 @@
       - s_0796: -1.0
       - s_4066: 1.0
       - s_4067: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82671,7 +82668,7 @@
       - s_0796: -1.0
       - s_4068: 1.0
       - s_4069: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82687,7 +82684,7 @@
       - s_0796: -1.0
       - s_4070: -1.0
       - s_4071: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82799,7 +82796,7 @@
       - s_0796: -1.0
       - s_4079: 1.0
       - s_4080: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82831,7 +82828,7 @@
       - s_0796: -1.0
       - s_4081: 1.0
       - s_4082: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82863,7 +82860,7 @@
       - s_0796: -1.0
       - s_4083: 1.0
       - s_4084: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82879,7 +82876,7 @@
       - s_0796: -1.0
       - s_4085: -1.0
       - s_4086: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -82927,7 +82924,7 @@
       - s_0796: -1.0
       - s_4088: 1.0
       - s_4090: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82943,7 +82940,7 @@
       - s_0796: -1.0
       - s_4089: 1.0
       - s_4091: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -82976,7 +82973,7 @@
       - s_0796: -1.0
       - s_4092: 1.0
       - s_4093: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83008,7 +83005,7 @@
       - s_0796: -1.0
       - s_4098: 1.0
       - s_4099: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83040,7 +83037,7 @@
       - s_0796: -1.0
       - s_4100: 1.0
       - s_4101: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83073,7 +83070,7 @@
       - s_0796: -1.0
       - s_4102: 1.0
       - s_4103: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83106,7 +83103,7 @@
       - s_0796: -1.0
       - s_4104: 1.0
       - s_4105: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83168,7 +83165,7 @@
       - s_0796: -1.0
       - s_4108: 1.0
       - s_4109: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83201,7 +83198,7 @@
       - s_0796: -1.0
       - s_4110: 1.0
       - s_4111: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83264,7 +83261,7 @@
       - s_0796: -1.0
       - s_4117: 1.0
       - s_4118: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83296,7 +83293,7 @@
       - s_0796: -1.0
       - s_4119: -1.0
       - s_4120: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83330,7 +83327,7 @@
       - s_0796: -1.0
       - s_4126: 1.0
       - s_4127: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83376,7 +83373,7 @@
       - s_0796: -1.0
       - s_4122: 1.0
       - s_4125: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83472,7 +83469,7 @@
       - s_0796: -1.0
       - s_4034: -1.0
       - s_4035: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83538,7 +83535,7 @@
       - s_0796: -1.0
       - s_4040: -1.0
       - s_4041: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83572,7 +83569,7 @@
       - s_0796: -1.0
       - s_4053: -1.0
       - s_4054: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83603,7 +83600,7 @@
       - s_0796: -1.0
       - s_4077: 1.0
       - s_4078: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83635,7 +83632,7 @@
       - s_0796: -1.0
       - s_4037: -1.0
       - s_4038: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83814,7 +83811,7 @@
       - s_0796: -1.0
       - s_4138: 1.0
       - s_4139: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83847,7 +83844,7 @@
       - s_0796: -1.0
       - s_4115: 1.0
       - s_4116: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83863,7 +83860,7 @@
       - s_0796: -1.0
       - s_4136: 1.0
       - s_4137: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83895,7 +83892,7 @@
       - s_0796: -1.0
       - s_4056: -1.0
       - s_4057: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -83944,7 +83941,7 @@
       - s_0796: -1.0
       - s_4134: 1.0
       - s_4135: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83960,7 +83957,7 @@
       - s_0796: -1.0
       - s_4096: 1.0
       - s_4097: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -83976,7 +83973,7 @@
       - s_0796: -1.0
       - s_4050: -1.0
       - s_4051: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84106,7 +84103,7 @@
       - s_0796: -1.0
       - s_4059: -1.0
       - s_4060: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84209,7 +84206,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4141: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84225,7 +84222,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4142: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84269,7 +84266,7 @@
       - s_0796: -1.0
       - s_4143: -1.0
       - s_4144: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84302,7 +84299,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4147: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84318,7 +84315,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4148: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84376,7 +84373,7 @@
       - s_0796: -1.0
       - s_1360: 1.0
       - s_4152: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84406,7 +84403,7 @@
       - s_0796: -1.0
       - s_1239: 1.0
       - s_4154: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YDR093W
     - subsystem:
@@ -84423,7 +84420,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4155: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84439,7 +84436,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4156: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84499,7 +84496,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4160: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84529,7 +84526,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4162: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84545,7 +84542,7 @@
       - s_0794: 1.0
       - s_0796: -1.0
       - s_4163: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84590,7 +84587,7 @@
       - s_0796: -1.0
       - s_0979: 1.0
       - s_4166: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YKR039W
     - subsystem:
@@ -84621,7 +84618,7 @@
       - s_0796: -1.0
       - s_4168: -1.0
       - s_4169: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84654,7 +84651,7 @@
       - s_0796: -1.0
       - s_4170: -1.0
       - s_4171: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YJR152W or YKR093W
     - subsystem:
@@ -84715,7 +84712,7 @@
       - s_0796: -1.0
       - s_4174: -1.0
       - s_4175: 1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -84761,7 +84758,7 @@
       - s_0796: -1.0
       - s_4073: 1.0
       - s_4074: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - subsystem:
       - Transport [c, e]
@@ -86095,7 +86092,7 @@
       - s_0796: -1.0
       - s_3880: 1.0
       - s_4199: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YOL122C
     - subsystem:
@@ -86127,7 +86124,7 @@
       - s_0796: -1.0
       - s_4019: 1.0
       - s_4201: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YOL122C
     - subsystem:
@@ -86144,7 +86141,7 @@
       - s_0796: -1.0
       - s_3801: 1.0
       - s_4202: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YOL130W
     - subsystem:
@@ -86161,7 +86158,7 @@
       - s_0796: -1.0
       - s_3822: 1.0
       - s_4203: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YGL255W or YLR130C
     - subsystem:
@@ -86178,7 +86175,7 @@
       - s_0796: -1.0
       - s_4013: 1.0
       - s_4204: -1.0
-    - lower_bound: 0.0
+    - lower_bound: -1000.0
     - upper_bound: 1000.0
     - gene_reaction_rule: YGR191W or YOL130W
     - subsystem:
@@ -89182,6 +89179,19 @@
       - sbo: SBO:0000176
     - references: 10.1073/pnas.0600443103
     - confidence_score: 2.0
+  - !!omap
+    - id: r_4788
+    - name: (2S)-2-amino-5-hydroxy-4-oxopentanoate sink
+    - metabolites: !!omap
+      - s_4335: -1.0
+    - lower_bound: 0.0
+    - upper_bound: 1000.0
+    - subsystem:
+      - Exchange reaction
+    - annotation: !!omap
+      - sbo: SBO:0000632
+    - confidence_score: 0.0
+    - notes: "remnant of the active-site histidine of the HMP-P synthase (r_1603), which is inactivated after a single turnover"
 - genes:
   - !!omap
     - id: Q0045
@@ -89754,6 +89764,9 @@
   - !!omap
     - id: YDL243C
     - name: AAD4
+  - !!omap
+    - id: YDL244W
+    - name: THI13
   - !!omap
     - id: YDL245C
     - name: HXT15
@@ -91165,6 +91178,9 @@
     - id: YJR155W
     - name: AAD10
   - !!omap
+    - id: YJR156C
+    - name: THI11
+  - !!omap
     - id: YJR158W
     - name: HXT16
   - !!omap
@@ -92042,6 +92058,9 @@
   - !!omap
     - id: YNL331C
     - name: AAD14
+  - !!omap
+    - id: YNL332W
+    - name: THI12
   - !!omap
     - id: YNL333W
     - name: SNZ2

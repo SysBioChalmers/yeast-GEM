@@ -1,8 +1,7 @@
 """yeastgem — Python interface to the yeast-GEM consensus model.
 
 Python-side counterpart to the MATLAB functions under
-[code/](../). See [UPSTREAM_CANDIDATES.md](../UPSTREAM_CANDIDATES.md) for
-what may move upstream later.
+[code/](../).
 """
 from __future__ import annotations
 
@@ -12,27 +11,18 @@ import importlib
 # ``import yeastgem.conditions`` does not import raven-toolbox (``yeastgem.io``
 # and the modules built on it do).
 _SUBMODULES = (
-    "annotate", "biomass", "compare", "conditions", "config", "curation", "io",
-    "missing_fields", "model_tests", "paths",
+    "annotate", "biomass", "conditions", "config", "io", "model_tests", "paths",
 )
 _ATTRIBUTES = {
     "annotate_gem": "annotate",
     "derive_annotation_tsvs": "annotate",
-    "ComparisonReport": "compare",
-    "compare_models": "compare",
-    "YeastIDs": "config",
-    "load_ids": "config",
+    "YeastConfig": "config",
+    "load_config": "config",
     "MODEL_PATH": "io",
     "REPO_PATH": "io",
     "YAML_PATH": "io",
-    "commit_yeast_model": "io",
     "load_yeast_yaml": "io",
-    "read_yeast_model": "io",
     "save_yeast_yaml": "io",
-    "write_yeast_model": "io",
-    "add_sbo_terms": "missing_fields",
-    "load_delta_g": "missing_fields",
-    "save_delta_g": "missing_fields",
 }
 
 
@@ -54,25 +44,16 @@ __all__ = [
     "MODEL_PATH",
     "REPO_PATH",
     "YAML_PATH",
-    "ComparisonReport",
-    "YeastIDs",
-    "add_sbo_terms",
+    "YeastConfig",
     "annotate",
     "annotate_gem",
     "biomass",
-    "commit_yeast_model",
-    "compare_models",
     "conditions",
-    "curation",
     "derive_annotation_tsvs",
-    "load_delta_g",
-    "load_ids",
+    "load_config",
     "load_yeast_yaml",
     "model_tests",
-    "read_yeast_model",
-    "save_delta_g",
     "save_yeast_yaml",
-    "write_yeast_model",
 ]
 
 __version__ = "0.0.1.dev0"
