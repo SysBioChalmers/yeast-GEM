@@ -120,11 +120,11 @@ A single ratio of two fluxes; there is nothing behind it to list.
 
 ## Gene essentiality accuracy
 
-1110 genes compared. The per-gene calls are in [essentialGenes.tsv](essentialGenes.tsv), and the figure and the genes that are wrong, with their names, in [essentialGenes.md](essentialGenes.md).
+1109 genes compared. The per-gene calls are in [essentialGenes.tsv](essentialGenes.tsv), and the figure and the genes that are wrong, with their names, in [essentialGenes.md](essentialGenes.md).
 
 | Call | Count |
 |---|---:|
-| True non-essential | 936 |
+| True non-essential | 935 |
 | True essential | 65 |
 | False non-essential | 94 |
 | False essential | 15 |

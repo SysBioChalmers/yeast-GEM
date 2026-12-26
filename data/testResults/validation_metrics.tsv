@@ -3,7 +3,7 @@ anaerobicFluxMedianFoldError	1.059
 anaerobicExchangeMeanRelativeError	0.062
 anaerobicAmmoniumPerATPase	1.075
 geneEssentialityAccuracy	0.902
-geneEssentialityTrueNonEssential	936.0
+geneEssentialityTrueNonEssential	935.0
 geneEssentialityTrueEssential	65.0
 geneEssentialityFalseNonEssential	94.0
 geneEssentialityFalseEssential	15.0

@@ -1,6 +1,6 @@
 ## Gene essentiality
 
-The model finds 65 of the 159 essential genes of the Stanford deletion collection (41%) and keeps 936 of the 951 viable genes viable (98%). The accuracy over all 1110 genes is 0.902, which is high because most genes are viable; the first percentage is the one that shows how many essential genes the model misses.
+The model finds 65 of the 159 essential genes of the Stanford deletion collection (41%) and keeps 935 of the 950 viable genes viable (98%). The accuracy over all 1109 genes is 0.902, which is high because most genes are viable; the first percentage is the one that shows how many essential genes the model misses.
 
 ![Confusion matrix of gene essentiality](essentialGenes.png)
 
