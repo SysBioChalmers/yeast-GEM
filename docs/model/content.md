@@ -39,7 +39,7 @@ Each metabolite exists once per compartment, so one compound has several `s_` id
 | --- | --- | --- |
 | `r_2111` | growth | Objective of the model; consumes the biomass metabolite |
 | `r_4041` | biomass pseudoreaction | Consumes the component metabolites (protein, carbohydrate, RNA, DNA, lipid, ions and cofactors) and produces the biomass metabolite |
-| `r_4046` | non-growth associated maintenance reaction | ATP maintenance with the bounds fixed at 0.7 |
+| `r_4046` | non-growth associated maintenance reaction | ATP maintenance with the bounds fixed at the fitted NGAM (0.865 mmol/gDW/h) |
 | `r_1714` | D-glucose exchange | Glucose uptake; the lower bound is -1 in the default medium |
 
 The biomass pseudoreaction is the sum of the pseudoreactions of protein, carbohydrate, RNA, DNA, lipid backbone and lipid chain, ions and cofactors. The growth-associated maintenance is the stoichiometry of ATP, ADP, water, protons and phosphate in `r_4041`. The names of these pseudoreactions and the components that count in the mass total are listed in `data/yeastgem/config.yml`, which the [biomass functions](../guide/functions.md#biomass-and-maintenance) read.

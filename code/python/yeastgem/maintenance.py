@@ -193,7 +193,7 @@ def fit(
     ngams = joint_ngam(models, load_retentostat_data())
     ngam = ngams["joint"]
 
-    grid, ratios, weights, studies, regimes = None, [], [], [], []
+    grid, ratios, weights, groups, names, regimes = None, [], [], [], [], []
     for oxygen, regime_model in models.items():
         data = chemostats[chemostats["oxygen"] == oxygen].reset_index(drop=True)
         weight = study_weights(data)
@@ -204,26 +204,29 @@ def fit(
         )
         ratios.append(regime_ratios)
         weights.append(weight)
-        studies.append(data["reference"].to_numpy() + oxygen)
+        # Resampled together: the rows of one study in one regime.
+        groups.append(data["reference"].to_numpy() + oxygen)
+        names.append(data["study"].to_numpy())
         regimes += [oxygen] * len(data)
 
     ratios = np.concatenate(ratios, axis=1)
     weights = np.concatenate(weights)
-    studies = np.concatenate(studies)
+    groups = np.concatenate(groups)
+    names = np.concatenate(names)
     regimes = np.array(regimes)
     loss = (huber_loss(ratios) * weights[None, :]).sum(axis=1) / weights.sum()
     gam = float(grid[int(np.argmin(loss))])
-    low, high = bootstrap_gam(grid, ratios, studies, weights, n=bootstrap)
+    low, high = bootstrap_gam(grid, ratios, groups, weights, n=bootstrap)
     best = ratios[int(np.argmin(np.abs(grid - gam)))]
     result = MaintenanceFit(
         ngam=ngam, gam=gam, gam_p16=low, gam_p84=high,
-        units=ratios.shape[1], studies=len(set(studies)),
+        units=ratios.shape[1], studies=len(set(names)),
         median_error=float(np.median(np.abs(np.exp(best) - 1.0))),
     )
     per_regime = pd.DataFrame([
         {"oxygen": oxygen, "ngam_of_regime": ngams[oxygen],
          "units": int((regimes == oxygen).sum()),
-         "studies": len(set(studies[regimes == oxygen])),
+         "studies": len(set(names[regimes == oxygen])),
          "median_error": float(np.median(np.abs(np.exp(best[regimes == oxygen]) - 1.0)))}
         for oxygen in models
     ])
