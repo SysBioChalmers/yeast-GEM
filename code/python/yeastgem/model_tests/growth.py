@@ -6,7 +6,8 @@ fixed to experimental values, then compares the predicted growth
 against the experimental dilution rates.
 
 Returns the R² (coefficient of determination) across all 32 data
-points; an R² ≥ 0.9 is typical for a healthy yeast-GEM release.
+points. The six nitrogen-limited anaerobic points are over-predicted
+and carry most of the squared error; the other 26 reach 0.99.
 """
 from __future__ import annotations
 
